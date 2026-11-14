@@ -1,5 +1,40 @@
 import { z } from "zod";
 
+export const PRODUCT_TYPES = [
+  "PERFUME",
+  "SKINCARE",
+  "HAIRCARE",
+  "BODYCARE",
+  "BUNDLE",
+  "OTHER",
+] as const;
+
+export type ProductType = (typeof PRODUCT_TYPES)[number];
+
+export const productTypeSchema = z.enum(PRODUCT_TYPES);
+
+export const brandSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  slug: z.string().min(2, "Slug is required"),
+  logoUrl: z.string().optional().nullable().default(""),
+  description: z.string().optional().nullable().default(""),
+  isOwn: z.boolean().default(false),
+  isActive: z.boolean().default(true),
+  sortOrder: z.coerce.number().int().default(0),
+});
+
+export const brandPatchSchema = brandSchema.partial();
+
+export type BrandFormData = z.infer<typeof brandSchema>;
+
+export const bundleItemInputSchema = z.object({
+  variantId: z.string().min(1, "Variant is required"),
+  quantity: z.coerce.number().int().min(1, "Quantity must be at least 1").default(1),
+  sortOrder: z.coerce.number().int().default(0),
+});
+
+export type BundleItemInput = z.infer<typeof bundleItemInputSchema>;
+
 export const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(1, "Password is required"),
@@ -79,8 +114,19 @@ const productShape = {
   description: z.string().min(10, "Description is required"),
   comparePrice: optionalPositivePrice,
   imageUrl: imagePathSchema,
+  type: productTypeSchema.optional(),
+  brandId: z.string().optional().nullable(),
   gender: z.enum(["Unisex", "Men", "Women"]).optional().nullable(),
   categoryId: z.string().optional().nullable(),
+  concentration: z.string().optional().nullable(),
+  fragranceFamily: z.string().optional().nullable(),
+  topNotes: z.string().optional().nullable(),
+  heartNotes: z.string().optional().nullable(),
+  baseNotes: z.string().optional().nullable(),
+  skinType: z.string().optional().nullable(),
+  keyIngredients: z.string().optional().nullable(),
+  howToUse: z.string().optional().nullable(),
+  bundleItems: z.array(bundleItemInputSchema).optional(),
   notes: z
     .object({
       top: z.array(z.string()),
@@ -148,6 +194,22 @@ export const settingsSchema = z.object({
   heroSubtitle: z.string(),
   heroImageUrl: z.string(),
   logoUrl: z.string(),
+  heroPrimaryCtaText: z.string().default("Shop Products"),
+  heroPrimaryCtaLink: z.string().default("/products"),
+  heroSecondaryCtaText: z.string().default("View Bundles"),
+  heroSecondaryCtaLink: z.string().default("/bundles"),
+  trustStripItems: z.array(
+    z.object({
+      title: z.string().min(1),
+      description: z.string(),
+    })
+  ).default([]),
+  homepageSections: z.array(z.string()).default([]),
+  featuredBundleIds: z.array(z.string()).default([]),
+  featuredCategoryIds: z.array(z.string()).default([]),
+  featuredBrandIds: z.array(z.string()).default([]),
+  brandStoryTitle: z.string().default("The POTION Story"),
+  brandStoryText: z.string().default(""),
   aboutHeroImageUrl: z.string().default(""),
   aboutGalleryImages: z.array(z.string()).max(6).default([]),
   showAboutGallerySection: z.boolean().default(true),
