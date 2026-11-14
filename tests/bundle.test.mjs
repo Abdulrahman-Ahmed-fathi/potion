@@ -253,3 +253,4 @@ test("formatBundleSnapshot and parseBundleSnapshot roundtrip cleanly", () => {
   assert.equal(parseBundleSnapshot(null), null);
   assert.equal(parseBundleSnapshot("not-json"), null);
 });
+

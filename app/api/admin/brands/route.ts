@@ -1,0 +1,85 @@
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { brandSchema } from "@/lib/validations";
+import { revalidateCatalog } from "@/lib/revalidate";
+
+export async function GET() {
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const brands = await prisma.brand.findMany({
+      include: {
+        _count: {
+          select: { products: true },
+        },
+      },
+      orderBy: [{ isOwn: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+    });
+    return NextResponse.json(brands);
+  } catch (error) {
+    console.error("Failed to fetch brands:", error);
+    return NextResponse.json({ error: "Failed to fetch brands" }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = await request.json();
+    const parsed = brandSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid brand data", details: parsed.error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    const data = parsed.data;
+
+    // Check slug and name uniqueness
+    const existing = await prisma.brand.findFirst({
+      where: {
+        OR: [{ name: data.name }, { slug: data.slug }],
+      },
+    });
+
+    if (existing) {
+      const field = existing.name.toLowerCase() === data.name.toLowerCase() ? "name" : "slug";
+      return NextResponse.json(
+        { error: `Brand ${field} already exists` },
+        { status: 409 }
+      );
+    }
+
+    const brand = await prisma.brand.create({
+      data: {
+        name: data.name.trim(),
+        slug: data.slug.trim().toLowerCase(),
+        logoUrl: data.logoUrl || null,
+        description: data.description || null,
+        isOwn: data.isOwn ?? false,
+        isActive: data.isActive ?? true,
+        sortOrder: data.sortOrder ?? 0,
+      },
+      include: {
+        _count: { select: { products: true } },
+      },
+    });
+
+    revalidateCatalog();
+
+    return NextResponse.json(brand, { status: 201 });
+  } catch (error) {
+    console.error("Failed to create brand:", error);
+    return NextResponse.json({ error: "Failed to create brand" }, { status: 500 });
+  }
+}
+

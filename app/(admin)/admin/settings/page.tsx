@@ -1,16 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SafeImage } from "@/components/store/SafeImage";
 import toast from "react-hot-toast";
+import {
+  Layout,
+  Plus,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  Sparkles,
+  ShieldCheck,
+  Save,
+  Package,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/admin/ImageUpload";
-import { Plus, Trash2, Edit2, MapPin } from "lucide-react";
-import { fetchJson } from "@/lib/api-client";
+import { fetchJson, fetchList } from "@/lib/api-client";
+
+interface TrustItem {
+  title: string;
+  description: string;
+}
+
+interface MapLocation {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+}
 
 interface SettingsForm {
   storeName: string;
@@ -27,27 +49,71 @@ interface SettingsForm {
   heroImageUrl: string;
   logoUrl: string;
   showWhatsAppButton: boolean;
+
+  // Homepage content control
+  heroPrimaryCtaText: string;
+  heroPrimaryCtaLink: string;
+  heroSecondaryCtaText: string;
+  heroSecondaryCtaLink: string;
+  trustStripItems: TrustItem[];
+  homepageSections: string[];
+  featuredBundleIds: string[];
+  featuredCategoryIds: string[];
+  featuredBrandIds: string[];
+  brandStoryTitle: string;
+  brandStoryText: string;
+
+  // About & locations
   aboutHeroImageUrl: string;
   aboutGalleryImages: string[];
   showAboutGallerySection: boolean;
   showMapSection: boolean;
-  mapLocations: {
-    id: string;
-    name: string;
-    address: string;
-    lat: number;
-    lng: number;
-  }[];
+  mapLocations: MapLocation[];
 }
 
-const GALLERY_SLOTS = 6;
+const DEFAULT_SECTIONS = [
+  { id: "hero", label: "Hero Banner" },
+  { id: "trust", label: "Trust Strip (Cash on delivery, Delivery info)" },
+  { id: "shopByType", label: "Shop by Product Type (Perfumes, Skincare, Haircare, Body care)" },
+  { id: "potionStory", label: "POTION House Collection & Brand Story" },
+  { id: "featuredBundles", label: "Featured Bundles & Savings" },
+  { id: "partnerBrands", label: "Original Partner Brands Grid" },
+  { id: "bestSellers", label: "Best Sellers" },
+  { id: "newArrivals", label: "New Arrivals" },
+  { id: "promiseFaq", label: "Quality Promise & Authenticity FAQ" },
+];
+
+const DEFAULT_TRUST_ITEMS: TrustItem[] = [
+  { title: "Cash on Delivery", description: "Pay when your package arrives at your doorstep" },
+  { title: "Delivery to All Governorates", description: "Shipping calculated per governorate at checkout" },
+  { title: "100% Authentic & Original", description: "All house products & partner fragrances are genuine" },
+  { title: "Live Order Tracking", description: "Track your shipment with your phone & order number" },
+];
+
+interface BundleOption {
+  id: string;
+  name: string;
+  price?: number;
+}
+
+interface BrandOption {
+  id: string;
+  name: string;
+  isOwn: boolean;
+}
 
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [isDirty, setIsDirty] = useState(false);
+
+  // Available options for featured pickers
+  const [bundles, setBundles] = useState<BundleOption[]>([]);
+  const [brands, setBrands] = useState<BrandOption[]>([]);
+
   const [form, setForm] = useState<SettingsForm>({
-    storeName: "",
+    storeName: "POTION",
     tagline: "",
     phone: "",
     email: "",
@@ -56,11 +122,22 @@ export default function AdminSettingsPage() {
     facebook: "",
     whatsapp: "",
     aboutText: "",
-    heroTitle: "",
+    heroTitle: "Welcome to POTION",
     heroSubtitle: "",
     heroImageUrl: "",
     logoUrl: "",
     showWhatsAppButton: true,
+    heroPrimaryCtaText: "Shop Products",
+    heroPrimaryCtaLink: "/products",
+    heroSecondaryCtaText: "View Bundles",
+    heroSecondaryCtaLink: "/bundles",
+    trustStripItems: DEFAULT_TRUST_ITEMS,
+    homepageSections: DEFAULT_SECTIONS.map((s) => s.id),
+    featuredBundleIds: [],
+    featuredCategoryIds: [],
+    featuredBrandIds: [],
+    brandStoryTitle: "The POTION Story",
+    brandStoryText: "",
     aboutHeroImageUrl: "",
     aboutGalleryImages: [],
     showAboutGallerySection: true,
@@ -68,160 +145,135 @@ export default function AdminSettingsPage() {
     mapLocations: [],
   });
 
-  const [editingLocationId, setEditingLocationId] = useState<string | null>(null);
-  const [locName, setLocName] = useState("");
-  const [locAddress, setLocAddress] = useState("");
-  const [locLat, setLocLat] = useState("");
-  const [locLng, setLocLng] = useState("");
-  const [isAdding, setIsAdding] = useState(false);
-
   useEffect(() => {
-    fetchJson<SettingsForm>("/api/admin/settings", undefined, "Failed to load settings")
-      .then((data) => {
+    Promise.all([
+      fetchJson<SettingsForm>("/api/admin/settings", undefined, "Failed to load settings"),
+      fetchList<BundleOption>("/api/admin/products?type=BUNDLE", "Bundles").catch(() => []),
+      fetchList<BrandOption>("/api/admin/brands", "Brands").catch(() => []),
+    ])
+      .then(([settingsData, bundlesData, brandsData]) => {
+        setBundles(bundlesData);
+        setBrands(brandsData);
+
+        const currentSections =
+          Array.isArray(settingsData.homepageSections) && settingsData.homepageSections.length > 0
+            ? settingsData.homepageSections
+            : DEFAULT_SECTIONS.map((s) => s.id);
+
+        const currentTrustItems =
+          Array.isArray(settingsData.trustStripItems) && settingsData.trustStripItems.length > 0
+            ? settingsData.trustStripItems
+            : DEFAULT_TRUST_ITEMS;
+
         setForm({
-          ...data,
-          showWhatsAppButton: data.showWhatsAppButton ?? true,
-          aboutHeroImageUrl: data.aboutHeroImageUrl || "",
-          aboutGalleryImages: Array.isArray(data.aboutGalleryImages)
-            ? data.aboutGalleryImages
+          ...settingsData,
+          showWhatsAppButton: settingsData.showWhatsAppButton ?? true,
+          aboutHeroImageUrl: settingsData.aboutHeroImageUrl || "",
+          aboutGalleryImages: Array.isArray(settingsData.aboutGalleryImages)
+            ? settingsData.aboutGalleryImages
             : [],
-          showAboutGallerySection: data.showAboutGallerySection ?? true,
-          showMapSection: data.showMapSection ?? true,
-          mapLocations: Array.isArray(data.mapLocations) ? data.mapLocations : [],
+          showAboutGallerySection: settingsData.showAboutGallerySection ?? true,
+          showMapSection: settingsData.showMapSection ?? true,
+          mapLocations: Array.isArray(settingsData.mapLocations) ? settingsData.mapLocations : [],
+          homepageSections: currentSections,
+          trustStripItems: currentTrustItems,
+          heroPrimaryCtaText: settingsData.heroPrimaryCtaText || "Shop Products",
+          heroPrimaryCtaLink: settingsData.heroPrimaryCtaLink || "/products",
+          heroSecondaryCtaText: settingsData.heroSecondaryCtaText || "View Bundles",
+          heroSecondaryCtaLink: settingsData.heroSecondaryCtaLink || "/bundles",
+          brandStoryTitle: settingsData.brandStoryTitle || "The POTION Story",
+          brandStoryText: settingsData.brandStoryText || "",
+          featuredBundleIds: Array.isArray(settingsData.featuredBundleIds)
+            ? settingsData.featuredBundleIds
+            : [],
+          featuredCategoryIds: Array.isArray(settingsData.featuredCategoryIds)
+            ? settingsData.featuredCategoryIds
+            : [],
+          featuredBrandIds: Array.isArray(settingsData.featuredBrandIds)
+            ? settingsData.featuredBrandIds
+            : [],
         });
         setLoading(false);
       })
       .catch((e: Error) => {
-        // Don't leave the page on an endless skeleton, and never let the form
-        // render empty (saving it would wipe the real settings).
         setLoadError(e.message);
         setLoading(false);
       });
   }, []);
 
-  const handleAddLocation = () => {
-    if (!locName || !locAddress || !locLat || !locLng) {
-      toast.error("Please fill in all location fields");
-      return;
-    }
-    const newLoc = {
-      id: Math.random().toString(36).substring(2, 11),
-      name: locName,
-      address: locAddress,
-      lat: parseFloat(locLat) || 0,
-      lng: parseFloat(locLng) || 0,
-    };
-    update("mapLocations", [...form.mapLocations, newLoc]);
-    setLocName("");
-    setLocAddress("");
-    setLocLat("");
-    setLocLng("");
-    setIsAdding(false);
-    toast.success("Location added. Click 'Save Settings' to apply.");
-  };
-
-  const handleStartEdit = (loc: { id: string; name: string; address: string; lat: number; lng: number }) => {
-    setEditingLocationId(loc.id);
-    setLocName(loc.name);
-    setLocAddress(loc.address);
-    setLocLat(loc.lat.toString());
-    setLocLng(loc.lng.toString());
-    setIsAdding(false);
-  };
-
-  const handleSaveEdit = () => {
-    if (!locName || !locAddress || !locLat || !locLng) {
-      toast.error("Please fill in all location fields");
-      return;
-    }
-    const updated = form.mapLocations.map((loc) => {
-      if (loc.id === editingLocationId) {
-        return {
-          id: loc.id,
-          name: locName,
-          address: locAddress,
-          lat: parseFloat(locLat) || 0,
-          lng: parseFloat(locLng) || 0,
-        };
-      }
-      return loc;
-    });
-    update("mapLocations", updated);
-    setEditingLocationId(null);
-    setLocName("");
-    setLocAddress("");
-    setLocLat("");
-    setLocLng("");
-    toast.success("Location updated. Click 'Save Settings' to apply.");
-  };
-
-  const handleCancelEdit = () => {
-    setEditingLocationId(null);
-    setLocName("");
-    setLocAddress("");
-    setLocLat("");
-    setLocLng("");
-    setIsAdding(false);
-  };
-
-  const handleRemoveLocation = (id: string) => {
-    update(
-      "mapLocations",
-      form.mapLocations.filter((loc) => loc.id !== id)
-    );
-    toast.success("Location removed. Click 'Save Settings' to apply.");
-  };
-
   const update = <K extends keyof SettingsForm>(field: K, value: SettingsForm[K]) => {
     setForm((prev) => ({ ...prev, [field]: value }));
+    setIsDirty(true);
   };
 
-  const uploadGalleryImage = async (file: File, index: number) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
-    const data = await res.json();
-    if (!res.ok) {
-      toast.error(data.error || "Failed to upload image");
-      return;
-    }
-    setForm((prev) => {
-      const updated = [...prev.aboutGalleryImages];
-      updated[index] = data.path;
-      return { ...prev, aboutGalleryImages: updated.filter(Boolean) };
-    });
+  // Section Order Management
+  const moveSection = (index: number, direction: "up" | "down") => {
+    const target = direction === "up" ? index - 1 : index + 1;
+    if (target < 0 || target >= form.homepageSections.length) return;
+    const next = [...form.homepageSections];
+    const temp = next[index];
+    next[index] = next[target];
+    next[target] = temp;
+    update("homepageSections", next);
   };
 
-  const removeGalleryImage = (index: number) => {
-    setForm((prev) => ({
-      ...prev,
-      aboutGalleryImages: prev.aboutGalleryImages.filter((_, i) => i !== index),
-    }));
+  const toggleSection = (id: string) => {
+    const next = form.homepageSections.includes(id)
+      ? form.homepageSections.filter((s) => s !== id)
+      : [...form.homepageSections, id];
+    update("homepageSections", next);
+  };
+
+  // Trust items management
+  const updateTrustItem = (index: number, patch: Partial<TrustItem>) => {
+    const next = form.trustStripItems.map((item, i) =>
+      i === index ? { ...item, ...patch } : item
+    );
+    update("trustStripItems", next);
+  };
+
+  const addTrustItem = () => {
+    update("trustStripItems", [
+      ...form.trustStripItems,
+      { title: "New Guarantee", description: "Details about this customer guarantee" },
+    ]);
+  };
+
+  const removeTrustItem = (index: number) => {
+    update(
+      "trustStripItems",
+      form.trustStripItems.filter((_, i) => i !== index)
+    );
   };
 
   const save = async () => {
     setSaving(true);
     try {
-      await fetchJson("/api/admin/settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      }, "Failed to save settings");
-      toast.success("Settings saved");
-    } catch (err) {
-      toast.error((err as Error).message);
+      await fetchJson(
+        "/api/admin/settings",
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(form),
+        },
+        "Failed to save settings"
+      );
+      toast.success("Settings saved successfully");
+      setIsDirty(false);
+    } catch (err: unknown) {
+      toast.error((err as Error).message || "Failed to save settings");
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) {
-    return <div className="h-96 animate-pulse rounded-2xl bg-stone-100" />;
+    return <div className="h-96 animate-pulse rounded-2xl bg-cream-dark/30" />;
   }
 
   if (loadError) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+      <div className="rounded-2xl border border-red-200 bg-white p-8 text-center shadow-luxury">
         <p className="text-red-600">{loadError}</p>
         <Button className="mt-4" onClick={() => window.location.reload()}>
           Reload
@@ -231,320 +283,443 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">General</h2>
-        <div>
-          <Label>Store Name</Label>
-          <Input value={form.storeName} onChange={(e) => update("storeName", e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label>Tagline</Label>
-          <Input value={form.tagline} onChange={(e) => update("tagline", e.target.value)} className="mt-1" />
-        </div>
-        <ImageUpload
-          label="Logo"
-          value={form.logoUrl}
-          onChange={(path) => update("logoUrl", path)}
-          aspectClass="h-16 w-40"
-          imageClassName="object-contain"
-        />
-        <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-4">
-          <div>
-            <Label>Show WhatsApp Floating Button</Label>
-            <p className="text-xs text-stone-500">Display the floating WhatsApp button on storefront pages</p>
-          </div>
-          <Switch
-            checked={form.showWhatsAppButton}
-            onCheckedChange={(v) => update("showWhatsAppButton", v)}
-          />
-        </div>
-      </section>
-
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">Hero Section</h2>
-        <div>
-          <Label>Hero Title</Label>
-          <Input value={form.heroTitle} onChange={(e) => update("heroTitle", e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label>Hero Subtitle</Label>
-          <Input value={form.heroSubtitle} onChange={(e) => update("heroSubtitle", e.target.value)} className="mt-1" />
-        </div>
-        <ImageUpload
-          label="Hero Image"
-          value={form.heroImageUrl}
-          onChange={(path) => update("heroImageUrl", path)}
-          aspectClass="aspect-[16/9] w-full max-w-md"
-        />
-      </section>
-
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">Contact</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <Label>Phone</Label>
-            <Input value={form.phone} onChange={(e) => update("phone", e.target.value)} className="mt-1" />
-          </div>
-          <div>
-            <Label>Email</Label>
-            <Input value={form.email} onChange={(e) => update("email", e.target.value)} className="mt-1" />
-          </div>
-        </div>
-        <div>
-          <Label>WhatsApp Number (digits only)</Label>
-          <Input value={form.whatsapp} onChange={(e) => update("whatsapp", e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label>Address</Label>
-          <Input value={form.address} onChange={(e) => update("address", e.target.value)} className="mt-1" />
-        </div>
-      </section>
-
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">Social</h2>
-        <div>
-          <Label>Instagram URL</Label>
-          <Input value={form.instagram} onChange={(e) => update("instagram", e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label>Facebook URL</Label>
-          <Input value={form.facebook} onChange={(e) => update("facebook", e.target.value)} className="mt-1" />
-        </div>
-      </section>
-
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">About Page</h2>
-
-        <div>
-          <Label>About Text</Label>
-          <p className="mb-1 text-xs text-stone-500">
-            The first paragraph is shown as the large hero statement; the rest as supporting text.
-            Separate paragraphs with a blank line.
-          </p>
-          <Textarea rows={6} value={form.aboutText} onChange={(e) => update("aboutText", e.target.value)} className="mt-1" />
-        </div>
-
-        <ImageUpload
-          label="About Hero Image"
-          value={form.aboutHeroImageUrl}
-          onChange={(path) => update("aboutHeroImageUrl", path)}
-          aspectClass="aspect-square w-full max-w-sm"
-        />
-        <p className="-mt-2 text-xs text-stone-500">
-          Shown beside the story on the About page. Falls back to the homepage hero image if left empty.
+    <div className="max-w-4xl space-y-8 pb-28">
+      <div>
+        <h1 className="text-2xl font-bold font-display text-black">Store Settings & Homepage Control</h1>
+        <p className="text-xs text-black/60 mt-0.5">
+          Control brand identity, homepage layout, hero banners, curated collections, and store policy.
         </p>
+      </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-4">
-          <div>
-            <Label>Show Gallery Section</Label>
-            <p className="text-xs text-stone-500">Display the image carousel and Instagram link on the About page</p>
-          </div>
-          <Switch
-            checked={form.showAboutGallerySection}
-            onCheckedChange={(v) => update("showAboutGallerySection", v)}
-          />
+      {/* 1. HOMEPAGE SECTION ORDER & VISIBILITY */}
+      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <div className="border-b border-cream-dark pb-3">
+          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
+            <Layout className="h-5 w-5 text-gold" />
+            Homepage Section Order & Display
+          </h2>
+          <p className="text-xs text-black/60 mt-0.5">
+            Choose which sections appear on the storefront homepage and arrange their vertical order.
+          </p>
         </div>
 
-        <div>
-          <Label>Gallery Images (up to {GALLERY_SLOTS})</Label>
-          <p className="mb-2 text-xs text-stone-500">Used in the About page carousel.</p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {Array.from({ length: GALLERY_SLOTS }).map((_, i) => {
-              const image = form.aboutGalleryImages[i];
-              return (
-                <div key={i}>
-                  {image ? (
-                    <div className="space-y-2">
-                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-stone-100">
-                        <SafeImage src={image} alt={`Gallery ${i + 1}`} fill className="object-cover" sizes="200px" />
-                      </div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="w-full"
-                        onClick={() => removeGalleryImage(i)}
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  ) : (
-                    <label className="flex aspect-[3/4] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-stone-200 text-center text-xs text-stone-500 hover:border-stone-300 hover:bg-stone-50">
-                      Upload image {i + 1}
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) uploadGalleryImage(file, i);
-                        }}
-                      />
-                    </label>
-                  )}
+        <div className="space-y-2">
+          {form.homepageSections.map((secId, idx) => {
+            const secMeta = DEFAULT_SECTIONS.find((s) => s.id === secId) || {
+              id: secId,
+              label: secId,
+            };
+            return (
+              <div
+                key={secId}
+                className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20 hover:bg-cream/40 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex flex-col items-center gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() => moveSection(idx, "up")}
+                      disabled={idx === 0}
+                      className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
+                      title="Move Up"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveSection(idx, "down")}
+                      disabled={idx === form.homepageSections.length - 1}
+                      className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
+                      title="Move Down"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono text-black/40 mr-2">#{idx + 1}</span>
+                    <span className="text-sm font-semibold text-black">{secMeta.label}</span>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
-      <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-medium text-stone-900">Physical Store Locations & Map</h2>
-        
-        <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-4">
-          <div>
-            <Label>Show Map Section</Label>
-            <p className="text-xs text-stone-500">Display the interactive map on the About page</p>
-          </div>
-          <Switch
-            checked={form.showMapSection}
-            onCheckedChange={(v) => update("showMapSection", v)}
-          />
-        </div>
+                <div className="flex items-center gap-2">
+                  <Switch
+                    checked={true}
+                    onCheckedChange={() => toggleSection(secId)}
+                    aria-label={`Toggle section ${secMeta.label}`}
+                  />
+                  <span className="text-xs text-black/60">Visible</span>
+                </div>
+              </div>
+            );
+          })}
 
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <Label className="text-sm font-semibold">Store Locations ({form.mapLocations.length})</Label>
-            {!isAdding && !editingLocationId && (
+          {/* Any disabled sections */}
+          {DEFAULT_SECTIONS.filter((s) => !form.homepageSections.includes(s.id)).map((s) => (
+            <div
+              key={s.id}
+              className="flex items-center justify-between p-3.5 rounded-xl border border-dashed border-cream-dark bg-black/5 opacity-60"
+            >
+              <span className="text-sm font-medium text-black/60 line-through">{s.label}</span>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => {
-                  setIsAdding(true);
-                  setLocName("");
-                  setLocAddress("");
-                  setLocLat("");
-                  setLocLng("");
-                }}
-                className="flex items-center gap-1.5"
+                onClick={() => toggleSection(s.id)}
+                className="h-7 text-xs"
               >
-                <Plus className="h-4 w-4" /> Add Location
+                Enable Section
               </Button>
-            )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. HERO BANNER & CALLS TO ACTION */}
+      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <div className="border-b border-cream-dark pb-3">
+          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-gold" />
+            Hero Banner & Call to Actions
+          </h2>
+          <p className="text-xs text-black/60 mt-0.5">
+            Main storefront greeting, brand positioning headline, and primary buttons.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="md:col-span-2 space-y-1.5">
+            <Label>Hero Headline</Label>
+            <Input
+              value={form.heroTitle}
+              onChange={(e) => update("heroTitle", e.target.value)}
+              placeholder="e.g. Mastercrafted Perfumes & Care"
+            />
           </div>
 
-          {/* Add / Edit Form */}
-          {(isAdding || editingLocationId) && (
-            <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                {editingLocationId ? "Edit Location" : "New Location"}
-              </h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Label>Location Name</Label>
-                  <Input
-                    placeholder="e.g. Cairo Branch, Downtown Showroom"
-                    value={locName}
-                    onChange={(e) => setLocName(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-                <div>
-                  <Label>Full Address</Label>
-                  <Input
-                    placeholder="e.g. 15 El-Nasr Rd, Nasr City"
-                    value={locAddress}
-                    onChange={(e) => setLocAddress(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-                <div>
-                  <Label>Latitude</Label>
-                  <Input
-                    type="number"
-                    step="any"
-                    placeholder="e.g. 30.0444"
-                    value={locLat}
-                    onChange={(e) => setLocLat(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-                <div>
-                  <Label>Longitude</Label>
-                  <Input
-                    type="number"
-                    step="any"
-                    placeholder="e.g. 31.2357"
-                    value={locLng}
-                    onChange={(e) => setLocLng(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" size="sm" onClick={handleCancelEdit}>
-                  Cancel
-                </Button>
-                <Button
-                  type="button"
-                  variant="default"
-                  size="sm"
-                  onClick={editingLocationId ? handleSaveEdit : handleAddLocation}
-                  className="bg-brown text-white hover:bg-brown-light"
-                >
-                  {editingLocationId ? "Update Location" : "Add Location"}
-                </Button>
-              </div>
-            </div>
-          )}
+          <div className="md:col-span-2 space-y-1.5">
+            <Label>Hero Subtitle / Description</Label>
+            <Input
+              value={form.heroSubtitle}
+              onChange={(e) => update("heroSubtitle", e.target.value)}
+              placeholder="e.g. Original partner fragrances and our exclusive house-manufactured collection."
+            />
+          </div>
 
-          {/* Locations List */}
-          <div className="space-y-3">
-            {form.mapLocations.length === 0 ? (
-              <p className="text-center text-xs text-stone-400 py-4 border border-dashed border-stone-200 rounded-lg">
-                No physical locations defined. The map will be empty.
-              </p>
-            ) : (
-              form.mapLocations.map((loc) => (
-                <div
-                  key={loc.id}
-                  className="flex items-start justify-between rounded-xl border border-stone-150 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex gap-3">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-amber-600" />
-                    <div>
-                      <h4 className="text-sm font-semibold text-stone-900">{loc.name}</h4>
-                      <p className="text-xs text-stone-500 mt-0.5">{loc.address}</p>
-                      <p className="text-[10px] text-stone-400 mt-1">
-                        Coordinates: {loc.lat}, {loc.lng}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleStartEdit(loc)}
-                      disabled={isAdding || !!editingLocationId}
-                      className="h-8 w-8 p-0 text-stone-500 hover:text-stone-900"
-                    >
-                      <Edit2 className="h-3.5 w-3.5" />
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleRemoveLocation(loc.id)}
-                      disabled={isAdding || !!editingLocationId}
-                      className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </Button>
-                  </div>
-                </div>
-              ))
-            )}
+          <div className="space-y-1.5">
+            <Label>Primary Button Text</Label>
+            <Input
+              value={form.heroPrimaryCtaText}
+              onChange={(e) => update("heroPrimaryCtaText", e.target.value)}
+              placeholder="Shop Products"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>Primary Button Link</Label>
+            <Input
+              value={form.heroPrimaryCtaLink}
+              onChange={(e) => update("heroPrimaryCtaLink", e.target.value)}
+              placeholder="/products"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>Secondary Button Text</Label>
+            <Input
+              value={form.heroSecondaryCtaText}
+              onChange={(e) => update("heroSecondaryCtaText", e.target.value)}
+              placeholder="View Bundles"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>Secondary Button Link</Label>
+            <Input
+              value={form.heroSecondaryCtaLink}
+              onChange={(e) => update("heroSecondaryCtaLink", e.target.value)}
+              placeholder="/bundles"
+            />
+          </div>
+
+          <div className="md:col-span-2 space-y-2 pt-2">
+            <ImageUpload
+              label="Hero Background Photography"
+              value={form.heroImageUrl}
+              onChange={(path) => update("heroImageUrl", path)}
+              aspectClass="aspect-[16/9] w-full max-w-md"
+            />
           </div>
         </div>
       </section>
 
-      <Button onClick={save} disabled={saving} className="w-full sm:w-auto bg-brown text-white hover:bg-brown-light">
-        {saving ? "Saving..." : "Save Settings"}
-      </Button>
+      {/* 3. TRUST STRIP EDITOR */}
+      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <div className="border-b border-cream-dark pb-3 flex items-center justify-between">
+          <div>
+            <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-gold" />
+              Trust Strip Guarantees
+            </h2>
+            <p className="text-xs text-black/60 mt-0.5">
+              Highlight Cash on Delivery, Governorates shipping, and authenticity.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={addTrustItem}
+            className="gap-1 text-xs"
+          >
+            <Plus className="h-3.5 w-3.5" /> Add Guarantee
+          </Button>
+        </div>
+
+        <div className="space-y-3">
+          {form.trustStripItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="p-4 rounded-xl border border-cream-dark bg-cream/20 grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
+            >
+              <div className="md:col-span-4 space-y-1">
+                <Label className="text-xs text-black/60">Title</Label>
+                <Input
+                  value={item.title}
+                  onChange={(e) => updateTrustItem(idx, { title: e.target.value })}
+                  placeholder="e.g. Cash on Delivery"
+                  className="bg-white text-xs h-8"
+                />
+              </div>
+
+              <div className="md:col-span-7 space-y-1">
+                <Label className="text-xs text-black/60">Description</Label>
+                <Input
+                  value={item.description}
+                  onChange={(e) => updateTrustItem(idx, { description: e.target.value })}
+                  placeholder="e.g. Pay when your order arrives"
+                  className="bg-white text-xs h-8"
+                />
+              </div>
+
+              <div className="md:col-span-1 flex justify-end pt-3 md:pt-0">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => removeTrustItem(idx)}
+                  className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. FEATURED COLLECTIONS & BUNDLES PICKER */}
+      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <div className="border-b border-cream-dark pb-3">
+          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
+            <Package className="h-5 w-5 text-gold" />
+            Curated Collections & Featured Bundles
+          </h2>
+          <p className="text-xs text-black/60 mt-0.5">
+            Select specific bundles and brands to feature prominently on the storefront homepage.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+              Featured Bundles ({form.featuredBundleIds.length} selected)
+            </Label>
+            <p className="text-xs text-black/50 mb-2">
+              If none are explicitly checked, the newest active bundles appear automatically.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto p-2 border border-cream-dark rounded-xl bg-cream/10">
+              {bundles.length === 0 ? (
+                <p className="text-xs text-black/40 col-span-3 text-center py-4">
+                  No bundles created yet. Go to Products → Add Product → Select &quot;Bundle&quot;.
+                </p>
+              ) : (
+                bundles.map((b) => {
+                  const isChecked = form.featuredBundleIds.includes(b.id);
+                  return (
+                    <label
+                      key={b.id}
+                      className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs cursor-pointer transition-colors ${
+                        isChecked
+                          ? "border-gold bg-gold/10 font-semibold"
+                          : "border-cream-dark bg-white hover:bg-cream/40"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={(e) => {
+                          const next = e.target.checked
+                            ? [...form.featuredBundleIds, b.id]
+                            : form.featuredBundleIds.filter((id) => id !== b.id);
+                          update("featuredBundleIds", next);
+                        }}
+                        className="rounded border-stone-300 text-gold focus:ring-gold"
+                      />
+                      <span className="truncate">{b.name}</span>
+                    </label>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          <div>
+            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+              Featured Partner Brands ({form.featuredBrandIds.length} selected)
+            </Label>
+            <p className="text-xs text-black/50 mb-2">
+              Original partner brands shown in the homepage brand logo carousel.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 p-2 border border-cream-dark rounded-xl bg-cream/10">
+              {brands
+                .filter((b) => !b.isOwn)
+                .map((b) => {
+                  const isChecked = form.featuredBrandIds.includes(b.id);
+                  return (
+                    <label
+                      key={b.id}
+                      className={`flex items-center gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
+                        isChecked
+                          ? "border-gold bg-gold/10 font-semibold"
+                          : "border-cream-dark bg-white hover:bg-cream/40"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={(e) => {
+                          const next = e.target.checked
+                            ? [...form.featuredBrandIds, b.id]
+                            : form.featuredBrandIds.filter((id) => id !== b.id);
+                          update("featuredBrandIds", next);
+                        }}
+                        className="rounded border-stone-300 text-gold focus:ring-gold"
+                      />
+                      <span className="truncate">{b.name}</span>
+                    </label>
+                  );
+                })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. BRAND STORY */}
+      <section className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <h2 className="text-base font-bold text-black font-display">POTION Brand Story Section</h2>
+        <div className="space-y-3">
+          <div>
+            <Label>Brand Story Heading</Label>
+            <Input
+              value={form.brandStoryTitle}
+              onChange={(e) => update("brandStoryTitle", e.target.value)}
+              placeholder="e.g. Crafted in Egypt with Global Standards"
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Brand Story Prose</Label>
+            <Textarea
+              rows={4}
+              value={form.brandStoryText}
+              onChange={(e) => update("brandStoryText", e.target.value)}
+              placeholder="Explain POTION's manufacturing promise, olfactory mastery, and original partner offerings…"
+              className="mt-1"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 6. GENERAL IDENTITY & CONTACT */}
+      <section className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
+        <h2 className="text-base font-bold text-black font-display">Store Identity & Contact</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Label>Store Name</Label>
+            <Input
+              value={form.storeName}
+              onChange={(e) => update("storeName", e.target.value)}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Tagline</Label>
+            <Input
+              value={form.tagline}
+              onChange={(e) => update("tagline", e.target.value)}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Contact Phone</Label>
+            <Input
+              value={form.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Contact Email</Label>
+            <Input
+              value={form.email}
+              onChange={(e) => update("email", e.target.value)}
+              className="mt-1"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <Label>WhatsApp Number (digits with country code, e.g. 2010...)</Label>
+            <Input
+              value={form.whatsapp}
+              onChange={(e) => update("whatsapp", e.target.value)}
+              className="mt-1"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky Bottom Save Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+          <p className="text-xs text-black/60">
+            {isDirty ? (
+              <span className="font-semibold text-amber-700">You have unsaved changes</span>
+            ) : (
+              "All settings saved and applied to storefront"
+            )}
+          </p>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!isDirty || saving}
+              onClick={() => window.location.reload()}
+            >
+              Discard
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              disabled={saving}
+              onClick={save}
+              className="bg-gold text-brown font-bold hover:bg-gold/90 shadow-luxury-sm gap-1.5"
+            >
+              <Save className="h-4 w-4" />
+              {saving ? "Saving…" : "Save Settings"}
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

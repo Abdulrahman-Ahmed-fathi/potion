@@ -81,3 +81,4 @@ VALUES ('potion-brand-singleton', 'POTION', 'potion', 'The official POTION house
 ON CONFLICT ("slug") DO UPDATE SET "isOwn" = true;
 
 UPDATE "Product" SET "brandId" = 'potion-brand-singleton' WHERE "brandId" IS NULL;
+
