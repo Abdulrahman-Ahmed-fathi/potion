@@ -2,6 +2,8 @@ import { Navbar } from "@/components/store/Navbar";
 import { Footer } from "@/components/store/Footer";
 import { WhatsAppButton } from "@/components/store/WhatsAppButton";
 import { getSiteSettings } from "@/lib/data";
+import { BRAND_NAME } from "@/lib/brand";
+import { absoluteUrl } from "@/lib/site-url";
 
 export default async function StoreLayout({
   children,
@@ -10,8 +12,24 @@ export default async function StoreLayout({
 }) {
   const settings = await getSiteSettings();
 
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    name: settings.storeName || BRAND_NAME,
+    url: absoluteUrl("/"),
+    logo: settings.logoUrl || absoluteUrl("/potion-logo.png"),
+    description: "Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide.",
+    currenciesAccepted: "EGP",
+    paymentAccepted: "Cash",
+    priceRange: "$$",
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <Navbar settings={settings} />
       <main className="min-h-screen pt-16">{children}</main>
       <Footer settings={settings} />

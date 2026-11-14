@@ -4,23 +4,43 @@ import { absoluteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let products: { slug: string; updatedAt: Date }[] = [];
+  let brands: { slug: string; updatedAt: Date }[] = [];
+
   try {
-    products = await prisma.product.findMany({
-      where: { isActive: true },
-      select: { slug: true, updatedAt: true },
-      orderBy: { updatedAt: "desc" },
-    });
+    const [fetchedProducts, fetchedBrands] = await Promise.all([
+      prisma.product.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.brand.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+        orderBy: { updatedAt: "desc" },
+      }),
+    ]);
+    products = fetchedProducts;
+    brands = fetchedBrands;
   } catch (error) {
-    console.error("Failed to fetch products for sitemap:", error);
+    console.error("Failed to fetch dynamic records for sitemap:", error);
   }
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
+    { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1.0 },
     { url: absoluteUrl("/products"), changeFrequency: "daily", priority: 0.9 },
+    { url: absoluteUrl("/bundles"), changeFrequency: "daily", priority: 0.9 },
+    { url: absoluteUrl("/brands"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/cart"), changeFrequency: "weekly", priority: 0.3 },
     { url: absoluteUrl("/order-status"), changeFrequency: "monthly", priority: 0.4 },
   ];
+
+  const brandRoutes: MetadataRoute.Sitemap = brands.map((brand) => ({
+    url: absoluteUrl(`/brands/${brand.slug}`),
+    lastModified: brand.updatedAt,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
     url: absoluteUrl(`/products/${product.slug}`),
@@ -29,5 +49,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  return [...staticRoutes, ...brandRoutes, ...productRoutes];
 }
