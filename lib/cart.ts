@@ -6,6 +6,14 @@ import { migrateLegacyKey } from "@/lib/legacy-storage";
 // Carry over carts saved under the pre-rebrand key before the store hydrates.
 migrateLegacyKey(LEGACY_STORAGE_KEYS.cart, STORAGE_KEYS.cart);
 
+export interface CartItemComponent {
+  productName: string;
+  variantSize?: string;
+  quantity: number;
+  regularPrice: number;
+  effectivePrice: number;
+}
+
 export interface CartItem {
   productId: string;
   variantId: string;
@@ -16,6 +24,12 @@ export interface CartItem {
   quantity: number;
   slug: string;
   stock: number;
+  // Bundle support
+  isBundle?: boolean;
+  regularTotal?: number;
+  savingsAmount?: number;
+  savingsPercent?: number;
+  components?: CartItemComponent[];
 }
 
 interface CartStore {

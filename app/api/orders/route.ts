@@ -16,6 +16,7 @@ import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
 import { revalidateStock } from "@/lib/revalidate";
+import { calculateBundleStock, calculateBundlePricing, formatBundleSnapshot } from "@/lib/bundle";
 
 // Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
 //  - PLACED:   orders actually created. Strict, but counts only successes, so a
@@ -130,6 +131,18 @@ export async function POST(request: NextRequest) {
       where: { id: { in: productIds }, isActive: true },
       include: {
         variants: true,
+        bundleItems: {
+          include: {
+            variant: {
+              include: {
+                product: {
+                  select: { id: true, name: true, isActive: true },
+                },
+              },
+            },
+          },
+          orderBy: { sortOrder: "asc" },
+        },
       },
     });
 
@@ -145,6 +158,50 @@ export async function POST(request: NextRequest) {
           reason: "not_found",
           available: 0,
         });
+      } else if (product.type === "BUNDLE") {
+        if (!product.bundleItems || product.bundleItems.length < 2) {
+          unavailable.push({
+            variantId: item.variantId,
+            productId: product.id,
+            name: product.name,
+            reason: "not_found",
+            available: 0,
+          });
+          continue;
+        }
+
+        const hasUnavailableComponent = product.bundleItems.some(
+          (bi) => !bi.variant || !bi.variant.product?.isActive
+        );
+
+        if (hasUnavailableComponent) {
+          unavailable.push({
+            variantId: item.variantId,
+            productId: product.id,
+            name: product.name,
+            reason: "not_found",
+            available: 0,
+          });
+          continue;
+        }
+
+        const bundleAvailableStock = calculateBundleStock(
+          product.bundleItems.map((bi) => ({
+            quantity: bi.quantity,
+            stock: bi.variant.stock,
+          }))
+        );
+
+        if (bundleAvailableStock < item.quantity) {
+          unavailable.push({
+            variantId: item.variantId,
+            productId: product.id,
+            name: product.name,
+            size: variant.size,
+            reason: bundleAvailableStock <= 0 ? "out_of_stock" : "insufficient_stock",
+            available: Math.max(bundleAvailableStock, 0),
+          });
+        }
       } else if (variant.stock < item.quantity) {
         unavailable.push({
           variantId: variant.id,
@@ -171,6 +228,32 @@ export async function POST(request: NextRequest) {
       const pricing = getVariantDisplayPrice(product, variant);
       const lineTotal = pricing.price * item.quantity;
       subtotal += lineTotal;
+
+      let bundleItemsSnapshot: string | null = null;
+      if (product.type === "BUNDLE" && product.bundleItems) {
+        const bundlePricing = calculateBundlePricing(
+          product.bundleItems.map((bi) => ({
+            variantId: bi.variantId,
+            quantity: bi.quantity,
+            price: bi.variant.price,
+            name: bi.variant.product.name,
+            size: bi.variant.size,
+          })),
+          pricing.price
+        );
+
+        const snapshotLines = product.bundleItems.map((bi, idx) => ({
+          variantId: bi.variantId,
+          name: bi.variant.product.name,
+          size: bi.variant.size,
+          quantity: bi.quantity,
+          regularPrice: bi.variant.price,
+          effectiveUnitPrice: bundlePricing.lines[idx]?.effectiveUnitPrice ?? bi.variant.price,
+        }));
+
+        bundleItemsSnapshot = formatBundleSnapshot(snapshotLines);
+      }
+
       return {
         productId: product.id,
         variantId: variant.id,
@@ -178,6 +261,7 @@ export async function POST(request: NextRequest) {
         quantity: item.quantity,
         price: pricing.price,
         name: product.name,
+        bundleItemsSnapshot,
       };
     });
 
@@ -214,16 +298,32 @@ export async function POST(request: NextRequest) {
       order = await prisma.$transaction(async (tx) => {
         // Atomic conditional decrement: succeeds only while enough stock is
         // left, so two customers racing for the last unit cannot both win.
+        const productsToSync = new Set<string>(productIds);
+
         for (const item of orderLines) {
-          const result = await tx.productVariant.updateMany({
-            where: { id: item.variantId, stock: { gte: item.quantity } },
-            data: { stock: { decrement: item.quantity } },
-          });
-          if (result.count !== 1) throw new StockConflictError(item.variantId);
+          const product = products.find((p) => p.id === item.productId)!;
+          if (product.type === "BUNDLE") {
+            for (const bi of product.bundleItems) {
+              const decrementQty = item.quantity * bi.quantity;
+              const result = await tx.productVariant.updateMany({
+                where: { id: bi.variantId, stock: { gte: decrementQty } },
+                data: { stock: { decrement: decrementQty } },
+              });
+              if (result.count !== 1) throw new StockConflictError(bi.variantId);
+              productsToSync.add(bi.variant.productId);
+            }
+          } else {
+            const result = await tx.productVariant.updateMany({
+              where: { id: item.variantId, stock: { gte: item.quantity } },
+              data: { stock: { decrement: item.quantity } },
+            });
+            if (result.count !== 1) throw new StockConflictError(item.variantId);
+          }
         }
-        // Product.stock is the sum of its variants: recompute, don't decrement.
-        for (const productId of productIds) {
-          await syncProductStock(tx, productId);
+
+        // Product.stock is recomputed from variants (and components for bundles).
+        for (const pId of productsToSync) {
+          await syncProductStock(tx, pId);
         }
 
         return tx.order.create({

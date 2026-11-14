@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
         shippingFee: true,
         createdAt: true,
         items: {
-          select: { name: true, size: true, quantity: true, price: true },
+          select: { name: true, size: true, quantity: true, price: true, bundleItemsSnapshot: true },
         },
       },
     });

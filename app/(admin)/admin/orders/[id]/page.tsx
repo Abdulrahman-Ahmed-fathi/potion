@@ -7,6 +7,7 @@ import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
 import { formatPrice } from "@/lib/utils";
 import { amountDue, hasShippingFee } from "@/lib/store-policy";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { parseBundleSnapshot } from "@/lib/bundle";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,6 +56,7 @@ interface OrderDetail {
     size: string | null;
     quantity: number;
     price: number;
+    bundleItemsSnapshot?: string | null;
   }>;
 }
 
@@ -284,17 +286,59 @@ export default function OrderDetailPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {order.items.map((item, i) => (
-                <TableRow key={i}>
-                  <TableCell>
-                    {item.name}
-                    {item.size && <span className="text-stone-400"> ({item.size})</span>}
-                  </TableCell>
-                  <TableCell>{item.quantity}</TableCell>
-                  <TableCell>{formatPrice(item.price)}</TableCell>
-                  <TableCell>{formatPrice(item.price * item.quantity)}</TableCell>
-                </TableRow>
-              ))}
+              {order.items.map((item, i) => {
+                const snapshot = item.bundleItemsSnapshot
+                  ? parseBundleSnapshot(item.bundleItemsSnapshot)
+                  : null;
+
+                return (
+                  <TableRow key={i}>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-black">{item.name}</span>
+                        {item.size && <span className="text-stone-400">({item.size})</span>}
+                        {snapshot && (
+                          <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-brown uppercase">
+                            Bundle
+                          </span>
+                        )}
+                      </div>
+
+                      {snapshot && snapshot.length > 0 && (() => {
+                        const regularTotal = snapshot.reduce((sum, c) => sum + c.regularPrice * c.quantity, 0);
+                        const bundleTotal = snapshot.reduce((sum, c) => sum + c.effectiveUnitPrice * c.quantity, 0);
+                        const savingsAmount = regularTotal - bundleTotal;
+                        const savingsPercent = regularTotal > 0 ? Math.round((savingsAmount / regularTotal) * 100) : 0;
+
+                        return (
+                          <div className="mt-2 rounded-lg border border-cream-dark bg-cream/30 p-2.5 text-xs text-black/70 space-y-1">
+                            <p className="font-semibold text-black/90">Bundle Components:</p>
+                            {snapshot.map((comp, cIdx) => (
+                              <div key={cIdx} className="flex justify-between text-[11px] pl-2 border-l border-gold/40">
+                                <span>
+                                  {comp.quantity * item.quantity}× {comp.name}
+                                  {comp.size ? ` (${comp.size})` : ""}
+                                </span>
+                                <span className="font-mono text-black/80">
+                                  {formatPrice(comp.effectiveUnitPrice)} each
+                                </span>
+                              </div>
+                            ))}
+                            {savingsAmount > 0 && (
+                              <p className="text-[11px] text-green-700 font-medium pt-1">
+                                Bundle savings: {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}%)
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </TableCell>
+                    <TableCell className="align-top pt-3.5">{item.quantity}</TableCell>
+                    <TableCell className="align-top pt-3.5">{formatPrice(item.price)}</TableCell>
+                    <TableCell className="align-top pt-3.5 font-medium">{formatPrice(item.price * item.quantity)}</TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
           </div>
