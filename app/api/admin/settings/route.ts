@@ -5,6 +5,21 @@ import { settingsSchema } from "@/lib/validations";
 import { parseJsonArray } from "@/lib/utils";
 import { revalidateSettings } from "@/lib/revalidate";
 
+import type { SiteSettings } from "@prisma/client";
+
+function formatSettingsResponse(settings: SiteSettings) {
+  return {
+    ...settings,
+    aboutGalleryImages: parseJsonArray(settings.aboutGalleryImages),
+    mapLocations: parseJsonArray(settings.mapLocations),
+    trustStripItems: parseJsonArray(settings.trustStripItems),
+    homepageSections: parseJsonArray(settings.homepageSections),
+    featuredBundleIds: parseJsonArray(settings.featuredBundleIds),
+    featuredCategoryIds: parseJsonArray(settings.featuredCategoryIds),
+    featuredBrandIds: parseJsonArray(settings.featuredBrandIds),
+  };
+}
+
 export async function GET() {
   const session = await auth();
   if (!session) {
@@ -18,11 +33,7 @@ export async function GET() {
       update: {},
       create: { id: "singleton" },
     });
-    return NextResponse.json({
-      ...settings,
-      aboutGalleryImages: parseJsonArray(settings.aboutGalleryImages),
-      mapLocations: parseJsonArray(settings.mapLocations),
-    });
+    return NextResponse.json(formatSettingsResponse(settings));
   } catch {
     return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
   }
@@ -38,14 +49,32 @@ export async function PUT(request: NextRequest) {
     const body = await request.json();
     const parsed = settingsSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid data" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid data", details: parsed.error.flatten() },
+        { status: 400 }
+      );
     }
 
-    const { aboutGalleryImages, mapLocations, ...rest } = parsed.data;
+    const {
+      aboutGalleryImages,
+      mapLocations,
+      trustStripItems,
+      homepageSections,
+      featuredBundleIds,
+      featuredCategoryIds,
+      featuredBrandIds,
+      ...rest
+    } = parsed.data;
+
     const data = {
       ...rest,
-      aboutGalleryImages: JSON.stringify(aboutGalleryImages),
-      mapLocations: JSON.stringify(mapLocations),
+      aboutGalleryImages: JSON.stringify(aboutGalleryImages || []),
+      mapLocations: JSON.stringify(mapLocations || []),
+      trustStripItems: JSON.stringify(trustStripItems || []),
+      homepageSections: JSON.stringify(homepageSections || []),
+      featuredBundleIds: JSON.stringify(featuredBundleIds || []),
+      featuredCategoryIds: JSON.stringify(featuredCategoryIds || []),
+      featuredBrandIds: JSON.stringify(featuredBrandIds || []),
     };
 
     const settings = await prisma.siteSettings.upsert({
@@ -56,11 +85,7 @@ export async function PUT(request: NextRequest) {
 
     revalidateSettings();
 
-    return NextResponse.json({
-      ...settings,
-      aboutGalleryImages: parseJsonArray(settings.aboutGalleryImages),
-      mapLocations: parseJsonArray(settings.mapLocations),
-    });
+    return NextResponse.json(formatSettingsResponse(settings));
   } catch {
     return NextResponse.json({ error: "Failed to update settings" }, { status: 500 });
   }
