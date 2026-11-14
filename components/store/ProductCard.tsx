@@ -41,17 +41,37 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const notes = parseFragranceNotes(product.notes);
   const topNote = notes.top[0];
   const hasMultipleSizes = product.variants.length > 1;
-  const totalStock = product.variants.reduce((sum, v) => sum + v.stock, 0);
-  const outOfStock = totalStock <= 0;
+  const isBundle = product.type === "BUNDLE";
+  const totalStock = product.variants.reduce((acc, v) => acc + v.stock, 0);
+  const bundleStock = isBundle ? product.bundleStock ?? totalStock : totalStock;
+  const outOfStock = bundleStock <= 0;
 
   const addVariantToCart = (variantId: string) => {
     const variant = product.variants.find((v) => v.id === variantId);
     if (!variant) return;
-    if (variant.stock <= 0) {
-      toast.error("This size is sold out");
+    if ((isBundle ? bundleStock : variant.stock) <= 0) {
+      toast.error("This product is sold out");
       return;
     }
     const variantPricing = getVariantDisplayPrice(product, variant);
+
+    let bundlePayload = {};
+    if (isBundle && product.bundlePricing) {
+      bundlePayload = {
+        isBundle: true,
+        regularTotal: product.bundlePricing.regularTotal,
+        savingsAmount: product.bundlePricing.savingsAmount,
+        savingsPercent: product.bundlePricing.savingsPercent,
+        components: product.bundleItems?.map((bi, idx) => ({
+          productName: bi.variant.product.name,
+          variantSize: bi.variant.size,
+          quantity: bi.quantity,
+          regularPrice: bi.variant.price,
+          effectivePrice: product.bundlePricing?.lines[idx]?.effectiveUnitPrice ?? bi.variant.price,
+        })),
+      };
+    }
+
     addItem({
       productId: product.id,
       variantId: variant.id,
@@ -60,7 +80,8 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       price: variantPricing.price,
       imageUrl: product.imageUrl,
       slug: product.slug,
-      stock: variant.stock,
+      stock: isBundle ? bundleStock : variant.stock,
+      ...bundlePayload,
     });
     toast.success("Added to cart");
     setLastAddedVariantId(variant.id);
@@ -100,7 +121,17 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             />
 
             <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
-              {pricing.hasSale && (
+              {isBundle ? (
+                <Badge className="bg-gold text-brown font-bold tracking-wider shadow-sm flex items-center gap-1">
+                  <Sparkles className="h-3 w-3" /> BUNDLE
+                </Badge>
+              ) : null}
+              {isBundle && product.bundlePricing?.savingsAmount && product.bundlePricing.savingsAmount > 0 ? (
+                <Badge className="bg-green-700 text-white font-medium shadow-sm">
+                  Save {formatPrice(product.bundlePricing.savingsAmount)}
+                </Badge>
+              ) : null}
+              {!isBundle && pricing.hasSale && (
                 <Badge className="bg-brown text-cream shadow-sm">Sale</Badge>
               )}
               {product.isBestSeller && (
@@ -108,7 +139,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                   <Crown className="h-3 w-3" /> Best Seller
                 </Badge>
               )}
-              {product.isNew && (
+              {product.isNew && !isBundle && (
                 <Badge className="flex items-center gap-1 bg-white/95 text-brown shadow-sm">
                   <Sparkles className="h-3 w-3" /> New
                 </Badge>
@@ -128,54 +159,85 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             {!outOfStock && (
               <div className="absolute inset-x-0 bottom-0 hidden translate-y-full flex-col gap-2 bg-white/97 p-3 backdrop-blur-sm transition-transform duration-300 group-hover:translate-y-0 lg:flex">
-                <ProductSizeSelector
-                  variants={product.variants}
-                  selectedId={selectedVariantId}
-                  onSelect={setSelectedVariantId}
-                  size="sm"
-                />
+                {!isBundle && hasMultipleSizes && (
+                  <ProductSizeSelector
+                    variants={product.variants}
+                    selectedId={selectedVariantId}
+                    onSelect={setSelectedVariantId}
+                    size="sm"
+                  />
+                )}
                 <button
                   type="button"
                   onClick={handleDesktopAdd}
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-brown py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-brown-light"
                 >
-                  <ShoppingBag className="h-3.5 w-3.5" /> Add to Bag
+                  <ShoppingBag className="h-3.5 w-3.5" /> {isBundle ? "Add Bundle to Bag" : "Add to Bag"}
                 </button>
               </div>
             )}
           </div>
 
           <div className="mt-4 flex flex-1 flex-col px-1 min-w-0">
-            {product.category && (
-              <span className="text-[10px] uppercase tracking-[0.2em] text-black/45 truncate">
-                {product.category.name}
-              </span>
-            )}
-            <h3 className="mt-1 font-body text-base sm:text-xl leading-tight line-clamp-2">{product.name}</h3>
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-black/50 truncate">
+              {product.brand && (
+                <span className="font-semibold text-brown truncate">
+                  {product.brand.name}
+                </span>
+              )}
+              {product.brand && product.category && <span>•</span>}
+              {product.category && (
+                <span className="truncate">{product.category.name}</span>
+              )}
+            </div>
+
+            <h3 className="mt-1 font-body text-base sm:text-lg leading-snug line-clamp-2 text-black/90 group-hover:text-brown transition-colors">
+              {product.name}
+            </h3>
 
             <p className="mt-1 flex items-center gap-1.5 text-xs text-black/50 truncate">
-              {topNote && (
+              {isBundle ? (
+                <span className="font-medium text-gold-dark truncate">
+                  {product.bundleItems?.length || 0} Products Included
+                </span>
+              ) : (
                 <>
-                  <span className="truncate">{topNote}</span>
-                  <span className="text-black/25 shrink-0">•</span>
+                  {topNote && (
+                    <>
+                      <span className="truncate">{topNote}</span>
+                      <span className="text-black/25 shrink-0">•</span>
+                    </>
+                  )}
+                  {product.skinType && (
+                    <>
+                      <span className="truncate">{product.skinType}</span>
+                      <span className="text-black/25 shrink-0">•</span>
+                    </>
+                  )}
+                  <span className="truncate">
+                    {defaultVariant.size}
+                    {hasMultipleSizes &&
+                      ` (+${product.variants.length - 1} Size${product.variants.length > 2 ? "s" : ""})`}
+                  </span>
                 </>
               )}
-              <span className="truncate">
-                {defaultVariant.size}
-                {hasMultipleSizes &&
-                  ` (+${product.variants.length - 1} Size${product.variants.length > 2 ? "s" : ""})`}
-              </span>
             </p>
 
             <div className="mt-auto flex items-end justify-between gap-1 pt-3">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-                <span className="font-medium text-brown text-sm sm:text-lg whitespace-nowrap">
+                <span className="font-semibold text-brown text-base sm:text-lg whitespace-nowrap">
                   {formatPrice(pricing.price)}
                 </span>
-                {pricing.comparePrice && (
+                {isBundle && product.bundlePricing?.regularTotal && product.bundlePricing.regularTotal > pricing.price ? (
                   <span className="text-xs text-black/40 line-through whitespace-nowrap">
-                    {formatPrice(pricing.comparePrice)}
+                    {formatPrice(product.bundlePricing.regularTotal)}
                   </span>
+                ) : (
+                  pricing.comparePrice && (
+                    <span className="text-xs text-black/40 line-through whitespace-nowrap">
+                      {formatPrice(pricing.comparePrice)}
+                    </span>
+                  )
                 )}
               </div>
 
@@ -183,10 +245,10 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 type="button"
                 onClick={handleMobileIconClick}
                 disabled={outOfStock}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brown text-white shadow-md transition-all hover:scale-105 hover:bg-brown-light active:scale-95 disabled:cursor-not-allowed disabled:bg-black/20 disabled:hover:scale-100 sm:h-10 sm:w-10 lg:hidden"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brown text-white shadow-md transition-all hover:scale-105 hover:bg-brown-light active:scale-95 disabled:cursor-not-allowed disabled:bg-black/20 disabled:hover:scale-100 sm:h-9 sm:w-9 lg:hidden"
                 aria-label="Quick shop"
               >
-                <ShoppingBag className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" />
+                <ShoppingBag className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>

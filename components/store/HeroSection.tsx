@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
 import type { SiteSettings } from "@prisma/client";
 
 interface HeroSectionProps {
@@ -12,107 +13,151 @@ interface HeroSectionProps {
 
 export function HeroSection({ settings }: HeroSectionProps) {
   const hasImage = !!settings.heroImageUrl;
+  const primaryText = settings.heroPrimaryCtaText || "Shop Products";
+  const primaryLink = settings.heroPrimaryCtaLink || "/products";
+  const secondaryText = settings.heroSecondaryCtaText || "View Bundles";
+  const secondaryLink = settings.heroSecondaryCtaLink || "/bundles";
 
   return (
-    <section className="relative overflow-hidden bg-[#201914cc] py-24 lg:py-36">
-      {/* Background */}
-      {hasImage ? (
-        <div className="absolute inset-0">
-          <SafeImage
-            src={settings.heroImageUrl}
-            alt="Hero"
-            fill
-            className="object-cover opacity-50"
-            priority
-            fetchPriority="high"
-            quality={80}
-            sizes="100vw"
-          />
-        </div>
-      ) : (
-        <div className="absolute inset-0 bg-[#201914cc]" />
-      )}
+    <section className="relative overflow-hidden bg-cream pt-28 pb-16 lg:pt-36 lg:pb-24">
+      {/* Background radial gradient glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-gold/15 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Decorative Shapes */}
-      <div className="absolute -top-48 -left-48 h-[500px] w-[500px] rounded-full bg-gold/15 blur-[180px]" />
-      <div className="absolute bottom-0 right-0 h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-[180px]" />
+      <div className="relative mx-auto max-w-container px-4 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Left Text Content */}
+          <div className="lg:col-span-7 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-bold text-brown uppercase tracking-wider"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-gold" />
+              <span>POTION Egyptian House & Original Brands</span>
+            </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="overflow-hidden rounded-[40px] border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-[0_40px_120px_rgba(0,0,0,0.45)]"
-        >
-          <div className="grid items-center lg:grid-cols-2">
-            {/* Left Side */}
-            <div className="p-10 md:p-16 lg:p-20">
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.15 }}
-                className="inline-block rounded-full border border-[#f2c766] bg-brown/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-cream "
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.08] text-black tracking-tight"
+            >
+              {settings.heroTitle || "Luxury Perfumes, Care & Curated Bundles"}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="max-w-xl text-base sm:text-lg leading-relaxed text-black/70 font-body"
+            >
+              {settings.heroSubtitle ||
+                "Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery."}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-4 pt-2"
+            >
+              <Button
+                size="lg"
+                className="rounded-xl bg-brown px-7 py-6 text-sm font-bold uppercase tracking-wider text-cream shadow-luxury hover:bg-brown-light transition-all gap-2"
+                asChild
               >
-                Made With Care
-              </motion.span>
+                <Link href={primaryLink}>
+                  <span>{primaryText}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25 }}
-                className="mt-8 font-body text-5xl font-light leading-[1] text-white md:text-6xl xl:text-7xl"
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-xl border-brown/30 bg-white/80 px-7 py-6 text-sm font-bold uppercase tracking-wider text-brown hover:bg-cream transition-all"
+                asChild
               >
-                {settings.heroTitle}
-              </motion.h1>
+                <Link href={secondaryLink}>
+                  <span>{secondaryText}</span>
+                </Link>
+              </Button>
+            </motion.div>
 
-              {settings.heroSubtitle && (
-                <motion.p
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.45 }}
-                  className="mt-8 max-w-lg text-lg leading-8 text-white/70"
-                >
-                  {settings.heroSubtitle}
-                </motion.p>
-              )}
+            {/* Quick Micro-Trust Pills */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="flex flex-wrap items-center gap-y-2 gap-x-6 pt-4 text-xs text-black/60 font-medium"
+            >
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-gold" />
+                Cash on Delivery Only
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-gold" />
+                100% Authentic Guarantee
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-gold" />
+                All Egypt Governorates
+              </span>
+            </motion.div>
+          </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.65 }}
-                className="mt-12"
-              >
-                <Button
-                  size="lg"
-                  className="rounded-2xl bg-gold px-8 py-6 text-black transition-all hover:scale-105 hover:bg-[#f2c766]"
-                  asChild
-                >
-                  <Link href="/products">Shop Now</Link>
-                </Button>
-              </motion.div>
-            </div>
-
-            {/* Right Side */}
-            <div className="relative hidden h-[650px] lg:block">
+          {/* Right Visual Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="lg:col-span-5 relative"
+          >
+            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-cream-dark bg-cream-dark shadow-luxury">
               {hasImage ? (
                 <SafeImage
                   src={settings.heroImageUrl}
-                  alt="Hero"
+                  alt={settings.heroTitle || "POTION Collection"}
                   fill
                   className="object-cover"
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#1b1b1b] to-[#0d0d0d]">
-                  <span className="text-2xl text-white/30">
-                    Your Product Image
-                  </span>
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-cream via-cream-dark to-gold/20 p-8 text-center">
+                  <div className="space-y-3">
+                    <p className="font-display text-4xl font-bold text-brown">POTION</p>
+                    <p className="text-xs uppercase tracking-widest text-black/60">
+                      Authentic Fragrances & Egyptian Care
+                    </p>
+                  </div>
                 </div>
               )}
 
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#050505]/30" />
+              {/* Floating Value Pill */}
+              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/40 bg-white/90 p-4 backdrop-blur-md shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] font-bold text-brown uppercase tracking-wider">
+                      Special Offer
+                    </p>
+                    <p className="text-xs font-semibold text-black">
+                      Save up to 30% on Curated Bundles
+                    </p>
+                  </div>
+                  <Link
+                    href="/bundles"
+                    className="rounded-lg bg-gold px-3 py-1.5 text-xs font-bold text-brown hover:bg-gold/90 transition-colors"
+                  >
+                    Explore
+                  </Link>
+                </div>
+              </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
