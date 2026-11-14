@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateStock } from "@/lib/revalidate";
 import { syncProductStock } from "@/lib/inventory";
+import { parseBundleSnapshot } from "@/lib/bundle";
 import { z } from "zod";
 
 const statusSchema = z.object({
@@ -96,7 +97,43 @@ export async function PATCH(
 
         for (const item of existing.items) {
           productIds.add(item.productId);
-          // Variant already deleted from the catalogue: nothing to adjust.
+
+          // Bundle items stock restoration / re-reservation
+          if (item.bundleItemsSnapshot) {
+            const snapshot = parseBundleSnapshot(item.bundleItemsSnapshot);
+            if (snapshot && snapshot.length > 0) {
+              for (const comp of snapshot) {
+                const compQty = item.quantity * comp.quantity;
+
+                if (isCancelling) {
+                  await tx.productVariant.updateMany({
+                    where: { id: comp.variantId },
+                    data: { stock: { increment: compQty } },
+                  });
+                } else {
+                  const reserved = await tx.productVariant.updateMany({
+                    where: { id: comp.variantId, stock: { gte: compQty } },
+                    data: { stock: { decrement: compQty } },
+                  });
+                  if (reserved.count !== 1) {
+                    throw new OrderConflictError(
+                      `Can't reopen this order: not enough stock left for bundle component "${comp.name}".`,
+                      409
+                    );
+                  }
+                }
+
+                const variant = await tx.productVariant.findUnique({
+                  where: { id: comp.variantId },
+                  select: { productId: true },
+                });
+                if (variant?.productId) productIds.add(variant.productId);
+              }
+              continue;
+            }
+          }
+
+          // Standard items: variant already deleted from catalogue: nothing to adjust.
           if (!item.variantId) continue;
 
           if (isCancelling) {

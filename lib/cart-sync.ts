@@ -96,6 +96,11 @@ export async function syncCartWithServer(): Promise<CartSyncResult> {
       quantity,
       slug: r.slug ?? item.slug,
       imageUrl: r.imageUrl ?? item.imageUrl,
+      isBundle: r.isBundle !== undefined ? r.isBundle : item.isBundle,
+      regularTotal: r.regularTotal !== undefined ? r.regularTotal : item.regularTotal,
+      savingsAmount: r.savingsAmount !== undefined ? r.savingsAmount : item.savingsAmount,
+      savingsPercent: r.savingsPercent !== undefined ? r.savingsPercent : item.savingsPercent,
+      components: r.components !== undefined ? r.components : item.components,
     });
   }
 

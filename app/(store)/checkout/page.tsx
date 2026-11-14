@@ -362,14 +362,41 @@ export default function CheckoutPage() {
                 </div>
                 <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
                   <h3 className="font-body text-lg">Items</h3>
-                  <ul className="mt-2 space-y-2 text-sm">
+                  <ul className="mt-2 space-y-3 text-sm">
                     {items.map((item) => (
-                      <li key={`${item.productId}-${item.variantId}`} className="flex justify-between">
-                        <span>
-                          {item.name}
-                          {item.size && ` (${item.size})`} × {item.quantity}
-                        </span>
-                        <span>{formatPrice(item.price * item.quantity)}</span>
+                      <li key={`${item.productId}-${item.variantId}`} className="border-b border-cream-dark/50 pb-2.5 last:border-0 last:pb-0">
+                        <div className="flex justify-between">
+                          <span>
+                            {item.name}
+                            {item.size && ` (${item.size})`} × {item.quantity}
+                            {item.isBundle && (
+                              <span className="ml-2 rounded-full bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brown uppercase">
+                                Bundle
+                              </span>
+                            )}
+                          </span>
+                          <span className="font-semibold">{formatPrice(item.price * item.quantity)}</span>
+                        </div>
+                        {item.isBundle && item.components && item.components.length > 0 && (
+                          <div className="mt-1.5 rounded-lg bg-cream/40 p-2 text-xs text-black/70 space-y-0.5">
+                            {item.components.map((c, cIdx) => (
+                              <div key={cIdx} className="flex justify-between pl-2 border-l border-gold/40 text-[11px]">
+                                <span>
+                                  {c.quantity * item.quantity}× {c.productName}
+                                  {c.variantSize ? ` (${c.variantSize})` : ""}
+                                </span>
+                                <span className="font-mono text-black/60">
+                                  {formatPrice(c.effectivePrice)} ea
+                                </span>
+                              </div>
+                            ))}
+                            {item.savingsAmount && item.savingsAmount > 0 && (
+                              <div className="text-[11px] text-green-700 font-medium pt-0.5">
+                                Save {formatPrice(item.savingsAmount * item.quantity)} ({item.savingsPercent}%)
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

@@ -4,6 +4,7 @@ import { PAYMENT_NOTE, SHIPPING_INCLUDED_NOTE, hasShippingFee, amountDue } from 
 import { BRAND_NAME } from "@/lib/brand";
 import { escapeHtml } from "@/lib/escape-html";
 import { formatStoreDateTime } from "@/lib/time";
+import { parseBundleSnapshot } from "@/lib/bundle";
 
 type OrderWithItems = Order & {
   items: (OrderItem & { product?: Product })[];
@@ -58,14 +59,44 @@ function itemsTableHtml(
   items: OrderWithItems["items"]
 ): string {
   const rows = items
-    .map(
-      (item) =>
-        `<tr>
-          <td style="padding:8px;border-bottom:1px solid #E8DDD0;">${escapeHtml(item.name)}${item.size ? ` (${escapeHtml(item.size)})` : ""}</td>
-          <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:center;">${item.quantity}</td>
-          <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:right;">${item.price.toFixed(2)} EGP</td>
-        </tr>`
-    )
+    .map((item) => {
+      const snapshot = item.bundleItemsSnapshot
+        ? parseBundleSnapshot(item.bundleItemsSnapshot)
+        : null;
+
+      let bundleDetailsHtml = "";
+      if (snapshot && snapshot.length > 0) {
+        const regularTotal = snapshot.reduce((sum, c) => sum + c.regularPrice * c.quantity, 0);
+        const bundleTotal = snapshot.reduce((sum, c) => sum + c.effectiveUnitPrice * c.quantity, 0);
+        const savingsAmount = regularTotal - bundleTotal;
+        const savingsPercent = regularTotal > 0 ? Math.round((savingsAmount / regularTotal) * 100) : 0;
+
+        const componentRows = snapshot
+          .map(
+            (comp) =>
+              `<div>↳ ${comp.quantity * item.quantity}× ${escapeHtml(comp.name)}${
+                comp.size ? ` (${escapeHtml(comp.size)})` : ""
+              } — ${comp.effectiveUnitPrice.toFixed(2)} EGP each</div>`
+          )
+          .join("");
+        bundleDetailsHtml = `
+          <div style="font-size:12px;color:#555;margin-top:6px;padding-left:8px;border-left:2px solid #D4AF37;">
+            ${componentRows}
+            ${savingsAmount > 0 ? `<div style="color:#16a34a;margin-top:2px;">Bundle savings: ${(savingsAmount * item.quantity).toFixed(2)} EGP (${savingsPercent}%)</div>` : ""}
+          </div>
+        `;
+      }
+
+      return `<tr>
+        <td style="padding:8px;border-bottom:1px solid #E8DDD0;">
+          ${escapeHtml(item.name)}${item.size ? ` (${escapeHtml(item.size)})` : ""}
+          ${snapshot ? ` <span style="display:inline-block;background:#3D1C10;color:#F5EFE6;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:4px;">BUNDLE</span>` : ""}
+          ${bundleDetailsHtml}
+        </td>
+        <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:center;">${item.quantity}</td>
+        <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:right;">${item.price.toFixed(2)} EGP</td>
+      </tr>`;
+    })
     .join("");
   return `<table style="width:100%;border-collapse:collapse;margin:16px 0;">
     <thead><tr style="background:${brandColors.cream};">

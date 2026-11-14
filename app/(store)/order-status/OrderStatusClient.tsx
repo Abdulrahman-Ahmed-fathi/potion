@@ -12,6 +12,7 @@ import { amountDue, hasShippingFee, SHIPPING_PENDING_LABEL } from "@/lib/store-p
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { parseBundleSnapshot } from "@/lib/bundle";
 import type { OrderStatus } from "@/lib/validations";
 
 interface OrderLookupResult {
@@ -20,7 +21,13 @@ interface OrderLookupResult {
   total: number;
   shippingFee: number | null;
   createdAt: string;
-  items: { name: string; size: string | null; quantity: number; price: number }[];
+  items: {
+    name: string;
+    size: string | null;
+    quantity: number;
+    price: number;
+    bundleItemsSnapshot?: string | null;
+  }[];
 }
 
 export default function OrderStatusClient() {
@@ -97,16 +104,57 @@ export default function OrderStatusClient() {
             {new Date(order.createdAt).toLocaleDateString()}
           </p>
           <OrderTimeline status={order.status} />
-          <ul className="mt-8 space-y-2 border-t border-cream-dark pt-6 text-sm">
-            {order.items.map((item, i) => (
-              <li key={i} className="flex justify-between">
-                <span>
-                  {item.name}
-                  {item.size && ` (${item.size})`} × {item.quantity}
-                </span>
-                <span>{formatPrice(item.price * item.quantity)}</span>
-              </li>
-            ))}
+          <ul className="mt-8 space-y-3 border-t border-cream-dark pt-6 text-sm">
+            {order.items.map((item, i) => {
+              const snapshot = item.bundleItemsSnapshot
+                ? parseBundleSnapshot(item.bundleItemsSnapshot)
+                : null;
+
+              return (
+                <li key={i} className="border-b border-cream-dark/50 pb-2.5 last:border-0 last:pb-0">
+                  <div className="flex justify-between">
+                    <span>
+                      {item.name}
+                      {item.size && ` (${item.size})`} × {item.quantity}
+                      {snapshot && (
+                        <span className="ml-2 rounded-full bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brown uppercase">
+                          Bundle
+                        </span>
+                      )}
+                    </span>
+                    <span className="font-medium">{formatPrice(item.price * item.quantity)}</span>
+                  </div>
+
+                  {snapshot && snapshot.length > 0 && (() => {
+                    const regularTotal = snapshot.reduce((sum, c) => sum + c.regularPrice * c.quantity, 0);
+                    const bundleTotal = snapshot.reduce((sum, c) => sum + c.effectiveUnitPrice * c.quantity, 0);
+                    const savingsAmount = regularTotal - bundleTotal;
+                    const savingsPercent = regularTotal > 0 ? Math.round((savingsAmount / regularTotal) * 100) : 0;
+
+                    return (
+                      <div className="mt-1.5 rounded-lg bg-cream/40 p-2 text-xs text-black/70 space-y-0.5">
+                        {snapshot.map((comp, cIdx) => (
+                          <div key={cIdx} className="flex justify-between pl-2 border-l border-gold/40 text-[11px]">
+                            <span>
+                              {comp.quantity * item.quantity}× {comp.name}
+                              {comp.size ? ` (${comp.size})` : ""}
+                            </span>
+                            <span className="font-mono text-black/70">
+                              {formatPrice(comp.effectiveUnitPrice)} ea
+                            </span>
+                          </div>
+                        ))}
+                        {savingsAmount > 0 && (
+                          <div className="text-[11px] text-green-700 font-medium pt-0.5">
+                            Saved: {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}%)
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-4 flex justify-between text-sm">
             <span>Items total</span>

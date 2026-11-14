@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Minus, Plus, Trash2 } from "lucide-react";
+import { X, Minus, Plus, Trash2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import { useCartStore } from "@/lib/cart";
 import { formatPrice } from "@/lib/utils";
 import { PolicyNote } from "@/components/store/PolicyNote";
@@ -17,6 +17,11 @@ interface CartDrawerProps {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
+  const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (key: string) => {
+    setExpandedBundles((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   useEffect(() => {
     if (open) {
@@ -63,51 +68,119 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 <p className="text-center text-black/60">Your cart is empty</p>
               ) : (
                 <ul className="space-y-6">
-                  {items.map((item) => (
-                    <li key={`${item.productId}-${item.variantId}`} className="flex gap-4">
-                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
-                        <SafeImage
-                          src={item.imageUrl}
-                          alt={item.name}
-                          fill
-                          className="object-cover"
-                          sizes="64px"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-body text-lg">{item.name}</h3>
-                        {item.size && <p className="text-xs text-black/50">Size: {item.size}</p>}
-                        <p className="text-sm text-brown">{formatPrice(item.price)}</p>
-                        <div className="mt-2 flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
-                            className="flex h-9 w-9 items-center justify-center rounded border"
-                            aria-label="Decrease quantity"
-                          >
-                            <Minus className="h-3 w-3" />
-                          </button>
-                          <span className="w-6 text-center text-sm">{item.quantity}</span>
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
-                            className="flex h-9 w-9 items-center justify-center rounded border"
-                            aria-label="Increase quantity"
-                          >
-                            <Plus className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => removeItem(item.productId, item.variantId)}
-                            className="ml-auto text-red-600"
-                            aria-label="Remove item"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                  {items.map((item) => {
+                    const itemKey = `${item.productId}-${item.variantId}`;
+                    const isExpanded = Boolean(expandedBundles[itemKey]);
+
+                    return (
+                      <li key={itemKey} className="flex flex-col border-b border-cream-dark/60 pb-5 last:border-0 last:pb-0">
+                        <div className="flex gap-4">
+                          <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+                            <SafeImage
+                              src={item.imageUrl}
+                              alt={item.name}
+                              fill
+                              className="object-cover"
+                              sizes="64px"
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-start justify-between gap-1">
+                              <div>
+                                <h3 className="font-body text-base font-semibold leading-tight">{item.name}</h3>
+                                {item.isBundle ? (
+                                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brown uppercase">
+                                    <Sparkles className="h-2.5 w-2.5 text-gold" />
+                                    Bundle
+                                  </span>
+                                ) : (
+                                  item.size && <p className="text-xs text-black/50">Size: {item.size}</p>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeItem(item.productId, item.variantId)}
+                                className="text-black/40 hover:text-red-600 transition-colors p-1"
+                                aria-label="Remove item"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+
+                            <div className="mt-1 flex items-baseline gap-2">
+                              <span className="text-sm font-semibold text-brown">
+                                {formatPrice(item.price * item.quantity)}
+                              </span>
+                              {item.isBundle && item.regularTotal && item.regularTotal > item.price && (
+                                <span className="text-xs text-black/40 line-through">
+                                  {formatPrice(item.regularTotal * item.quantity)}
+                                </span>
+                              )}
+                            </div>
+
+                            {item.isBundle && item.savingsAmount && item.savingsAmount > 0 ? (
+                              <p className="text-[11px] font-medium text-green-700">
+                                Save {formatPrice(item.savingsAmount * item.quantity)} ({item.savingsPercent}%)
+                              </p>
+                            ) : null}
+
+                            <div className="mt-2.5 flex items-center justify-between">
+                              <div className="flex items-center rounded border border-cream-dark bg-white">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
+                                  className="flex h-8 w-8 items-center justify-center hover:bg-cream/50"
+                                  aria-label="Decrease quantity"
+                                >
+                                  <Minus className="h-3 w-3" />
+                                </button>
+                                <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
+                                  className="flex h-8 w-8 items-center justify-center hover:bg-cream/50"
+                                  aria-label="Increase quantity"
+                                >
+                                  <Plus className="h-3 w-3" />
+                                </button>
+                              </div>
+
+                              {item.isBundle && item.components && item.components.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleExpand(itemKey)}
+                                  className="flex items-center gap-1 text-[11px] font-medium text-black/70 hover:text-brown transition-colors"
+                                >
+                                  <span>{item.components.length} items</span>
+                                  {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </li>
-                  ))}
+
+                        {/* Expandable bundle components list */}
+                        {item.isBundle && isExpanded && item.components && (
+                          <div className="mt-3 rounded-lg border border-gold/30 bg-gold/5 p-2.5 text-xs space-y-1.5 animate-in fade-in-50 duration-200">
+                            <p className="text-[11px] font-bold text-brown uppercase tracking-wider">
+                              Included in this bundle:
+                            </p>
+                            {item.components.map((c, cIdx) => (
+                              <div key={cIdx} className="flex justify-between pl-2 border-l-2 border-gold/50 text-[11px]">
+                                <span className="text-black/80">
+                                  {c.quantity * item.quantity}× {c.productName}
+                                  {c.variantSize ? ` (${c.variantSize})` : ""}
+                                </span>
+                                <span className="font-mono text-black/60">
+                                  {formatPrice(c.effectivePrice)} ea
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>

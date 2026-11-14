@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { calculateBundleStock, calculateBundlePricing } from "@/lib/bundle";
 
 const bodySchema = z.object({
   items: z
@@ -33,6 +34,17 @@ export interface CartValidationResult {
   size?: string;
   price?: number;
   stock?: number;
+  isBundle?: boolean;
+  regularTotal?: number;
+  savingsAmount?: number;
+  savingsPercent?: number;
+  components?: Array<{
+    productName: string;
+    variantSize?: string;
+    quantity: number;
+    regularPrice: number;
+    effectivePrice: number;
+  }>;
 }
 
 /**
@@ -61,7 +73,21 @@ export async function POST(request: NextRequest) {
     const productIds = [...new Set(parsed.data.items.map((i) => i.productId))];
     const products = await prisma.product.findMany({
       where: { id: { in: productIds }, isActive: true },
-      include: { variants: true },
+      include: {
+        variants: true,
+        bundleItems: {
+          include: {
+            variant: {
+              include: {
+                product: {
+                  select: { id: true, name: true, isActive: true },
+                },
+              },
+            },
+          },
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     const results: CartValidationResult[] = parsed.data.items.map((item) => {
@@ -79,14 +105,90 @@ export async function POST(request: NextRequest) {
           name: product.name,
         };
       }
+
+      const displayPrice = getVariantDisplayPrice(product, variant).price;
+
+      // Bundle product handling
+      if (product.type === "BUNDLE") {
+        if (!product.bundleItems || product.bundleItems.length < 2) {
+          return {
+            ...base,
+            available: false,
+            reason: "product_unavailable" as const,
+            name: product.name,
+          };
+        }
+
+        // Check if any component variant is missing or inactive
+        const invalidComponent = product.bundleItems.some(
+          (bi) => !bi.variant || !bi.variant.product?.isActive
+        );
+        if (invalidComponent) {
+          return {
+            ...base,
+            available: false,
+            reason: "product_unavailable" as const,
+            name: product.name,
+          };
+        }
+
+        const derivedStock = calculateBundleStock(
+          product.bundleItems.map((bi) => ({
+            quantity: bi.quantity,
+            stock: bi.variant.stock,
+          }))
+        );
+
+        const pricing = calculateBundlePricing(
+          product.bundleItems.map((bi) => ({
+            variantId: bi.variantId,
+            quantity: bi.quantity,
+            price: bi.variant.price,
+            name: bi.variant.product.name,
+            size: bi.variant.size,
+          })),
+          displayPrice
+        );
+
+        const components = product.bundleItems.map((bi, idx) => ({
+          productName: bi.variant.product.name,
+          variantSize: bi.variant.size,
+          quantity: bi.quantity,
+          regularPrice: bi.variant.price,
+          effectivePrice: pricing.lines[idx]?.effectiveUnitPrice ?? bi.variant.price,
+        }));
+
+        const info = {
+          name: product.name,
+          slug: product.slug,
+          imageUrl: product.imageUrl,
+          size: variant.size,
+          price: displayPrice,
+          stock: derivedStock,
+          isBundle: true,
+          regularTotal: pricing.regularTotal,
+          savingsAmount: pricing.savingsAmount,
+          savingsPercent: pricing.savingsPercent,
+          components,
+        };
+
+        if (derivedStock <= 0) {
+          return { ...base, ...info, available: false, reason: "out_of_stock" as const };
+        }
+        return { ...base, ...info, available: true };
+      }
+
+      // Standard product
       const info = {
         name: product.name,
         slug: product.slug,
         imageUrl: product.imageUrl,
         size: variant.size,
-        price: getVariantDisplayPrice(product, variant).price,
+        price: displayPrice,
         stock: variant.stock,
+        isBundle: false,
       };
+
       if (variant.stock <= 0) {
         return { ...base, ...info, available: false, reason: "out_of_stock" as const };
       }
