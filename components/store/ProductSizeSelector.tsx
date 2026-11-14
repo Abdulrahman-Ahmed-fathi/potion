@@ -2,13 +2,12 @@
 
 import { cn, formatPrice } from "@/lib/utils";
 import { getVariantDisplayPrice } from "@/lib/products";
-import type { ProductVariant, Offer } from "@prisma/client";
+import type { ProductVariant } from "@prisma/client";
 
 interface ProductSizeSelectorProps {
   variants: ProductVariant[];
   selectedId: string;
   onSelect: (variantId: string) => void;
-  offers?: Offer[];
   size?: "sm" | "lg";
   className?: string;
 }
@@ -17,7 +16,6 @@ export function ProductSizeSelector({
   variants,
   selectedId,
   onSelect,
-  offers = [],
   size = "lg",
   className,
 }: ProductSizeSelectorProps) {
@@ -26,7 +24,7 @@ export function ProductSizeSelector({
       {variants.map((variant) => {
         const isSelected = variant.id === selectedId;
         const outOfStock = variant.stock <= 0;
-        const pricing = getVariantDisplayPrice({ offers }, variant);
+        const pricing = getVariantDisplayPrice({} as never, variant);
 
         return (
           <button

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { SiteSettings } from "@prisma/client";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface FooterProps {
   settings: SiteSettings;
 }
 
 export function Footer({ settings }: FooterProps) {
-  const whatsapp = settings.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsapp);
 
   return (
     <footer className="bg-[#2f2118] text-cream overflow-hidden">
@@ -20,7 +21,7 @@ export function Footer({ settings }: FooterProps) {
           <h4 className="mb-4 text-xs uppercase tracking-[0.25em] text-gold/70">Quick Links</h4>
           <ul className="space-y-3 text-sm text-cream/75">
             <li><Link href="/" className="transition-colors hover:text-gold">Home</Link></li>
-            <li><Link href="/products" className="transition-colors hover:text-gold">Perfumes</Link></li>
+            <li><Link href="/products" className="transition-colors hover:text-gold">Products</Link></li>
             <li><Link href="/about" className="transition-colors hover:text-gold">About</Link></li>
             <li><Link href="/cart" className="transition-colors hover:text-gold">Cart</Link></li>
             <li><Link href="/order-status" className="transition-colors hover:text-gold">Track Your Order</Link></li>
@@ -45,8 +46,8 @@ export function Footer({ settings }: FooterProps) {
                 Facebook
               </a>
             )}
-            {whatsapp && (
-              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
+            {whatsappUrl && (
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
                 WhatsApp
               </a>
             )}

@@ -9,6 +9,7 @@ import { useCartStore } from "@/lib/cart";
 import { formatPrice, parseFragranceNotes } from "@/lib/utils";
 import {
   getDefaultVariant,
+  getInitialVariant,
   getProductDisplayPrice,
   getVariantDisplayPrice,
   type ProductWithCategory,
@@ -29,7 +30,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const addItem = useCartStore((s) => s.addItem);
 
   const defaultVariant = getDefaultVariant(product);
-  const [selectedVariantId, setSelectedVariantId] = useState(defaultVariant?.id || "");
+  const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
   const [quickShopOpen, setQuickShopOpen] = useState(false);
   const [addedOpen, setAddedOpen] = useState(false);
   const [lastAddedVariantId, setLastAddedVariantId] = useState<string | null>(null);
@@ -50,7 +51,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       toast.error("This size is sold out");
       return;
     }
-    const variantPricing = getVariantDisplayPrice(product, variant, true);
+    const variantPricing = getVariantDisplayPrice(product, variant);
     addItem({
       productId: product.id,
       variantId: variant.id,
@@ -131,7 +132,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                   variants={product.variants}
                   selectedId={selectedVariantId}
                   onSelect={setSelectedVariantId}
-                  offers={product.offers}
                   size="sm"
                 />
                 <button

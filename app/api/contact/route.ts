@@ -1,16 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations";
 import { sendContactEmail } from "@/lib/email";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  checkRateLimit,
+  getClientIp,
+  isRateLimited,
+  recordHit,
+  retryAfterSeconds,
+} from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request: NextRequest) {
   try {
+    // Separate buckets from the order route. Only messages that were actually
+    // saved count against the quota; failed attempts have their own, larger cap.
+    const WINDOW_MS = 60 * 60 * 1000;
     const ip = getClientIp(request);
-    if (!checkRateLimit(ip, 3, 3600000)) {
+    const sentKey = ip ? `contact:${ip}` : null;
+    if (
+      ip &&
+      sentKey &&
+      (isRateLimited(sentKey, 5) || !checkRateLimit(`contact-attempt:${ip}`, 30, WINDOW_MS))
+    ) {
+      const retryAfter = retryAfterSeconds(sentKey);
       return NextResponse.json(
         { error: "Too many messages. Please try again later." },
-        { status: 429 }
+        { status: 429, headers: { "Retry-After": String(retryAfter) } }
       );
     }
 
@@ -26,6 +41,8 @@ export async function POST(request: NextRequest) {
     await prisma.contactMessage.create({
       data: parsed.data,
     });
+
+    if (sentKey) recordHit(sentKey, WINDOW_MS);
 
     await sendContactEmail(parsed.data);
 

@@ -1,5 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { STORAGE_KEYS, LEGACY_STORAGE_KEYS } from "@/lib/brand";
+import { migrateLegacyKey } from "@/lib/legacy-storage";
+
+// Carry over wishlists saved under the pre-rebrand key before the store hydrates.
+migrateLegacyKey(LEGACY_STORAGE_KEYS.wishlist, STORAGE_KEYS.wishlist);
 
 interface WishlistStore {
   productIds: string[];
@@ -36,6 +41,6 @@ export const useWishlistStore = create<WishlistStore>()(
       setAll: (productIds) => set({ productIds }),
       count: () => get().productIds.length,
     }),
-    { name: "maison-wishlist" }
+    { name: STORAGE_KEYS.wishlist }
   )
 );

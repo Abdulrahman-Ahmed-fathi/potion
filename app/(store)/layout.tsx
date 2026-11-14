@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/store/Navbar";
 import { Footer } from "@/components/store/Footer";
 import { WhatsAppButton } from "@/components/store/WhatsAppButton";
-import { getSiteSettings } from "@/lib/products";
+import { getSiteSettings } from "@/lib/data";
 
 export default async function StoreLayout({
   children,

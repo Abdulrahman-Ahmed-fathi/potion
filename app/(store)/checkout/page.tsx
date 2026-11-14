@@ -1,14 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { useCartStore } from "@/lib/cart";
+import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
+import { PolicyNote } from "@/components/store/PolicyNote";
+import { SHIPPING_PENDING_LABEL } from "@/lib/store-policy";
+import type { PublicShippingRate } from "@/lib/shipping-types";
+import { useHydrated } from "@/lib/use-hydrated";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,16 +27,28 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 
-interface SitewideOffer {
-  discountPct: number;
+function newIdempotencyKey(): string {
+  try {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return crypto.randomUUID();
+    }
+  } catch {
+    // fall through (insecure context)
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random()
+    .toString(36)
+    .slice(2)}`;
 }
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
+  const hydrated = useHydrated();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [sitewideOffer, setSitewideOffer] = useState<SitewideOffer | null>(null);
+  // One key per checkout: a double click or a retry after a network drop
+  // returns the same order instead of creating a duplicate.
+  const idempotencyKey = useRef(newIdempotencyKey());
 
   const {
     register,
@@ -46,24 +63,56 @@ export default function CheckoutPage() {
 
   const formData = watch();
   const subtotal = getSubtotal();
-  const discount = sitewideOffer
-    ? Math.round(subtotal * (sitewideOffer.discountPct / 100) * 100) / 100
-    : 0;
-  const total = Math.round((subtotal - discount) * 100) / 100;
 
+  // Delivery fee per governorate, set by the store owner in the admin.
+  const [rates, setRates] = useState<PublicShippingRate[]>([]);
+  const loadRates = async (): Promise<PublicShippingRate[]> => {
+    try {
+      const res = await fetch("/api/shipping-rates", { cache: "no-store" });
+      const data: unknown = await res.json();
+      const list = Array.isArray(data) ? (data as PublicShippingRate[]) : [];
+      setRates(list);
+      return list;
+    } catch {
+      return rates; // checkout still works: fee is then confirmed after the order
+    }
+  };
   useEffect(() => {
-    fetch("/api/offers/sitewide")
-      .then((r) => r.json())
-      .then((data) => setSitewideOffer(data?.discountPct ? data : null))
-      .catch(() => {});
+    void loadRates();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const shippingFee: number | null = formData.governorate
+    ? (rates.find((r) => r.governorate === formData.governorate)?.fee ?? null)
+    : null;
+  const total = Math.round((subtotal + (shippingFee ?? 0)) * 100) / 100;
+
+  // A cart restored from localStorage may be days old: re-check it against the
+  // live catalogue as soon as checkout opens.
+  useEffect(() => {
+    syncCartWithServer().then(notifyCartSync);
+  }, []);
+
+  // The cart lives in localStorage: until the client has hydrated, "empty"
+  // would only mean "not read yet" (and would flash on every page load).
+  if (!hydrated) {
+    return (
+      <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
+        <div className="mb-8 h-8 w-48 skeleton" />
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="h-64 skeleton lg:col-span-2" />
+          <div className="h-64 skeleton" />
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-container px-4 py-20 text-center lg:px-8">
         <p>Your cart is empty.</p>
         <Button className="mt-4" asChild>
-          <Link href="/products">Browse Perfumes</Link>
+          <Link href="/products">Browse Products</Link>
         </Button>
       </div>
     );
@@ -77,6 +126,8 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          expectedShippingFee: shippingFee,
+          idempotencyKey: idempotencyKey.current,
           items: items.map((i) => ({
             productId: i.productId,
             variantId: i.variantId,
@@ -85,10 +136,28 @@ export default function CheckoutPage() {
         }),
       });
 
-      const result = await res.json();
+      const result = await res.json().catch(() => ({}));
+
+      if (res.status === 409 && result.code === "SHIPPING_FEE_CHANGED") {
+        // The store changed the delivery price while the customer was checking out.
+        await loadRates();
+        toast.error(result.error || "The delivery fee changed. Please review the total and confirm again.");
+        setLoading(false);
+        return;
+      }
 
       if (res.status === 409) {
-        toast.error("Some items are no longer available.");
+        // Stock/availability changed since the cart was filled. Re-sync the
+        // cart so unavailable lines are removed and quantities corrected, and
+        // tell the customer exactly what changed instead of a generic error.
+        const sync = await syncCartWithServer();
+        if (sync.messages.length > 0 || sync.failed) {
+          notifyCartSync(sync);
+        } else {
+          toast.error(
+            result.error || "Some items in your cart changed. Please review your cart and try again."
+          );
+        }
         setLoading(false);
         return;
       }
@@ -100,12 +169,15 @@ export default function CheckoutPage() {
       }
 
       clearCart();
+      idempotencyKey.current = newIdempotencyKey();
       sessionStorage.setItem(
         "lastOrder",
         JSON.stringify({
           orderNumber: result.orderNumber,
           firstName: data.firstName,
           phone: data.phone,
+          total: result.total,
+          shippingFee: result.shippingFee ?? null,
         })
       );
       router.push(`/order-success?order=${result.orderNumber}`);
@@ -157,7 +229,23 @@ export default function CheckoutPage() {
         ))}
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        onSubmit={(e) => {
+          // Pressing Enter in a field (e.g. City) submits the form natively.
+          // Only the final "Place order" step may submit; earlier steps just advance.
+          if (step === 1) {
+            e.preventDefault();
+            void goToStep2();
+            return;
+          }
+          if (step === 2) {
+            e.preventDefault();
+            void goToStep3();
+            return;
+          }
+          void handleSubmit(onSubmit)(e);
+        }}
+      >
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-3">
           <div className="order-2 lg:order-1 space-y-6 lg:col-span-2">
             {step === 1 && (
@@ -224,11 +312,15 @@ export default function CheckoutPage() {
                       <SelectValue placeholder="Select Governorate" />
                     </SelectTrigger>
                     <SelectContent>
-                      {EGYPTIAN_GOVERNORATES.map((g) => (
-                        <SelectItem key={g} value={g}>
-                          {g}
-                        </SelectItem>
-                      ))}
+                      {EGYPTIAN_GOVERNORATES.map((g) => {
+                        const fee = rates.find((r) => r.governorate === g)?.fee;
+                        return (
+                          <SelectItem key={g} value={g}>
+                            {g}
+                            {fee !== undefined ? ` — ${formatPrice(fee)} delivery` : ""}
+                          </SelectItem>
+                        );
+                      })}
                     </SelectContent>
                   </Select>
                   {errors.governorate && (
@@ -313,16 +405,24 @@ export default function CheckoutPage() {
                   <span>Subtotal</span>
                   <span>{formatPrice(subtotal)}</span>
                 </div>
-                {discount > 0 && (
-                  <div className="mt-2 flex justify-between text-sm text-green-700">
-                    <span>Sitewide Discount ({sitewideOffer?.discountPct}%)</span>
-                    <span>-{formatPrice(discount)}</span>
-                  </div>
-                )}
+                <div className="mt-2 flex justify-between text-sm">
+                  <span>Delivery fee</span>
+                  {shippingFee !== null ? (
+                    <span>{formatPrice(shippingFee)}</span>
+                  ) : (
+                    <span className="text-black/60">
+                      {formData.governorate ? SHIPPING_PENDING_LABEL : "Select governorate"}
+                    </span>
+                  )}
+                </div>
                 <div className="mt-4 flex justify-between border-t border-cream-dark pt-4 font-body text-xl">
                   <span>Total</span>
                   <span className="text-brown">{formatPrice(total)}</span>
                 </div>
+                {shippingFee === null && (
+                  <p className="mt-1 text-right text-xs text-black/50">excluding delivery</p>
+                )}
+                <PolicyNote className="mt-4" shippingKnown={shippingFee !== null} />
               </CardContent>
             </Card>
           </div>

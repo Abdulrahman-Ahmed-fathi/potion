@@ -33,6 +33,9 @@ export default async function EditProductPage({
           categoryId: product.categoryId || "",
           notes,
           variants: product.variants.map((v) => ({
+            id: v.id,
+            // Baseline for the stock delta (see PATCH /api/admin/products/[id]).
+            initialStock: v.stock,
             size: v.size,
             price: v.price,
             stock: v.stock,

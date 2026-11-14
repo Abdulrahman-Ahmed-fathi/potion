@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/lib/brand";
+
 export function register() {
   const required = [
   "DATABASE_URL",
@@ -12,7 +14,7 @@ export function register() {
 
   if (missing.length > 0) {
     console.warn(
-      `[Maison de Parfum] Missing required environment variables: ${missing.join(", ")}`
+      `[${BRAND_NAME}] Missing required environment variables: ${missing.join(", ")}`
     );
   }
 
@@ -23,12 +25,11 @@ export function register() {
     "SMTP_PASS",
     "ADMIN_EMAIL",
     "NEXT_PUBLIC_SITE_URL",
-    "NEXT_PUBLIC_WHATSAPP_NUMBER",
   ];
   const missingOptional = optional.filter((key) => !process.env[key]);
   if (missingOptional.length > 0) {
     console.warn(
-      `[Maison de Parfum] Optional env vars not set (emails will log to console): ${missingOptional.join(", ")}`
+      `[${BRAND_NAME}] Optional env vars not set (emails will log to console): ${missingOptional.join(", ")}`
     );
   }
 }

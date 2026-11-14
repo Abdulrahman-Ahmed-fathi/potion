@@ -62,7 +62,7 @@ export default function WishlistClient() {
         <div className="py-20 text-center">
           <p className="text-black/60">Your wishlist is empty.</p>
           <Button className="mt-6" asChild>
-            <Link href="/products">Browse Perfumes</Link>
+            <Link href="/products">Browse Products</Link>
           </Button>
         </div>
       ) : (

@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model AdminUser {
@@ -50,7 +51,6 @@ model Product {
   gender       String?
   categoryId   String?
   category     Category?        @relation(fields: [categoryId], references: [id])
-  offers       Offer[]
   orderItems   OrderItem[]
   variants     ProductVariant[]
   createdAt    DateTime         @default(now())
@@ -71,20 +71,6 @@ model ProductVariant {
   updatedAt  DateTime    @updatedAt
 }
 
-model Offer {
-  id          String    @id @default(cuid())
-  title       String
-  description String?
-  discountPct Float
-  imageUrl    String?
-  isActive    Boolean   @default(true)
-  startsAt    DateTime?
-  endsAt      DateTime?
-  productId   String?
-  product     Product?  @relation(fields: [productId], references: [id])
-  createdAt   DateTime  @default(now())
-}
-
 model Order {
   id          String      @id @default(cuid())
   orderNumber String      @unique
@@ -100,6 +86,12 @@ model Order {
   subtotal    Float
   discount    Float       @default(0)
   total       Float
+  // Delivery fee set by the seller after the order is placed (null = not set yet).
+  // `total` is the goods total; amount due on delivery = total + shippingFee.
+  shippingFee Float?
+  // Client-generated key that makes "place order" safe to retry (double click,
+  // flaky network): the same key never creates a second order.
+  idempotencyKey String? @unique
   items       OrderItem[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
@@ -121,8 +113,8 @@ model OrderItem {
 
 model SiteSettings {
   id           String   @id @default("singleton")
-  storeName    String   @default("Maison de Parfum")
-  tagline      String   @default("Scents that tell your story")
+  storeName    String   @default("POTION")
+  tagline      String   @default("")
   phone        String   @default("")
   email        String   @default("")
   address      String   @default("")
@@ -130,11 +122,10 @@ model SiteSettings {
   facebook     String   @default("")
   whatsapp     String   @default("")
   aboutText    String   @default("")
-  heroTitle    String   @default("Discover Your Signature Scent")
+  heroTitle    String   @default("Welcome to POTION")
   heroSubtitle String   @default("")
   heroImageUrl String   @default("")
-  logoUrl           String   @default("")
-  showOffersSection Boolean  @default(true)
+  logoUrl      String   @default("")
 
   aboutHeroImageUrl       String   @default("")
   aboutGalleryImages      String   @default("[]")
@@ -143,5 +134,15 @@ model SiteSettings {
   showWhatsAppButton      Boolean  @default(true)
   mapLocations            String   @default("[]")
 
-  updatedAt         DateTime @updatedAt
+  updatedAt DateTime @updatedAt
+}
+
+// Delivery price per governorate, managed by the owner in Admin → Shipping.
+// A governorate with no row (or isActive = false) is not offered at checkout
+// once at least one price has been configured.
+model ShippingRate {
+  governorate String   @id
+  fee         Float
+  isActive    Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
 }

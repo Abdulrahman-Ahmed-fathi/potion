@@ -6,6 +6,12 @@ import toast from "react-hot-toast";
 import { Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { readJson, apiErrorMessage } from "@/lib/api-client";
+import {
+  MAX_UPLOAD_LABEL,
+  UPLOAD_ACCEPT,
+  validateUploadFile,
+} from "@/lib/upload-limits";
 
 interface ImageUploadProps {
   label: string;
@@ -28,14 +34,24 @@ export function ImageUpload({
   const [uploading, setUploading] = useState(false);
 
   const upload = async (file: File) => {
+    const invalid = validateUploadFile(file);
+    if (invalid) {
+      toast.error(invalid);
+      if (inputRef.current) inputRef.current.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const formData = new FormData();
       formData.append("file", file);
       const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error || "Failed to upload image");
+      const data = await readJson<{ path?: string; error?: string }>(res);
+      if (!res.ok || !data.path) {
+        toast.error(
+          res.status === 413
+            ? `Image is too large. The maximum is ${MAX_UPLOAD_LABEL}.`
+            : apiErrorMessage(data, "Failed to upload image")
+        );
         return;
       }
       onChange(data.path);
@@ -57,7 +73,7 @@ export function ImageUpload({
       <input
         ref={inputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+        accept={UPLOAD_ACCEPT}
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
@@ -100,7 +116,7 @@ export function ImageUpload({
           <span className="text-sm text-stone-600">
             {uploading ? "Uploading..." : "Click to upload image"}
           </span>
-          <span className="text-xs text-stone-400">JPEG, PNG, WebP, GIF, SVG — max 5MB</span>
+          <span className="text-xs text-stone-400">JPEG, PNG, WebP, GIF — max {MAX_UPLOAD_LABEL}</span>
         </button>
       )}
     </div>

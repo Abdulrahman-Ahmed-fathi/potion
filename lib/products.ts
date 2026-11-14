@@ -1,33 +1,11 @@
 import { prisma } from "@/lib/prisma";
-import type { Offer, Product, ProductVariant, SiteSettings } from "@prisma/client";
-import { getDiscountedPrice, isOfferActive } from "@/lib/utils";
+import { BRAND_NAME } from "@/lib/brand";
+import type { Product, ProductVariant, SiteSettings } from "@prisma/client";
 
 export type ProductWithCategory = Product & {
   category: { id: string; name: string; slug: string } | null;
-  offers: Offer[];
   variants: ProductVariant[];
 };
-
-export function getActiveProductOffer(
-  product: { offers?: Offer[] },
-  excludeSitewide = false
-): Offer | null {
-  const active = (product.offers || []).filter(isOfferActive);
-  if (active.length === 0) return null;
-  if (excludeSitewide) {
-    // Only return product-specific offers (offers that have a productId)
-    return active.find((o) => o.productId !== null) || null;
-  }
-  // Prefer a product-specific offer over a sitewide one if both are active.
-  return active.find((o) => o.productId) || active[0];
-}
-function attachSitewideOffer<T extends { offers: Offer[] }>(
-  products: T[],
-  sitewideOffer: Offer | null
-): T[] {
-  if (!sitewideOffer) return products;
-  return products.map((p) => ({ ...p, offers: [...p.offers, sitewideOffer] }));
-}
 
 export function getDefaultVariant<T extends { isDefault: boolean }>(
   product: { variants: T[] }
@@ -35,31 +13,39 @@ export function getDefaultVariant<T extends { isDefault: boolean }>(
   return product.variants.find((v) => v.isDefault) || product.variants[0] || null;
 }
 
-export function getVariantDisplayPrice(
-  product: { offers?: Offer[] },
-  variant: { price: number },
-  excludeSitewide = false
-): { price: number; comparePrice: number | null; hasSale: boolean } {
-  const offer = getActiveProductOffer(product, excludeSitewide);
-  if (offer) {
-    return {
-      price: getDiscountedPrice(variant.price, offer.discountPct),
-      comparePrice: variant.price,
-      hasSale: true,
-    };
-  }
-  return { price: variant.price, comparePrice: null, hasSale: false };
+/**
+ * Variant to preselect: the default size, unless it is sold out and another
+ * size is still available (otherwise "Add to cart" would fail on first click
+ * although the product can be bought).
+ */
+export function getInitialVariant<T extends { isDefault: boolean; stock: number }>(
+  product: { variants: T[] }
+): T | null {
+  const preferred = getDefaultVariant(product);
+  if (preferred && preferred.stock > 0) return preferred;
+  return product.variants.find((v) => v.stock > 0) || preferred;
 }
 
-export function getProductDisplayPrice(
-  product: {
-    price: number;
-    comparePrice?: number | null;
-    offers?: Offer[];
-    variants?: { price: number; isDefault: boolean }[];
-  },
-  excludeSitewide = false
-): {
+export function getVariantDisplayPrice(
+  product: { comparePrice?: number | null },
+  variant: { price: number }
+): { price: number; comparePrice: number | null; hasSale: boolean } {
+  const comparePrice =
+    product.comparePrice != null && product.comparePrice > variant.price
+      ? product.comparePrice
+      : null;
+  return {
+    price: variant.price,
+    comparePrice,
+    hasSale: !!comparePrice && comparePrice > variant.price,
+  };
+}
+
+export function getProductDisplayPrice(product: {
+  price: number;
+  comparePrice?: number | null;
+  variants?: { price: number; isDefault: boolean }[];
+}): {
   price: number;
   comparePrice: number | null;
   hasSale: boolean;
@@ -67,26 +53,21 @@ export function getProductDisplayPrice(
   const defaultVariant =
     product.variants?.find((v) => v.isDefault) || product.variants?.[0];
   const basePrice = defaultVariant ? defaultVariant.price : product.price;
-
-  const offer = getActiveProductOffer(product, excludeSitewide);
-  if (offer) {
-    return {
-      price: getDiscountedPrice(basePrice, offer.discountPct),
-      comparePrice: basePrice,
-      hasSale: true,
-    };
-  }
+  const comparePrice =
+    product.comparePrice != null && product.comparePrice > basePrice
+      ? product.comparePrice
+      : null;
   return {
     price: basePrice,
-    comparePrice: product.comparePrice ?? null,
-    hasSale: !!product.comparePrice,
+    comparePrice,
+    hasSale: !!comparePrice && comparePrice > basePrice,
   };
 }
 
-const DEFAULT_SITE_SETTINGS = {
+export const DEFAULT_SITE_SETTINGS = {
   id: "singleton",
-  storeName: "Maison de Parfum",
-  tagline: "Scents that tell your story",
+  storeName: BRAND_NAME,
+  tagline: "",
   phone: "",
   email: "",
   address: "",
@@ -94,11 +75,10 @@ const DEFAULT_SITE_SETTINGS = {
   facebook: "",
   whatsapp: "",
   aboutText: "",
-  heroTitle: "Discover Your Signature Scent",
+  heroTitle: `Welcome to ${BRAND_NAME}`,
   heroSubtitle: "",
   heroImageUrl: "",
   logoUrl: "",
-  showOffersSection: true,
   updatedAt: new Date(),
   aboutGalleryImages: "[]",
   aboutHeroImageUrl: "",
@@ -108,43 +88,43 @@ const DEFAULT_SITE_SETTINGS = {
   showWhatsAppButton: true,
 };
 
-export async function getActiveSitewideOffer(): Promise<Offer | null> {
-  try {
-    const offers = await prisma.offer.findMany({
-      where: { isActive: true, productId: null },
-    });
-    return offers.find(isOfferActive) ?? null;
-  } catch (error) {
-    console.error("Error fetching sitewide offer:", error);
-    return null;
-  }
-}
-
-export async function getActiveOffers() {
-  try {
-    const offers = await prisma.offer.findMany({
-      where: { isActive: true },
-      include: { product: { select: { name: true, slug: true, imageUrl: true } } },
-    });
-    return offers.filter(isOfferActive);
-  } catch (error) {
-    console.error("Error fetching active offers:", error);
-    return [];
-  }
+/**
+ * Data-access failure policy.
+ *
+ * A database error is always RETHROWN (never turned into `[]` / `null`): an
+ * empty result would look like "no products" / "product not found" and get
+ * cached and served to every visitor. A thrown error keeps the previous good
+ * page / cache entry and shows the error page on a cold request.
+ *
+ * The build-time exception (no database during `next build`) lives in
+ * lib/data.ts, outside the cache, so a fallback is never cached.
+ *
+ * These are the raw, UNCACHED loaders — server code should use lib/data.ts.
+ */
+function handleDbError<T>(what: string, error: unknown, fallback: T): T {
+  void fallback;
+  console.error(`Error fetching ${what}:`, error);
+  throw error;
 }
 
 export async function getSiteSettings() {
   try {
-    let settings = await prisma.siteSettings.findUnique({
+    const settings = await prisma.siteSettings.findUnique({
       where: { id: "singleton" },
     });
-    if (!settings) {
-      settings = await prisma.siteSettings.create({ data: { id: "singleton" } });
-    }
-    return settings;
+    if (settings) return settings;
+    // First run: several requests can get here at once; upsert is atomic.
+    return await prisma.siteSettings.upsert({
+      where: { id: "singleton" },
+      update: {},
+      create: { id: "singleton" },
+    });
   } catch (error) {
-    console.error("Error fetching site settings:", error);
-    return DEFAULT_SITE_SETTINGS as unknown as SiteSettings;
+    return handleDbError(
+      "site settings",
+      error,
+      DEFAULT_SITE_SETTINGS as unknown as SiteSettings
+    );
   }
 }
 
@@ -152,45 +132,35 @@ const variantInclude = { orderBy: { sortOrder: "asc" as const } };
 
 export async function getFeaturedProducts(limit = 6) {
   try {
-    const [products, sitewideOffer] = await Promise.all([
-      prisma.product.findMany({
-        where: { isActive: true, isFeatured: true },
-        include: {
-          category: { select: { id: true, name: true, slug: true } },
-          offers: { where: { isActive: true } },
-          variants: variantInclude,
-        },
-        take: limit,
-        orderBy: { createdAt: "desc" },
-      }),
-      getActiveSitewideOffer(),
-    ]);
-    return attachSitewideOffer(products, sitewideOffer);
+    const products = await prisma.product.findMany({
+      where: { isActive: true, isFeatured: true },
+      include: {
+        category: { select: { id: true, name: true, slug: true } },
+        variants: variantInclude,
+      },
+      take: limit,
+      orderBy: { createdAt: "desc" },
+    });
+    return products;
   } catch (error) {
-    console.error("Error fetching featured products:", error);
-    return [];
+    return handleDbError("featured products", error, [] as ProductWithCategory[]);
   }
 }
 
 export async function getBestSellerProducts(limit = 8) {
   try {
-    const [products, sitewideOffer] = await Promise.all([
-      prisma.product.findMany({
-        where: { isActive: true, isBestSeller: true },
-        include: {
-          category: { select: { id: true, name: true, slug: true } },
-          offers: { where: { isActive: true } },
-          variants: variantInclude,
-        },
-        take: limit,
-        orderBy: { createdAt: "desc" },
-      }),
-      getActiveSitewideOffer(),
-    ]);
-    return attachSitewideOffer(products, sitewideOffer);
+    const products = await prisma.product.findMany({
+      where: { isActive: true, isBestSeller: true },
+      include: {
+        category: { select: { id: true, name: true, slug: true } },
+        variants: variantInclude,
+      },
+      take: limit,
+      orderBy: { createdAt: "desc" },
+    });
+    return products;
   } catch (error) {
-    console.error("Error fetching best seller products:", error);
-    return [];
+    return handleDbError("best seller products", error, [] as ProductWithCategory[]);
   }
 }
 
@@ -240,43 +210,43 @@ export async function getProducts(filters?: {
   if (filters?.sort === "newest") orderBy = { createdAt: "desc" };
 
   try {
-    const [products, sitewideOffer] = await Promise.all([
-      prisma.product.findMany({
-        where,
-        include: {
-          category: { select: { id: true, name: true, slug: true } },
-          offers: { where: { isActive: true } },
-          variants: variantInclude,
-        },
-        orderBy,
-      }),
-      getActiveSitewideOffer(),
-    ]);
-    return attachSitewideOffer(products, sitewideOffer);
+    const products = await prisma.product.findMany({
+      where,
+      include: {
+        category: { select: { id: true, name: true, slug: true } },
+        variants: variantInclude,
+      },
+      orderBy,
+    });
+    return products;
   } catch (error) {
-    console.error("Error fetching products:", error);
-    return [];
+    return handleDbError("products", error, [] as ProductWithCategory[]);
   }
 }
 
-export async function getProductBySlug(slug: string) {
+/** Route params arrive percent-encoded for non-ASCII slugs (e.g. Arabic). */
+function decodeSlug(slug: string): string {
   try {
-    const [product, sitewideOffer] = await Promise.all([
-      prisma.product.findUnique({
-        where: { slug },
-        include: {
-          category: { select: { id: true, name: true, slug: true } },
-          offers: { where: { isActive: true } },
-          variants: variantInclude,
-        },
-      }),
-      getActiveSitewideOffer(),
-    ]);
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+export async function getProductBySlug(rawSlug: string) {
+  const slug = decodeSlug(rawSlug);
+  try {
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      include: {
+        category: { select: { id: true, name: true, slug: true } },
+        variants: variantInclude,
+      },
+    });
     if (!product) return null;
-    return attachSitewideOffer([product], sitewideOffer)[0];
+    return product;
   } catch (error) {
-    console.error(`Error fetching product by slug ${slug}:`, error);
-    return null;
+    return handleDbError(`product "${slug}"`, error, null);
   }
 }
 
@@ -287,7 +257,6 @@ export async function getCategories() {
       orderBy: { name: "asc" },
     });
   } catch (error) {
-    console.error("Error fetching categories:", error);
-    return [];
+    return handleDbError("categories", error, []);
   }
 }

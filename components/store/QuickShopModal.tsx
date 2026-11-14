@@ -8,6 +8,7 @@ import { X } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import {
   getDefaultVariant,
+  getInitialVariant,
   getVariantDisplayPrice,
   type ProductWithCategory,
 } from "@/lib/products";
@@ -24,7 +25,7 @@ interface QuickShopModalProps {
 export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModalProps) {
   const router = useRouter();
   const defaultVariant = getDefaultVariant(product);
-  const [selectedVariantId, setSelectedVariantId] = useState(defaultVariant?.id || "");
+  const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
 
   useEffect(() => {
     if (open) {
@@ -103,7 +104,6 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
                 variants={product.variants}
                 selectedId={selectedVariantId}
                 onSelect={setSelectedVariantId}
-                offers={product.offers}
                 size="lg"
                 className="grid-cols-3"
               />

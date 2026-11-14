@@ -5,5 +5,6 @@ export function getSiteUrl() {
 export function absoluteUrl(path: string) {
   const base = getSiteUrl().replace(/\/$/, "");
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${normalized}`;
+  // encodeURI: slugs may contain Arabic letters; URLs in metadata/sitemap must be encoded.
+  return `${base}${encodeURI(normalized)}`;
 }

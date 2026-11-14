@@ -1,26 +1,22 @@
 import { HeroSection } from "@/components/store/HeroSection";
-import { OfferBanner } from "@/components/store/OfferBanner";
 import { BestSellersSection } from "@/components/store/BestSellersSection";
 import { CategorySection } from "@/components/store/CategorySection";
 import { FeaturedProductsSection } from "@/components/store/FeaturedProductsSection";
-import {
-  getSiteSettings,
-  getFeaturedProducts,
-  getBestSellerProducts,
-  getActiveOffers,
-  getCategories,
-} from "@/lib/products";
+import { getSiteSettings, getFeaturedProducts, getBestSellerProducts, getCategories } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
+import { BRAND_NAME } from "@/lib/brand";
 export const revalidate = 120;
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = `${settings.storeName} — Luxury Fragrances Online`;
+  const name = settings.storeName?.trim() || BRAND_NAME;
+  const title = settings.tagline ? `${name} — ${settings.tagline}` : name;
   const description =
     settings.tagline ||
-    "Discover curated luxury perfumes and signature scents. Shop bestsellers, new arrivals, and exclusive offers.";
+    `Shop ${name} online. Bestsellers, new arrivals and more, delivered across Egypt.`;
   return {
-    title,
+    // `absolute`: the home page title is the brand itself, no "| brand" suffix.
+    title: { absolute: title },
     description: description.slice(0, 160),
     alternates: { canonical: absoluteUrl("/") },
     openGraph: {
@@ -38,20 +34,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, featured, bestSellers, offers, categories] = await Promise.all([
+  const [settings, featured, bestSellers, categories] = await Promise.all([
     getSiteSettings(),
     getFeaturedProducts(20),
     getBestSellerProducts(8),
-    getActiveOffers(),
     getCategories(),
   ]);
 
   return (
     <>
       <HeroSection settings={settings} />
-      {settings.showOffersSection && offers.length > 0 && (
-        <OfferBanner offers={offers} />
-      )}
       <BestSellersSection products={bestSellers} />
       <CategorySection categories={categories} />
       <FeaturedProductsSection products={featured} />

@@ -3,61 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import toast from "react-hot-toast";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { SafeImage } from "@/components/store/SafeImage";
 import { useCartStore } from "@/lib/cart";
+import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { formatPrice } from "@/lib/utils";
+import { PolicyNote } from "@/components/store/PolicyNote";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-
-interface SitewideOffer {
-  discountPct: number;
-  title: string;
-}
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [validated, setValidated] = useState(false);
-  const [sitewideOffer, setSitewideOffer] = useState<SitewideOffer | null>(null);
-
   useEffect(() => {
-    fetch("/api/offers/sitewide")
-      .then((r) => r.json())
-      .then((data) => setSitewideOffer(data?.discountPct ? data : null))
-      .catch(() => {});
+    // Reconcile the locally stored cart with the live catalogue (removed
+    // sizes, stock, price changes). Never throws, so the page can't be left
+    // on the loading skeleton if the request fails.
+    syncCartWithServer()
+      .then(notifyCartSync)
+      .finally(() => setValidated(true));
   }, []);
 
-  useEffect(() => {
-    async function validate() {
-      if (items.length === 0) {
-        setValidated(true);
-        return;
-      }
-      const ids = items.map((i) => i.productId).join(",");
-      const res = await fetch(`/api/products?ids=${ids}`);
-      if (!res.ok) {
-        setValidated(true);
-        return;
-      }
-      const products = await res.json();
-      const invalid = items.filter(
-        (item) => !products.find((p: { id: string }) => p.id === item.productId)
-      );
-      if (invalid.length > 0) {
-        invalid.forEach((i) => removeItem(i.productId, i.variantId));
-        toast.error("Some items are no longer available and were removed from your cart.");
-      }
-      setValidated(true);
-    }
-    validate();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
   const subtotal = getSubtotal();
-  const discount = sitewideOffer
-    ? Math.round(subtotal * (sitewideOffer.discountPct / 100) * 100) / 100
-    : 0;
-  const total = Math.round((subtotal - discount) * 100) / 100;
 
   if (!validated) {
     return (
@@ -83,7 +50,7 @@ export default function CartPage() {
         <div className="py-20 text-center">
           <p className="text-black/60">Your cart is empty.</p>
           <Button className="mt-6" asChild>
-            <Link href="/products">Browse Perfumes</Link>
+            <Link href="/products">Browse Products</Link>
           </Button>
         </div>
       ) : (
@@ -164,20 +131,11 @@ export default function CartPage() {
             <Card className="sticky top-24 rounded-2xl shadow-luxury-sm">
               <CardContent className="p-6">
                 <h2 className="font-body text-xl">Order Summary</h2>
-                <div className="mt-4 flex justify-between text-sm">
-                  <span>Subtotal</span>
-                  <span>{formatPrice(subtotal)}</span>
-                </div>
-                {discount > 0 && (
-                  <div className="mt-2 flex justify-between text-sm text-green-700">
-                    <span>Sitewide Discount ({sitewideOffer?.discountPct}%)</span>
-                    <span>-{formatPrice(discount)}</span>
-                  </div>
-                )}
                 <div className="mt-4 flex justify-between border-t border-cream-dark pt-4 font-body text-xl">
-                  <span>Total</span>
-                  <span className="text-brown">{formatPrice(total)}</span>
+                  <span>Subtotal</span>
+                  <span className="text-brown">{formatPrice(subtotal)}</span>
                 </div>
+                <PolicyNote className="mt-4" />
                 <Button className="mt-6 w-full" asChild>
                   <Link href="/checkout">Proceed to Checkout</Link>
                 </Button>

@@ -8,7 +8,13 @@ import toast from "react-hot-toast";
 import { SafeImage } from "@/components/store/SafeImage";
 import { Plus, Trash2 } from "lucide-react";
 import { productFormSchema, type ProductFormData } from "@/lib/validations";
-import { generateSlug } from "@/lib/utils";
+import { slugOrFallback } from "@/lib/utils";
+import { readJson, apiErrorMessage, fetchList } from "@/lib/api-client";
+import {
+  MAX_UPLOAD_LABEL,
+  UPLOAD_ACCEPT,
+  validateUploadFile,
+} from "@/lib/upload-limits";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +35,10 @@ interface Category {
 }
 
 interface VariantInput {
+  /** Present for variants that already exist in the database. */
+  id?: string;
+  /** Stock when the form was opened; lets the server apply the change as a delta. */
+  initialStock?: number;
   size: string;
   price: number;
   stock: number;
@@ -38,6 +48,8 @@ interface VariantInput {
 interface ProductFormProps {
   initialData?: Partial<ProductFormData> & { id?: string };
 }
+
+const NONE = "__none__";
 
 const emptyVariant: VariantInput = { size: "", price: 0, stock: 0, isDefault: true };
 
@@ -90,30 +102,47 @@ export function ProductForm({ initialData }: ProductFormProps) {
   const isActive = watch("isActive");
 
   useEffect(() => {
-    fetch("/api/admin/categories")
-      .then((r) => r.json())
+    fetchList<Category>("/api/admin/categories")
       .then(setCategories)
-      .catch(() => {});
+      .catch((e: Error) => toast.error(`Couldn't load categories: ${e.message}`));
   }, []);
 
   useEffect(() => {
     if (!initialData?.slug && name) {
-      setValue("slug", generateSlug(name));
+      setValue("slug", slugOrFallback(name, "product"));
     }
   }, [name, initialData?.slug, setValue]);
 
   const uploadGalleryImage = async (file: File, index: number) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
-    const data = await res.json();
-    if (!res.ok) {
-      toast.error(data.error || "Failed to upload image");
+    const invalid = validateUploadFile(file);
+    if (invalid) {
+      toast.error(invalid);
       return;
     }
-    const updated = [...extraImages];
-    updated[index] = data.path;
-    setExtraImages(updated.filter(Boolean));
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
+      const data = await readJson<{ path?: string; error?: string }>(res);
+      if (!res.ok || !data.path) {
+        toast.error(
+          res.status === 413
+            ? `Image is too large. The maximum is ${MAX_UPLOAD_LABEL}.`
+            : apiErrorMessage(data, "Failed to upload image")
+        );
+        return;
+      }
+      const path = data.path;
+      // Functional update: two uploads finishing close together must not
+      // overwrite each other's result (the old code copied a stale array).
+      setExtraImages((prev) => {
+        const updated = [...prev];
+        updated[index] = path;
+        return updated.filter(Boolean);
+      });
+    } catch {
+      toast.error("Network error — the image was not uploaded.");
+    }
   };
 
   const updateVariant = (index: number, field: keyof VariantInput, value: string | number | boolean) => {
@@ -153,6 +182,12 @@ export function ProductForm({ initialData }: ProductFormProps) {
       toast.error("Each size needs a price greater than 0.");
       return;
     }
+    const sizeKeys = cleanedVariants.map((v) => v.size.toLowerCase());
+    const duplicate = cleanedVariants.find((v, i) => sizeKeys.indexOf(v.size.toLowerCase()) !== i);
+    if (duplicate) {
+      toast.error(`Size "${duplicate.size}" is listed twice. Each size must be unique.`);
+      return;
+    }
     if (!cleanedVariants.some((v) => v.isDefault)) {
       cleanedVariants[0].isDefault = true;
     }
@@ -175,18 +210,24 @@ export function ProductForm({ initialData }: ProductFormProps) {
       : "/api/admin/products";
     const method = initialData?.id ? "PATCH" : "POST";
 
-    const res = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    if (res.ok) {
-      toast.success(initialData?.id ? "Product updated" : "Product created");
-      router.push("/admin/products");
-    } else {
-      const err = await res.json();
-      toast.error(err.error || "Failed to save");
+      if (res.ok) {
+        toast.success(initialData?.id ? "Product updated" : "Product created");
+        router.push("/admin/products");
+        router.refresh();
+      } else {
+        // Names the offending field, e.g. "slug: Slug is required".
+        const err = await readJson(res);
+        toast.error(apiErrorMessage(err, "Failed to save"));
+      }
+    } catch {
+      toast.error("Network error — the product was not saved.");
     }
   };
 
@@ -221,10 +262,14 @@ export function ProductForm({ initialData }: ProductFormProps) {
           <Label>Gender</Label>
           <Select
             value={watch("gender") || ""}
-            onValueChange={(v) => setValue("gender", v as "Unisex" | "Men" | "Women")}
+            onValueChange={(v) =>
+              // "__none__" clears the value (Radix items can't have an empty value).
+              setValue("gender", v === NONE ? null : (v as "Unisex" | "Men" | "Women"))
+            }
           >
             <SelectTrigger className="mt-1"><SelectValue placeholder="Select" /></SelectTrigger>
             <SelectContent>
+              <SelectItem value={NONE}>None</SelectItem>
               <SelectItem value="Unisex">Unisex</SelectItem>
               <SelectItem value="Men">Men</SelectItem>
               <SelectItem value="Women">Women</SelectItem>
@@ -233,9 +278,13 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </div>
         <div>
           <Label>Category</Label>
-          <Select value={watch("categoryId") || ""} onValueChange={(v) => setValue("categoryId", v)}>
+          <Select
+            value={watch("categoryId") || ""}
+            onValueChange={(v) => setValue("categoryId", v === NONE ? "" : v)}
+          >
             <SelectTrigger className="mt-1"><SelectValue placeholder="Select" /></SelectTrigger>
             <SelectContent>
+              <SelectItem value={NONE}>None</SelectItem>
               {categories.map((c) => (
                 <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
               ))}
@@ -267,7 +316,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                       Replace
                       <input
                         type="file"
-                        accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                        accept={UPLOAD_ACCEPT}
                         className="hidden"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
@@ -294,7 +343,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                   Upload image {i + 1}
                   <input
                     type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                    accept={UPLOAD_ACCEPT}
                     className="hidden"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
@@ -309,8 +358,9 @@ export function ProductForm({ initialData }: ProductFormProps) {
       </div>
 
       <div className="space-y-3">
-        <Label>Fragrance Notes</Label>
+        <Label>Product Notes</Label>
         <Input placeholder="Top notes (comma separated)" value={notes.top} onChange={(e) => setNotes({ ...notes, top: e.target.value })} />
+        <Input placeholder="Heart notes" value={notes.heart} onChange={(e) => setNotes({ ...notes, heart: e.target.value })} />
         <Input placeholder="Base notes" value={notes.base} onChange={(e) => setNotes({ ...notes, base: e.target.value })} />
       </div>
 
@@ -319,7 +369,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
           <div>
             <Label>Sizes &amp; Pricing *</Label>
             <p className="text-xs text-stone-500">
-              Add every size this perfume comes in. Mark one as the default shown first to shoppers.
+              Add every size this product comes in. Mark one as the default shown first to shoppers.
             </p>
           </div>
           <Button type="button" variant="outline" size="sm" onClick={addVariant}>

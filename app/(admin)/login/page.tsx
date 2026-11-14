@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BRAND_NAME } from "@/lib/brand";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -27,18 +28,29 @@ export default function LoginPage() {
 
   const onSubmit = async (data: { email: string; password: string }) => {
     setLoading(true);
-    const result = await signIn("credentials", {
-      email: data.email,
-      password: data.password,
-      redirect: false,
-    });
-    setLoading(false);
+    try {
+      const result = await signIn("credentials", {
+        email: data.email,
+        password: data.password,
+        redirect: false,
+      });
 
-    if (result?.error) {
-      toast.error("Invalid email or password");
-      return;
+      if (result?.code === "too_many_attempts") {
+        toast.error("Too many failed attempts. Please try again in 15 minutes.");
+        return;
+      }
+      if (result?.error) {
+        toast.error("Invalid email or password");
+        return;
+      }
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      toast.error("Couldn't reach the server. Check your connection and try again.");
+    } finally {
+      // Always release the button — also on errors and rate limiting.
+      setLoading(false);
     }
-    router.push("/admin");
   };
 
   return (
@@ -54,7 +66,7 @@ export default function LoginPage() {
             <LockKeyhole className="h-6 w-6 text-brown" />
           </div>
           <h1 className="mt-4 font-display text-4xl tracking-wider text-brown uppercase">
-            Bably For Perfume
+            {BRAND_NAME}
           </h1>
           <p className="mt-2 font-body text-sm text-black/50">
             Secure Administrator Sign In
@@ -142,7 +154,7 @@ export default function LoginPage() {
         {/* Footer */}
         <div className="mt-8 text-center">
           <p className="text-xs text-stone-400">
-            &copy; {new Date().getFullYear()} Maison de Parfum. All rights reserved.
+            &copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>
         </div>
       </div>

@@ -19,6 +19,7 @@ import {
 } from "@/lib/utils";
 import {
   getDefaultVariant,
+  getInitialVariant,
   getVariantDisplayPrice,
   type ProductWithCategory,
 } from "@/lib/products";
@@ -44,7 +45,7 @@ export function ProductDetailClient({
   const addItem = useCartStore((s) => s.addItem);
 
   const defaultVariant = getDefaultVariant(product);
-  const [selectedVariantId, setSelectedVariantId] = useState(defaultVariant?.id || "");
+  const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) || defaultVariant;
 
@@ -91,7 +92,7 @@ export function ProductDetailClient({
       toast.error("Out of stock");
       return;
     }
-    const catalogPricing = getVariantDisplayPrice(product, selectedVariant, true);
+    const catalogPricing = getVariantDisplayPrice(product, selectedVariant);
     addItem({
       productId: product.id,
       variantId: selectedVariant.id,
@@ -176,7 +177,7 @@ export function ProductDetailClient({
           )}
           <h1 className="mt-2 font-body text-4xl md:text-5xl">{product.name}</h1>
           <p className="mt-1 text-sm text-black/50">
-            {product.gender ? `${product.gender} Perfume` : "Perfume"}
+            {product.gender ? (product.gender === "Unisex" ? "Unisex" : `For ${product.gender}`) : "Product"}
             {selectedVariant && ` (${selectedVariant.size})`}
           </p>
 
@@ -201,7 +202,6 @@ export function ProductDetailClient({
                 variants={product.variants}
                 selectedId={selectedVariantId}
                 onSelect={setSelectedVariantId}
-                offers={product.offers}
                 size="lg"
                 className="mt-3 grid-cols-3 sm:max-w-md"
               />

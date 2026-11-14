@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { Plus, Trash2, Edit2, MapPin } from "lucide-react";
+import { fetchJson } from "@/lib/api-client";
 
 interface SettingsForm {
   storeName: string;
@@ -25,7 +26,6 @@ interface SettingsForm {
   heroSubtitle: string;
   heroImageUrl: string;
   logoUrl: string;
-  showOffersSection: boolean;
   showWhatsAppButton: boolean;
   aboutHeroImageUrl: string;
   aboutGalleryImages: string[];
@@ -45,6 +45,7 @@ const GALLERY_SLOTS = 6;
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [form, setForm] = useState<SettingsForm>({
     storeName: "",
     tagline: "",
@@ -59,7 +60,6 @@ export default function AdminSettingsPage() {
     heroSubtitle: "",
     heroImageUrl: "",
     logoUrl: "",
-    showOffersSection: true,
     showWhatsAppButton: true,
     aboutHeroImageUrl: "",
     aboutGalleryImages: [],
@@ -76,12 +76,10 @@ export default function AdminSettingsPage() {
   const [isAdding, setIsAdding] = useState(false);
 
   useEffect(() => {
-    fetch("/api/admin/settings")
-      .then((r) => r.json())
+    fetchJson<SettingsForm>("/api/admin/settings", undefined, "Failed to load settings")
       .then((data) => {
         setForm({
           ...data,
-          showOffersSection: data.showOffersSection ?? true,
           showWhatsAppButton: data.showWhatsAppButton ?? true,
           aboutHeroImageUrl: data.aboutHeroImageUrl || "",
           aboutGalleryImages: Array.isArray(data.aboutGalleryImages)
@@ -91,6 +89,12 @@ export default function AdminSettingsPage() {
           showMapSection: data.showMapSection ?? true,
           mapLocations: Array.isArray(data.mapLocations) ? data.mapLocations : [],
         });
+        setLoading(false);
+      })
+      .catch((e: Error) => {
+        // Don't leave the page on an endless skeleton, and never let the form
+        // render empty (saving it would wipe the real settings).
+        setLoadError(e.message);
         setLoading(false);
       });
   }, []);
@@ -197,21 +201,33 @@ export default function AdminSettingsPage() {
 
   const save = async () => {
     setSaving(true);
-    const res = await fetch("/api/admin/settings", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setSaving(false);
-    if (res.ok) {
+    try {
+      await fetchJson("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      }, "Failed to save settings");
       toast.success("Settings saved");
-    } else {
-      toast.error("Failed to save settings");
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setSaving(false);
     }
   };
 
   if (loading) {
     return <div className="h-96 animate-pulse rounded-2xl bg-stone-100" />;
+  }
+
+  if (loadError) {
+    return (
+      <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+        <p className="text-red-600">{loadError}</p>
+        <Button className="mt-4" onClick={() => window.location.reload()}>
+          Reload
+        </Button>
+      </div>
+    );
   }
 
   return (
@@ -233,16 +249,6 @@ export default function AdminSettingsPage() {
           aspectClass="h-16 w-40"
           imageClassName="object-contain"
         />
-        <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-4">
-          <div>
-            <Label>Show Offers Section</Label>
-            <p className="text-xs text-stone-500">Display promotional offers on the homepage</p>
-          </div>
-          <Switch
-            checked={form.showOffersSection}
-            onCheckedChange={(v) => update("showOffersSection", v)}
-          />
-        </div>
         <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-4">
           <div>
             <Label>Show WhatsApp Floating Button</Label>

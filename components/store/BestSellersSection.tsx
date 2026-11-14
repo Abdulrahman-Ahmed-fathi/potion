@@ -31,7 +31,7 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
               Best Sellers
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-cream/60 md:mx-0">
-              The scents our customers keep coming back for.
+              The products our customers keep coming back for.
             </p>
           </div>
           <Button asChild>

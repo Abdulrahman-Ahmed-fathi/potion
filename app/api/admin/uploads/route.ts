@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { BRAND_SLUG } from "@/lib/brand";
 import { auth } from "@/lib/auth";
 import { cloudinary, isCloudinaryConfigured } from "@/lib/cloudinary";
+import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/upload-limits";
 
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"]);
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+// SVG is intentionally not allowed: it can carry scripts.
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
 
 export async function POST(request: NextRequest) {
   const session = await auth();
@@ -30,8 +33,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unsupported image type" }, { status: 400 });
     }
 
-    if (file.size > MAX_FILE_SIZE) {
-      return NextResponse.json({ error: "Image must be 5MB or smaller" }, { status: 400 });
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return NextResponse.json(
+        { error: `Image must be ${MAX_UPLOAD_LABEL} or smaller` },
+        { status: 413 }
+      );
     }
 
     const bytes = await file.arrayBuffer();
@@ -44,7 +50,7 @@ export async function POST(request: NextRequest) {
     const dataUri = `data:${file.type};base64,${buffer.toString("base64")}`;
 
     const result = await cloudinary.uploader.upload(dataUri, {
-      folder: "maison-de-parfum",
+      folder: BRAND_SLUG,
       resource_type: "image",
       transformation: {
         width: 1600,

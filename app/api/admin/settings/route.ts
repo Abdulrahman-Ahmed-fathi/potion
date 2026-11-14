@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { settingsSchema } from "@/lib/validations";
 import { parseJsonArray } from "@/lib/utils";
-import { revalidatePath } from "next/cache";
+import { revalidateSettings } from "@/lib/revalidate";
 
 export async function GET() {
   const session = await auth();
@@ -12,12 +12,12 @@ export async function GET() {
   }
 
   try {
-    let settings = await prisma.siteSettings.findUnique({
+    // Atomic get-or-create (no "unique constraint on id" race on first run).
+    const settings = await prisma.siteSettings.upsert({
       where: { id: "singleton" },
+      update: {},
+      create: { id: "singleton" },
     });
-    if (!settings) {
-      settings = await prisma.siteSettings.create({ data: { id: "singleton" } });
-    }
     return NextResponse.json({
       ...settings,
       aboutGalleryImages: parseJsonArray(settings.aboutGalleryImages),
@@ -54,7 +54,7 @@ export async function PUT(request: NextRequest) {
       create: { id: "singleton", ...data },
     });
 
-    revalidatePath("/", "layout");
+    revalidateSettings();
 
     return NextResponse.json({
       ...settings,

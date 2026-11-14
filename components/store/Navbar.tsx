@@ -35,7 +35,7 @@ export function Navbar({ settings }: NavbarProps) {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/products", label: "Perfumes" },
+    { href: "/products", label: "Products" },
     { href: "/about", label: "About" },
     { href: "/order-status", label: "Order Status" }
   ];

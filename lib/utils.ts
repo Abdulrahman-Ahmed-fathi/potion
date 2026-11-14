@@ -14,18 +14,40 @@ export function formatPrice(price: number): string {
   }).format(price);
 }
 
+/**
+ * URL slug from a name. Keeps letters and digits of ANY script (Arabic names
+ * used to be stripped to an empty slug), drops punctuation and Arabic
+ * diacritics/tatweel, and collapses separators to "-".
+ */
 export function generateSlug(name: string): string {
   return name
+    .normalize("NFKC")
     .toLowerCase()
     .trim()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // harakat + tatweel
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
     .replace(/[\s_-]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
 
+/**
+ * Slug that is never empty (a name made only of symbols would otherwise
+ * produce "" and fail validation): falls back to `<fallbackPrefix>-<random>`.
+ */
+export function slugOrFallback(name: string, fallbackPrefix = "item"): string {
+  return generateSlug(name) || `${fallbackPrefix}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
 export function generateOrderNumber(sequence: number): string {
-  const now = new Date();
-  const date = now.toISOString().slice(0, 10).replace(/-/g, "");
+  // Egypt calendar date (servers run in UTC; an order at 1 AM Cairo time is "today").
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(new Date())
+    .replace(/-/g, "");
   const seq = String(sequence).padStart(4, "0");
   const rand = Math.random().toString(36).substring(2, 5).toUpperCase();
   return `ORD-${date}-${seq}-${rand}`;
@@ -58,21 +80,4 @@ export function parseFragranceNotes(notes: string | null): {
   }
 }
 
-export function getDiscountedPrice(
-  price: number,
-  discountPct: number
-): number {
-  return Math.round(price * (1 - discountPct / 100) * 100) / 100;
-}
 
-export function isOfferActive(offer: {
-  isActive: boolean;
-  startsAt: Date | null;
-  endsAt: Date | null;
-}): boolean {
-  if (!offer.isActive) return false;
-  const now = new Date();
-  if (offer.startsAt && now < offer.startsAt) return false;
-  if (offer.endsAt && now > offer.endsAt) return false;
-  return true;
-}

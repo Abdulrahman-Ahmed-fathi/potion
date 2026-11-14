@@ -6,24 +6,33 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { OrderTimeline } from "@/components/store/OrderTimeline";
 import { Button } from "@/components/ui/button";
+import { PAYMENT_NOTE } from "@/lib/store-policy";
+import { formatPrice } from "@/lib/utils";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export default function OrderSuccessClient() {
+export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order");
   const [orderInfo, setOrderInfo] = useState<{
     firstName?: string;
     phone?: string;
+    total?: number;
+    shippingFee?: number | null;
   }>({});
 
   useEffect(() => {
-    const stored = sessionStorage.getItem("lastOrder");
-    if (stored) {
-      setOrderInfo(JSON.parse(stored));
+    try {
+      const stored = sessionStorage.getItem("lastOrder");
+      if (stored) setOrderInfo(JSON.parse(stored));
+    } catch {
+      // Storage blocked or corrupted: the confirmation still works without it.
     }
   }, []);
 
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "201000000000";
-  const message = `Hello, I placed order ${orderNumber}. I'd like to track my order.`;
+  const whatsappUrl = buildWhatsAppUrl(
+    whatsapp,
+    `Hello, I placed order ${orderNumber}. I'd like to track my order.`
+  );
 
   return (
     <div className="mx-auto max-w-container px-4 py-24 text-center lg:px-8">
@@ -59,6 +68,14 @@ export default function OrderSuccessClient() {
       <p className="mx-auto mt-6 max-w-md text-black/70">
         Save this order number {orderNumber} to track your order.
       </p>
+      <p className="mx-auto mt-6 max-w-md text-black/70">
+        {PAYMENT_NOTE}{" "}
+        {typeof orderInfo.shippingFee === "number" && typeof orderInfo.total === "number"
+          ? `Delivery fee ${formatPrice(orderInfo.shippingFee)} is included: you pay ${formatPrice(
+              orderInfo.total + orderInfo.shippingFee
+            )} to the courier.`
+          : "We'll confirm the delivery fee with you shortly."}
+      </p>
 
       {orderInfo.firstName && (
         <p className="mt-4 text-sm text-black/60">
@@ -72,15 +89,13 @@ export default function OrderSuccessClient() {
         <Button asChild>
           <Link href="/products">Shop More</Link>
         </Button>
-        <Button variant="outline" asChild>
-          <a
-            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Track via WhatsApp
-          </a>
-        </Button>
+        {whatsappUrl && (
+          <Button variant="outline" asChild>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Track via WhatsApp
+            </a>
+          </Button>
+        )}
       </div>
     </div>
   );

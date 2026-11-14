@@ -17,6 +17,8 @@ import {
 import { StatsCard } from "@/components/admin/StatsCard";
 import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
 import { formatPrice } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { fetchJson } from "@/lib/api-client";
 import {
   Table,
   TableBody,
@@ -47,25 +49,35 @@ export default function AdminDashboardPage() {
     }[];
   } | null>(null);
 
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
-    fetch("/api/admin/stats")
-      .then((r) => {
-        if (!r.ok) throw new Error("Failed to load stats");
-        return r.json();
+    let ignore = false;
+    setError(null);
+    fetchJson<NonNullable<typeof stats>>("/api/admin/stats", undefined, "Failed to load stats")
+      .then((data) => {
+        if (!ignore) setStats(data);
       })
-      .then(setStats)
-      .catch(() => {
-        setStats({
-          totalOrders: 0,
-          pendingOrders: 0,
-          totalProducts: 0,
-          totalRevenue: 0,
-          ordersPerDay: [],
-          ordersByStatus: [],
-          recentOrders: [],
-        });
+      .catch((e: Error) => {
+        // Showing zeros here would look like "no orders" and mislead the owner.
+        if (!ignore) setError(e.message);
       });
-  }, []);
+    return () => {
+      ignore = true;
+    };
+  }, [reloadKey]);
+
+  if (error) {
+    return (
+      <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+        <p className="text-red-600">{error}</p>
+        <Button className="mt-4" onClick={() => setReloadKey((k) => k + 1)}>
+          Retry
+        </Button>
+      </div>
+    );
+  }
 
   if (!stats) {
     return (

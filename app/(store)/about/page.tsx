@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getSiteSettings } from "@/lib/products";
+import { getSiteSettings } from "@/lib/data";
 import { parseJsonArray } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
 import { AboutContent } from "./AboutContent";
@@ -7,10 +7,10 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = `About ${settings.storeName} — Our Story`;
+  const title = "About Us";
   const description = settings.aboutText
     ? settings.aboutText.slice(0, 160)
-    : `Learn about ${settings.storeName}, our passion for fine fragrances, and the craftsmanship behind every scent.`;
+    : `Learn about ${settings.storeName} and the story behind the brand.`;
   return {
     title,
     description,

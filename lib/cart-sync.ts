@@ -1,0 +1,123 @@
+import toast from "react-hot-toast";
+import { useCartStore, type CartItem } from "@/lib/cart";
+import { formatPrice } from "@/lib/utils";
+import type { CartValidationResult } from "@/app/api/cart/validate/route";
+
+const MAX_QTY_PER_LINE = 10;
+
+export interface CartSyncResult {
+  /** The server could not be reached; the cart was left untouched. */
+  failed: boolean;
+  /** Human-readable explanations of everything that changed. */
+  messages: string[];
+}
+
+const label = (name: string, size?: string | null) =>
+  size ? `${name} (${size})` : name;
+
+/**
+ * Reconciles the locally stored cart with the live catalogue:
+ *  - removes lines whose product/size is gone or sold out,
+ *  - lowers quantities that exceed current stock,
+ *  - refreshes price, name, image and stock.
+ * Never throws. Returns what changed so the caller can tell the customer.
+ */
+export async function syncCartWithServer(): Promise<CartSyncResult> {
+  const { items, replaceItems } = useCartStore.getState();
+  if (items.length === 0) return { failed: false, messages: [] };
+
+  let results: CartValidationResult[];
+  try {
+    const res = await fetch("/api/cart/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: items.map((i) => ({
+          productId: i.productId,
+          variantId: i.variantId,
+          quantity: i.quantity,
+        })),
+      }),
+    });
+    if (!res.ok) return { failed: true, messages: [] };
+    const data = await res.json();
+    results = data.results;
+    if (!Array.isArray(results)) return { failed: true, messages: [] };
+  } catch {
+    return { failed: true, messages: [] };
+  }
+
+  const messages: string[] = [];
+  const next: CartItem[] = [];
+
+  for (const item of items) {
+    const r = results.find(
+      (x) => x.productId === item.productId && x.variantId === item.variantId
+    );
+    // No answer for this line: keep it, the order API will verify it.
+    if (!r) {
+      next.push(item);
+      continue;
+    }
+
+    if (!r.available) {
+      const name = r.name ?? item.name;
+      messages.push(
+        r.reason === "out_of_stock"
+          ? `${label(name, r.size ?? item.size)} is sold out and was removed from your cart.`
+          : `${label(name, item.size)} is no longer available and was removed from your cart.`
+      );
+      continue;
+    }
+
+    const stock = r.stock ?? item.stock;
+    const price = r.price ?? item.price;
+    const quantity = Math.min(item.quantity, stock, MAX_QTY_PER_LINE);
+    const name = r.name ?? item.name;
+    const size = r.size ?? item.size;
+
+    if (quantity < item.quantity) {
+      messages.push(
+        `Only ${quantity} of ${label(name, size)} left in stock — quantity updated.`
+      );
+    }
+    if (price !== item.price) {
+      messages.push(
+        `Price of ${label(name, size)} changed from ${formatPrice(item.price)} to ${formatPrice(price)}.`
+      );
+    }
+
+    next.push({
+      ...item,
+      name,
+      size,
+      price,
+      stock,
+      quantity,
+      slug: r.slug ?? item.slug,
+      imageUrl: r.imageUrl ?? item.imageUrl,
+    });
+  }
+
+  replaceItems(next);
+  return { failed: false, messages };
+}
+
+/** Shows what changed (at most a few toasts) after a sync. */
+export function notifyCartSync(result: CartSyncResult): void {
+  if (result.failed) {
+    toast(
+      "We couldn't refresh your cart. Prices and availability are confirmed when you place the order.",
+      { duration: 5000 }
+    );
+    return;
+  }
+  const shown = result.messages.slice(0, 3);
+  shown.forEach((m) => toast.error(m, { duration: 7000 }));
+  const rest = result.messages.length - shown.length;
+  if (rest > 0) {
+    toast.error(`…and ${rest} more change${rest > 1 ? "s" : ""} to your cart.`, {
+      duration: 7000,
+    });
+  }
+}

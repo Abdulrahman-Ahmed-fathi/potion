@@ -7,6 +7,8 @@ import toast from "react-hot-toast";
 import { OrderTimeline } from "@/components/store/OrderTimeline";
 import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
 import { formatPrice } from "@/lib/utils";
+import { PolicyNote } from "@/components/store/PolicyNote";
+import { amountDue, hasShippingFee, SHIPPING_PENDING_LABEL } from "@/lib/store-policy";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +18,7 @@ interface OrderLookupResult {
   orderNumber: string;
   status: OrderStatus;
   total: number;
+  shippingFee: number | null;
   createdAt: string;
   items: { name: string; size: string | null; quantity: number; price: number }[];
 }
@@ -75,7 +78,7 @@ export default function OrderStatusClient() {
             id="orderNumber"
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
-            placeholder="ORD-20260101-0001"
+            placeholder="ORD-20260101-0001-ABC"
             className="mt-1"
           />
         </div>
@@ -105,10 +108,21 @@ export default function OrderStatusClient() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex justify-between font-body text-xl">
-            <span>Total</span>
-            <span className="text-brown">{formatPrice(order.total)}</span>
+          <div className="mt-4 flex justify-between text-sm">
+            <span>Items total</span>
+            <span>{formatPrice(order.total)}</span>
           </div>
+          <div className="mt-2 flex justify-between text-sm">
+            <span>Delivery fee</span>
+            <span className={hasShippingFee(order) ? "" : "text-black/60"}>
+              {hasShippingFee(order) ? formatPrice(order.shippingFee as number) : SHIPPING_PENDING_LABEL}
+            </span>
+          </div>
+          <div className="mt-4 flex justify-between border-t border-cream-dark pt-4 font-body text-xl">
+            <span>{hasShippingFee(order) ? "Pay on delivery" : "Pay on delivery (excl. delivery)"}</span>
+            <span className="text-brown">{formatPrice(amountDue(order))}</span>
+          </div>
+          <PolicyNote className="mt-4" shippingKnown={hasShippingFee(order)} />
         </div>
       )}
 

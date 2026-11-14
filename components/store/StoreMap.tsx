@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { MapPin } from "lucide-react";
 import toast from "react-hot-toast";
 import { storeLocationUrl } from "@/lib/store-map-url";
+import { escapeHtml } from "@/lib/escape-html";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -34,16 +35,16 @@ function buildPopupHtml(loc: Location): string {
   return `
     <div style="font-family:var(--font-jost,system-ui,sans-serif);min-width:220px;padding:4px 2px;">
       <h4 style="font-weight:700;font-size:14px;letter-spacing:0.02em;color:#1c1917;margin:0 0 2px;">
-        ${loc.name}
+        ${escapeHtml(loc.name)}
       </h4>
       <p style="font-size:12px;color:#78716c;margin:0 0 10px;line-height:1.5;">
-        ${loc.address}
+        ${escapeHtml(loc.address)}
       </p>
 
       <hr style="border:none;border-top:1px solid #e7e5e4;margin:0 0 10px;" />
 
       <div style="display:flex;flex-direction:column;gap:6px;">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}"
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${Number(loc.lat)},${Number(loc.lng)}"
            target="_blank" rel="noopener noreferrer"
            style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:#241811;color:#d97706;font-size:12px;font-weight:600;text-decoration:none;text-align:center;justify-content:center;transition:opacity .2s;"
            onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
@@ -51,7 +52,7 @@ function buildPopupHtml(loc: Location): string {
           Get Directions
         </a>
 
-        <a href="https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}"
+        <a href="https://www.google.com/maps/search/?api=1&query=${Number(loc.lat)},${Number(loc.lng)}"
            target="_blank" rel="noopener noreferrer"
            style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid #e7e5e4;color:#44403c;font-size:12px;font-weight:500;text-decoration:none;text-align:center;justify-content:center;transition:background .2s;"
            onmouseover="this.style.background='#fafaf9'" onmouseout="this.style.background='transparent'">
@@ -60,7 +61,7 @@ function buildPopupHtml(loc: Location): string {
         </a>
 
         <button type="button"
-           data-share-location-id="${loc.id}"
+           data-share-location-id="${escapeHtml(loc.id)}"
            style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid #e7e5e4;color:#44403c;font-size:12px;font-weight:500;text-decoration:none;text-align:center;justify-content:center;cursor:pointer;background:transparent;transition:background .2s;width:100%;"
            onmouseover="this.style.background='#fafaf9'" onmouseout="this.style.background='transparent'">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>

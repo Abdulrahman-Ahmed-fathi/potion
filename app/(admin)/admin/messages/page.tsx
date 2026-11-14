@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { Mail, MailOpen, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { fetchList } from "@/lib/api-client";
 
 interface ContactMessage {
   id: string;
@@ -20,12 +21,14 @@ export default function AdminMessagesPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const fetchMessages = () => {
     setLoading(true);
-    fetch("/api/admin/messages")
-      .then((r) => r.json())
+    setError(null);
+    fetchList<ContactMessage>("/api/admin/messages", "Failed to load messages")
       .then(setMessages)
+      .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
   };
 
@@ -77,6 +80,13 @@ export default function AdminMessagesPage() {
 
       {loading ? (
         <div className="h-64 animate-pulse rounded-2xl bg-stone-100" />
+      ) : error ? (
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
+          {error}{" "}
+          <button type="button" onClick={fetchMessages} className="underline">
+            Retry
+          </button>
+        </div>
       ) : messages.length === 0 ? (
         <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center text-sm text-stone-500">
           No messages yet.

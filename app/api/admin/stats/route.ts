@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { lastStoreDateKeys, storeDateKey } from "@/lib/time";
 
 export async function GET() {
   const session = await auth();
@@ -9,8 +10,8 @@ export async function GET() {
   }
 
   try {
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    // 31 days back so the oldest Egypt-day bucket is always fully covered.
+    const thirtyDaysAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
 
     const [
       totalOrders,
@@ -53,14 +54,12 @@ export async function GET() {
       prisma.contactMessage.count({ where: { isRead: false } }),
     ]);
 
+    // Buckets are Egypt calendar days (not UTC), so an order placed at 1 AM
+    // Cairo time counts for that day.
     const dayMap = new Map<string, number>();
-    for (let i = 29; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      dayMap.set(d.toISOString().slice(0, 10), 0);
-    }
+    for (const key of lastStoreDateKeys(30)) dayMap.set(key, 0);
     ordersByDay.forEach((o) => {
-      const key = o.createdAt.toISOString().slice(0, 10);
+      const key = storeDateKey(o.createdAt);
       if (dayMap.has(key)) {
         dayMap.set(key, (dayMap.get(key) || 0) + 1);
       }

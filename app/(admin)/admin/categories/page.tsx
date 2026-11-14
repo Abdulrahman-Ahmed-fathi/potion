@@ -14,7 +14,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { generateSlug } from "@/lib/utils";
+import { slugOrFallback } from "@/lib/utils";
+import { fetchJson, fetchList } from "@/lib/api-client";
 
 interface Category {
   id: string;
@@ -32,10 +33,14 @@ export default function AdminCategoriesPage() {
   const [editName, setEditName] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
   const fetchCategories = () => {
-    fetch("/api/admin/categories")
-      .then((r) => r.json())
-      .then(setCategories);
+    setLoadError(null);
+    fetchList<Category>("/api/admin/categories", "Failed to load categories")
+      .then(setCategories)
+      .catch((e: Error) => setLoadError(e.message));
   };
 
   useEffect(() => {
@@ -44,46 +49,58 @@ export default function AdminCategoriesPage() {
 
   const addCategory = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/admin/categories", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, slug: generateSlug(name), imageUrl: newImageUrl }),
-    });
-    if (res.ok) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await fetchJson("/api/admin/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          slug: slugOrFallback(name, "category"),
+          imageUrl: newImageUrl,
+        }),
+      }, "Failed to create category");
       toast.success("Category created");
       setName("");
       setNewImageUrl("");
       fetchCategories();
-    } else {
-      toast.error("Failed to create category");
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setSaving(false);
     }
   };
 
   const updateCategory = async (id: string) => {
-    const res = await fetch(`/api/admin/categories/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: editName,
-        slug: generateSlug(editName),
-        imageUrl: editImageUrl,
-      }),
-    });
-    if (res.ok) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      // The slug is deliberately NOT sent: renaming a category must not change
+      // its URL (shared /products?category=… links keep working).
+      await fetchJson(`/api/admin/categories/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: editName.trim(), imageUrl: editImageUrl }),
+      }, "Failed to update category");
       toast.success("Category updated");
       setEditingId(null);
       fetchCategories();
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setSaving(false);
     }
   };
 
   const deleteCategory = async (id: string) => {
-    const res = await fetch(`/api/admin/categories/${id}`, { method: "DELETE" });
-    const data = await res.json();
-    if (res.ok) {
+    if (!confirm("Delete this category?")) return;
+    try {
+      await fetchJson(`/api/admin/categories/${id}`, { method: "DELETE" }, "Failed to delete");
       toast.success("Category deleted");
       fetchCategories();
-    } else {
-      toast.error(data.error || "Failed to delete");
+    } catch (err) {
+      toast.error((err as Error).message);
     }
   };
 
@@ -103,8 +120,19 @@ export default function AdminCategoriesPage() {
           />
         </div>
         <ImageUpload label="Category Image" value={newImageUrl} onChange={setNewImageUrl} aspectClass="aspect-[4/3] w-40" />
-        <Button type="submit" className="w-full sm:w-auto">Add Category</Button>
+        <Button type="submit" disabled={saving} className="w-full sm:w-auto">
+          {saving ? "Saving..." : "Add Category"}
+        </Button>
       </form>
+
+      {loadError && (
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {loadError}{" "}
+          <button type="button" onClick={fetchCategories} className="underline">
+            Retry
+          </button>
+        </div>
+      )}
 
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">
         <Table>
@@ -146,7 +174,7 @@ export default function AdminCategoriesPage() {
                 <TableCell className="space-x-2">
                   {editingId === cat.id ? (
                     <>
-                      <button type="button" onClick={() => updateCategory(cat.id)} className="text-brown">Save</button>
+                      <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-brown disabled:opacity-50">Save</button>
                       <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
                     </>
                   ) : (

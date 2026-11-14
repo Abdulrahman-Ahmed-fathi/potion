@@ -5,6 +5,7 @@ import Link from "next/link";
 import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
 import { formatPrice } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -36,34 +37,71 @@ export default function AdminOrdersPage() {
     createdAt: string;
     _count: { items: number };
   }>>([]);
-  const [total, setTotal] = useState(0);
+  const [total, setTotal] = useState(0); // orders matching the current filters
+  const [totalPages, setTotalPages] = useState(1);
+  const [page, setPage] = useState(1);
   const [statusCounts, setStatusCounts] = useState<Record<string, number>>({});
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [status, setStatus] = useState(""); // "" = all statuses
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Don't hit the API on every keystroke.
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search.trim()), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  // A new filter always starts from the first page.
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, status]);
 
   useEffect(() => {
-    const params = new URLSearchParams();
-    if (search) params.set("search", search);
+    const params = new URLSearchParams({ page: String(page) });
+    if (debouncedSearch) params.set("search", debouncedSearch);
     if (status) params.set("status", status);
 
+    // Ignore a slow response that arrives after a newer request was made.
+    let ignore = false;
     setLoading(true);
+    setError(null);
     fetch(`/api/admin/orders?${params}`)
-      .then((r) => r.json())
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "Failed to load orders");
+        return d;
+      })
       .then((d) => {
+        if (ignore) return;
         setOrders(d.orders || []);
         setTotal(d.total || 0);
+        setTotalPages(Math.max(1, d.totalPages || 1));
         setStatusCounts(d.statusCounts || {});
+        // Page no longer exists (e.g. orders were removed): go to the last one.
+        if (d.totalPages >= 1 && page > d.totalPages) setPage(d.totalPages);
       })
-      .finally(() => setLoading(false));
-  }, [search, status]);
+      .catch((e: Error) => {
+        if (!ignore) setError(e.message || "Failed to load orders");
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [page, debouncedSearch, status, reloadKey]);
+
+  const allOrders = Object.values(statusCounts).reduce((sum, n) => sum + n, 0);
 
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-stone-500">Total Orders</p>
-          <p className="mt-1 text-3xl font-semibold text-stone-900">{total}</p>
+          <p className="mt-1 text-3xl font-semibold text-stone-900">{allOrders}</p>
         </div>
         {STATUS_KEYS.slice(0, 3).map((s) => (
           <button
@@ -106,7 +144,10 @@ export default function AdminOrdersPage() {
           onChange={(e) => setSearch(e.target.value)}
           className="w-full sm:max-w-sm"
         />
-        <Select value={status} onValueChange={setStatus}>
+        <Select
+          value={status || "all"}
+          onValueChange={(v) => setStatus(v === "all" ? "" : v)}
+        >
           <SelectTrigger className="w-full sm:w-48">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
@@ -142,6 +183,19 @@ export default function AdminOrdersPage() {
               <TableRow>
                 <TableCell colSpan={9} className="text-center">Loading...</TableCell>
               </TableRow>
+            ) : error ? (
+              <TableRow>
+                <TableCell colSpan={9} className="text-center">
+                  <span className="text-red-600">{error}</span>{" "}
+                  <button
+                    type="button"
+                    onClick={() => setReloadKey((k) => k + 1)}
+                    className="text-brown underline"
+                  >
+                    Retry
+                  </button>
+                </TableCell>
+              </TableRow>
             ) : orders.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={9} className="text-center text-stone-500">
@@ -171,6 +225,32 @@ export default function AdminOrdersPage() {
         </Table>
         </div>
       </div>
+
+      {!error && totalPages > 1 && (
+        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <p className="text-sm text-stone-500">
+            Page {page} of {totalPages} · {total} {total === 1 ? "order" : "orders"}
+          </p>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page <= 1 || loading}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page >= totalPages || loading}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

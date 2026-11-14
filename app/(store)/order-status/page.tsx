@@ -3,7 +3,7 @@ import OrderStatusClient from "./OrderStatusClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Order Status | Maison de Parfum",
+  title: "Order Status",
 };
 
 export default function OrderStatusPage() {

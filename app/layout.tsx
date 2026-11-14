@@ -2,8 +2,8 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { ToastProvider } from "@/components/providers/ToastProvider";
-import { AuthProvider } from "@/components/providers/AuthProvider";
 import type { Metadata } from "next";
+import { getStoreName } from "@/lib/site-settings";
 
 const SmoothScrollProvider = dynamic(
   () => import("@/components/providers/SmoothScrollProvider").then((m) => m.SmoothScrollProvider),
@@ -24,9 +24,17 @@ const jost = Jost({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Store name comes from admin Settings (falls back to the POTION brand name).
+  const name = await getStoreName();
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    applicationName: name,
+    // Pages only provide their own part ("Wishlist"); the brand is appended here.
+    title: { default: name, template: `%s | ${name}` },
+    openGraph: { siteName: name },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -36,12 +44,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body>
-        <AuthProvider>
-          <SmoothScrollProvider>
-            {children}
-            <ToastProvider />
-          </SmoothScrollProvider>
-        </AuthProvider>
+        <SmoothScrollProvider>
+          {children}
+          <ToastProvider />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

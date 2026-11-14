@@ -3,14 +3,24 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+
 async function main() {
-  const hashedPassword = await bcrypt.hash("Admin@1234", 12);
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (!adminEmail || !adminPassword) {
+    throw new Error(
+      "ADMIN_EMAIL and ADMIN_PASSWORD must be set."
+    );
+  }
+
+  const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   await prisma.adminUser.upsert({
-    where: { email: "admin@store.com" },
-    update: {},
+    where: { email: adminEmail },
+    update: { password: hashedPassword },
     create: {
-      email: "admin@store.com",
+      email: adminEmail,
       password: hashedPassword,
     },
   });
@@ -166,11 +176,31 @@ async function main() {
   ];
 
   for (const product of products) {
-    await prisma.product.upsert({
+    // Stock lives on the variants (re-seeding must not reset it).
+    const { stock: _stock, ...productUpdate } = product;
+    void _stock;
+    const saved = await prisma.product.upsert({
       where: { slug: product.slug },
-      update: product,
+      update: productUpdate,
       create: product,
     });
+
+    // The storefront only shows products that have at least one size.
+    const variantCount = await prisma.productVariant.count({
+      where: { productId: saved.id },
+    });
+    if (variantCount === 0) {
+      await prisma.productVariant.create({
+        data: {
+          productId: saved.id,
+          size: product.volume ?? "Standard",
+          price: product.price,
+          stock: product.stock,
+          isDefault: true,
+          sortOrder: 0,
+        },
+      });
+    }
   }
 
   await prisma.siteSettings.upsert({
@@ -178,47 +208,20 @@ async function main() {
     update: {},
     create: {
       id: "singleton",
-      storeName: "Maison de Parfum",
-      tagline: "Scents that tell your story",
-      heroTitle: "Discover Your Signature Scent",
-      heroSubtitle:
-        "Curated luxury fragrances for those who appreciate the art of perfumery",
-      aboutText:
-        "Founded on the belief that fragrance is the most intimate form of self-expression, Maison de Parfum brings together the world's finest perfumers to create scents that transcend time.\n\nEach bottle in our collection tells a story — of distant lands, cherished memories, and dreams yet to unfold.",
-      phone: "+20 100 000 0000",
-      email: "hello@maisondeparfum.com",
-      whatsapp: "201000000000",
-      address: "Zamalek, Cairo, Egypt",
-      instagram: "https://instagram.com",
-      facebook: "https://facebook.com",
+      storeName: "POTION",
+      tagline: "",
+      heroTitle: "Welcome to POTION",
+      heroSubtitle: "",
+      aboutText: "",
+      // Contact details are left blank on purpose: set them in Admin → Settings.
+      // (Fake numbers/links would be shown to customers as real ones.)
+      phone: "",
+      email: "",
+      whatsapp: "",
+      address: "",
+      instagram: "",
+      facebook: "",
     },
-  });
-
-  const noirProduct = await prisma.product.findUnique({
-    where: { slug: "noir-elegance" },
-  });
-  const veloursProduct = await prisma.product.findUnique({
-    where: { slug: "velours-rose" },
-  });
-
-  await prisma.offer.deleteMany({});
-  await prisma.offer.createMany({
-    data: [
-      {
-        title: "Summer Collection Sale",
-        description: "20% off selected fragrances",
-        discountPct: 20,
-        isActive: true,
-        productId: noirProduct?.id,
-      },
-      {
-        title: "Welcome Offer",
-        description: "10% off your entire order",
-        discountPct: 10,
-        isActive: true,
-        productId: null,
-      },
-    ],
   });
 
   console.log("Seed completed successfully");

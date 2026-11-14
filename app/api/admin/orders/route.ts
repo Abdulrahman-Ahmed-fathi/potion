@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
+
+const PAGE_SIZE = 20;
 
 export async function GET(request: NextRequest) {
   const session = await auth();
@@ -10,13 +14,21 @@ export async function GET(request: NextRequest) {
 
   try {
     const { searchParams } = request.nextUrl;
-    const page = Number(searchParams.get("page") || 1);
-    const limit = 20;
-    const status = searchParams.get("status");
-    const search = searchParams.get("search");
+    const limit = PAGE_SIZE;
+    // Garbage ("abc", "-3", "1.5") falls back to page 1 instead of crashing Prisma.
+    const requestedPage = Number.parseInt(searchParams.get("page") ?? "1", 10);
+    const page = Number.isFinite(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
+    // "all" / empty means "no status filter"; anything else must be a real status.
+    const statusParam = searchParams.get("status")?.trim() ?? "";
+    const status =
+      statusParam && statusParam.toLowerCase() !== "all" ? statusParam : null;
+    if (status && !(ORDER_STATUSES as readonly string[]).includes(status)) {
+      return NextResponse.json({ error: "Invalid status filter" }, { status: 400 });
+    }
+    const search = searchParams.get("search")?.trim();
 
-    const where: Record<string, unknown> = {};
-    if (status) where.status = status;
+    const where: Prisma.OrderWhereInput = {};
+    if (status) where.status = status as OrderStatus;
     if (search) {
       where.OR = [
         { orderNumber: { contains: search, mode: "insensitive" } },
@@ -52,7 +64,8 @@ export async function GET(request: NextRequest) {
       totalPages: Math.ceil(total / limit),
       statusCounts: counts,
     });
-  } catch {
+  } catch (error) {
+    console.error("Failed to fetch orders:", error);
     return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
   }
 }

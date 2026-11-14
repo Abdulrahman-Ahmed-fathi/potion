@@ -1,22 +1,99 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import { createOrderSchema } from "@/lib/validations";
 import { generateOrderNumber } from "@/lib/utils";
 import { sendOrderEmails } from "@/lib/email";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { getActiveSitewideOffer, getSiteSettings, getVariantDisplayPrice } from "@/lib/products";
+import {
+  checkRateLimit,
+  getClientIp,
+  isRateLimited,
+  recordHit,
+  retryAfterSeconds,
+} from "@/lib/rate-limit";
+import { syncProductStock } from "@/lib/inventory";
+import { getVariantDisplayPrice } from "@/lib/products";
+import { getSiteSettings } from "@/lib/data";
+import { resolveShippingFee } from "@/lib/shipping";
+import { revalidateStock } from "@/lib/revalidate";
+
+// Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
+//  - PLACED:   orders actually created. Strict, but counts only successes, so a
+//              typo or an out-of-stock error never uses up a customer's quota.
+//  - ATTEMPTS: every request. Generous; only there to stop request floods.
+// Mobile carriers in Egypt put many customers behind one IP, hence the headroom.
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_ORDERS_PER_WINDOW = 10;
+const MAX_ATTEMPTS_PER_WINDOW = 60;
+
+// Max time a customer waits on order emails before we answer anyway.
+const EMAIL_WAIT_MS = 6000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+/** Connection / timeout class of Prisma errors (safe to retry). */
+function isTransientDbError(error: unknown): boolean {
+  if (error instanceof Prisma.PrismaClientInitializationError) return true;
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    return ["P1001", "P1002", "P1008", "P1017", "P2024", "P2028"].includes(error.code);
+  }
+  return false;
+}
+
+type UnavailableReason = "not_found" | "out_of_stock" | "insufficient_stock";
+
+interface UnavailableItem {
+  variantId: string;
+  productId: string;
+  name?: string;
+  size?: string;
+  reason: UnavailableReason;
+  available: number;
+}
+
+/** Thrown inside the transaction when a variant no longer has enough stock. */
+class StockConflictError extends Error {
+  constructor(public variantId: string) {
+    super(`Insufficient stock for variant ${variantId}`);
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
     const ip = getClientIp(request);
-    if (!checkRateLimit(ip)) {
+    const placedKey = ip ? `order:${ip}` : null;
+    if (
+      ip &&
+      placedKey &&
+      (isRateLimited(placedKey, MAX_ORDERS_PER_WINDOW) ||
+        !checkRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS))
+    ) {
+      const retryAfter = Math.max(
+        retryAfterSeconds(placedKey),
+        retryAfterSeconds(`order-attempt:${ip}`)
+      );
       return NextResponse.json(
-        { error: "Too many orders. Please try again later." },
-        { status: 429 }
+        {
+          error: `Too many orders from your network in a short time. Please try again in ${Math.ceil(
+            retryAfter / 60
+          )} minute(s), or contact us directly.`,
+        },
+        { status: 429, headers: { "Retry-After": String(retryAfter) } }
       );
     }
 
-    const body = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    }
     const parsed = createOrderSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -27,51 +104,68 @@ export async function POST(request: NextRequest) {
 
     const data = parsed.data;
 
-    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
-    const recentOrder = await prisma.order.findFirst({
-      where: {
-        email: data.email,
-        createdAt: { gte: fiveMinutesAgo },
-        items: {
-          every: {
-            variantId: { in: data.items.map((i) => i.variantId) },
-          },
-        },
-      },
-      include: { items: true },
-    });
-
-    if (recentOrder && recentOrder.items.length === data.items.length) {
-      return NextResponse.json(recentOrder);
+    // Retry of a request we already handled (double click, dropped response):
+    // answer with the same order instead of creating another one. Only the
+    // order number is returned — never the customer's details.
+    if (data.idempotencyKey) {
+      const existing = await prisma.order.findUnique({
+        where: { idempotencyKey: data.idempotencyKey },
+        select: { orderNumber: true, status: true, total: true, shippingFee: true },
+      });
+      if (existing) return NextResponse.json(existing, { status: 200 });
     }
 
-    const productIds = [...new Set(data.items.map((i) => i.productId))];
+    // The same variant may appear on more than one line: merge them so the
+    // stock check and the decrement see the real total quantity.
+    const lines = new Map<string, { productId: string; variantId: string; quantity: number }>();
+    for (const item of data.items) {
+      const existing = lines.get(item.variantId);
+      if (existing) existing.quantity += item.quantity;
+      else lines.set(item.variantId, { ...item });
+    }
+    const orderLines = [...lines.values()];
+
+    const productIds = [...new Set(orderLines.map((i) => i.productId))];
     const products = await prisma.product.findMany({
       where: { id: { in: productIds }, isActive: true },
       include: {
-        offers: { where: { isActive: true } },
         variants: true,
       },
     });
 
-    const unavailable: string[] = [];
-    for (const item of data.items) {
+    const unavailable: UnavailableItem[] = [];
+    for (const item of orderLines) {
       const product = products.find((p) => p.id === item.productId);
       const variant = product?.variants.find((v) => v.id === item.variantId);
-      if (!product || !variant || variant.stock < item.quantity) {
-        unavailable.push(item.variantId);
+      if (!product || !variant) {
+        unavailable.push({
+          variantId: item.variantId,
+          productId: item.productId,
+          name: product?.name,
+          reason: "not_found",
+          available: 0,
+        });
+      } else if (variant.stock < item.quantity) {
+        unavailable.push({
+          variantId: variant.id,
+          productId: product.id,
+          name: product.name,
+          size: variant.size,
+          reason: variant.stock <= 0 ? "out_of_stock" : "insufficient_stock",
+          available: Math.max(variant.stock, 0),
+        });
       }
     }
 
     if (unavailable.length > 0) {
       return NextResponse.json(
-        { error: "Some items are unavailable", unavailable },
+        { error: "Some items in your cart are no longer available", unavailable },
         { status: 409 }
       );
     }
 
     let subtotal = 0;
-    const orderItems = data.items.map((item) => {
+    const orderItems = orderLines.map((item) => {
       const product = products.find((p) => p.id === item.productId)!;
       const variant = product.variants.find((v) => v.id === item.variantId)!;
       const pricing = getVariantDisplayPrice(product, variant);
@@ -87,12 +181,26 @@ export async function POST(request: NextRequest) {
       };
     });
 
-    const sitewideOffer = await getActiveSitewideOffer();
-    let discount = 0;
-    if (sitewideOffer) {
-      discount = Math.round(subtotal * (sitewideOffer.discountPct / 100) * 100) / 100;
-    }
+    const discount = 0;
     const total = Math.round((subtotal - discount) * 100) / 100;
+
+    // Delivery fee: always the server's own price for the governorate. If the
+    // customer saw a different number (admin changed it meanwhile), ask them to
+    // confirm again instead of silently charging another amount.
+    const shippingFee = await resolveShippingFee(data.governorate);
+    if (
+      data.expectedShippingFee !== undefined &&
+      (data.expectedShippingFee ?? null) !== shippingFee
+    ) {
+      return NextResponse.json(
+        {
+          error: "The delivery fee for your governorate has changed. Please review the new total and confirm again.",
+          code: "SHIPPING_FEE_CHANGED",
+          shippingFee,
+        },
+        { status: 409 }
+      );
+    }
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -101,51 +209,117 @@ export async function POST(request: NextRequest) {
     });
     const orderNumber = generateOrderNumber(todayOrders + 1);
 
-    const order = await prisma.$transaction(async (tx) => {
-      for (const item of data.items) {
-        const updatedVariant = await tx.productVariant.update({
-          where: { id: item.variantId },
-          data: { stock: { decrement: item.quantity } },
-        });
-        if (updatedVariant.stock < 0) {
-          throw new Error(`Insufficient stock for variant ${item.variantId}`);
+    let order;
+    try {
+      order = await prisma.$transaction(async (tx) => {
+        // Atomic conditional decrement: succeeds only while enough stock is
+        // left, so two customers racing for the last unit cannot both win.
+        for (const item of orderLines) {
+          const result = await tx.productVariant.updateMany({
+            where: { id: item.variantId, stock: { gte: item.quantity } },
+            data: { stock: { decrement: item.quantity } },
+          });
+          if (result.count !== 1) throw new StockConflictError(item.variantId);
+        }
+        // Product.stock is the sum of its variants: recompute, don't decrement.
+        for (const productId of productIds) {
+          await syncProductStock(tx, productId);
         }
 
-        const updatedProduct = await tx.product.update({
-          where: { id: item.productId },
-          data: { stock: { decrement: item.quantity } },
+        return tx.order.create({
+          data: {
+            orderNumber,
+            firstName: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+            phone: data.phone,
+            address: data.address,
+            city: data.city,
+            governorate: data.governorate,
+            notes: data.notes,
+            idempotencyKey: data.idempotencyKey,
+            subtotal,
+            discount,
+            total,
+            shippingFee,
+            items: { create: orderItems },
+          },
+          include: { items: { include: { product: true } } },
         });
-        if (updatedProduct.stock < 0) {
-          throw new Error(`Insufficient stock for product ${item.productId}`);
-        }
+        // Interactive transactions default to 5 s, which a remote database
+        // (Neon, cold start) can exceed: give them room instead of failing.
+      }, { maxWait: 10000, timeout: 30000 });
+    } catch (error) {
+      // Two identical requests raced past the lookup above: the unique key let
+      // only one create the order (the other's stock changes were rolled back).
+      if (
+        data.idempotencyKey &&
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2002"
+      ) {
+        const existing = await prisma.order.findUnique({
+          where: { idempotencyKey: data.idempotencyKey },
+          select: { orderNumber: true, status: true, total: true, shippingFee: true },
+        });
+        if (existing) return NextResponse.json(existing, { status: 200 });
       }
+      if (error instanceof StockConflictError) {
+        // Someone else bought the stock between our check and the transaction.
+        const variant = await prisma.productVariant.findUnique({
+          where: { id: error.variantId },
+          include: { product: { select: { id: true, name: true } } },
+        });
+        const available = Math.max(variant?.stock ?? 0, 0);
+        const conflict: UnavailableItem = {
+          variantId: error.variantId,
+          productId: variant?.product.id ?? "",
+          name: variant?.product.name,
+          size: variant?.size,
+          reason: available <= 0 ? "out_of_stock" : "insufficient_stock",
+          available,
+        };
+        return NextResponse.json(
+          { error: "Some items in your cart are no longer available", unavailable: [conflict] },
+          { status: 409 }
+        );
+      }
+      throw error;
+    }
 
-      return tx.order.create({
-        data: {
-          orderNumber,
-          firstName: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          phone: data.phone,
-          address: data.address,
-          city: data.city,
-          governorate: data.governorate,
-          notes: data.notes,
-          subtotal,
-          discount,
-          total,
-          items: { create: orderItems },
-        },
-        include: { items: { include: { product: true } } },
-      });
-    });
+    // The order exists: now it counts against this client's quota.
+    if (placedKey) recordHit(placedKey, WINDOW_MS);
+    // Stock changed: product pages must not keep showing the old availability.
+    revalidateStock();
 
-    const settings = await getSiteSettings();
-    await sendOrderEmails(order, settings.storeName);
+    // Emails must never fail or delay a placed order. sendOrderEmails never
+    // throws and has its own SMTP timeouts; we additionally cap how long the
+    // customer waits for it.
+    try {
+      const settings = await getSiteSettings();
+      await withTimeout(sendOrderEmails(order, settings.storeName), EMAIL_WAIT_MS);
+    } catch (error) {
+      console.error(`[Email] Order ${order.orderNumber} emails not confirmed sent:`, error);
+    }
 
-    return NextResponse.json(order, { status: 201 });
+    return NextResponse.json(
+      {
+        orderNumber: order.orderNumber,
+        status: order.status,
+        total: order.total,
+        shippingFee: order.shippingFee,
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Order creation failed:", error);
+    // Database unreachable / waking up / busy: nothing was saved, so the same
+    // request (same idempotency key) can safely be retried.
+    if (isTransientDbError(error)) {
+      return NextResponse.json(
+        { error: "The server is busy for a moment. Please try placing your order again." },
+        { status: 503, headers: { "Retry-After": "5" } }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to create order" },
       { status: 500 }

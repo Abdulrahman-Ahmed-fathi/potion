@@ -10,6 +10,7 @@ import { Mail, ChevronLeft, ChevronRight } from "lucide-react";
 import { SafeImage } from "@/components/store/SafeImage";
 import { contactSchema } from "@/lib/validations";
 import { Button } from "@/components/ui/button";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -70,6 +71,7 @@ export function AboutContent({
   showMapSection,
   mapLocations,
 }: AboutContentProps) {
+  const whatsappUrl = buildWhatsAppUrl(whatsapp);
   const searchParams = useSearchParams();
   const locationParam = searchParams.get("location");
   const mapSectionRef = useRef<HTMLDivElement>(null);
@@ -283,8 +285,8 @@ export function AboutContent({
                 </div>
                 <h2 className="mt-6 font-display text-3xl">Get in Touch</h2>
                 <p className="mt-3 text-sm leading-relaxed text-cream/70">
-                  Have a question, or need help choosing your signature scent? Our team is happy
-                  to help you find the right fragrance.
+                  Have a question, or need help choosing the right product? Our team is happy
+                  to help.
                 </p>
               </div>
 
@@ -315,7 +317,7 @@ export function AboutContent({
               </div>
 
               {/* Social links */}
-              {(instagramUrl || facebookUrl || whatsapp) && (
+              {(instagramUrl || facebookUrl || whatsappUrl) && (
                 <div className="mt-8 border-t border-gold/20 pt-6">
                   <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">Connect With Us</p>
                   <div className="flex items-center gap-4">
@@ -341,9 +343,9 @@ export function AboutContent({
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                       </a>
                     )}
-                    {whatsapp && (
+                    {whatsappUrl && (
                       <a
-                        href={`https://wa.me/${whatsapp}`}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/20 bg-brown/20 text-cream hover:bg-gold hover:text-[#241811] transition-all duration-300"

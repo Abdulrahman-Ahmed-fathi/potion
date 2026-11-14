@@ -1,21 +1,21 @@
 import { Suspense } from "react";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { FilterSidebar } from "@/components/store/FilterSidebar";
-import { getProducts, getCategories } from "@/lib/products";
+import { getProducts, getCategories } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Shop Perfumes & Fragrances | Maison de Parfum",
+  title: "Shop",
   description:
-    "Browse our curated collection of luxury perfumes for men and women. Filter by category, scent notes, and price.",
+    "Browse the full collection. Filter by category and price.",
   alternates: { canonical: absoluteUrl("/products") },
   openGraph: {
-    title: "Shop Perfumes & Fragrances | Maison de Parfum",
+    title: "Shop",
     description:
-      "Browse our curated collection of luxury perfumes for men and women. Filter by category, scent notes, and price.",
+      "Browse the full collection. Filter by category and price.",
     type: "website",
     url: absoluteUrl("/products"),
   },

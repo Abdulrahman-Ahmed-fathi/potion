@@ -36,7 +36,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
     <section className="section-padding bg-cream overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-brown/70">Browse Perfumes</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-brown/70">Browse Products</p>
           <h2 className="mt-3 font-serif text-brown text-3xl md:text-5xl">Collections</h2>
         </div>
 

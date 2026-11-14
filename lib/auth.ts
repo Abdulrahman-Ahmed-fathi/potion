@@ -1,9 +1,26 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { authConfig } from "@/lib/auth.config";
+import {
+  getClientIp,
+  isRateLimited,
+  recordHit,
+  resetKey,
+} from "@/lib/rate-limit";
+
+// Brute-force protection for admin sign-in. It lives here (not in middleware)
+// because only here do we know whether the attempt FAILED: successful logins
+// don't count, and a locked-out client gets a specific error code the login
+// page can show instead of a generic "invalid password".
+const LOGIN_MAX_FAILURES = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
+class TooManyAttemptsError extends CredentialsSignin {
+  code = "too_many_attempts";
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -14,22 +31,36 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
+        // No proxy header -> can't tell clients apart, so don't throttle (a
+        // shared bucket would lock everybody out).
+        const ip = request ? getClientIp(request) : null;
+        const limitKey = ip ? `login:${ip}` : null;
+
+        if (limitKey && isRateLimited(limitKey, LOGIN_MAX_FAILURES)) {
+          throw new TooManyAttemptsError();
+        }
+        const fail = () => {
+          if (limitKey) recordHit(limitKey, LOGIN_WINDOW_MS);
+          return null;
+        };
+
         const parsed = loginSchema.safeParse(credentials);
-        if (!parsed.success) return null;
+        if (!parsed.success) return fail();
 
         const user = await prisma.adminUser.findUnique({
           where: { email: parsed.data.email },
         });
 
-        if (!user) return null;
+        if (!user) return fail();
 
         const valid = await bcrypt.compare(
           parsed.data.password,
           user.password
         );
-        if (!valid) return null;
+        if (!valid) return fail();
 
+        if (limitKey) resetKey(limitKey);
         return { id: user.id, email: user.email };
       },
     }),

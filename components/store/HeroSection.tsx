@@ -53,7 +53,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                 transition={{ delay: 0.15 }}
                 className="inline-block rounded-full border border-[#f2c766] bg-brown/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-cream "
               >
-                Each Perfume Is A Story
+                Made With Care
               </motion.span>
 
               <motion.h1

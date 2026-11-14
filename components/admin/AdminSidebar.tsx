@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   Package,
   Tag,
-  Percent,
+  Truck,
   MessageSquare,
   Settings,
   LogOut,
@@ -23,7 +23,7 @@ const navItems = [
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/offers", label: "Offers", icon: Percent },
+  { href: "/admin/shipping", label: "Shipping", icon: Truck },
   { href: "/admin/messages", label: "Get in Touch", icon: MessageSquare },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

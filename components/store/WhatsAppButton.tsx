@@ -1,16 +1,19 @@
 "use client";
 
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
 interface WhatsAppButtonProps {
   number?: string;
 }
 
 export function WhatsAppButton({ number }: WhatsAppButtonProps) {
-  const whatsapp = number || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "201000000000";
-  const message = "Hello, I need help with my order";
+  // No (valid) number in Settings -> render nothing rather than a dead/wrong chat.
+  const href = buildWhatsAppUrl(number, "Hello, I need help with my order");
+  if (!href) return null;
 
   return (
     <a
-      href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"

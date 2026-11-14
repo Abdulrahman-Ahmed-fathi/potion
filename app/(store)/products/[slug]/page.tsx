@@ -1,12 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductDetailClient } from "./ProductDetailClient";
-import {
-  getProductBySlug,
-  getProducts,
-  getDefaultVariant,
-  getProductDisplayPrice,
-  getSiteSettings,
-} from "@/lib/products";
+import { getDefaultVariant, getProductDisplayPrice } from "@/lib/products";
+import { getProductBySlug, getProducts, getSiteSettings } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 
@@ -31,8 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Product Not Found" };
   const description =
     product.description.slice(0, 160) ||
-    `Shop ${product.name} at Maison de Parfum. Premium fragrance with fast delivery across Egypt.`;
-  const title = `${product.name} | Maison de Parfum`;
+    `Shop ${product.name} online with fast delivery across Egypt.`;
+  // The "| brand" suffix is added by the root layout title template.
+  const title = product.name;
   const canonical = absoluteUrl(`/products/${product.slug}`);
   return {
     title,

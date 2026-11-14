@@ -3,6 +3,7 @@
 import { Heart } from "lucide-react";
 import { useWishlistStore } from "@/lib/wishlist";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface WishlistButtonProps {
   productId: string;
@@ -11,7 +12,9 @@ interface WishlistButtonProps {
 }
 
 export function WishlistButton({ productId, className, size = "sm" }: WishlistButtonProps) {
-  const inWishlist = useWishlistStore((s) => s.has(productId));
+  const hydrated = useHydrated();
+  // Before hydration the server HTML has no wishlist data: render "not saved".
+  const inWishlist = useWishlistStore((s) => s.has(productId)) && hydrated;
   const toggle = useWishlistStore((s) => s.toggle);
 
   const iconSize = size === "sm" ? "h-4 w-4" : "h-5 w-5";
