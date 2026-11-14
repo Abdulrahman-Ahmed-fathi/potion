@@ -10,7 +10,21 @@ export default async function EditProductPage({
 }) {
   const product = await prisma.product.findUnique({
     where: { id: params.id },
-    include: { variants: { orderBy: { sortOrder: "asc" } } },
+    include: {
+      variants: { orderBy: { sortOrder: "asc" } },
+      bundleItems: {
+        orderBy: { sortOrder: "asc" },
+        include: {
+          variant: {
+            include: {
+              product: {
+                include: { brand: true },
+              },
+            },
+          },
+        },
+      },
+    },
   });
 
   if (!product) notFound();
@@ -18,29 +32,42 @@ export default async function EditProductPage({
   const notes = parseFragranceNotes(product.notes);
 
   return (
-    <div>
-      <h2 className="mb-6 text-lg font-medium">Edit Product</h2>
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold font-display text-black">Edit Product</h2>
+        <p className="text-xs text-black/60">Update details, sizes, pricing, images or bundle components.</p>
+      </div>
       <ProductForm
         initialData={{
           id: product.id,
           name: product.name,
           slug: product.slug,
           description: product.description,
+          type: product.type,
+          brandId: product.brandId || "",
+          categoryId: product.categoryId || "",
           comparePrice: product.comparePrice ?? undefined,
           imageUrl: product.imageUrl,
           images: parseJsonArray(product.images),
           gender: product.gender as "Unisex" | "Men" | "Women" | undefined,
-          categoryId: product.categoryId || "",
+          concentration: product.concentration || "",
+          fragranceFamily: product.fragranceFamily || "",
+          topNotes: product.topNotes || "",
+          heartNotes: product.heartNotes || "",
+          baseNotes: product.baseNotes || "",
+          skinType: product.skinType || "",
+          keyIngredients: product.keyIngredients || "",
+          howToUse: product.howToUse || "",
           notes,
           variants: product.variants.map((v) => ({
             id: v.id,
-            // Baseline for the stock delta (see PATCH /api/admin/products/[id]).
             initialStock: v.stock,
             size: v.size,
             price: v.price,
             stock: v.stock,
             isDefault: v.isDefault,
           })),
+          bundleItems: product.bundleItems,
           isFeatured: product.isFeatured,
           isBestSeller: product.isBestSeller,
           isNew: product.isNew,

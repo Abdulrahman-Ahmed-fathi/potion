@@ -1,0 +1,149 @@
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { brandPatchSchema } from "@/lib/validations";
+import { revalidateCatalog } from "@/lib/revalidate";
+
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const brand = await prisma.brand.findUnique({
+      where: { id: params.id },
+      include: {
+        products: {
+          select: { id: true, name: true, slug: true, isActive: true },
+        },
+        _count: { select: { products: true } },
+      },
+    });
+
+    if (!brand) {
+      return NextResponse.json({ error: "Brand not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(brand);
+  } catch (error) {
+    console.error("Failed to fetch brand:", error);
+    return NextResponse.json({ error: "Failed to fetch brand" }, { status: 500 });
+  }
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = await request.json();
+    const parsed = brandPatchSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid data", details: parsed.error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    const data = parsed.data;
+
+    // Check slug or name uniqueness against other brands
+    if (data.name || data.slug) {
+      const existing = await prisma.brand.findFirst({
+        where: {
+          AND: [
+            { id: { not: params.id } },
+            {
+              OR: [
+                ...(data.name ? [{ name: data.name }] : []),
+                ...(data.slug ? [{ slug: data.slug }] : []),
+              ],
+            },
+          ],
+        },
+      });
+
+      if (existing) {
+        const field =
+          data.name && existing.name.toLowerCase() === data.name.toLowerCase()
+            ? "name"
+            : "slug";
+        return NextResponse.json(
+          { error: `Brand ${field} already exists` },
+          { status: 409 }
+        );
+      }
+    }
+
+    const brand = await prisma.brand.update({
+      where: { id: params.id },
+      data: {
+        ...(data.name !== undefined && { name: data.name.trim() }),
+        ...(data.slug !== undefined && { slug: data.slug.trim().toLowerCase() }),
+        ...(data.logoUrl !== undefined && { logoUrl: data.logoUrl || null }),
+        ...(data.description !== undefined && { description: data.description || null }),
+        ...(data.isOwn !== undefined && { isOwn: data.isOwn }),
+        ...(data.isActive !== undefined && { isActive: data.isActive }),
+        ...(data.sortOrder !== undefined && { sortOrder: data.sortOrder }),
+      },
+      include: {
+        _count: { select: { products: true } },
+      },
+    });
+
+    revalidateCatalog();
+
+    return NextResponse.json(brand);
+  } catch (error) {
+    console.error("Failed to update brand:", error);
+    return NextResponse.json({ error: "Failed to update brand" }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const productCount = await prisma.product.count({
+      where: { brandId: params.id },
+    });
+
+    if (productCount > 0) {
+      return NextResponse.json(
+        {
+          error: `Cannot delete brand that has ${productCount} product${
+            productCount > 1 ? "s" : ""
+          }. Deactivate it instead to hide its products.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    await prisma.brand.delete({
+      where: { id: params.id },
+    });
+
+    revalidateCatalog();
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Failed to delete brand:", error);
+    return NextResponse.json({ error: "Failed to delete brand" }, { status: 500 });
+  }
+}
+

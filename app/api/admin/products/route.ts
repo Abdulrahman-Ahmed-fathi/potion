@@ -3,6 +3,12 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { productSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
+import {
+  calculateBundleStock,
+  validateBundleRules,
+  type BundleComponentInput,
+} from "@/lib/bundle";
+import { enrichProductWithBundleData, productInclude } from "@/lib/products";
 
 export async function GET(request: NextRequest) {
   const session = await auth();
@@ -14,11 +20,21 @@ export async function GET(request: NextRequest) {
     const { searchParams } = request.nextUrl;
     const search = searchParams.get("search");
     const categoryId = searchParams.get("categoryId");
+    const brandId = searchParams.get("brandId");
+    const type = searchParams.get("type");
     const active = searchParams.get("active");
 
     const where: Record<string, unknown> = {};
-    if (search) where.name = { contains: search, mode: "insensitive" };
+    if (search) {
+      where.OR = [
+        { name: { contains: search, mode: "insensitive" } },
+        { description: { contains: search, mode: "insensitive" } },
+        { brand: { name: { contains: search, mode: "insensitive" } } },
+      ];
+    }
     if (categoryId) where.categoryId = categoryId;
+    if (brandId) where.brandId = brandId;
+    if (type) where.type = type;
     if (active !== null && active !== undefined && active !== "") {
       where.isActive = active === "true";
     }
@@ -26,14 +42,16 @@ export async function GET(request: NextRequest) {
     const products = await prisma.product.findMany({
       where,
       include: {
-        category: true,
-        variants: { orderBy: { sortOrder: "asc" } },
+        ...productInclude,
         _count: { select: { orderItems: true } },
       },
       orderBy: { createdAt: "desc" },
     });
-    return NextResponse.json(products);
-  } catch {
+
+    const enriched = products.map(enrichProductWithBundleData);
+    return NextResponse.json(enriched);
+  } catch (error) {
+    console.error("Failed to fetch products:", error);
     return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
   }
 }
@@ -63,13 +81,79 @@ export async function POST(request: NextRequest) {
     }
 
     const primaryVariant = data.variants.find((v) => v.isDefault) || data.variants[0];
-    const totalStock = data.variants.reduce((sum, v) => sum + v.stock, 0);
+    let totalStock = data.variants.reduce((sum, v) => sum + v.stock, 0);
+    let resolvedBrandId = data.brandId || null;
+
+    // Handle BUNDLE type specifics
+    if (data.type === "BUNDLE") {
+      if (!data.bundleItems || data.bundleItems.length < 2) {
+        return NextResponse.json(
+          { error: "A bundle requires at least 2 distinct component products." },
+          { status: 400 }
+        );
+      }
+
+      const variantIds = data.bundleItems.map((bi) => bi.variantId);
+      const componentVariants = await prisma.productVariant.findMany({
+        where: { id: { in: variantIds } },
+        include: {
+          product: {
+            include: { brand: true },
+          },
+        },
+      });
+
+      if (componentVariants.length !== variantIds.length) {
+        return NextResponse.json(
+          { error: "One or more selected bundle components could not be found." },
+          { status: 400 }
+        );
+      }
+
+      const componentsForValidation: BundleComponentInput[] = data.bundleItems.map((bi) => {
+        const cv = componentVariants.find((v) => v.id === bi.variantId)!;
+        return {
+          variantId: bi.variantId,
+          price: cv.price,
+          stock: cv.stock,
+          quantity: bi.quantity,
+          name: cv.product.name,
+          size: cv.size,
+          product: {
+            id: cv.product.id,
+            name: cv.product.name,
+            type: cv.product.type,
+            brandId: cv.product.brandId,
+            brand: cv.product.brand,
+          },
+        };
+      });
+
+      const bundlePrice = primaryVariant.price;
+      const validation = validateBundleRules(componentsForValidation, bundlePrice);
+      if (!validation.valid) {
+        return NextResponse.json({ error: validation.error }, { status: 400 });
+      }
+
+      // Automatically determine brand of the bundle from its components
+      const firstComponent = componentsForValidation[0];
+      if (firstComponent.product?.brand?.isOwn) {
+        const ownBrand = await prisma.brand.findFirst({ where: { isOwn: true } });
+        if (ownBrand) resolvedBrandId = ownBrand.id;
+      } else if (firstComponent.product?.brandId) {
+        resolvedBrandId = firstComponent.product.brandId;
+      }
+
+      totalStock = calculateBundleStock(componentsForValidation);
+    }
 
     const product = await prisma.product.create({
       data: {
         name: data.name,
         slug: data.slug,
         description: data.description,
+        type: data.type || "PERFUME",
+        brandId: resolvedBrandId,
         price: primaryVariant.price,
         comparePrice: data.comparePrice,
         stock: totalStock,
@@ -77,6 +161,14 @@ export async function POST(request: NextRequest) {
         images: JSON.stringify(data.images || []),
         gender: data.gender,
         categoryId: data.categoryId || null,
+        concentration: data.concentration || null,
+        fragranceFamily: data.fragranceFamily || null,
+        topNotes: data.topNotes || null,
+        heartNotes: data.heartNotes || null,
+        baseNotes: data.baseNotes || null,
+        skinType: data.skinType || null,
+        keyIngredients: data.keyIngredients || null,
+        howToUse: data.howToUse || null,
         notes: data.notes ? JSON.stringify(data.notes) : null,
         isFeatured: data.isFeatured,
         isBestSeller: data.isBestSeller,
@@ -86,19 +178,31 @@ export async function POST(request: NextRequest) {
           create: data.variants.map((v, i) => ({
             size: v.size,
             price: v.price,
-            stock: v.stock,
+            stock: data.type === "BUNDLE" ? totalStock : v.stock,
             isDefault: v.isDefault,
             sortOrder: i,
           })),
         },
+        ...(data.type === "BUNDLE" && data.bundleItems
+          ? {
+              bundleItems: {
+                create: data.bundleItems.map((bi, i) => ({
+                  variantId: bi.variantId,
+                  quantity: bi.quantity,
+                  sortOrder: bi.sortOrder ?? i,
+                })),
+              },
+            }
+          : {}),
       },
-      include: { variants: true },
+      include: productInclude,
     });
 
     revalidateCatalog();
 
-    return NextResponse.json(product, { status: 201 });
-  } catch {
+    return NextResponse.json(enrichProductWithBundleData(product), { status: 201 });
+  } catch (error) {
+    console.error("Failed to create product:", error);
     return NextResponse.json({ error: "Failed to create product" }, { status: 500 });
   }
 }
