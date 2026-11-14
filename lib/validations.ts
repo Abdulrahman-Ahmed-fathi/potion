@@ -57,20 +57,21 @@ const imagePathSchema = z
   .string()
   .min(1, "Image is required")
   .refine(
-    (val) => val.startsWith("/uploads/") || /^https?:\/\//.test(val),
+    (val) => val.startsWith("/") || /^https?:\/\//.test(val) || val.startsWith("data:"),
     "Upload an image or provide a valid URL"
   );
 
-// Compare price: empty / null means "no compare price". It stays `null` (not
-// `undefined`) so an update can actually clear a previously saved value.
+// Compare price: empty / null / NaN means "no compare price". It stays `null` or `undefined`.
 const optionalPositivePrice = z.preprocess(
-  (val) => (val === "" || val === undefined ? undefined : val),
-  z
-    .union([
-      z.null(),
-      z.coerce.number().positive("Compare price must be positive"),
-    ])
-    .optional()
+  (val) => {
+    if (val === "" || val === undefined || val === null || (typeof val === "number" && isNaN(val))) {
+      return undefined;
+    }
+    const num = Number(val);
+    if (isNaN(num)) return undefined;
+    return num;
+  },
+  z.union([z.null(), z.number().positive("Compare price must be positive")]).optional()
 );
 
 export const productVariantSchema = z.object({
@@ -140,7 +141,7 @@ const productShape = {
 /** Create / form schema: omitted flags and gallery fall back to their defaults. */
 const productCoreSchema = z.object({
   ...productShape,
-  images: z.array(imagePathSchema).max(4).default([]),
+  images: z.array(imagePathSchema).max(12).default([]),
   isFeatured: z.boolean().default(false),
   isBestSeller: z.boolean().default(false),
   isNew: z.boolean().default(false),
@@ -156,7 +157,7 @@ const productCoreSchema = z.object({
 export const productPatchSchema = z
   .object({
     ...productShape,
-    images: z.array(imagePathSchema).max(4),
+    images: z.array(imagePathSchema).max(12),
     isFeatured: z.boolean(),
     isBestSeller: z.boolean(),
     isNew: z.boolean(),

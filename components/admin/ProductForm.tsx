@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import {
@@ -289,6 +289,13 @@ export function ProductForm({ initialData }: ProductFormProps) {
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [isDirty]);
 
+  // Sync cover image with react-hook-form value
+  useEffect(() => {
+    if (coverImage) {
+      setValue("imageUrl", coverImage, { shouldValidate: true });
+    }
+  }, [coverImage, setValue]);
+
   const markDirty = () => setIsDirty(true);
 
   // Variant operations for standard products
@@ -385,8 +392,17 @@ export function ProductForm({ initialData }: ProductFormProps) {
 
     setIsSubmitting(true);
     try {
+      const sanitizedComparePrice =
+        data.comparePrice !== undefined &&
+        data.comparePrice !== null &&
+        !isNaN(Number(data.comparePrice)) &&
+        Number(data.comparePrice) > 0
+          ? Number(data.comparePrice)
+          : null;
+
       const payload = {
         ...data,
+        comparePrice: sanitizedComparePrice,
         type: productType,
         brandId: brandId && brandId !== NONE ? brandId : null,
         categoryId: categoryId && categoryId !== NONE ? categoryId : null,
@@ -434,8 +450,27 @@ export function ProductForm({ initialData }: ProductFormProps) {
     }
   };
 
+  const onInvalid = (formErrors: FieldErrors<ProductFormData>) => {
+    console.warn("ProductForm validation errors:", formErrors);
+    const keys = Object.keys(formErrors);
+    if (keys.length === 0) return;
+
+    const firstKey = keys[0];
+    const err = formErrors[firstKey as keyof ProductFormData];
+    const message = err?.message || `Please check the ${firstKey} field.`;
+    toast.error(message);
+
+    if (["name", "slug", "description", "comparePrice", "gender", "categoryId", "brandId"].includes(firstKey)) {
+      setCurrentStep(1);
+    } else if (["imageUrl", "images"].includes(firstKey)) {
+      setCurrentStep(2);
+    } else if (["variants", "bundleItems"].includes(firstKey)) {
+      setCurrentStep(3);
+    }
+  };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 pb-28">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6 pb-28">
       {/* Stepper Navigation */}
       <div className="rounded-2xl border border-cream-dark bg-white p-3 shadow-luxury-sm">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -475,9 +510,8 @@ export function ProductForm({ initialData }: ProductFormProps) {
       </div>
 
       {/* STEP 1: BASICS */}
-      {currentStep === 1 && (
-        <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
-          <div className="border-b border-cream-dark pb-4">
+      <div className={currentStep === 1 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-cream-dark pb-4">
             <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
               <Package className="h-5 w-5 text-gold" />
               Step 1: Product Basics
@@ -594,13 +628,19 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 id="compare-price"
                 type="number"
                 step={0.5}
-                {...register("comparePrice", { valueAsNumber: true })}
+                {...register("comparePrice", {
+                  setValueAs: (v) =>
+                    v === "" || v === null || v === undefined || isNaN(Number(v)) ? undefined : Number(v),
+                })}
                 onChange={(e) => {
                   register("comparePrice").onChange(e);
                   markDirty();
                 }}
                 placeholder="Crossed-out original price"
               />
+              {errors.comparePrice && (
+                <p className="text-xs text-red-500">{errors.comparePrice.message}</p>
+              )}
             </div>
 
             <div className="md:col-span-2 space-y-1.5">
@@ -681,163 +721,157 @@ export function ProductForm({ initialData }: ProductFormProps) {
             </div>
           </div>
         </div>
-      )}
 
       {/* STEP 2: IMAGES */}
-      {currentStep === 2 && (
-        <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
-          <div className="border-b border-cream-dark pb-4">
-            <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-              <ImageIcon className="h-5 w-5 text-gold" />
-              Step 2: Product Photography
-            </h2>
-            <p className="text-xs text-black/60 mt-0.5">
-              Upload high-resolution photography. The first image will be used as the primary cover photo.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <MultiImageUpload
-              images={[coverImage, ...galleryImages].filter(Boolean)}
-              onChange={(urls) => {
-                if (urls.length > 0) {
-                  setCoverImage(urls[0]);
-                  setGalleryImages(urls.slice(1));
-                  setValue("imageUrl", urls[0]);
-                  setValue("images", urls.slice(1));
-                } else {
-                  setCoverImage("");
-                  setGalleryImages([]);
-                  setValue("imageUrl", "");
-                  setValue("images", []);
-                }
-                markDirty();
-              }}
-              maxImages={8}
-            />
-            <p className="text-xs text-black/50">
-              Tip: The first image is the cover. Use the left/right arrows to reorder.
-            </p>
-          </div>
+      <div className={currentStep === 2 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-cream-dark pb-4">
+          <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
+            <ImageIcon className="h-5 w-5 text-gold" />
+            Step 2: Product Photography
+          </h2>
+          <p className="text-xs text-black/60 mt-0.5">
+            Upload high-resolution photography. The first image will be used as the primary cover photo.
+          </p>
         </div>
-      )}
+
+        <div className="space-y-4">
+          <MultiImageUpload
+            images={[coverImage, ...galleryImages].filter(Boolean)}
+            onChange={(urls) => {
+              if (urls.length > 0) {
+                setCoverImage(urls[0]);
+                setGalleryImages(urls.slice(1));
+                setValue("imageUrl", urls[0]);
+                setValue("images", urls.slice(1));
+              } else {
+                setCoverImage("");
+                setGalleryImages([]);
+                setValue("imageUrl", "");
+                setValue("images", []);
+              }
+              markDirty();
+            }}
+            maxImages={8}
+          />
+          <p className="text-xs text-black/50">
+            Tip: The first image is the cover. Use the left/right arrows to reorder.
+          </p>
+        </div>
+      </div>
 
       {/* STEP 3: VARIANTS OR BUNDLE BUILDER */}
-      {currentStep === 3 && (
-        <div className="space-y-6">
-          {productType === "BUNDLE" ? (
-            <BundleBuilder
-              bundlePrice={bundlePrice}
-              onBundlePriceChange={(price) => {
-                setBundlePrice(price);
-                markDirty();
-              }}
-              items={bundleItems}
-              onItemsChange={(items) => {
-                setBundleItems(items);
-                markDirty();
-              }}
-              availableVariants={availableVariants}
-              brands={brands}
-            />
-          ) : (
-            <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
-              <div className="border-b border-cream-dark pb-4 flex items-center justify-between">
-                <div>
-                  <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-                    <Layers className="h-5 w-5 text-gold" />
-                    Step 3: Sizes, Prices & Inventory
-                  </h2>
-                  <p className="text-xs text-black/60 mt-0.5">
-                    Configure volume/size options with independent pricing and inventory.
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={addVariant}
-                  className="gap-1.5"
-                >
-                  <Plus className="h-4 w-4" /> Add Size
-                </Button>
+      <div className={currentStep === 3 ? "space-y-6" : "hidden"}>
+        {productType === "BUNDLE" ? (
+          <BundleBuilder
+            bundlePrice={bundlePrice}
+            onBundlePriceChange={(price) => {
+              setBundlePrice(price);
+              markDirty();
+            }}
+            items={bundleItems}
+            onItemsChange={(items) => {
+              setBundleItems(items);
+              markDirty();
+            }}
+            availableVariants={availableVariants}
+            brands={brands}
+          />
+        ) : (
+          <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
+            <div className="border-b border-cream-dark pb-4 flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-gold" />
+                  Step 3: Sizes, Prices & Inventory
+                </h2>
+                <p className="text-xs text-black/60 mt-0.5">
+                  Configure volume/size options with independent pricing and inventory.
+                </p>
               </div>
-
-              <div className="space-y-3">
-                {variants.map((v, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-xl border border-cream-dark bg-cream/20 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
-                  >
-                    <div className="sm:col-span-4 space-y-1">
-                      <Label className="text-xs text-black/70">Size / Volume *</Label>
-                      <Input
-                        value={v.size}
-                        onChange={(e) => updateVariant(idx, { size: e.target.value })}
-                        placeholder="e.g. 50ml, 100ml, 250ml"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-3 space-y-1">
-                      <Label className="text-xs text-black/70">Price (EGP) *</Label>
-                      <Input
-                        type="number"
-                        min={1}
-                        step={0.5}
-                        value={v.price || ""}
-                        onChange={(e) => updateVariant(idx, { price: parseFloat(e.target.value) || 0 })}
-                        placeholder="Price"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <Label className="text-xs text-black/70">Stock *</Label>
-                      <Input
-                        type="number"
-                        min={0}
-                        value={v.stock}
-                        onChange={(e) => updateVariant(idx, { stock: parseInt(e.target.value) || 0 })}
-                        placeholder="Stock"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 flex items-center gap-2 pt-4 sm:pt-0">
-                      <Switch
-                        id={`default-${idx}`}
-                        checked={v.isDefault}
-                        onCheckedChange={(checked) => {
-                          if (checked) updateVariant(idx, { isDefault: true });
-                        }}
-                      />
-                      <Label htmlFor={`default-${idx}`} className="text-xs cursor-pointer text-black/70">
-                        Default
-                      </Label>
-                    </div>
-
-                    <div className="sm:col-span-1 flex justify-end pt-4 sm:pt-0">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeVariant(idx)}
-                        disabled={variants.length <= 1}
-                        className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={addVariant}
+                className="gap-1.5"
+              >
+                <Plus className="h-4 w-4" /> Add Size
+              </Button>
             </div>
-          )}
-        </div>
-      )}
+
+            <div className="space-y-3">
+              {variants.map((v, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-xl border border-cream-dark bg-cream/20 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
+                >
+                  <div className="sm:col-span-4 space-y-1">
+                    <Label className="text-xs text-black/70">Size / Volume *</Label>
+                    <Input
+                      value={v.size}
+                      onChange={(e) => updateVariant(idx, { size: e.target.value })}
+                      placeholder="e.g. 50ml, 100ml, 250ml"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-3 space-y-1">
+                    <Label className="text-xs text-black/70">Price (EGP) *</Label>
+                    <Input
+                      type="number"
+                      min={1}
+                      step={0.5}
+                      value={v.price || ""}
+                      onChange={(e) => updateVariant(idx, { price: parseFloat(e.target.value) || 0 })}
+                      placeholder="Price"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 space-y-1">
+                    <Label className="text-xs text-black/70">Stock *</Label>
+                    <Input
+                      type="number"
+                      min={0}
+                      value={v.stock}
+                      onChange={(e) => updateVariant(idx, { stock: parseInt(e.target.value) || 0 })}
+                      placeholder="Stock"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 flex items-center gap-2 pt-4 sm:pt-0">
+                    <Switch
+                      id={`default-${idx}`}
+                      checked={v.isDefault}
+                      onCheckedChange={(checked) => {
+                        if (checked) updateVariant(idx, { isDefault: true });
+                      }}
+                    />
+                    <Label htmlFor={`default-${idx}`} className="text-xs cursor-pointer text-black/70">
+                      Default
+                    </Label>
+                  </div>
+
+                  <div className="sm:col-span-1 flex justify-end pt-4 sm:pt-0">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeVariant(idx)}
+                      disabled={variants.length <= 1}
+                      className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* STEP 4: TYPE-SPECIFIC DETAILS */}
-      {currentStep === 4 && (
-        <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
-          <div className="border-b border-cream-dark pb-4">
+      <div className={currentStep === 4 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-cream-dark pb-4">
             <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
               <FileText className="h-5 w-5 text-gold" />
               Step 4: Product Specifications ({productType})
@@ -998,7 +1032,6 @@ export function ProductForm({ initialData }: ProductFormProps) {
             </div>
           )}
         </div>
-      )}
 
       {/* Sticky Bottom Save Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
