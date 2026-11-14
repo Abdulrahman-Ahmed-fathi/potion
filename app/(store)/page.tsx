@@ -107,10 +107,13 @@ export default async function HomePage() {
         switch (sectionId) {
           case "hero":
             return <HeroSection key="hero" settings={settings} />;
+          case "trust":
           case "trust_strip":
             return <TrustStripSection key="trust_strip" settings={settings} />;
+          case "shopByType":
           case "shop_by_type":
             return <ShopByTypeSection key="shop_by_type" />;
+          case "potionStory":
           case "potion_line":
             return (
               <PotionLineSection
@@ -120,11 +123,16 @@ export default async function HomePage() {
                 storyText={settings.brandStoryText || undefined}
               />
             );
+          case "featuredBundles":
           case "featured_bundles":
             return <FeaturedBundlesSection key="featured_bundles" bundles={displayBundles} />;
+          case "partnerBrands":
           case "partner_brands":
             return <PartnerBrandsSection key="partner_brands" brands={partnerBrands} />;
+          case "bestSellers":
           case "best_sellers":
+          case "newArrivals":
+          case "new_arrivals":
             return (
               <BestSellersSection
                 key="best_sellers"
@@ -132,6 +140,7 @@ export default async function HomePage() {
                 newArrivals={featured}
               />
             );
+          case "promiseFaq":
           case "faq":
             return <FaqSection key="faq" />;
           default:

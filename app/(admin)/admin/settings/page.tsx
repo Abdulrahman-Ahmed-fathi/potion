@@ -71,16 +71,30 @@ interface SettingsForm {
   mapLocations: MapLocation[];
 }
 
+const SECTION_ID_ALIASES: Record<string, string> = {
+  trust: "trust_strip",
+  shopByType: "shop_by_type",
+  potionStory: "potion_line",
+  featuredBundles: "featured_bundles",
+  partnerBrands: "partner_brands",
+  bestSellers: "best_sellers",
+  newArrivals: "best_sellers",
+  promiseFaq: "faq",
+};
+
+function normalizeSectionId(id: string): string {
+  return SECTION_ID_ALIASES[id] || id;
+}
+
 const DEFAULT_SECTIONS = [
   { id: "hero", label: "Hero Banner" },
-  { id: "trust", label: "Trust Strip (Cash on delivery, Delivery info)" },
-  { id: "shopByType", label: "Shop by Product Type (Perfumes, Skincare, Haircare, Body care)" },
-  { id: "potionStory", label: "POTION House Collection & Brand Story" },
-  { id: "featuredBundles", label: "Featured Bundles & Savings" },
-  { id: "partnerBrands", label: "Original Partner Brands Grid" },
-  { id: "bestSellers", label: "Best Sellers" },
-  { id: "newArrivals", label: "New Arrivals" },
-  { id: "promiseFaq", label: "Quality Promise & Authenticity FAQ" },
+  { id: "trust_strip", label: "Trust Strip (Cash on delivery, Delivery info)" },
+  { id: "shop_by_type", label: "Shop by Product Type (Perfumes, Skincare, Haircare, Body care)" },
+  { id: "potion_line", label: "POTION House Collection & Brand Story" },
+  { id: "featured_bundles", label: "Featured Bundles & Savings" },
+  { id: "partner_brands", label: "Original Partner Brands Grid" },
+  { id: "best_sellers", label: "Best Sellers & Curated Picks" },
+  { id: "faq", label: "Quality Promise & Authenticity FAQ" },
 ];
 
 const DEFAULT_TRUST_ITEMS: TrustItem[] = [
@@ -155,10 +169,18 @@ export default function AdminSettingsPage() {
         setBundles(bundlesData);
         setBrands(brandsData);
 
-        const currentSections =
+        const rawSections =
           Array.isArray(settingsData.homepageSections) && settingsData.homepageSections.length > 0
             ? settingsData.homepageSections
             : DEFAULT_SECTIONS.map((s) => s.id);
+
+        const currentSections: string[] = [];
+        for (const s of rawSections) {
+          const normalized = normalizeSectionId(s);
+          if (!currentSections.includes(normalized)) {
+            currentSections.push(normalized);
+          }
+        }
 
         const currentTrustItems =
           Array.isArray(settingsData.trustStripItems) && settingsData.trustStripItems.length > 0
@@ -305,9 +327,10 @@ export default function AdminSettingsPage() {
 
         <div className="space-y-2">
           {form.homepageSections.map((secId, idx) => {
-            const secMeta = DEFAULT_SECTIONS.find((s) => s.id === secId) || {
-              id: secId,
-              label: secId,
+            const canonicalId = normalizeSectionId(secId);
+            const secMeta = DEFAULT_SECTIONS.find((s) => s.id === canonicalId) || {
+              id: canonicalId,
+              label: canonicalId,
             };
             return (
               <div
@@ -354,7 +377,7 @@ export default function AdminSettingsPage() {
           })}
 
           {/* Any disabled sections */}
-          {DEFAULT_SECTIONS.filter((s) => !form.homepageSections.includes(s.id)).map((s) => (
+          {DEFAULT_SECTIONS.filter((s) => !form.homepageSections.map(normalizeSectionId).includes(s.id)).map((s) => (
             <div
               key={s.id}
               className="flex items-center justify-between p-3.5 rounded-xl border border-dashed border-cream-dark bg-black/5 opacity-60"
