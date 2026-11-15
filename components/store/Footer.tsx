@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Banknote, ShieldCheck } from "lucide-react";
+import { Banknote, ShieldCheck, Heart } from "lucide-react";
 import type { SiteSettings } from "@prisma/client";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BRAND_NAME } from "@/lib/brand";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -13,17 +14,17 @@ export function Footer({ settings }: FooterProps) {
   const storeName = settings.storeName?.trim() || BRAND_NAME;
 
   return (
-    <footer className="bg-[#1C120C] text-cream overflow-hidden border-t border-gold/20">
+    <footer className="bg-burgundy text-white overflow-hidden border-t border-line/20">
       {/* Top Value Strip */}
-      <div className="border-b border-white/10 bg-[#160E09] py-4 px-4 lg:px-8">
-        <div className="mx-auto max-w-container flex flex-wrap items-center justify-between gap-4 text-xs text-cream/70">
+      <div className="border-b border-white/10 bg-[#4D1120] py-3.5 px-4 lg:px-8">
+        <div className="mx-auto max-w-container flex flex-wrap items-center justify-between gap-4 text-xs text-blush">
           <div className="flex items-center gap-2">
-            <Banknote className="h-4 w-4 text-gold" />
-            <span>Cash on Delivery only across all Egyptian governorates</span>
+            <Banknote className="h-4 w-4 text-blush" />
+            <span className="font-medium">Cash on delivery only across all Egyptian governorates</span>
           </div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-gold" />
-            <span>100% Genuine Partner Fragrances & Egyptian Craftsmanship</span>
+            <ShieldCheck className="h-4 w-4 text-blush" />
+            <span className="font-medium">100% Genuine Partner Fragrances & Artisanal Craftsmanship</span>
           </div>
         </div>
       </div>
@@ -32,46 +33,102 @@ export function Footer({ settings }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="font-display text-3xl font-bold text-cream tracking-tight block">
-              {storeName}
-            </Link>
-            <p className="text-xs text-cream/70 leading-relaxed max-w-sm">
+            <BrandLogo
+              variant="footer"
+              logoUrl={settings.logoUrl}
+              logoLightUrl={settings.logoLightUrl}
+              logoWidth={settings.logoWidth}
+              logoHeight={settings.logoHeight}
+              storeName={storeName}
+              size="footer"
+            />
+
+            <p className="text-xs text-white/75 leading-relaxed max-w-sm">
               {settings.tagline ||
                 "Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION."}
             </p>
-            <div className="pt-2 text-xs text-gold/90 font-medium">
-              Made with pride in Egypt • Delivered nationwide
+
+            <div className="pt-2 text-xs text-blush font-medium flex items-center gap-1.5">
+              <span>Made with pride in Egypt</span>
+              <span>•</span>
+              <span>Delivered nationwide</span>
             </div>
           </div>
 
           {/* Shop by Type */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-bold tracking-[0.2em] text-gold">Shop Products</h4>
-            <ul className="space-y-2.5 text-xs text-cream/75">
-              <li><Link href="/products?type=PERFUME" className="hover:text-gold transition-colors">Perfumes</Link></li>
-              <li><Link href="/products?type=SKINCARE" className="hover:text-gold transition-colors">Skincare</Link></li>
-              <li><Link href="/products?type=HAIRCARE" className="hover:text-gold transition-colors">Haircare</Link></li>
-              <li><Link href="/products?type=BODYCARE" className="hover:text-gold transition-colors">Body Care</Link></li>
-              <li><Link href="/bundles" className="hover:text-gold transition-colors font-semibold text-gold">Value Bundles</Link></li>
-              <li><Link href="/products" className="hover:text-gold transition-colors">All Products</Link></li>
+            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+              Shop Products
+            </h4>
+            <ul className="space-y-2.5 text-xs text-white/80">
+              <li>
+                <Link href="/products?type=PERFUME" className="hover:text-blush transition-colors">
+                  Perfumes
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?type=SKINCARE" className="hover:text-blush transition-colors">
+                  Skincare
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?type=HAIRCARE" className="hover:text-blush transition-colors">
+                  Haircare
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?type=BODYCARE" className="hover:text-blush transition-colors">
+                  Body Care
+                </Link>
+              </li>
+              <li>
+                <Link href="/bundles" className="hover:text-blush transition-colors font-medium text-blush">
+                  Value Bundles
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="hover:text-blush transition-colors">
+                  All Products
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Brands */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-bold tracking-[0.2em] text-gold">Brands</h4>
-            <ul className="space-y-2.5 text-xs text-cream/75">
-              <li><Link href="/brands/potion" className="hover:text-gold transition-colors font-medium">POTION House Line</Link></li>
-              <li><Link href="/brands" className="hover:text-gold transition-colors">Partner Brands Directory</Link></li>
-              <li><Link href="/order-status" className="hover:text-gold transition-colors">Track Your Order</Link></li>
-              <li><Link href="/about" className="hover:text-gold transition-colors">Our Story & Craft</Link></li>
+            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+              Brands
+            </h4>
+            <ul className="space-y-2.5 text-xs text-white/80">
+              <li>
+                <Link href="/brands/potion" className="hover:text-blush transition-colors font-medium">
+                  POTION House Line
+                </Link>
+              </li>
+              <li>
+                <Link href="/brands" className="hover:text-blush transition-colors">
+                  Partner Brands Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/order-status" className="hover:text-blush transition-colors">
+                  Track Your Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-blush transition-colors">
+                  Our Story & Craft
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-bold tracking-[0.2em] text-gold">Customer Care</h4>
-            <ul className="space-y-2 text-xs text-cream/75">
+            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+              Customer Care
+            </h4>
+            <ul className="space-y-2 text-xs text-white/80">
               {settings.phone && <li>Phone: {settings.phone}</li>}
               {settings.email && <li>Email: {settings.email}</li>}
               {settings.address && <li>Location: {settings.address}</li>}
@@ -79,27 +136,48 @@ export function Footer({ settings }: FooterProps) {
 
             <div className="mt-4 flex flex-wrap gap-3 text-xs">
               {settings.instagram && (
-                <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
+                <a
+                  href={settings.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blush hover:underline"
+                >
                   Instagram
                 </a>
               )}
               {settings.facebook && (
-                <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
+                <a
+                  href={settings.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blush hover:underline"
+                >
                   Facebook
                 </a>
               )}
               {whatsappUrl && (
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blush hover:underline font-medium"
+                >
                   WhatsApp Support
                 </a>
               )}
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="border-t border-white/10 bg-[#120B07] py-6 text-center text-xs text-cream/50">
-        © {new Date().getFullYear()} {storeName}. All rights reserved. Prices in EGP • Cash on delivery only.
+        {/* Bottom copyright & payment note */}
+        <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+          <p className="flex items-center gap-1.5 text-blush/80">
+            <span>Crafted with</span>
+            <Heart className="h-3 w-3 text-primary fill-primary" />
+            <span>in Egypt</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
