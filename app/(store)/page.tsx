@@ -61,11 +61,11 @@ export default async function HomePage() {
   const [settings, featured, bestSellers, potionProducts, allBundles, partnerBrands] =
     await Promise.all([
       getSiteSettings(),
-      getFeaturedProducts(8),
-      getBestSellerProducts(8),
-      getPotionProducts(8),
+      getFeaturedProducts(10),
+      getBestSellerProducts(10),
+      getPotionProducts(10),
       getBundles(6),
-      getPartnerBrands(),
+      getPartnerBrands(5),
     ]);
 
   // If specific bundles or brands are curated in settings, prioritize them

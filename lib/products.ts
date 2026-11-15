@@ -296,7 +296,7 @@ export async function getBrands(options?: { activeOnly?: boolean }) {
   }
 }
 
-export async function getPartnerBrands() {
+export async function getPartnerBrands(limit?: number) {
   try {
     return await prisma.brand.findMany({
       where: {
@@ -309,6 +309,7 @@ export async function getPartnerBrands() {
         },
       },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      ...(limit ? { take: limit } : {}),
     });
   } catch (error) {
     return handleDbError("partner brands", error, [] as Array<Brand & { _count: { products: number } }>);

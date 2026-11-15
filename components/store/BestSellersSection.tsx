@@ -22,21 +22,21 @@ export function BestSellersSection({
   if (products.length === 0 && newArrivals.length === 0) return null;
 
   return (
-    <section className="bg-white py-16 lg:py-24 border-b border-cream-dark">
+    <section className="bg-canvas py-12 md:py-16 lg:py-20">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gold">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
               Curated Picks
             </span>
             <div className="flex items-center gap-4 mt-2">
               <button
                 type="button"
                 onClick={() => setActiveTab("bestsellers")}
-                className={`font-display text-2xl sm:text-3xl lg:text-4xl font-bold transition-colors pb-1 border-b-2 ${
+                className={`font-sans font-bold text-2xl sm:text-3xl lg:text-4xl transition-colors pb-1 border-b-2 ${
                   activeTab === "bestsellers"
-                    ? "border-brown text-black"
-                    : "border-transparent text-black/40 hover:text-black/70"
+                    ? "border-primary text-ink"
+                    : "border-transparent text-muted hover:text-ink"
                 }`}
               >
                 Best Sellers
@@ -44,10 +44,10 @@ export function BestSellersSection({
               <button
                 type="button"
                 onClick={() => setActiveTab("new")}
-                className={`font-display text-2xl sm:text-3xl lg:text-4xl font-bold transition-colors pb-1 border-b-2 ${
+                className={`font-sans font-bold text-2xl sm:text-3xl lg:text-4xl transition-colors pb-1 border-b-2 ${
                   activeTab === "new"
-                    ? "border-brown text-black"
-                    : "border-transparent text-black/40 hover:text-black/70"
+                    ? "border-primary text-ink"
+                    : "border-transparent text-muted hover:text-ink"
                 }`}
               >
                 New Arrivals
@@ -57,7 +57,7 @@ export function BestSellersSection({
 
           <Link
             href="/products"
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brown hover:text-brown-light transition-colors"
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-primary-hover transition-colors"
           >
             <span>View All Products</span>
             <ArrowRight className="h-4 w-4" />

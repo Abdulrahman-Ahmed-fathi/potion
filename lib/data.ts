@@ -141,8 +141,8 @@ export const getBundles = (limit = 12) =>
 export const getBrands = (options?: { activeOnly?: boolean }) =>
   withBuildFallback(() => cachedBrands(options), [] as Array<Brand & { _count: { products: number } }>);
 
-export const getPartnerBrands = () =>
-  withBuildFallback(() => cachedPartnerBrands(), [] as Array<Brand & { _count: { products: number } }>);
+export const getPartnerBrands = (limit?: number) =>
+  withBuildFallback(() => cachedPartnerBrands(limit), [] as Array<Brand & { _count: { products: number } }>);
 
 export const getBrandBySlug = (slug: string) =>
   withBuildFallback(() => cachedBrandBySlug(slug), null);
