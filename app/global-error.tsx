@@ -13,13 +13,15 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: "'Poppins', system-ui, -apple-system, sans-serif",
           textAlign: "center",
           padding: "0 16px",
+          background: "#FAF8F5",
+          color: "#2D2326",
         }}
       >
-        <h1 style={{ fontSize: 28, margin: 0 }}>Something went wrong</h1>
-        <p style={{ color: "#666", marginTop: 12 }}>
+        <h1 style={{ fontSize: 28, margin: 0, color: "#5E1627", fontWeight: 700 }}>Something went wrong</h1>
+        <p style={{ color: "#7A686D", marginTop: 12, fontSize: 16 }}>
           Please try again in a moment.
         </p>
         <button
@@ -27,10 +29,13 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           onClick={() => reset()}
           style={{
             marginTop: 24,
-            padding: "10px 24px",
-            background: "#3D1C10",
-            color: "#fff",
+            padding: "12px 28px",
+            background: "#A82D49",
+            color: "#ffffff",
             border: 0,
+            borderRadius: "12px",
+            fontSize: "14px",
+            fontWeight: 600,
             cursor: "pointer",
           }}
         >

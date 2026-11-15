@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import "./globals.css";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import type { Metadata, Viewport } from "next";
-import { getStoreName } from "@/lib/site-settings";
+import { getStoreName, getStoreFavicon } from "@/lib/site-settings";
 
 const SmoothScrollProvider = dynamic(
   () => import("@/components/providers/SmoothScrollProvider").then((m) => m.SmoothScrollProvider),
@@ -22,15 +22,15 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const name = await getStoreName();
+  const [name, favicon] = await Promise.all([getStoreName(), getStoreFavicon()]);
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
     applicationName: name,
     title: { default: name, template: `%s | ${name}` },
     openGraph: { siteName: name },
     icons: {
-      icon: "/potion-logo.png",
-      apple: "/potion-logo.png",
+      icon: favicon,
+      apple: favicon,
     },
   };
 }

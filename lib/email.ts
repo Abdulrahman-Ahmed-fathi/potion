@@ -11,9 +11,15 @@ type OrderWithItems = Order & {
 };
 
 const brandColors = {
-  black: "#0A0A0A",
-  cream: "#F5EFE6",
-  brown: "#3D1C10",
+  ink: "#2D2326",
+  canvas: "#FAF8F5",
+  surface: "#FFFFFF",
+  primary: "#A82D49",
+  primaryHover: "#872138",
+  blush: "#F8E5EA",
+  line: "#E5C6CE",
+  burgundy: "#5E1627",
+  muted: "#7A686D",
 };
 
 /** One-line text for headers (subject): no CR/LF, bounded length. */
@@ -80,29 +86,29 @@ function itemsTableHtml(
           )
           .join("");
         bundleDetailsHtml = `
-          <div style="font-size:12px;color:#555;margin-top:6px;padding-left:8px;border-left:2px solid #D4AF37;">
+          <div style="font-size:12px;color:${brandColors.muted};margin-top:6px;padding-left:8px;border-left:2px solid ${brandColors.primary};">
             ${componentRows}
-            ${savingsAmount > 0 ? `<div style="color:#16a34a;margin-top:2px;">Bundle savings: ${(savingsAmount * item.quantity).toFixed(2)} EGP (${savingsPercent}%)</div>` : ""}
+            ${savingsAmount > 0 ? `<div style="color:#16a34a;margin-top:2px;font-weight:600;">Bundle savings: ${(savingsAmount * item.quantity).toFixed(2)} EGP (${savingsPercent}%)</div>` : ""}
           </div>
         `;
       }
 
       return `<tr>
-        <td style="padding:8px;border-bottom:1px solid #E8DDD0;">
-          ${escapeHtml(item.name)}${item.size ? ` (${escapeHtml(item.size)})` : ""}
-          ${snapshot ? ` <span style="display:inline-block;background:#3D1C10;color:#F5EFE6;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:4px;">BUNDLE</span>` : ""}
+        <td style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};color:${brandColors.ink};">
+          <strong>${escapeHtml(item.name)}</strong>${item.size ? ` (${escapeHtml(item.size)})` : ""}
+          ${snapshot ? ` <span style="display:inline-block;background:${brandColors.primary};color:white;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:4px;font-weight:bold;">BUNDLE</span>` : ""}
           ${bundleDetailsHtml}
         </td>
-        <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:center;">${item.quantity}</td>
-        <td style="padding:8px;border-bottom:1px solid #E8DDD0;text-align:right;">${item.price.toFixed(2)} EGP</td>
+        <td style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};text-align:center;color:${brandColors.ink};">${item.quantity}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};text-align:right;color:${brandColors.ink};font-weight:600;">${item.price.toFixed(2)} EGP</td>
       </tr>`;
     })
     .join("");
   return `<table style="width:100%;border-collapse:collapse;margin:16px 0;">
-    <thead><tr style="background:${brandColors.cream};">
-      <th style="padding:8px;text-align:left;">Product</th>
-      <th style="padding:8px;text-align:center;">Qty</th>
-      <th style="padding:8px;text-align:right;">Price</th>
+    <thead><tr style="background:${brandColors.blush};color:${brandColors.burgundy};font-size:13px;text-transform:uppercase;letter-spacing:0.05em;">
+      <th style="padding:10px 8px;text-align:left;">Product</th>
+      <th style="padding:10px 8px;text-align:center;">Qty</th>
+      <th style="padding:10px 8px;text-align:right;">Price</th>
     </tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
@@ -118,90 +124,91 @@ export async function sendOrderEmails(
   const customerName = `${order.firstName} ${order.lastName}`;
   const safe = {
     customerName: escapeHtml(customerName),
-    firstName: escapeHtml(order.firstName),
-    phone: escapeHtml(order.phone),
-    email: escapeHtml(order.email),
-    address: escapeHtml(`${order.address}, ${order.city}, ${order.governorate}`),
-    governorate: escapeHtml(order.governorate),
-    notes: order.notes ? escapeHtml(order.notes) : "",
     orderNumber: escapeHtml(order.orderNumber),
+    governorate: escapeHtml(order.governorate),
+    city: escapeHtml(order.city),
+    address: escapeHtml(order.address),
+    phone: escapeHtml(order.phone),
+    notes: order.notes ? escapeHtml(order.notes) : null,
     storeName: escapeHtml(storeName),
   };
-  const trackingUrl = `${siteUrl}/order-status?order=${encodeURIComponent(order.orderNumber)}`;
+  const trackingUrl = `${siteUrl}/track?order=${encodeURIComponent(order.orderNumber)}`;
+  const tableHtml = itemsTableHtml(order.items);
 
   const adminHtml = `
-    <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;background:${brandColors.cream};padding:32px;">
-      <h1 style="color:${brandColors.brown};margin:0 0 16px;">New Order #${safe.orderNumber}</h1>
-      <p style="color:${brandColors.black};">Date: ${formatStoreDateTime(order.createdAt)}</p>
-      <h2 style="color:${brandColors.brown};font-size:18px;">Customer</h2>
-      <p style="color:${brandColors.black};line-height:1.6;">
-        ${safe.customerName}<br/>
-        ${safe.phone}<br/>
-        ${safe.email}<br/>
-        ${safe.address}
-      </p>
-      ${order.notes ? `<p><strong>Notes:</strong> ${safe.notes}</p>` : ""}
-      <h2 style="color:${brandColors.brown};font-size:18px;">Items</h2>
-      ${itemsTableHtml(order.items)}
-      <p style="font-size:18px;color:${brandColors.brown};"><strong>Items total: ${order.total.toFixed(2)} EGP</strong></p>
-      ${
-        hasShippingFee(order)
-          ? `<p style="color:${brandColors.black};">Delivery fee (${safe.governorate}): ${(order.shippingFee as number).toFixed(2)} EGP.</p>
-      <p style="font-size:18px;color:${brandColors.brown};"><strong>Cash on delivery: ${amountDue(order).toFixed(2)} EGP</strong></p>`
-          : `<p style="color:${brandColors.black};">Payment: cash on delivery. <strong>No delivery price is set for ${safe.governorate}</strong> — add it from the order page so the customer sees the final amount.</p>`
-      }
-      <a href="${escapeHtml(siteUrl)}/admin/orders/${encodeURIComponent(order.id)}" style="display:inline-block;background:${brandColors.brown};color:white;padding:12px 24px;text-decoration:none;margin-top:16px;">View in Dashboard</a>
-    </div>`;
+    <div style="font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;background:${brandColors.canvas};padding:32px;color:${brandColors.ink};border:1px solid ${brandColors.line};border-radius:12px;">
+      <h1 style="color:${brandColors.burgundy};margin:0 0 16px;font-size:24px;">New Order Received</h1>
+      <p style="margin:0 0 8px;font-size:15px;"><strong>Order #:</strong> ${safe.orderNumber}</p>
+      <p style="margin:0 0 8px;font-size:15px;"><strong>Date:</strong> ${formatStoreDateTime(order.createdAt)}</p>
+      <p style="margin:0 0 8px;font-size:15px;"><strong>Customer:</strong> ${safe.customerName}</p>
+      <p style="margin:0 0 8px;font-size:15px;"><strong>Phone:</strong> ${safe.phone}</p>
+      <p style="margin:0 0 8px;font-size:15px;"><strong>Delivery Address:</strong> ${safe.address}, ${safe.city}, ${safe.governorate}</p>
+      ${safe.notes ? `<p style="margin:0 0 8px;font-size:15px;"><strong>Notes:</strong> ${safe.notes}</p>` : ""}
 
-  const customerHtml = `
-    <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;background:${brandColors.cream};padding:32px;">
-      <h1 style="color:${brandColors.brown};margin:0 0 8px;">${safe.storeName}</h1>
-      <p style="color:${brandColors.black};font-size:16px;">Dear ${safe.firstName},</p>
-      <p style="color:${brandColors.black};">Thank you for your order. We have received it and will contact you shortly.</p>
+      <h2 style="color:${brandColors.burgundy};margin:24px 0 8px;font-size:18px;">Items Ordered</h2>
+      ${tableHtml}
 
-      <div style="background:white;padding:24px;margin:24px 0;text-align:center;border:1px solid #E8DDD0;">
-        <p style="margin:0;color:${brandColors.black};font-size:14px;">Order Number</p>
-        <p style="margin:8px 0 0;font-size:28px;color:${brandColors.brown};font-weight:bold;">${safe.orderNumber}</p>
-      </div>
-
-      <h2 style="color:${brandColors.brown};font-size:18px;">Delivery Details</h2>
-      <p style="color:${brandColors.black};line-height:1.6;">
-        ${safe.customerName}<br/>
-        ${safe.phone}<br/>
-        ${safe.address}
-      </p>
-      ${order.notes ? `<p style="color:${brandColors.black};"><strong>Notes:</strong> ${safe.notes}</p>` : ""}
-
-      <h2 style="color:${brandColors.brown};font-size:18px;">Order Summary</h2>
-      ${itemsTableHtml(order.items)}
-      <div style="text-align:right;margin:8px 0;">
-        <p style="margin:4px 0;color:${brandColors.black};">Subtotal: ${order.subtotal.toFixed(2)} EGP</p>
-        ${order.discount > 0 ? `<p style="margin:4px 0;color:#16a34a;">Discount: -${order.discount.toFixed(2)} EGP</p>` : ""}
+      <div style="text-align:right;margin-top:16px;font-size:15px;">
+        <p style="margin:4px 0;">Items Subtotal: ${order.total.toFixed(2)} EGP</p>
         ${
           hasShippingFee(order)
-            ? `<p style="margin:4px 0;color:${brandColors.black};">Delivery fee: ${(order.shippingFee as number).toFixed(2)} EGP</p>
-        <p style="margin:4px 0;font-size:18px;color:${brandColors.brown};"><strong>Total to pay on delivery: ${amountDue(order).toFixed(2)} EGP</strong></p>`
-            : `<p style="margin:4px 0;font-size:18px;color:${brandColors.brown};"><strong>Total: ${order.total.toFixed(2)} EGP</strong> <span style="font-size:13px;">(excluding delivery)</span></p>`
+            ? `<p style="margin:4px 0;">Delivery fee: ${(order.shippingFee as number).toFixed(2)} EGP</p>
+        <p style="margin:6px 0;font-size:18px;color:${brandColors.primary};"><strong>Total to collect on delivery: ${amountDue(order).toFixed(2)} EGP</strong></p>`
+            : `<p style="margin:6px 0;font-size:18px;color:${brandColors.primary};"><strong>Items total: ${order.total.toFixed(2)} EGP</strong> <span style="font-size:13px;color:${brandColors.muted};">(delivery fee not recorded)</span></p>`
         }
       </div>
 
-      <div style="background:white;padding:16px 20px;margin:16px 0;border:1px solid #E8DDD0;">
-        <p style="margin:0;color:${brandColors.black};"><strong>${PAYMENT_NOTE}</strong></p>
-        <p style="margin:6px 0 0;color:${brandColors.black};">${hasShippingFee(order) ? SHIPPING_INCLUDED_NOTE : "We'll confirm the delivery fee with you after you place your order."}</p>
+      <div style="background:${brandColors.surface};padding:16px 20px;margin:24px 0;border:1px solid ${brandColors.line};border-radius:8px;">
+        <p style="margin:0;color:${brandColors.ink};"><strong>Payment Method:</strong> Cash on delivery only</p>
+        <p style="margin:6px 0 0;color:${brandColors.muted};font-size:13px;">${hasShippingFee(order) ? SHIPPING_INCLUDED_NOTE : "Delivery fee must be confirmed with customer."}</p>
       </div>
 
-      <div style="background:white;padding:20px;margin:24px 0;border:1px solid #E8DDD0;text-align:center;">
-        <p style="margin:0 0 12px;color:${brandColors.black};">
+      <a href="${siteUrl}/admin/orders/${order.id}" style="display:inline-block;background:${brandColors.primary};color:white;padding:12px 28px;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;">
+        View Order in Admin
+      </a>
+    </div>`;
+
+  const customerHtml = `
+    <div style="font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;background:${brandColors.canvas};padding:32px;color:${brandColors.ink};border:1px solid ${brandColors.line};border-radius:12px;">
+      <h1 style="color:${brandColors.burgundy};margin:0 0 16px;font-size:24px;">Thank you for your order!</h1>
+      <p style="font-size:15px;line-height:1.6;color:${brandColors.ink};">
+        Dear ${safe.customerName},<br/>
+        We have received your order and are preparing it. Here is your summary:
+      </p>
+
+      <p style="font-size:15px;"><strong>Order #:</strong> ${safe.orderNumber}</p>
+      <p style="font-size:15px;"><strong>Delivery Address:</strong> ${safe.address}, ${safe.city}, ${safe.governorate}</p>
+
+      <h2 style="color:${brandColors.burgundy};margin:24px 0 8px;font-size:18px;">Items Ordered</h2>
+      ${tableHtml}
+
+      <div style="text-align:right;margin-top:16px;font-size:15px;">
+        <p style="margin:4px 0;">Items Subtotal: ${order.total.toFixed(2)} EGP</p>
+        ${
+          hasShippingFee(order)
+            ? `<p style="margin:4px 0;">Delivery fee: ${(order.shippingFee as number).toFixed(2)} EGP</p>
+        <p style="margin:6px 0;font-size:18px;color:${brandColors.primary};"><strong>Total to pay on delivery: ${amountDue(order).toFixed(2)} EGP</strong></p>`
+            : `<p style="margin:6px 0;font-size:18px;color:${brandColors.primary};"><strong>Total: ${order.total.toFixed(2)} EGP</strong> <span style="font-size:13px;color:${brandColors.muted};">(excluding delivery)</span></p>`
+        }
+      </div>
+
+      <div style="background:${brandColors.surface};padding:16px 20px;margin:16px 0;border:1px solid ${brandColors.line};border-radius:8px;">
+        <p style="margin:0;color:${brandColors.ink};"><strong>${PAYMENT_NOTE}</strong></p>
+        <p style="margin:6px 0 0;color:${brandColors.muted};font-size:13px;">${hasShippingFee(order) ? SHIPPING_INCLUDED_NOTE : "We'll confirm the delivery fee with you after you place your order."}</p>
+      </div>
+
+      <div style="background:${brandColors.surface};padding:20px;margin:24px 0;border:1px solid ${brandColors.line};text-align:center;border-radius:8px;">
+        <p style="margin:0 0 12px;color:${brandColors.ink};">
           Want to check your order status? Visit our tracking page and enter your order number above,
           or use the button below.
         </p>
-        <a href="${escapeHtml(trackingUrl)}" style="display:inline-block;background:${brandColors.brown};color:white;padding:12px 28px;text-decoration:none;">
+        <a href="${escapeHtml(trackingUrl)}" style="display:inline-block;background:${brandColors.primary};color:white;padding:12px 28px;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;">
           Track Your Order
         </a>
       </div>
 
-      <p style="color:${brandColors.black};">We will contact you on <strong>${safe.phone}</strong> to confirm delivery.</p>
-      <p style="color:${brandColors.black};margin-top:24px;">With gratitude,<br/>${safe.storeName}</p>
+      <p style="color:${brandColors.ink};">We will contact you on <strong>${safe.phone}</strong> to confirm delivery.</p>
+      <p style="color:${brandColors.ink};margin-top:24px;">With gratitude,<br/>${safe.storeName}</p>
     </div>`;
 
   if (!transporter) {
@@ -273,14 +280,14 @@ export async function sendContactEmail(data: {
   }
 
   const html = `
-    <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;background:${brandColors.cream};padding:32px;">
-      <h1 style="color:${brandColors.brown};margin:0 0 16px;">New Contact Message</h1>
-      <p style="color:${brandColors.black};line-height:1.6;">
+    <div style="font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;background:${brandColors.canvas};padding:32px;border:1px solid ${brandColors.line};border-radius:12px;">
+      <h1 style="color:${brandColors.burgundy};margin:0 0 16px;font-size:22px;">New Contact Message</h1>
+      <p style="color:${brandColors.ink};line-height:1.6;">
         <strong>From:</strong> ${escapeHtml(data.name)}<br/>
         <strong>Email:</strong> ${escapeHtml(data.email)}
       </p>
-      <div style="background:white;padding:20px;margin:20px 0;border:1px solid #E8DDD0;">
-        <p style="color:${brandColors.black};white-space:pre-wrap;">${escapeHtml(data.message)}</p>
+      <div style="background:${brandColors.surface};padding:20px;margin:20px 0;border:1px solid ${brandColors.line};border-radius:8px;">
+        <p style="color:${brandColors.ink};white-space:pre-wrap;">${escapeHtml(data.message)}</p>
       </div>
     </div>`;
 

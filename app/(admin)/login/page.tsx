@@ -11,7 +11,8 @@ import { loginSchema } from "@/lib/validations";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, Lock, Eye, EyeOff, LockKeyhole, Loader2 } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,43 +55,38 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-brown/15 via-[#FDFBF7] to-cream px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-blush/40 via-canvas to-blush/60 px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative luxury blur elements */}
-      <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-gold/5 blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-brown/5 blur-3xl" />
+      <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
       <div className="relative w-full max-w-md">
         {/* Logo/Header */}
-        <div className="mb-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brown/5 text-brown shadow-luxury-sm">
-            <LockKeyhole className="h-6 w-6 text-brown" />
-          </div>
-          <h1 className="mt-4 font-display text-4xl tracking-wider text-brown uppercase">
-            {BRAND_NAME}
-          </h1>
-          <p className="mt-2 font-body text-sm text-black/50">
+        <div className="mb-8 text-center flex flex-col items-center">
+          <BrandLogo size="lg" asLink={false} className="mb-3" />
+          <p className="font-sans text-xs uppercase tracking-widest text-muted font-semibold">
             Secure Administrator Sign In
           </p>
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-cream-dark/60 bg-white/80 p-8 shadow-luxury backdrop-blur-md">
+        <div className="rounded-2xl border border-line bg-surface/90 p-8 shadow-luxury backdrop-blur-md">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Email Field */}
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-stone-700 font-medium text-xs uppercase tracking-wider">
+              <Label htmlFor="email" className="text-ink font-medium text-xs uppercase tracking-wider">
                 Email Address
               </Label>
-              <div className="relative rounded-lg shadow-sm">
+              <div className="relative rounded-xl shadow-xs">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <Mail className="h-4.5 w-4.5 text-stone-400" />
+                  <Mail className="h-4.5 w-4.5 text-muted" />
                 </div>
                 <Input
                   id="email"
                   type="email"
                   placeholder="admin@store.com"
                   {...register("email")}
-                  className="pl-10 pr-4 bg-white/50 border-stone-200 focus-visible:ring-brown focus-visible:border-brown placeholder:text-stone-300"
+                  className="pl-10 pr-4 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />
               </div>
               {errors.email && (
@@ -101,25 +97,25 @@ export default function LoginPage() {
             {/* Password Field */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-stone-700 font-medium text-xs uppercase tracking-wider">
+                <Label htmlFor="password" className="text-ink font-medium text-xs uppercase tracking-wider">
                   Password
                 </Label>
               </div>
-              <div className="relative rounded-lg shadow-sm">
+              <div className="relative rounded-xl shadow-xs">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <Lock className="h-4.5 w-4.5 text-stone-400" />
+                  <Lock className="h-4.5 w-4.5 text-muted" />
                 </div>
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   {...register("password")}
-                  className="pl-10 pr-10 bg-white/50 border-stone-200 focus-visible:ring-brown focus-visible:border-brown placeholder:text-stone-300"
+                  className="pl-10 pr-10 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-stone-400 hover:text-stone-600 transition-colors"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted hover:text-ink transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4.5 w-4.5" />
@@ -136,7 +132,7 @@ export default function LoginPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="mt-2 w-full h-11 bg-brown hover:bg-brown-light text-white font-medium tracking-wide shadow-md transition-all active:scale-[0.98] disabled:opacity-50"
+              className="mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold tracking-wide shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl"
               disabled={loading}
             >
               {loading ? (
@@ -153,7 +149,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>
         </div>

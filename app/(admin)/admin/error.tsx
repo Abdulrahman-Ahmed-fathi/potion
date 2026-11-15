@@ -16,12 +16,12 @@ export default function AdminError({
   }, [error]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
-      <h2 className="text-lg font-medium">This page couldn&apos;t be loaded</h2>
-      <p className="mt-2 text-sm text-stone-500">
+    <div className="rounded-2xl border border-line bg-surface p-8 text-center shadow-xs">
+      <h2 className="text-xl font-bold text-ink">This page couldn&apos;t be loaded</h2>
+      <p className="mt-2 text-sm text-muted">
         The server or database may be temporarily unavailable.
       </p>
-      <Button className="mt-4" onClick={() => reset()}>
+      <Button className="mt-5 rounded-xl bg-primary text-white hover:bg-primary-hover px-6" onClick={() => reset()}>
         Try again
       </Button>
     </div>

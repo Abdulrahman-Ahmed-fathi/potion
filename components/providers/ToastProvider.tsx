@@ -8,9 +8,25 @@ export function ToastProvider() {
       position="top-right"
       toastOptions={{
         style: {
-          background: "#F5EFE6",
-          color: "#0A0A0A",
-          border: "1px solid #3D1C10",
+          background: "#FFFFFF",
+          color: "#2D2326",
+          border: "1px solid #E5C6CE",
+          borderRadius: "12px",
+          boxShadow: "0 4px 16px rgba(45, 35, 38, 0.08)",
+          fontFamily: "var(--font-poppins), sans-serif",
+          fontSize: "14px",
+        },
+        success: {
+          iconTheme: {
+            primary: "#A82D49",
+            secondary: "#FFFFFF",
+          },
+        },
+        error: {
+          iconTheme: {
+            primary: "#DC2626",
+            secondary: "#FFFFFF",
+          },
         },
       }}
     />
