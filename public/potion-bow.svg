@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="potion-bow-ornament">
+  <!-- Center knot -->
+  <ellipse cx="50" cy="30" rx="6" ry="7" fill="currentColor" />
+  <!-- Left loop -->
+  <path d="M 46 28 C 30 10, 10 20, 22 40 C 32 50, 44 34, 46 32" fill="currentColor" fill-opacity="0.15" />
+  <!-- Right loop -->
+  <path d="M 54 28 C 70 10, 90 20, 78 40 C 68 50, 56 34, 54 32" fill="currentColor" fill-opacity="0.15" />
+  <!-- Left ribbon tail -->
+  <path d="M 47 35 C 44 48, 38 62, 42 75 C 43 78, 41 80, 39 76 C 36 65, 42 50, 45 35" fill="currentColor" />
+  <!-- Right ribbon tail -->
+  <path d="M 53 35 C 56 48, 62 62, 58 75 C 57 78, 59 80, 61 76 C 64 65, 58 50, 55 35" fill="currentColor" />
+</svg>

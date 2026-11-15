@@ -60,7 +60,11 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json({ path: result.secure_url });
+    return NextResponse.json({
+      path: result.secure_url,
+      width: result.width,
+      height: result.height,
+    });
   } catch (error) {
     console.error("[Uploads] Cloudinary upload failed:", error);
     return NextResponse.json({ error: "Failed to upload image" }, { status: 500 });

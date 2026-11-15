@@ -1,8 +1,8 @@
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Poppins } from "next/font/google";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { ToastProvider } from "@/components/providers/ToastProvider";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getStoreName } from "@/lib/site-settings";
 
 const SmoothScrollProvider = dynamic(
@@ -10,29 +10,28 @@ const SmoothScrollProvider = dynamic(
   { ssr: false }
 );
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500", "600", "700"],
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jost = Jost({
-  subsets: ["latin"],
-  variable: "--font-jost",
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: "#A82D49",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Store name comes from admin Settings (falls back to the POTION brand name).
   const name = await getStoreName();
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
     applicationName: name,
-    // Pages only provide their own part ("Wishlist"); the brand is appended here.
     title: { default: name, template: `%s | ${name}` },
     openGraph: { siteName: name },
+    icons: {
+      icon: "/potion-logo.png",
+      apple: "/potion-logo.png",
+    },
   };
 }
 
@@ -42,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
-      <body>
+    <html lang="en" className={poppins.variable}>
+      <body className="font-sans bg-canvas text-ink antialiased">
         <SmoothScrollProvider>
           {children}
           <ToastProvider />
