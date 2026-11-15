@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/store/Navbar";
 import { Footer } from "@/components/store/Footer";
 import { WhatsAppButton } from "@/components/store/WhatsAppButton";
-import { getSiteSettings } from "@/lib/data";
+import { getSiteSettings, getBrands, getCategories } from "@/lib/data";
 import { BRAND_NAME } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -10,7 +10,11 @@ export default async function StoreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSiteSettings();
+  const [settings, brands, categories] = await Promise.all([
+    getSiteSettings(),
+    getBrands(),
+    getCategories(),
+  ]);
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -30,8 +34,8 @@ export default async function StoreLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
-      <Navbar settings={settings} />
-      <main className="min-h-screen pt-16">{children}</main>
+      <Navbar settings={settings} brands={brands} categories={categories} />
+      <main className="min-h-screen pt-[68px] md:pt-[84px]">{children}</main>
       <Footer settings={settings} />
       {settings.showWhatsAppButton && <WhatsAppButton number={settings.whatsapp} />}
     </>
