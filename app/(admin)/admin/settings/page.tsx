@@ -306,7 +306,7 @@ export default function AdminSettingsPage() {
   };
 
   if (loading) {
-    return <div className="h-96 animate-pulse rounded-2xl bg-cream-dark/30" />;
+    return <div className="h-96 animate-pulse rounded-2xl bg-blush/30" />;
   }
 
   if (loadError) {
@@ -323,17 +323,17 @@ export default function AdminSettingsPage() {
   return (
     <div className="max-w-4xl space-y-8 pb-28">
       <div>
-        <h1 className="text-2xl font-bold font-display text-black">Store Settings & Homepage Control</h1>
+        <h1 className="text-2xl font-sans font-bold text-black">Store Settings & Homepage Control</h1>
         <p className="text-xs text-black/60 mt-0.5">
           Control brand identity, homepage layout, hero banners, curated collections, and store policy.
         </p>
       </div>
 
       {/* 1. HOMEPAGE SECTION ORDER & VISIBILITY */}
-      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <div className="border-b border-cream-dark pb-3">
-          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
-            <Layout className="h-5 w-5 text-gold" />
+      <section className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <div className="border-b border-line pb-3">
+          <h2 className="text-base font-bold text-black font-sans font-bold flex items-center gap-2">
+            <Layout className="h-5 w-5 text-primary" />
             Homepage Section Order & Display
           </h2>
           <p className="text-xs text-black/60 mt-0.5">
@@ -351,7 +351,7 @@ export default function AdminSettingsPage() {
             return (
               <div
                 key={secId}
-                className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20 hover:bg-cream/40 transition-colors"
+                className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20 hover:bg-canvas/40 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex flex-col items-center gap-0.5">
@@ -396,7 +396,7 @@ export default function AdminSettingsPage() {
           {DEFAULT_SECTIONS.filter((s) => !form.homepageSections.map(normalizeSectionId).includes(s.id)).map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between p-3.5 rounded-xl border border-dashed border-cream-dark bg-black/5 opacity-60"
+              className="flex items-center justify-between p-3.5 rounded-xl border border-dashed border-line bg-black/5 opacity-60"
             >
               <span className="text-sm font-medium text-black/60 line-through">{s.label}</span>
               <Button
@@ -414,10 +414,10 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 2. HERO BANNER & CALLS TO ACTION */}
-      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <div className="border-b border-cream-dark pb-3">
-          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-gold" />
+      <section className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <div className="border-b border-line pb-3">
+          <h2 className="text-base font-bold text-black font-sans font-bold flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-primary" />
             Hero Banner & Call to Actions
           </h2>
           <p className="text-xs text-black/60 mt-0.5">
@@ -492,11 +492,11 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 3. TRUST STRIP EDITOR */}
-      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <div className="border-b border-cream-dark pb-3 flex items-center justify-between">
+      <section className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <div className="border-b border-line pb-3 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-gold" />
+            <h2 className="text-base font-bold text-black font-sans font-bold flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-primary" />
               Trust Strip Guarantees
             </h2>
             <p className="text-xs text-black/60 mt-0.5">
@@ -518,7 +518,7 @@ export default function AdminSettingsPage() {
           {form.trustStripItems.map((item, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-xl border border-cream-dark bg-cream/20 grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
+              className="p-4 rounded-xl border border-line bg-canvas/20 grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
             >
               <div className="md:col-span-4 space-y-1">
                 <Label className="text-xs text-black/60">Title</Label>
@@ -557,10 +557,10 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 4. FEATURED COLLECTIONS & BUNDLES PICKER */}
-      <section className="space-y-5 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <div className="border-b border-cream-dark pb-3">
-          <h2 className="text-base font-bold text-black font-display flex items-center gap-2">
-            <Package className="h-5 w-5 text-gold" />
+      <section className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <div className="border-b border-line pb-3">
+          <h2 className="text-base font-bold text-black font-sans font-bold flex items-center gap-2">
+            <Package className="h-5 w-5 text-primary" />
             Curated Collections & Featured Bundles
           </h2>
           <p className="text-xs text-black/60 mt-0.5">
@@ -576,7 +576,7 @@ export default function AdminSettingsPage() {
             <p className="text-xs text-black/50 mb-2">
               If none are explicitly checked, the newest active bundles appear automatically.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto p-2 border border-cream-dark rounded-xl bg-cream/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto p-2 border border-line rounded-xl bg-canvas/10">
               {bundles.length === 0 ? (
                 <p className="text-xs text-black/40 col-span-3 text-center py-4">
                   No bundles created yet. Go to Products → Add Product → Select &quot;Bundle&quot;.
@@ -589,8 +589,8 @@ export default function AdminSettingsPage() {
                       key={b.id}
                       className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs cursor-pointer transition-colors ${
                         isChecked
-                          ? "border-gold bg-gold/10 font-semibold"
-                          : "border-cream-dark bg-white hover:bg-cream/40"
+                          ? "border-line bg-primary/10 font-semibold"
+                          : "border-line bg-white hover:bg-canvas/40"
                       }`}
                     >
                       <input
@@ -602,7 +602,7 @@ export default function AdminSettingsPage() {
                             : form.featuredBundleIds.filter((id) => id !== b.id);
                           update("featuredBundleIds", next);
                         }}
-                        className="rounded border-stone-300 text-gold focus:ring-gold"
+                        className="rounded border-stone-300 text-primary focus:ring-gold"
                       />
                       <span className="truncate">{b.name}</span>
                     </label>
@@ -619,7 +619,7 @@ export default function AdminSettingsPage() {
             <p className="text-xs text-black/50 mb-2">
               Original partner brands shown in the homepage brand logo carousel.
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 p-2 border border-cream-dark rounded-xl bg-cream/10">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 p-2 border border-line rounded-xl bg-canvas/10">
               {brands
                 .filter((b) => !b.isOwn)
                 .map((b) => {
@@ -629,8 +629,8 @@ export default function AdminSettingsPage() {
                       key={b.id}
                       className={`flex items-center gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
                         isChecked
-                          ? "border-gold bg-gold/10 font-semibold"
-                          : "border-cream-dark bg-white hover:bg-cream/40"
+                          ? "border-line bg-primary/10 font-semibold"
+                          : "border-line bg-white hover:bg-canvas/40"
                       }`}
                     >
                       <input
@@ -642,7 +642,7 @@ export default function AdminSettingsPage() {
                             : form.featuredBrandIds.filter((id) => id !== b.id);
                           update("featuredBrandIds", next);
                         }}
-                        className="rounded border-stone-300 text-gold focus:ring-gold"
+                        className="rounded border-stone-300 text-primary focus:ring-gold"
                       />
                       <span className="truncate">{b.name}</span>
                     </label>
@@ -654,8 +654,8 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 5. BRAND STORY */}
-      <section className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <h2 className="text-base font-bold text-black font-display">POTION Brand Story Section</h2>
+      <section className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <h2 className="text-base font-bold text-black font-sans font-bold">POTION Brand Story Section</h2>
         <div className="space-y-3">
           <div>
             <Label>Brand Story Heading</Label>
@@ -803,8 +803,8 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 7. GENERAL IDENTITY & CONTACT */}
-      <section className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
-        <h2 className="text-base font-bold text-black font-display">Store Identity & Contact</h2>
+      <section className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-luxury">
+        <h2 className="text-base font-bold text-black font-sans font-bold">Store Identity & Contact</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <Label>Store Name</Label>
@@ -850,7 +850,7 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* Sticky Bottom Save Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-xs text-black/60">
             {isDirty ? (
@@ -874,7 +874,7 @@ export default function AdminSettingsPage() {
               size="sm"
               disabled={saving}
               onClick={save}
-              className="bg-gold text-brown font-bold hover:bg-gold/90 shadow-luxury-sm gap-1.5"
+              className="bg-primary text-primary font-bold hover:bg-primary-hover shadow-luxury-sm gap-1.5"
             >
               <Save className="h-4 w-4" />
               {saving ? "Saving…" : "Save Settings"}

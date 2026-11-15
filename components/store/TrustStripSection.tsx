@@ -57,7 +57,7 @@ export function TrustStripSection({ settings }: TrustStripSectionProps) {
   const icons = [Banknote, ShieldCheck, Sparkles, Truck];
 
   return (
-    <section className="border-y border-cream-dark bg-white py-10">
+    <section className="border-y border-line bg-white py-10">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.slice(0, 4).map((item, index) => {
@@ -65,13 +65,13 @@ export function TrustStripSection({ settings }: TrustStripSectionProps) {
             return (
               <div
                 key={index}
-                className="flex items-start gap-4 p-3 rounded-xl transition-colors hover:bg-cream/30"
+                className="flex items-start gap-4 p-3 rounded-xl transition-colors hover:bg-canvas/30"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-brown">
-                  <IconComponent className="h-5 w-5 text-gold" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <IconComponent className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-display text-base font-bold text-black">{item.title}</h3>
+                  <h3 className="font-sans font-bold text-base font-bold text-black">{item.title}</h3>
                   <p className="mt-1 text-xs text-black/60 leading-relaxed">{item.description}</p>
                 </div>
               </div>

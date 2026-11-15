@@ -213,7 +213,7 @@ export function ProductDetailClient({
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1.3fr] lg:gap-14">
         {/* Left: Product Media Gallery */}
         <div>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-cream-dark shadow-luxury-sm">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-blush shadow-luxury-sm">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeImage}
@@ -237,7 +237,7 @@ export function ProductDetailClient({
             {/* Overlaid Badges */}
             <div className="absolute top-4 left-4 flex flex-col gap-2">
               {isBundle ? (
-                <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-brown shadow-sm">
+                <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
                   Curated Bundle
                 </span>
               ) : null}
@@ -247,12 +247,12 @@ export function ProductDetailClient({
                 </span>
               )}
               {!isBundle && pricing.hasSale && (
-                <span className="rounded-full bg-brown px-3 py-1 text-xs font-medium text-cream shadow-sm">
+                <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-white shadow-sm">
                   Sale
                 </span>
               )}
               {product.isBestSeller && (
-                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-gold shadow-sm">
+                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-primary shadow-sm">
                   Bestseller
                 </span>
               )}
@@ -293,7 +293,7 @@ export function ProductDetailClient({
             {product.brand && (
               <Link
                 href={`/brands/${product.brand.slug}`}
-                className="text-xs font-bold uppercase tracking-widest text-brown hover:text-gold transition-colors"
+                className="text-xs font-bold uppercase tracking-widest text-primary hover:text-primary transition-colors"
               >
                 {product.brand.name}
               </Link>
@@ -325,7 +325,7 @@ export function ProductDetailClient({
           </div>
 
           {/* Title */}
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-brown tracking-tight">
+          <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight">
             {product.name}
           </h1>
 
@@ -342,8 +342,8 @@ export function ProductDetailClient({
           </p>
 
           {/* Price Header */}
-          <div className="mt-5 flex flex-wrap items-baseline gap-3 rounded-2xl border border-cream-dark/70 bg-cream/40 p-4">
-            <span className="font-serif text-3xl font-bold text-brown">
+          <div className="mt-5 flex flex-wrap items-baseline gap-3 rounded-2xl border border-line/70 bg-canvas/40 p-4">
+            <span className="font-sans text-3xl font-bold text-primary">
               {formatPrice(isBundle ? product.price : pricing.price)}
             </span>
             {isBundle && regularTotal > product.price && (
@@ -362,7 +362,7 @@ export function ProductDetailClient({
               </Badge>
             )}
             {!isBundle && pricing.hasSale && (
-              <Badge className="bg-brown text-cream">Sale</Badge>
+              <Badge className="bg-primary text-white">Sale</Badge>
             )}
           </div>
 
@@ -375,10 +375,10 @@ export function ProductDetailClient({
 
           {/* BUNDLE SPECIFIC SECTION: Component Breakdown */}
           {isBundle && product.bundleItems && product.bundleItems.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-gold/30 bg-cream/60 p-5">
-              <div className="flex items-center justify-between mb-3 border-b border-cream-dark/60 pb-2">
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brown">
-                  <Package className="h-4 w-4 text-gold" /> Included in This Bundle ({product.bundleItems.length})
+            <div className="mt-8 rounded-2xl border border-line/30 bg-canvas/60 p-5">
+              <div className="flex items-center justify-between mb-3 border-b border-line/60 pb-2">
+                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                  <Package className="h-4 w-4 text-primary" /> Included in This Bundle ({product.bundleItems.length})
                 </span>
                 <span className="text-[11px] text-stone-500">Proportional Discount Applied</span>
               </div>
@@ -389,10 +389,10 @@ export function ProductDetailClient({
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-cream-dark/50 bg-cream p-3 shadow-2xs"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line/50 bg-canvas p-3 shadow-2xs"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-cream-dark/50 border border-cream-dark/60">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-blush/50 border border-line/60">
                           <SafeImage
                             src={item.variant.product.imageUrl}
                             alt={item.variant.product.name}
@@ -401,7 +401,7 @@ export function ProductDetailClient({
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-brown truncate">
+                          <p className="text-sm font-semibold text-primary truncate">
                             {item.quantity > 1 ? `${item.quantity}x ` : ""}
                             {item.variant.product.name}
                           </p>
@@ -413,7 +413,7 @@ export function ProductDetailClient({
 
                       {compEffectivePrice != null && (
                         <div className="text-right shrink-0">
-                          <span className="block text-xs font-bold text-brown">
+                          <span className="block text-xs font-bold text-primary">
                             {formatPrice(compEffectivePrice)}
                           </span>
                           <span className="block text-[10px] text-green-700 font-medium">
@@ -426,8 +426,8 @@ export function ProductDetailClient({
                 })}
               </div>
 
-              <div className="mt-4 flex items-center gap-2 rounded-lg bg-cream-dark/30 p-2.5 text-xs text-stone-600">
-                <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
+              <div className="mt-4 flex items-center gap-2 rounded-lg bg-blush/30 p-2.5 text-xs text-stone-600">
+                <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
                 <span>
                   Every product in this bundle costs less than buying it alone.
                 </span>
@@ -439,7 +439,7 @@ export function ProductDetailClient({
           {!isBundle && product.variants.length > 0 && (
             <div className="mt-8">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-brown">
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
                   Select Size / Volume
                 </span>
                 {selectedVariant && (
@@ -460,22 +460,22 @@ export function ProductDetailClient({
 
           {/* Fragrance Notes Component */}
           {product.type === "PERFUME" && (notes.top.length > 0 || notes.base.length > 0) && (
-            <div className="mt-8 pt-6 border-t border-cream-dark/60">
+            <div className="mt-8 pt-6 border-t border-line/60">
               <FragranceNotes notes={notes} />
             </div>
           )}
 
           {/* Stock Status & Quantity & Add to Cart */}
-          <div className="mt-8 pt-6 border-t border-cream-dark/60">
+          <div className="mt-8 pt-6 border-t border-line/60">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
                   Quantity
                 </span>
-                <div className="flex items-center rounded-xl border border-cream-dark bg-cream">
+                <div className="flex items-center rounded-xl border border-line bg-canvas">
                   <button
                     type="button"
-                    className="p-2 text-stone-600 hover:text-brown disabled:opacity-30"
+                    className="p-2 text-stone-600 hover:text-primary disabled:opacity-30"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     disabled={quantity <= 1}
                     aria-label="Decrease quantity"
@@ -487,7 +487,7 @@ export function ProductDetailClient({
                   </span>
                   <button
                     type="button"
-                    className="p-2 text-stone-600 hover:text-brown disabled:opacity-30"
+                    className="p-2 text-stone-600 hover:text-primary disabled:opacity-30"
                     onClick={() =>
                       setQuantity(Math.min(quantity + 1, effectiveStock, 10))
                     }
@@ -507,7 +507,7 @@ export function ProductDetailClient({
             </div>
 
             <Button
-              className="w-full h-13 text-base font-semibold bg-brown text-cream hover:bg-brown/90 shadow-luxury-sm rounded-xl transition-all"
+              className="w-full h-13 text-base font-semibold bg-primary text-white hover:bg-primary/90 shadow-luxury-sm rounded-xl transition-all"
               size="lg"
               onClick={handleAddToCart}
               disabled={effectiveStock <= 0}
@@ -519,12 +519,12 @@ export function ProductDetailClient({
 
           {/* Trust Guarantees */}
           <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-stone-600">
-            <div className="flex items-center gap-2 rounded-xl border border-cream-dark/60 bg-cream/30 p-2.5">
-              <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
+            <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-canvas/30 p-2.5">
+              <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
               <span>Cash on delivery only</span>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-cream-dark/60 bg-cream/30 p-2.5">
-              <Truck className="h-4 w-4 text-gold shrink-0" />
+            <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-canvas/30 p-2.5">
+              <Truck className="h-4 w-4 text-primary shrink-0" />
               <span>2–4 days delivery in Egypt</span>
             </div>
           </div>
@@ -535,7 +535,7 @@ export function ProductDetailClient({
               variant="outline"
               size="sm"
               onClick={copyLink}
-              className="flex-1 border-cream-dark text-xs text-stone-600 hover:bg-cream-dark/40"
+              className="flex-1 border-line text-xs text-stone-600 hover:bg-blush/40"
             >
               <Copy className="me-1.5 h-3.5 w-3.5" /> Copy Link
             </Button>
@@ -543,7 +543,7 @@ export function ProductDetailClient({
               variant="outline"
               size="sm"
               onClick={shareWhatsApp}
-              className="flex-1 border-cream-dark text-xs text-stone-600 hover:bg-cream-dark/40"
+              className="flex-1 border-line text-xs text-stone-600 hover:bg-blush/40"
             >
               <Share2 className="me-1.5 h-3.5 w-3.5" /> Share via WhatsApp
             </Button>
@@ -551,10 +551,10 @@ export function ProductDetailClient({
 
           {/* "ALSO AVAILABLE IN THESE BUNDLES" Callout */}
           {bundlesContaining.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-gold/40 bg-gradient-to-br from-cream via-cream to-gold/10 p-5 shadow-sm">
+            <div className="mt-8 rounded-2xl border border-line bg-gradient-to-br from-cream via-cream to-gold/10 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brown">
-                  <Sparkles className="h-4 w-4 text-gold" /> Upgrade to a Bundle & Save
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                  <Sparkles className="h-4 w-4 text-primary" /> Upgrade to a Bundle & Save
                 </span>
                 <span className="text-[11px] font-medium text-green-700">
                   Better Value
@@ -569,10 +569,10 @@ export function ProductDetailClient({
                   return (
                     <div
                       key={bundle.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-cream-dark bg-white p-3 shadow-2xs"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-3 shadow-2xs"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-blush">
                           <SafeImage
                             src={bundle.imageUrl}
                             alt={bundle.name}
@@ -583,7 +583,7 @@ export function ProductDetailClient({
                         <div className="min-w-0">
                           <Link
                             href={`/products/${bundle.slug}`}
-                            className="text-sm font-semibold text-brown hover:text-gold transition-colors truncate block"
+                            className="text-sm font-semibold text-primary hover:text-primary transition-colors truncate block"
                           >
                             {bundle.name}
                           </Link>
@@ -597,7 +597,7 @@ export function ProductDetailClient({
 
                       <Link
                         href={`/products/${bundle.slug}`}
-                        className="rounded-lg bg-brown px-3 py-1.5 text-xs font-medium text-cream hover:bg-brown/90 transition-colors shrink-0"
+                        className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white hover:bg-primary/90 transition-colors shrink-0"
                       >
                         View Bundle
                       </Link>
@@ -613,7 +613,7 @@ export function ProductDetailClient({
       {/* Tabs: Specifications & Policies */}
       <div className="mt-16">
         <Tabs defaultValue="details">
-          <TabsList className="bg-cream-dark/60 p-1 rounded-xl">
+          <TabsList className="bg-blush/60 p-1 rounded-xl">
             <TabsTrigger value="details" className="rounded-lg text-xs font-medium">
               Product Details
             </TabsTrigger>
@@ -634,33 +634,33 @@ export function ProductDetailClient({
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="details" className="mt-6 rounded-2xl border border-cream-dark/60 bg-cream p-6">
-            <h3 className="font-serif text-xl text-brown mb-3">About {product.name}</h3>
+          <TabsContent value="details" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
+            <h3 className="font-sans text-xl text-primary mb-3">About {product.name}</h3>
             <p className="text-sm text-stone-700 leading-relaxed whitespace-pre-line">
               {product.description || "Crafted with refined precision and verified authenticity."}
             </p>
           </TabsContent>
 
           {product.type === "PERFUME" && (
-            <TabsContent value="fragrance" className="mt-6 rounded-2xl border border-cream-dark/60 bg-cream p-6">
-              <h3 className="font-serif text-xl text-brown mb-4">Fragrance Architecture</h3>
+            <TabsContent value="fragrance" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
+              <h3 className="font-sans text-xl text-primary mb-4">Fragrance Architecture</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 {product.concentration && (
-                  <div className="rounded-xl bg-cream-dark/30 p-3">
+                  <div className="rounded-xl bg-blush/30 p-3">
                     <span className="block text-xs uppercase tracking-wider text-stone-500">
                       Concentration
                     </span>
-                    <span className="font-semibold text-brown mt-0.5 block">
+                    <span className="font-semibold text-primary mt-0.5 block">
                       {product.concentration}
                     </span>
                   </div>
                 )}
                 {product.fragranceFamily && (
-                  <div className="rounded-xl bg-cream-dark/30 p-3">
+                  <div className="rounded-xl bg-blush/30 p-3">
                     <span className="block text-xs uppercase tracking-wider text-stone-500">
                       Fragrance Family
                     </span>
-                    <span className="font-semibold text-brown mt-0.5 block">
+                    <span className="font-semibold text-primary mt-0.5 block">
                       {product.fragranceFamily}
                     </span>
                   </div>
@@ -672,11 +672,11 @@ export function ProductDetailClient({
           {(product.type === "SKINCARE" ||
             product.type === "HAIRCARE" ||
             product.type === "BODYCARE") && (
-            <TabsContent value="care" className="mt-6 rounded-2xl border border-cream-dark/60 bg-cream p-6 space-y-4">
-              <h3 className="font-serif text-xl text-brown">Care Guide & Formulation</h3>
+            <TabsContent value="care" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6 space-y-4">
+              <h3 className="font-sans text-xl text-primary">Care Guide & Formulation</h3>
               {product.skinType && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brown">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     Target Skin / Hair Type
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{product.skinType}</p>
@@ -684,7 +684,7 @@ export function ProductDetailClient({
               )}
               {product.keyIngredients && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brown">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     Key Active Ingredients
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{product.keyIngredients}</p>
@@ -692,7 +692,7 @@ export function ProductDetailClient({
               )}
               {product.howToUse && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brown">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     How to Use
                   </h4>
                   <p className="mt-1 text-sm text-stone-700 leading-relaxed whitespace-pre-line">
@@ -703,8 +703,8 @@ export function ProductDetailClient({
             </TabsContent>
           )}
 
-          <TabsContent value="shipping" className="mt-6 rounded-2xl border border-cream-dark/60 bg-cream p-6">
-            <h3 className="font-serif text-xl text-brown mb-3">Delivery & Payment Policy</h3>
+          <TabsContent value="shipping" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
+            <h3 className="font-sans text-xl text-primary mb-3">Delivery & Payment Policy</h3>
             <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
               <p>
                 <strong>Cash on Delivery (COD) Only:</strong> You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier.
@@ -722,14 +722,14 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section className="mt-16 border-t border-cream-dark/50 pt-16">
+        <section className="mt-16 border-t border-line/50 pt-16">
           <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-serif text-2xl md:text-3xl text-brown">
+            <h2 className="font-sans text-2xl md:text-3xl text-primary">
               You May Also Like
             </h2>
             <Link
               href="/products"
-              className="text-xs font-bold uppercase tracking-wider text-brown hover:text-gold transition-colors flex items-center gap-1"
+              className="text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -756,10 +756,10 @@ export function ProductDetailClient({
         <motion.div
           initial={{ y: 100 }}
           animate={{ y: 0 }}
-          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-cream-dark bg-cream p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden shadow-luxury"
+          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-line bg-canvas p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden shadow-luxury"
         >
           <div>
-            <span className="font-serif text-xl font-bold text-brown">
+            <span className="font-sans text-xl font-bold text-primary">
               {formatPrice((isBundle ? product.price : pricing.price) * quantity)}
             </span>
             {!isBundle && selectedVariant?.size && (
@@ -771,7 +771,7 @@ export function ProductDetailClient({
           <Button
             onClick={handleAddToCart}
             disabled={effectiveStock <= 0}
-            className="bg-brown text-cream hover:bg-brown/90 font-medium px-5"
+            className="bg-primary text-white hover:bg-primary/90 font-medium px-5"
           >
             {isBundle ? "Add Bundle" : "Add to Cart"}
           </Button>

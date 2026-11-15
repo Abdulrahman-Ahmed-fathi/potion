@@ -33,11 +33,11 @@ export function CategorySection({ categories }: CategorySectionProps) {
   if (categories.length === 0) return null;
 
   return (
-    <section className="section-padding bg-cream overflow-hidden">
+    <section className="section-padding bg-canvas overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-brown/70">Browse Products</p>
-          <h2 className="mt-3 font-serif text-brown text-3xl md:text-5xl">Collections</h2>
+          <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Browse Products</p>
+          <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">Collections</h2>
         </div>
 
         {/* ── Mobile: horizontal scroll strip ── */}
@@ -48,7 +48,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
               href={`/products?category=${cat.slug}`}
               className="group block w-[72%] shrink-0 snap-start sm:w-[48%]"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream-dark shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-blush shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
                 <SafeImage
                   src={cat.imageUrl || `${DEFAULT_CATEGORY_IMAGE}&seed=${cat.slug}`}
                   alt={cat.name}
@@ -63,7 +63,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
               </div>
               <div className="mt-4 flex items-start justify-between gap-3 px-1">
                 <div>
-                  <h3 className="font-serif text-xl leading-tight text-black transition-colors group-hover:text-brown">
+                  <h3 className="font-sans text-xl leading-tight text-black transition-colors group-hover:text-primary">
                     {cat.name}
                   </h3>
                   {cat._count !== undefined && (
@@ -72,7 +72,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     </p>
                   )}
                 </div>
-                <span className="mt-1 h-px w-8 shrink-0 bg-brown/40 transition-all duration-500 group-hover:w-12 group-hover:bg-brown" />
+                <span className="mt-1 h-px w-8 shrink-0 bg-primary/40 transition-all duration-500 group-hover:w-12 group-hover:bg-primary" />
               </div>
             </Link>
           ))}
@@ -91,7 +91,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
             >
               {visible.map((cat) => (
                 <Link key={cat.id} href={`/products?category=${cat.slug}`} className="group block">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream-dark shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-blush shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
                     <SafeImage
                       src={cat.imageUrl || `${DEFAULT_CATEGORY_IMAGE}&seed=${cat.slug}`}
                       alt={cat.name}
@@ -108,7 +108,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
 
                   <div className="mt-5 flex items-start  justify-between gap-3 px-1">
                     <div>
-                      <h3 className="font-serif text-2xl leading-tight text-black transition-colors group-hover:text-brown">
+                      <h3 className="font-sans text-2xl leading-tight text-black transition-colors group-hover:text-primary">
                         {cat.name}
                       </h3>
                       {cat._count !== undefined && (
@@ -117,7 +117,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                         </p>
                       )}
                     </div>
-                    <span className="mt-1 h-px w-8 shrink-0 bg-brown/40 transition-all duration-500 group-hover:w-12 group-hover:bg-brown" />
+                    <span className="mt-1 h-px w-8 shrink-0 bg-primary/40 transition-all duration-500 group-hover:w-12 group-hover:bg-primary" />
                   </div>
                 </Link>
               ))}
@@ -147,7 +147,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                   >
                     <span
                       className={`block h-2 w-2 rounded-full transition-colors ${
-                        i === page ? "bg-brown" : "bg-cream-dark"
+                        i === page ? "bg-primary" : "bg-blush"
                       }`}
                     />
                   </button>

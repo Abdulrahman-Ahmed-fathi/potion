@@ -34,7 +34,7 @@ export default async function EditProductPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold font-display text-black">Edit Product</h2>
+        <h2 className="text-xl font-sans font-bold text-black">Edit Product</h2>
         <p className="text-xs text-black/60">Update details, sizes, pricing, images or bundle components.</p>
       </div>
       <ProductForm

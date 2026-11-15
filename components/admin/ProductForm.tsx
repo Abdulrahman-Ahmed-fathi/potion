@@ -472,7 +472,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6 pb-28">
       {/* Stepper Navigation */}
-      <div className="rounded-2xl border border-cream-dark bg-white p-3 shadow-luxury-sm">
+      <div className="rounded-2xl border border-line bg-white p-3 shadow-luxury-sm">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {STEPS.map((s) => {
             const Icon = s.icon;
@@ -487,16 +487,16 @@ export function ProductForm({ initialData }: ProductFormProps) {
                   isActive
                     ? "bg-black text-white shadow-luxury-sm"
                     : isCompleted
-                    ? "bg-gold/15 text-brown hover:bg-gold/25"
-                    : "text-black/60 hover:bg-cream/40"
+                    ? "bg-primary/10 text-primary hover:bg-primary-hover/25"
+                    : "text-black/60 hover:bg-canvas/40"
                 }`}
               >
                 <div
                   className={`h-6 w-6 rounded-lg flex items-center justify-center shrink-0 ${
                     isActive
-                      ? "bg-gold text-brown"
+                      ? "bg-primary text-primary"
                       : isCompleted
-                      ? "bg-gold/30 text-brown"
+                      ? "bg-primary/30 text-primary"
                       : "bg-black/5 text-black/50"
                   }`}
                 >
@@ -510,10 +510,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
       </div>
 
       {/* STEP 1: BASICS */}
-      <div className={currentStep === 1 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
-        <div className="border-b border-cream-dark pb-4">
-            <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-              <Package className="h-5 w-5 text-gold" />
+      <div className={currentStep === 1 ? "rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-line pb-4">
+            <h2 className="text-lg font-bold text-black font-sans font-bold flex items-center gap-2">
+              <Package className="h-5 w-5 text-primary" />
               Step 1: Product Basics
             </h2>
             <p className="text-xs text-black/60 mt-0.5">
@@ -660,10 +660,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
           </div>
 
           {/* Visibility and Flags */}
-          <div className="border-t border-cream-dark pt-5">
+          <div className="border-t border-line pt-5">
             <h3 className="text-sm font-bold text-black mb-3">Badges & Visibility</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
                 <div>
                   <p className="text-xs font-semibold text-black">Active</p>
                   <p className="text-[11px] text-black/50">Show in shop</p>
@@ -677,7 +677,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
                 <div>
                   <p className="text-xs font-semibold text-black">Featured</p>
                   <p className="text-[11px] text-black/50">Homepage grid</p>
@@ -691,7 +691,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
                 <div>
                   <p className="text-xs font-semibold text-black">Best Seller</p>
                   <p className="text-[11px] text-black/50">Top seller badge</p>
@@ -705,7 +705,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl border border-cream-dark bg-cream/20">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
                 <div>
                   <p className="text-xs font-semibold text-black">New Arrival</p>
                   <p className="text-[11px] text-black/50">New badge</p>
@@ -723,10 +723,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </div>
 
       {/* STEP 2: IMAGES */}
-      <div className={currentStep === 2 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
-        <div className="border-b border-cream-dark pb-4">
-          <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-            <ImageIcon className="h-5 w-5 text-gold" />
+      <div className={currentStep === 2 ? "rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-line pb-4">
+          <h2 className="text-lg font-bold text-black font-sans font-bold flex items-center gap-2">
+            <ImageIcon className="h-5 w-5 text-primary" />
             Step 2: Product Photography
           </h2>
           <p className="text-xs text-black/60 mt-0.5">
@@ -777,11 +777,11 @@ export function ProductForm({ initialData }: ProductFormProps) {
             brands={brands}
           />
         ) : (
-          <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6">
-            <div className="border-b border-cream-dark pb-4 flex items-center justify-between">
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-6">
+            <div className="border-b border-line pb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-                  <Layers className="h-5 w-5 text-gold" />
+                <h2 className="text-lg font-bold text-black font-sans font-bold flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-primary" />
                   Step 3: Sizes, Prices & Inventory
                 </h2>
                 <p className="text-xs text-black/60 mt-0.5">
@@ -803,7 +803,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
               {variants.map((v, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl border border-cream-dark bg-cream/20 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
+                  className="p-4 rounded-xl border border-line bg-canvas/20 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
                 >
                   <div className="sm:col-span-4 space-y-1">
                     <Label className="text-xs text-black/70">Size / Volume *</Label>
@@ -870,10 +870,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
       </div>
 
       {/* STEP 4: TYPE-SPECIFIC DETAILS */}
-      <div className={currentStep === 4 ? "rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
-        <div className="border-b border-cream-dark pb-4">
-            <h2 className="text-lg font-bold text-black font-display flex items-center gap-2">
-              <FileText className="h-5 w-5 text-gold" />
+      <div className={currentStep === 4 ? "rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-6" : "hidden"}>
+        <div className="border-b border-line pb-4">
+            <h2 className="text-lg font-bold text-black font-sans font-bold flex items-center gap-2">
+              <FileText className="h-5 w-5 text-primary" />
               Step 4: Product Specifications ({productType})
             </h2>
             <p className="text-xs text-black/60 mt-0.5">
@@ -931,7 +931,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-cream-dark bg-cream/20 p-5 space-y-4">
+              <div className="rounded-xl border border-line bg-canvas/20 p-5 space-y-4">
                 <Label className="text-sm font-semibold text-black">Fragrance Pyramid Notes</Label>
                 <div className="space-y-3">
                   <div>
@@ -1034,7 +1034,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </div>
 
       {/* Sticky Bottom Save Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-black/60 hidden sm:inline">
@@ -1065,7 +1065,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
                 type="button"
                 size="sm"
                 onClick={() => setCurrentStep(currentStep + 1)}
-                className="gap-1 bg-black text-white hover:bg-brown"
+                className="gap-1 bg-black text-white hover:bg-primary"
               >
                 Next <ArrowRight className="h-3.5 w-3.5" />
               </Button>
@@ -1075,7 +1075,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
               type="submit"
               size="sm"
               disabled={isSubmitting}
-              className="gap-1.5 bg-gold text-brown font-bold hover:bg-gold/90 shadow-luxury-sm"
+              className="gap-1.5 bg-primary text-primary font-bold hover:bg-primary-hover shadow-luxury-sm"
             >
               <Save className="h-3.5 w-3.5" />
               {isSubmitting ? "Saving…" : initialData?.id ? "Update Product" : "Publish Product"}

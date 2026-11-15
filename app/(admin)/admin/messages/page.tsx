@@ -106,7 +106,7 @@ export default function AdminMessagesPage() {
                   </div>
                   <a
                     href={`mailto:${message.email}`}
-                    className="mt-1 block text-sm text-brown underline-offset-4 hover:underline"
+                    className="mt-1 block text-sm text-primary underline-offset-4 hover:underline"
                   >
                     {message.email}
                   </a>

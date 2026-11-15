@@ -57,19 +57,19 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
             aria-label="Added to bag"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl">You just added to your bag</h2>
-              <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-cream-dark/50 transition-colors">
+              <h2 className="font-sans font-bold text-xl">You just added to your bag</h2>
+              <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-5 flex gap-4 border-b border-cream-dark pb-5">
-              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+            <div className="mt-5 flex gap-4 border-b border-line pb-5">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
                 <SafeImage src={cartItem.imageUrl} alt={cartItem.name} fill className="object-cover" sizes="64px" />
               </div>
               <div>
                 {product.category && (
-                  <p className="text-xs uppercase tracking-widest text-brown">
+                  <p className="text-xs uppercase tracking-widest text-primary">
                     {product.category.name}
                   </p>
                 )}
@@ -77,13 +77,13 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
                 {cartItem.size && (
                   <p className="mt-0.5 text-sm text-black/50">Size: {cartItem.size}</p>
                 )}
-                <p className="mt-1 font-medium text-brown">{formatPrice(cartItem.price)}</p>
+                <p className="mt-1 font-medium text-primary">{formatPrice(cartItem.price)}</p>
               </div>
             </div>
 
             <div className="mt-5 flex items-center justify-between">
               <span className="font-body text-lg">Bag Subtotal</span>
-              <span className="font-body text-lg text-brown">{formatPrice(subtotal)}</span>
+              <span className="font-body text-lg text-primary">{formatPrice(subtotal)}</span>
             </div>
 
             <div className="mt-6 flex flex-col gap-3">

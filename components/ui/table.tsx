@@ -32,7 +32,7 @@ const TableRow = ({
 }: React.HTMLAttributes<HTMLTableRowElement>) => (
   <tr
     className={cn(
-      "border-b transition-colors hover:bg-cream/50 data-[state=selected]:bg-cream",
+      "border-b transition-colors hover:bg-canvas/50 data-[state=selected]:bg-canvas",
       className
     )}
     {...props}

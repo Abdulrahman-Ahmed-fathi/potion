@@ -32,14 +32,14 @@ export function StatsCard({ title, value, prefix, suffix, accent = "default" }: 
       transition={{ duration: 0.3 }}
       className={`rounded-2xl border p-6 shadow-luxury-sm transition-all duration-200 hover:shadow-luxury ${
         accent === "amber"
-          ? "border-gold/30 bg-gold/5"
-          : "border-cream-dark/60 bg-white"
+          ? "border-line/30 bg-primary/5"
+          : "border-line/60 bg-white"
       }`}
     >
       <p className={`text-xs font-semibold uppercase tracking-wider ${accent === "amber" ? "text-amber-800" : "text-stone-400"}`}>
         {title}
       </p>
-      <p className={`mt-3 font-body text-4xl font-light tracking-wide ${accent === "amber" ? "text-amber-950" : "text-brown"}`}>
+      <p className={`mt-3 font-body text-4xl font-light tracking-wide ${accent === "amber" ? "text-amber-950" : "text-primary"}`}>
         <AnimatedNumber value={value} prefix={prefix} suffix={suffix} />
       </p>
     </motion.div>

@@ -249,8 +249,8 @@ export default function AdminBrandsPage() {
     <div className="space-y-6 pb-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-black font-display tracking-tight flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-gold" />
+          <h1 className="text-2xl font-bold text-black font-sans font-bold tracking-tight flex items-center gap-2">
+            <Sparkles className="h-6 w-6 text-primary" />
             Brands
           </h1>
           <p className="text-sm text-black/60 mt-1">
@@ -259,7 +259,7 @@ export default function AdminBrandsPage() {
         </div>
         <Button
           onClick={() => setShowAddForm(!showAddForm)}
-          className="bg-black text-white hover:bg-brown transition-colors gap-2 self-start sm:self-auto"
+          className="bg-black text-white hover:bg-primary transition-colors gap-2 self-start sm:self-auto"
         >
           {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {showAddForm ? "Cancel" : "Add Brand"}
@@ -279,7 +279,7 @@ export default function AdminBrandsPage() {
       {showAddForm && (
         <form
           onSubmit={addBrand}
-          className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-5"
+          className="rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-5"
         >
           <h2 className="text-lg font-semibold text-black">New Brand</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -324,7 +324,7 @@ export default function AdminBrandsPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-cream-dark p-4 bg-cream/30">
+            <div className="flex items-center justify-between rounded-xl border border-line p-4 bg-canvas/30">
               <div>
                 <p className="text-sm font-medium text-black">POTION Own Line</p>
                 <p className="text-xs text-black/50">
@@ -334,7 +334,7 @@ export default function AdminBrandsPage() {
               <Switch checked={isOwn} onCheckedChange={setIsOwn} />
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-cream-dark p-4 bg-cream/30">
+            <div className="flex items-center justify-between rounded-xl border border-line p-4 bg-canvas/30">
               <div>
                 <p className="text-sm font-medium text-black">Active Status</p>
                 <p className="text-xs text-black/50">
@@ -361,7 +361,7 @@ export default function AdminBrandsPage() {
       )}
 
       {/* Brands List Table */}
-      <div className="rounded-2xl border border-cream-dark bg-white shadow-luxury overflow-hidden">
+      <div className="rounded-2xl border border-line bg-white shadow-luxury overflow-hidden">
         {loading && (
           <div className="p-8 text-center text-sm text-black/50">Loading brands…</div>
         )}
@@ -374,7 +374,7 @@ export default function AdminBrandsPage() {
 
         {!loading && brands.length > 0 && (
           <Table>
-            <TableHeader className="bg-cream/40">
+            <TableHeader className="bg-canvas/40">
               <TableRow>
                 <TableHead className="w-12 text-center">Order</TableHead>
                 <TableHead className="w-16">Logo</TableHead>
@@ -392,7 +392,7 @@ export default function AdminBrandsPage() {
 
                 if (isEditing) {
                   return (
-                    <TableRow key={b.id} className="bg-gold/5">
+                    <TableRow key={b.id} className="bg-primary/5">
                       <TableCell colSpan={7} className="p-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="space-y-1">
@@ -472,7 +472,7 @@ export default function AdminBrandsPage() {
                 }
 
                 return (
-                  <TableRow key={b.id} className="hover:bg-cream/20">
+                  <TableRow key={b.id} className="hover:bg-canvas/20">
                     <TableCell className="text-center">
                       <div className="flex flex-col items-center gap-1">
                         <button
@@ -498,7 +498,7 @@ export default function AdminBrandsPage() {
 
                     <TableCell>
                       {b.logoUrl ? (
-                        <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-cream-dark bg-white">
+                        <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-line bg-white">
                           <Image
                             src={b.logoUrl}
                             alt={b.name}
@@ -507,7 +507,7 @@ export default function AdminBrandsPage() {
                           />
                         </div>
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-cream-dark bg-cream/40 text-black/40">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-canvas/40 text-black/40">
                           <Building2 className="h-5 w-5" />
                         </div>
                       )}
@@ -518,7 +518,7 @@ export default function AdminBrandsPage() {
                         <div className="font-medium text-black flex items-center gap-2">
                           {b.name}
                           {b.isOwn && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold/20 text-brown uppercase">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary uppercase">
                               <ShieldCheck className="h-3 w-3" /> Own Line
                             </span>
                           )}

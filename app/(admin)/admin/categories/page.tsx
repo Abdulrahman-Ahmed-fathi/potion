@@ -174,7 +174,7 @@ export default function AdminCategoriesPage() {
                 <TableCell className="space-x-2">
                   {editingId === cat.id ? (
                     <>
-                      <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-brown disabled:opacity-50">Save</button>
+                      <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary disabled:opacity-50">Save</button>
                       <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
                     </>
                   ) : (
@@ -186,7 +186,7 @@ export default function AdminCategoriesPage() {
                           setEditName(cat.name);
                           setEditImageUrl(cat.imageUrl || "");
                         }}
-                        className="text-brown hover:underline"
+                        className="text-primary hover:underline"
                       >
                         Edit
                       </button>

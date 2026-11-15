@@ -298,7 +298,7 @@ export default function OrderDetailPage() {
                         <span className="font-medium text-black">{item.name}</span>
                         {item.size && <span className="text-stone-400">({item.size})</span>}
                         {snapshot && (
-                          <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-brown uppercase">
+                          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary uppercase">
                             Bundle
                           </span>
                         )}
@@ -311,10 +311,10 @@ export default function OrderDetailPage() {
                         const savingsPercent = regularTotal > 0 ? Math.round((savingsAmount / regularTotal) * 100) : 0;
 
                         return (
-                          <div className="mt-2 rounded-lg border border-cream-dark bg-cream/30 p-2.5 text-xs text-black/70 space-y-1">
+                          <div className="mt-2 rounded-lg border border-line bg-canvas/30 p-2.5 text-xs text-black/70 space-y-1">
                             <p className="font-semibold text-black/90">Bundle Components:</p>
                             {snapshot.map((comp, cIdx) => (
-                              <div key={cIdx} className="flex justify-between text-[11px] pl-2 border-l border-gold/40">
+                              <div key={cIdx} className="flex justify-between text-[11px] pl-2 border-l border-line">
                                 <span>
                                   {comp.quantity * item.quantity}× {comp.name}
                                   {comp.size ? ` (${comp.size})` : ""}

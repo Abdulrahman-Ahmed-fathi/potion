@@ -124,7 +124,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
     <div className="space-y-7">
       {/* Product Type Filter */}
       <div>
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Product Type
         </h3>
         <div className="space-y-2.5">
@@ -139,7 +139,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                 />
                 <Label
                   htmlFor={`type-${t.value}`}
-                  className="cursor-pointer text-sm font-medium text-stone-700 hover:text-brown transition-colors"
+                  className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
                 >
                   {t.label}
                 </Label>
@@ -151,8 +151,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Brand Filter */}
       {brands.length > 0 && (
-        <div className="border-t border-cream-dark/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+        <div className="border-t border-line/60 pt-6">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Brand
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
@@ -168,13 +168,13 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                     />
                     <Label
                       htmlFor={`brand-${b.slug}`}
-                      className="cursor-pointer text-sm font-medium text-stone-700 hover:text-brown transition-colors"
+                      className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
                     >
                       {b.name}
                     </Label>
                   </div>
                   {b.isOwn && (
-                    <span className="rounded bg-brown/10 px-1.5 py-0.5 text-[10px] font-medium text-brown">
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
                       House
                     </span>
                   )}
@@ -187,8 +187,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Categories Filter */}
       {categories.length > 0 && (
-        <div className="border-t border-cream-dark/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+        <div className="border-t border-line/60 pt-6">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Category
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
@@ -203,7 +203,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                   />
                   <Label
                     htmlFor={`cat-${cat.slug}`}
-                    className="cursor-pointer text-sm font-medium text-stone-700 hover:text-brown transition-colors"
+                    className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
                   >
                     {cat.name}
                   </Label>
@@ -215,8 +215,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       )}
 
       {/* Price Range Filter */}
-      <div className="border-t border-cream-dark/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+      <div className="border-t border-line/60 pt-6">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Price (EGP)
         </h3>
         <Slider
@@ -240,8 +240,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       </div>
 
       {/* Gender Filter */}
-      <div className="border-t border-cream-dark/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+      <div className="border-t border-line/60 pt-6">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Gender
         </h3>
         <div className="grid grid-cols-2 gap-1.5">
@@ -252,8 +252,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
               onClick={() => updateParams({ gender: g === "All" ? null : g })}
               className={`rounded-lg px-2.5 py-2 text-center text-xs font-medium transition-colors ${
                 currentGender === g
-                  ? "bg-brown text-cream shadow-sm"
-                  : "bg-cream-dark/40 text-stone-700 hover:bg-cream-dark/80"
+                  ? "bg-primary text-white shadow-sm"
+                  : "bg-blush/40 text-stone-700 hover:bg-blush/80"
               }`}
             >
               {g}
@@ -263,7 +263,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       </div>
 
       {/* Stock Filter */}
-      <div className="border-t border-cream-dark/60 pt-6">
+      <div className="border-t border-line/60 pt-6">
         <div className="flex items-center gap-2.5">
           <Checkbox
             id="inStockOnly"
@@ -274,7 +274,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           />
           <Label
             htmlFor="inStockOnly"
-            className="cursor-pointer text-sm font-medium text-stone-700 hover:text-brown transition-colors"
+            className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
           >
             In Stock Only
           </Label>
@@ -282,12 +282,12 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       </div>
 
       {/* Sort By Filter */}
-      <div className="border-t border-cream-dark/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+      <div className="border-t border-line/60 pt-6">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Sort By
         </h3>
         <Select value={currentSort} onValueChange={(v) => updateParams({ sort: v })}>
-          <SelectTrigger className="w-full bg-cream">
+          <SelectTrigger className="w-full bg-canvas">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -302,7 +302,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       {hasActiveFilters && (
         <Button
           variant="outline"
-          className="w-full border-cream-dark text-stone-600 hover:bg-cream-dark/50"
+          className="w-full border-line text-stone-600 hover:bg-blush/50"
           onClick={() => router.push("/products")}
         >
           <RotateCcw className="me-2 h-3.5 w-3.5" /> Reset Filters
@@ -315,10 +315,10 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
     <>
       <button
         type="button"
-        className="mb-4 flex w-full items-center justify-between rounded-xl border border-cream-dark bg-cream p-4 md:hidden shadow-sm"
+        className="mb-4 flex w-full items-center justify-between rounded-xl border border-line bg-canvas p-4 md:hidden shadow-sm"
         onClick={() => setOpen(true)}
       >
-        <span className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brown">
+        <span className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary">
           <SlidersHorizontal className="h-4 w-4" /> Filters {hasActiveFilters && "•"}
         </span>
         <span className="text-xs text-stone-500">Tap to refine</span>
@@ -332,18 +332,18 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
             onClick={() => setOpen(false)}
           />
           <div
-            className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-cream p-6 shadow-luxury md:hidden"
+            className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-canvas p-6 shadow-luxury md:hidden"
             role="dialog"
             aria-label="Filter products"
           >
-            <div className="mb-6 flex items-center justify-between border-b border-cream-dark/60 pb-3">
-              <span className="text-sm font-semibold uppercase tracking-widest text-brown">
+            <div className="mb-6 flex items-center justify-between border-b border-line/60 pb-3">
+              <span className="text-sm font-semibold uppercase tracking-widest text-primary">
                 Filter Products
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-full p-2 -mr-1 text-stone-600 hover:bg-cream-dark transition-colors"
+                className="rounded-full p-2 -mr-1 text-stone-600 hover:bg-blush transition-colors"
                 aria-label="Close filters"
               >
                 <X className="h-5 w-5" />
@@ -351,7 +351,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
             </div>
             {content}
             <Button
-              className="mt-6 w-full bg-brown text-cream hover:bg-brown/90"
+              className="mt-6 w-full bg-primary text-white hover:bg-primary/90"
               onClick={() => setOpen(false)}
             >
               Show Results
@@ -361,7 +361,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       )}
 
       {/* Desktop: always-visible sidebar */}
-      <aside className="hidden md:block md:w-64 md:shrink-0 rounded-2xl border border-cream-dark/60 bg-cream/50 p-6">
+      <aside className="hidden md:block md:w-64 md:shrink-0 rounded-2xl border border-line/60 bg-canvas/50 p-6">
         {content}
       </aside>
     </>

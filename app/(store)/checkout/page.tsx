@@ -211,7 +211,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
-      <h1 className="mb-8 font-display text-4xl md:text-5xl">Checkout</h1>
+      <h1 className="mb-8 font-sans font-bold text-4xl md:text-5xl">Checkout</h1>
 
       <div className="mb-8 flex gap-2 sm:gap-4">
         {steps.map((s) => (
@@ -220,7 +220,7 @@ export default function CheckoutPage() {
             type="button"
             onClick={() => s.num < step && setStep(s.num)}
             className={`flex-1 border-b-2 pb-2 text-xs sm:text-sm uppercase tracking-wider transition-colors truncate ${
-              step >= s.num ? "border-brown text-brown font-medium" : "border-cream-dark text-black/40"
+              step >= s.num ? "border-brown text-primary font-medium" : "border-line text-black/40"
             }`}
           >
             <span className="inline sm:hidden">{s.num}. </span>
@@ -249,7 +249,7 @@ export default function CheckoutPage() {
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-3">
           <div className="order-2 lg:order-1 space-y-6 lg:col-span-2">
             {step === 1 && (
-              <div className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
+              <div className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <Label htmlFor="firstName">First Name *</Label>
@@ -287,7 +287,7 @@ export default function CheckoutPage() {
             )}
 
             {step === 2 && (
-              <div className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
+              <div className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
                 <div>
                   <Label htmlFor="address">Address *</Label>
                   <Textarea id="address" {...register("address")} className="mt-1" />
@@ -344,7 +344,7 @@ export default function CheckoutPage() {
 
             {step === 3 && (
               <div className="space-y-6">
-                <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
                   <h3 className="font-body text-lg">Personal Information</h3>
                   <p className="mt-2 text-sm text-black/70">
                     {formData.firstName} {formData.lastName}<br />
@@ -352,7 +352,7 @@ export default function CheckoutPage() {
                     {formData.phone}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
                   <h3 className="font-body text-lg">Delivery</h3>
                   <p className="mt-2 text-sm text-black/70">
                     {formData.address}<br />
@@ -360,17 +360,17 @@ export default function CheckoutPage() {
                     {formData.notes && <><br />Notes: {formData.notes}</>}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
                   <h3 className="font-body text-lg">Items</h3>
                   <ul className="mt-2 space-y-3 text-sm">
                     {items.map((item) => (
-                      <li key={`${item.productId}-${item.variantId}`} className="border-b border-cream-dark/50 pb-2.5 last:border-0 last:pb-0">
+                      <li key={`${item.productId}-${item.variantId}`} className="border-b border-line/50 pb-2.5 last:border-0 last:pb-0">
                         <div className="flex justify-between">
                           <span>
                             {item.name}
                             {item.size && ` (${item.size})`} × {item.quantity}
                             {item.isBundle && (
-                              <span className="ml-2 rounded-full bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brown uppercase">
+                              <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
                                 Bundle
                               </span>
                             )}
@@ -378,9 +378,9 @@ export default function CheckoutPage() {
                           <span className="font-semibold">{formatPrice(item.price * item.quantity)}</span>
                         </div>
                         {item.isBundle && item.components && item.components.length > 0 && (
-                          <div className="mt-1.5 rounded-lg bg-cream/40 p-2 text-xs text-black/70 space-y-0.5">
+                          <div className="mt-1.5 rounded-lg bg-canvas/40 p-2 text-xs text-black/70 space-y-0.5">
                             {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between pl-2 border-l border-gold/40 text-[11px]">
+                              <div key={cIdx} className="flex justify-between pl-2 border-l border-line text-[11px]">
                                 <span>
                                   {c.quantity * item.quantity}× {c.productName}
                                   {c.variantSize ? ` (${c.variantSize})` : ""}
@@ -442,9 +442,9 @@ export default function CheckoutPage() {
                     </span>
                   )}
                 </div>
-                <div className="mt-4 flex justify-between border-t border-cream-dark pt-4 font-body text-xl">
+                <div className="mt-4 flex justify-between border-t border-line pt-4 font-body text-xl">
                   <span>Total</span>
-                  <span className="text-brown">{formatPrice(total)}</span>
+                  <span className="text-primary">{formatPrice(total)}</span>
                 </div>
                 {shippingFee === null && (
                   <p className="mt-1 text-right text-xs text-black/50">excluding delivery</p>

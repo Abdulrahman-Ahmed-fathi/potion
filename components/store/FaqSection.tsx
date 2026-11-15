@@ -49,14 +49,14 @@ export function FaqSection() {
   };
 
   return (
-    <section className="bg-cream/40 py-16 lg:py-24">
+    <section className="bg-canvas/40 py-16 lg:py-24">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mx-auto max-w-3xl text-center mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold bg-gold/15 px-3.5 py-1 rounded-full">
-            <HelpCircle className="h-3.5 w-3.5 text-gold" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full">
+            <HelpCircle className="h-3.5 w-3.5 text-primary" />
             Quality Promise & FAQ
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-black mt-3 tracking-tight">
+          <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-bold text-black mt-3 tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="text-xs sm:text-sm text-black/60 mt-2 max-w-lg mx-auto">
@@ -70,20 +70,20 @@ export function FaqSection() {
             return (
               <div
                 key={idx}
-                className="overflow-hidden rounded-2xl border border-cream-dark bg-white transition-all shadow-xs"
+                className="overflow-hidden rounded-2xl border border-line bg-white transition-all shadow-xs"
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-cream/20"
+                  className="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-canvas/20"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-display text-base sm:text-lg font-bold text-black pr-4">
+                  <span className="font-sans font-bold text-base sm:text-lg font-bold text-black pr-4">
                     {faq.question}
                   </span>
                   <div
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-gold/20 text-brown" : "text-black/50"
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-canvas transition-transform duration-200 ${
+                      isOpen ? "rotate-180 bg-primary/15 text-primary" : "text-black/50"
                     }`}
                   >
                     <ChevronDown className="h-4 w-4" />
@@ -91,7 +91,7 @@ export function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-black/70 leading-relaxed border-t border-cream-dark/40 animate-in fade-in-50 duration-200">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-black/70 leading-relaxed border-t border-line/40 animate-in fade-in-50 duration-200">
                     {faq.answer}
                   </div>
                 )}
