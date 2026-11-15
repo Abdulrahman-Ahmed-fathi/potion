@@ -38,11 +38,11 @@ export function AdminTopbar({ title, email }: AdminTopbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between border-b border-cream-dark/40 bg-white/90 backdrop-blur-md px-6 py-4 shadow-sm">
+    <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-surface/90 backdrop-blur-md px-6 py-4 shadow-xs">
       <div>
-        <h1 className="font-body text-2xl font-semibold tracking-wide text-brown">{title}</h1>
+        <h1 className="font-sans text-2xl font-bold tracking-tight text-ink">{title}</h1>
         {pendingCount > 0 && (
-          <p className="text-xs font-medium text-amber-700 mt-0.5">
+          <p className="text-xs font-semibold text-primary mt-0.5">
             {pendingCount} pending order{pendingCount !== 1 ? "s" : ""} requiring action
           </p>
         )}
@@ -54,43 +54,43 @@ export function AdminTopbar({ title, email }: AdminTopbarProps) {
             type="button"
             onClick={() => setShowNotifications(!showNotifications)}
             className={cn(
-              "relative rounded-xl p-2.5 transition-colors border border-stone-100 hover:bg-stone-50",
-              showNotifications && "bg-stone-50 border-stone-200"
+              "relative rounded-xl p-2.5 transition-colors border border-line hover:bg-blush/30",
+              showNotifications && "bg-blush/40 border-primary/30"
             )}
             aria-label="Notifications"
           >
-            <Bell className="h-5 w-5 text-stone-600" />
+            <Bell className="h-5 w-5 text-ink/70" />
             {pendingCount > 0 && (
-              <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-gold animate-pulse" />
+              <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
             )}
           </button>
           {showNotifications && (
             <>
               {/* Overlay back-click handler */}
               <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
-              <div className="absolute right-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-cream-dark/60 bg-white p-2 shadow-luxury">
-                <div className="border-b border-stone-100 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-stone-400">
+              <div className="absolute right-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-line bg-surface p-2 shadow-luxury">
+                <div className="border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">
                   Recent Orders
                 </div>
                 <div className="max-h-72 overflow-y-auto">
                   {recentOrders.length === 0 ? (
-                    <p className="p-4 text-center text-sm text-stone-500">No recent orders</p>
+                    <p className="p-4 text-center text-sm text-muted">No recent orders</p>
                   ) : (
                     recentOrders.map((order) => (
                       <Link
                         key={order.id}
                         href={`/admin/orders/${order.id}`}
-                        className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:bg-stone-50"
+                        className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:bg-blush/30"
                         onClick={() => setShowNotifications(false)}
                       >
                         <div>
-                          <p className="font-semibold text-brown">{order.orderNumber}</p>
-                          <p className="text-xs text-stone-500 mt-0.5">
+                          <p className="font-semibold text-primary">{order.orderNumber}</p>
+                          <p className="text-xs text-muted mt-0.5">
                             {order.firstName} {order.lastName}
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="font-medium text-stone-900">{formatPrice(order.total)}</p>
+                          <p className="font-medium text-ink">{formatPrice(order.total)}</p>
                           <div className="mt-1">
                             <OrderStatusBadge status={order.status} />
                           </div>
@@ -106,17 +106,17 @@ export function AdminTopbar({ title, email }: AdminTopbarProps) {
 
         {/* User Info & Logout */}
         {email && (
-          <span className="hidden text-sm font-medium text-stone-500 sm:inline bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-100">
+          <span className="hidden text-sm font-medium text-muted sm:inline bg-blush/40 px-3 py-1.5 rounded-xl border border-line">
             {email}
           </span>
         )}
         <button
           type="button"
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="rounded-xl p-2.5 transition-colors border border-stone-100 hover:bg-stone-50"
+          className="rounded-xl p-2.5 transition-colors border border-line hover:bg-blush/30 text-ink/70 hover:text-primary"
           aria-label="Logout"
         >
-          <LogOut className="h-5 w-5 text-stone-600" />
+          <LogOut className="h-5 w-5" />
         </button>
       </div>
     </header>

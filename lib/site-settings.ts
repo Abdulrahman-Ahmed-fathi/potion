@@ -48,3 +48,13 @@ export async function getStoreLogo(): Promise<{
     };
   }
 }
+
+/** Store favicon URL with fallback, cached per request */
+export async function getStoreFavicon(): Promise<string> {
+  try {
+    const settings = await getSiteSettingsCached();
+    return settings.faviconUrl?.trim() || "/potion-logo.png";
+  } catch {
+    return "/potion-logo.png";
+  }
+}

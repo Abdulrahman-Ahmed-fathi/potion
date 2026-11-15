@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -43,11 +44,21 @@ const moreItems = navItems.filter(
 interface AdminSidebarProps {
   pendingCount?: number;
   unreadMessages?: number;
+  logoUrl?: string | null;
+  logoLightUrl?: string | null;
+  logoWidth?: number | null;
+  logoHeight?: number | null;
+  storeName?: string;
 }
 
 export function AdminSidebar({
   pendingCount: initialPending = 0,
   unreadMessages: initialUnread = 0,
+  logoUrl,
+  logoLightUrl,
+  logoWidth,
+  logoHeight,
+  storeName,
 }: AdminSidebarProps) {
   const pathname = usePathname();
   const [pendingCount, setPendingCount] = useState(initialPending);
@@ -89,22 +100,22 @@ export function AdminSidebar({
         className={cn(
           "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 mx-3 my-0.5",
           active
-            ? "bg-white/10 text-white shadow-luxury-sm"
-            : "text-white/60 hover:bg-white/5 hover:text-white"
+            ? "bg-blush/20 text-white shadow-luxury-sm"
+            : "text-white/70 hover:bg-white/10 hover:text-white"
         )}
       >
         {active && (
-          <span className="absolute left-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-gold" />
+          <span className="absolute left-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
         )}
-        <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-gold" : "text-white/60")} />
+        <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-white" : "text-white/70")} />
         <span className="hidden lg:inline">{item.label}</span>
         {item.href === "/admin/orders" && pendingCount > 0 && (
-          <span className="ms-auto rounded-full bg-gold/90 px-2 py-0.5 text-xs font-bold text-brown lg:inline">
+          <span className="ms-auto rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white lg:inline">
             {pendingCount}
           </span>
         )}
         {item.href === "/admin/messages" && unreadMessages > 0 && (
-          <span className="ms-auto rounded-full bg-gold/90 px-2 py-0.5 text-xs font-bold text-brown lg:inline">
+          <span className="ms-auto rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white lg:inline">
             {unreadMessages}
           </span>
         )}
@@ -114,11 +125,22 @@ export function AdminSidebar({
 
   return (
     <>
-      <aside className="hidden min-h-screen w-16 flex-col bg-brown text-white md:flex lg:w-64 border-r border-white/5 shadow-luxury">
-        <div className="border-b border-white/5 px-6 py-5.5 flex items-center gap-2.5">
-          <Link href="/admin" className="font-display text-lg lg:text-xl tracking-wider text-white uppercase font-semibold">
-            <span className="hidden lg:inline">Dashboard</span>
-            <span className="lg:hidden">M</span>
+      <aside className="hidden min-h-screen w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-r border-white/10 shadow-luxury">
+        <div className="border-b border-white/10 px-5 py-4 flex items-center justify-between">
+          <Link href="/admin" className="flex items-center gap-2.5">
+            <div className="hidden lg:block">
+              <BrandLogo
+                variant="sidebar"
+                size="sidebar"
+                logoUrl={logoUrl}
+                logoLightUrl={logoLightUrl}
+                logoWidth={logoWidth}
+                logoHeight={logoHeight}
+                storeName={storeName}
+                asLink={false}
+              />
+            </div>
+            <span className="lg:hidden font-sans font-bold text-xl text-white">P</span>
           </Link>
         </div>
         <nav className="flex-1 space-y-1 py-6">
@@ -128,9 +150,9 @@ export function AdminSidebar({
         </nav>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/50 transition-all duration-200 hover:bg-white/5 hover:text-white"
+          className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
-          <LogOut className="h-5 w-5 text-white/50" />
+          <LogOut className="h-5 w-5 text-white/60" />
           <span className="hidden lg:inline">Logout</span>
         </button>
       </aside>
@@ -143,7 +165,7 @@ export function AdminSidebar({
             onClick={() => setMoreOpen(false)}
           />
           <div
-            className="fixed inset-x-0 bottom-[64px] z-50 rounded-t-2xl border-t border-white/10 bg-brown pb-[env(safe-area-inset-bottom)] shadow-luxury md:hidden"
+            className="fixed inset-x-0 bottom-[64px] z-50 rounded-t-2xl border-t border-white/15 bg-burgundy pb-[env(safe-area-inset-bottom)] shadow-luxury md:hidden"
             role="dialog"
             aria-label="More admin sections"
           >
@@ -154,7 +176,7 @@ export function AdminSidebar({
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="rounded-full p-1.5 text-white/60 hover:bg-white/5 hover:text-white"
+                className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />
@@ -172,7 +194,7 @@ export function AdminSidebar({
                     href={item.href}
                     className={cn(
                       "flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-colors",
-                      active ? "bg-white/10 text-gold" : "text-white/70 hover:bg-white/5 hover:text-white"
+                      active ? "bg-blush/20 text-white font-semibold" : "text-white/70 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
@@ -185,7 +207,7 @@ export function AdminSidebar({
         </>
       )}
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-white/5 bg-brown pb-[env(safe-area-inset-bottom)] md:hidden shadow-luxury">
+      <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-burgundy pb-[env(safe-area-inset-bottom)] md:hidden shadow-luxury">
         {mobileItems.map((item) => {
           const Icon = item.icon;
           const active = pathname.startsWith(item.href);
@@ -195,18 +217,18 @@ export function AdminSidebar({
               href={item.href}
               className={cn(
                 "relative flex flex-1 flex-col items-center py-3 text-xs transition-colors duration-200",
-                active ? "text-gold font-medium" : "text-white/50"
+                active ? "text-white font-medium" : "text-white/60"
               )}
             >
               <Icon className="h-5 w-5 mb-1" />
               {item.label}
               {item.href === "/admin/orders" && pendingCount > 0 && (
-                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-brown">
+                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                   {pendingCount > 9 ? "9+" : pendingCount}
                 </span>
               )}
               {item.href === "/admin/messages" && unreadMessages > 0 && (
-                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-brown">
+                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                   {unreadMessages > 9 ? "9+" : unreadMessages}
                 </span>
               )}
@@ -218,7 +240,7 @@ export function AdminSidebar({
           onClick={() => setMoreOpen((v) => !v)}
           className={cn(
             "relative flex flex-1 flex-col items-center py-3 text-xs transition-colors duration-200",
-            isMoreActive || moreOpen ? "text-gold font-medium" : "text-white/50"
+            isMoreActive || moreOpen ? "text-white font-medium" : "text-white/60"
           )}
         >
           <MoreHorizontal className="h-5 w-5 mb-1" />

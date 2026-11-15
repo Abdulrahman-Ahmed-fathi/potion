@@ -18,20 +18,20 @@ export default function ProductsError({
 
   return (
     <div className="mx-auto max-w-container px-4 py-20 text-center lg:px-8">
-      <div className="mx-auto max-w-md rounded-2xl border border-cream-dark/60 bg-cream p-8 shadow-luxury-sm">
-        <h2 className="font-serif text-2xl text-brown">Unable to load products</h2>
-        <p className="mt-2 text-sm text-stone-600">
+      <div className="mx-auto max-w-md rounded-2xl border border-line bg-surface p-8 shadow-luxury-sm">
+        <h2 className="font-sans font-bold text-2xl text-ink">Unable to load products</h2>
+        <p className="mt-2 text-sm text-muted">
           Something went wrong while retrieving our catalog. Please try again.
         </p>
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button
             onClick={() => reset()}
-            className="w-full sm:w-auto bg-brown text-cream hover:bg-brown/90"
+            className="w-full sm:w-auto rounded-xl bg-primary text-white hover:bg-primary-hover px-6"
           >
             <RotateCcw className="me-2 h-4 w-4" /> Try Again
           </Button>
           <Link href="/">
-            <Button variant="outline" className="w-full sm:w-auto border-cream-dark">
+            <Button variant="outline" className="w-full sm:w-auto rounded-xl border-line text-ink hover:bg-blush/30 px-6">
               Return Home
             </Button>
           </Link>
