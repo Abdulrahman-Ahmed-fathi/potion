@@ -18,6 +18,7 @@ export function revalidateStock(): void {
 /** Site settings changed (they also feed the layout: name, footer, WhatsApp...). */
 export function revalidateSettings(): void {
   revalidateTag(CACHE_TAGS.settings);
+  revalidatePath("/", "page");
   revalidatePath("/", "layout");
 }
 

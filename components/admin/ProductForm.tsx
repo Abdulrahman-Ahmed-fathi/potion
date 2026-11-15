@@ -1075,7 +1075,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
               type="submit"
               size="sm"
               disabled={isSubmitting}
-              className="gap-1.5 bg-primary text-primary font-bold hover:bg-primary-hover shadow-luxury-sm"
+              className="gap-1.5 bg-primary text-white font-bold hover:bg-primary-hover shadow-luxury-sm cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
               {isSubmitting ? "Saving…" : initialData?.id ? "Update Product" : "Publish Product"}

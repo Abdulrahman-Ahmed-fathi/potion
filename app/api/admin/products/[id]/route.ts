@@ -12,6 +12,8 @@ import {
 } from "@/lib/bundle";
 import { enrichProductWithBundleData, productInclude } from "@/lib/products";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: { id: string } }

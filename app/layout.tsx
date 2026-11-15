@@ -1,14 +1,9 @@
 import { Poppins } from "next/font/google";
-import dynamic from "next/dynamic";
 import "./globals.css";
 import { ToastProvider } from "@/components/providers/ToastProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import type { Metadata, Viewport } from "next";
 import { getStoreName, getStoreFavicon } from "@/lib/site-settings";
-
-const SmoothScrollProvider = dynamic(
-  () => import("@/components/providers/SmoothScrollProvider").then((m) => m.SmoothScrollProvider),
-  { ssr: false }
-);
 
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],

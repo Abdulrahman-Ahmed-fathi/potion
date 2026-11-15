@@ -256,9 +256,18 @@ export default function AdminSettingsPage() {
   };
 
   const toggleSection = (id: string) => {
-    const next = form.homepageSections.includes(id)
-      ? form.homepageSections.filter((s) => s !== id)
-      : [...form.homepageSections, id];
+    const canonical = normalizeSectionId(id);
+    const exists = form.homepageSections.map(normalizeSectionId).includes(canonical);
+    let next: string[];
+    if (exists) {
+      next = form.homepageSections.filter((s) => normalizeSectionId(s) !== canonical);
+    } else {
+      if (canonical === "hero") {
+        next = [canonical, ...form.homepageSections.filter((s) => normalizeSectionId(s) !== "hero")];
+      } else {
+        next = [...form.homepageSections, canonical];
+      }
+    }
     update("homepageSections", next);
   };
 
