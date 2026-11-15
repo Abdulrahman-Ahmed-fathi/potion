@@ -62,7 +62,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
         onClick={() => scroll("left")}
         type="button"
         className={cn(
-          "absolute -left-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream-dark/60 bg-white/95 text-brown shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-brown hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
+          "absolute -left-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
           showLeftArrow ? "opacity-100" : "opacity-0"
         )}
         disabled={!showLeftArrow}
@@ -84,7 +84,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
         onClick={() => scroll("right")}
         type="button"
         className={cn(
-          "absolute -right-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream-dark/60 bg-white/95 text-brown shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-brown hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
+          "absolute -right-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
           showRightArrow ? "opacity-100" : "opacity-0"
         )}
         disabled={!showRightArrow}

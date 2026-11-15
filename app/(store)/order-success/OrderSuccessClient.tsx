@@ -59,7 +59,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       <h1 className="font-body text-4xl md:text-5xl">Order Confirmed</h1>
 
       {orderNumber && (
-        <p className="mt-6 font-body text-2xl text-brown">{orderNumber}</p>
+        <p className="mt-6 font-body text-2xl text-primary">{orderNumber}</p>
       )}
 
       <p className="mx-auto mt-6 max-w-md text-black/70">

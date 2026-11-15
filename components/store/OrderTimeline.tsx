@@ -39,15 +39,15 @@ export function OrderTimeline({ status = "PENDING" }: OrderTimelineProps) {
                 transition={{ delay: i * 0.15 }}
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs ${
                   isCurrent
-                    ? "bg-brown text-white ring-4 ring-brown/20"
+                    ? "bg-primary text-white ring-4 ring-brown/20"
                     : isActive
-                    ? "bg-brown text-white"
-                    : "bg-cream-dark text-black/40"
+                    ? "bg-primary text-white"
+                    : "bg-blush text-black/40"
                 }`}
               >
                 {i + 1}
               </motion.div>
-              <span className={`mt-2 text-xs ${isActive ? "text-brown" : "text-black/40"}`}>
+              <span className={`mt-2 text-xs ${isActive ? "text-primary" : "text-black/40"}`}>
                 {step.label}
               </span>
             </div>

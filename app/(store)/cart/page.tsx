@@ -49,7 +49,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
-      <h1 className="mb-12 font-display text-4xl md:text-5xl">Your Cart</h1>
+      <h1 className="mb-12 font-sans font-bold text-4xl md:text-5xl">Your Cart</h1>
 
       {items.length === 0 ? (
         <div className="py-20 text-center">
@@ -71,10 +71,10 @@ export default function CartPage() {
                     key={itemKey}
                     layout
                     exit={{ opacity: 0, x: -50 }}
-                    className="flex flex-col border-b border-cream-dark pb-6"
+                    className="flex flex-col border-b border-line pb-6"
                   >
                     <div className="flex gap-6">
-                      <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+                      <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-blush">
                         <SafeImage
                           src={item.imageUrl}
                           alt={item.name}
@@ -88,7 +88,7 @@ export default function CartPage() {
                           <div className="flex items-start justify-between">
                             <Link
                               href={`/products/${item.slug}`}
-                              className="font-body text-xl hover:text-brown font-semibold"
+                              className="font-body text-xl hover:text-primary font-semibold"
                             >
                               {item.name}
                             </Link>
@@ -103,8 +103,8 @@ export default function CartPage() {
 
                           {item.isBundle ? (
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <span className="inline-flex items-center gap-1 rounded bg-gold/20 px-2 py-0.5 text-xs font-bold text-brown uppercase">
-                                <Sparkles className="h-3 w-3 text-gold" />
+                              <span className="inline-flex items-center gap-1 rounded bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary uppercase">
+                                <Sparkles className="h-3 w-3 text-primary" />
                                 Bundle
                               </span>
                               {item.savingsAmount && item.savingsAmount > 0 && (
@@ -118,7 +118,7 @@ export default function CartPage() {
                           )}
 
                           <div className="mt-1 flex items-baseline gap-2">
-                            <p className="text-lg font-bold text-brown">{formatPrice(item.price * item.quantity)}</p>
+                            <p className="text-lg font-bold text-primary">{formatPrice(item.price * item.quantity)}</p>
                             {item.isBundle && item.regularTotal && item.regularTotal > item.price && (
                               <p className="text-xs text-black/40 line-through">
                                 {formatPrice(item.regularTotal * item.quantity)}
@@ -128,9 +128,9 @@ export default function CartPage() {
                         </div>
 
                         <div className="flex items-center justify-between mt-3">
-                          <div className="flex items-center rounded-lg border border-cream-dark bg-white">
+                          <div className="flex items-center rounded-lg border border-line bg-white">
                             <button
-                              className="flex h-9 w-9 items-center justify-center hover:bg-cream/50"
+                              className="flex h-9 w-9 items-center justify-center hover:bg-canvas/50"
                               onClick={() =>
                                 updateQuantity(item.productId, item.variantId, item.quantity - 1)
                               }
@@ -140,7 +140,7 @@ export default function CartPage() {
                             </button>
                             <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
                             <button
-                              className="flex h-9 w-9 items-center justify-center hover:bg-cream/50"
+                              className="flex h-9 w-9 items-center justify-center hover:bg-canvas/50"
                               onClick={() =>
                                 updateQuantity(item.productId, item.variantId, item.quantity + 1)
                               }
@@ -154,7 +154,7 @@ export default function CartPage() {
                             <button
                               type="button"
                               onClick={() => toggleExpand(itemKey)}
-                              className="flex items-center gap-1.5 text-xs font-medium text-black/70 hover:text-brown transition-colors"
+                              className="flex items-center gap-1.5 text-xs font-medium text-black/70 hover:text-primary transition-colors"
                             >
                               <span>{item.components.length} components included</span>
                               {isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -166,13 +166,13 @@ export default function CartPage() {
 
                     {/* Expandable bundle components */}
                     {item.isBundle && isExpanded && item.components && (
-                      <div className="mt-4 rounded-xl border border-gold/30 bg-gold/5 p-3.5 text-xs space-y-2">
-                        <p className="font-bold text-brown uppercase tracking-wider text-[11px]">
+                      <div className="mt-4 rounded-xl border border-line/30 bg-primary/5 p-3.5 text-xs space-y-2">
+                        <p className="font-bold text-primary uppercase tracking-wider text-[11px]">
                           Bundle Component Breakdown:
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {item.components.map((c, cIdx) => (
-                            <div key={cIdx} className="flex justify-between pl-2.5 border-l-2 border-gold/50 text-[11px] bg-white/60 p-1.5 rounded">
+                            <div key={cIdx} className="flex justify-between pl-2.5 border-l-2 border-line text-[11px] bg-white/60 p-1.5 rounded">
                               <span className="text-black/80 font-medium">
                                 {c.quantity * item.quantity}× {c.productName}
                                 {c.variantSize ? ` (${c.variantSize})` : ""}
@@ -195,9 +195,9 @@ export default function CartPage() {
             <Card className="sticky top-24 rounded-2xl shadow-luxury-sm">
               <CardContent className="p-6">
                 <h2 className="font-body text-xl">Order Summary</h2>
-                <div className="mt-4 flex justify-between border-t border-cream-dark pt-4 font-body text-xl">
+                <div className="mt-4 flex justify-between border-t border-line pt-4 font-body text-xl">
                   <span>Subtotal</span>
-                  <span className="text-brown">{formatPrice(subtotal)}</span>
+                  <span className="text-primary">{formatPrice(subtotal)}</span>
                 </div>
                 <PolicyNote className="mt-4" />
                 <Button className="mt-6 w-full" asChild>

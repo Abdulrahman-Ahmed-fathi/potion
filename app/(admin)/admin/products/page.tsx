@@ -294,8 +294,8 @@ export default function AdminProductsPage() {
       {/* Top Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-black font-display tracking-tight flex items-center gap-2">
-            <Package className="h-6 w-6 text-gold" />
+          <h1 className="text-2xl font-bold text-black font-sans font-bold tracking-tight flex items-center gap-2">
+            <Package className="h-6 w-6 text-primary" />
             Products & Bundles
           </h1>
           <p className="text-sm text-black/60 mt-0.5">
@@ -303,7 +303,7 @@ export default function AdminProductsPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button asChild className="bg-black text-white hover:bg-brown gap-1.5 shadow-luxury-sm">
+          <Button asChild className="bg-black text-white hover:bg-primary gap-1.5 shadow-luxury-sm">
             <Link href="/admin/products/new">
               <Plus className="h-4 w-4" /> Add Product
             </Link>
@@ -313,29 +313,29 @@ export default function AdminProductsPage() {
 
       {/* Metrics Banner */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-cream-dark bg-white p-4 shadow-luxury-sm">
+        <div className="rounded-xl border border-line bg-white p-4 shadow-luxury-sm">
           <p className="text-xs text-black/50">Total Catalog</p>
-          <p className="text-2xl font-bold text-black mt-1 font-display">{metrics.total}</p>
+          <p className="text-2xl font-bold text-black mt-1 font-sans font-bold">{metrics.total}</p>
         </div>
 
-        <div className="rounded-xl border border-cream-dark bg-white p-4 shadow-luxury-sm">
+        <div className="rounded-xl border border-line bg-white p-4 shadow-luxury-sm">
           <p className="text-xs text-black/50">Total Units in Stock</p>
-          <p className="text-2xl font-bold text-black mt-1 font-display">{metrics.totalStockUnits}</p>
+          <p className="text-2xl font-bold text-black mt-1 font-sans font-bold">{metrics.totalStockUnits}</p>
         </div>
 
-        <div className="rounded-xl border border-cream-dark bg-white p-4 shadow-luxury-sm">
+        <div className="rounded-xl border border-line bg-white p-4 shadow-luxury-sm">
           <p className="text-xs text-black/50">Active Bundles</p>
-          <p className="text-2xl font-bold text-brown mt-1 font-display">{metrics.bundlesCount}</p>
+          <p className="text-2xl font-bold text-primary mt-1 font-sans font-bold">{metrics.bundlesCount}</p>
         </div>
 
         <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 shadow-luxury-sm">
           <p className="text-xs text-amber-800 font-medium">Low Stock (≤ 3 left)</p>
-          <p className="text-2xl font-bold text-amber-900 mt-1 font-display">{metrics.lowStockCount}</p>
+          <p className="text-2xl font-bold text-amber-900 mt-1 font-sans font-bold">{metrics.lowStockCount}</p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="rounded-2xl border border-cream-dark bg-white p-4 shadow-luxury-sm space-y-3">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-luxury-sm space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
           <div className="relative md:col-span-2">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-black/40" />
@@ -413,9 +413,9 @@ export default function AdminProductsPage() {
 
       {/* Bulk Action Sticky/Action Bar */}
       {selectedIds.size > 0 && (
-        <div className="rounded-xl border border-gold/40 bg-gold/10 p-3 flex items-center justify-between shadow-luxury-sm">
+        <div className="rounded-xl border border-line bg-primary/10 p-3 flex items-center justify-between shadow-luxury-sm">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-brown">
+            <span className="text-xs font-bold text-primary">
               {selectedIds.size} product{selectedIds.size > 1 ? "s" : ""} selected
             </span>
           </div>
@@ -456,7 +456,7 @@ export default function AdminProductsPage() {
       )}
 
       {/* Products Table */}
-      <div className="rounded-2xl border border-cream-dark bg-white shadow-luxury overflow-hidden">
+      <div className="rounded-2xl border border-line bg-white shadow-luxury overflow-hidden">
         {loading && <div className="p-12 text-center text-sm text-black/50">Loading products…</div>}
 
         {!loading && products.length === 0 && (
@@ -467,7 +467,7 @@ export default function AdminProductsPage() {
 
         {!loading && products.length > 0 && (
           <Table>
-            <TableHeader className="bg-cream/40">
+            <TableHeader className="bg-canvas/40">
               <TableRow>
                 <TableHead className="w-10">
                   <button
@@ -476,7 +476,7 @@ export default function AdminProductsPage() {
                     className="text-black/60 hover:text-black"
                   >
                     {selectedIds.size === products.length ? (
-                      <CheckSquare className="h-4 w-4 text-gold" />
+                      <CheckSquare className="h-4 w-4 text-primary" />
                     ) : (
                       <Square className="h-4 w-4" />
                     )}
@@ -503,7 +503,7 @@ export default function AdminProductsPage() {
                 return (
                   <TableRow
                     key={p.id}
-                    className={`hover:bg-cream/20 ${isSelected ? "bg-gold/5" : ""}`}
+                    className={`hover:bg-canvas/20 ${isSelected ? "bg-primary/5" : ""}`}
                   >
                     <TableCell>
                       <button
@@ -512,7 +512,7 @@ export default function AdminProductsPage() {
                         className="text-black/60 hover:text-black"
                       >
                         {isSelected ? (
-                          <CheckSquare className="h-4 w-4 text-gold" />
+                          <CheckSquare className="h-4 w-4 text-primary" />
                         ) : (
                           <Square className="h-4 w-4" />
                         )}
@@ -520,7 +520,7 @@ export default function AdminProductsPage() {
                     </TableCell>
 
                     <TableCell>
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-cream-dark bg-cream/30">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-line bg-canvas/30">
                         {p.imageUrl ? (
                           <Image
                             src={p.imageUrl}
@@ -540,7 +540,7 @@ export default function AdminProductsPage() {
                       <div className="space-y-0.5">
                         <Link
                           href={`/admin/products/${p.id}/edit`}
-                          className="font-semibold text-black hover:text-brown transition-colors line-clamp-1"
+                          className="font-semibold text-black hover:text-primary transition-colors line-clamp-1"
                         >
                           {p.name}
                         </Link>
@@ -557,7 +557,7 @@ export default function AdminProductsPage() {
 
                     <TableCell>
                       <div className="space-y-1">
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cream-dark/50 text-black/70">
+                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blush/50 text-black/70">
                           {p.type}
                         </span>
                         <p className="text-xs text-black/60 flex items-center gap-1">
@@ -565,7 +565,7 @@ export default function AdminProductsPage() {
                             <>
                               {p.brand.name}
                               {p.brand.isOwn && (
-                                <span className="text-[9px] font-bold text-brown bg-gold/20 px-1 rounded">
+                                <span className="text-[9px] font-bold text-primary bg-primary/15 px-1 rounded">
                                   POTION
                                 </span>
                               )}

@@ -40,8 +40,8 @@ export function ProductSizeSelector({
               "relative overflow-hidden rounded-lg border text-left transition-colors",
               size === "lg" ? "px-4 py-3" : "px-2 py-1.5",
               isSelected
-                ? "border-brown bg-brown/5"
-                : "border-cream-dark bg-white hover:border-brown/40",
+                ? "border-brown bg-primary/5"
+                : "border-line bg-white hover:border-brown/40",
               outOfStock && "cursor-not-allowed opacity-50"
             )}
           >

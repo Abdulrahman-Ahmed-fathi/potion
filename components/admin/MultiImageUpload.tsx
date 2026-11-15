@@ -91,15 +91,15 @@ export function MultiImageUpload({
           return (
             <div
               key={idx}
-              className={`relative aspect-[3/4] rounded-xl overflow-hidden border bg-cream/20 group transition-all ${
-                isCover ? "border-gold ring-2 ring-gold/40 shadow-luxury-sm" : "border-cream-dark"
+              className={`relative aspect-[3/4] rounded-xl overflow-hidden border bg-canvas/20 group transition-all ${
+                isCover ? "border-line ring-2 ring-gold/40 shadow-luxury-sm" : "border-line"
               }`}
             >
               <Image src={url} alt={`Photo ${idx + 1}`} fill className="object-cover" />
 
               {/* Cover badge */}
               {isCover && (
-                <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold text-brown shadow-sm">
+                <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
                   <Star className="h-3 w-3 fill-brown" /> Cover Photo
                 </span>
               )}
@@ -143,8 +143,8 @@ export function MultiImageUpload({
         })}
 
         {images.length < maxImages && (
-          <label className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-cream-dark bg-white hover:bg-cream/20 cursor-pointer text-black/60 hover:text-black transition-colors p-4 text-center">
-            <Upload className="h-6 w-6 text-gold" />
+          <label className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-white hover:bg-canvas/20 cursor-pointer text-black/60 hover:text-black transition-colors p-4 text-center">
+            <Upload className="h-6 w-6 text-primary" />
             <span className="text-xs font-semibold">
               {uploading ? "Uploading…" : "Add Images"}
             </span>

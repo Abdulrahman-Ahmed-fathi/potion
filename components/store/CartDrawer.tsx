@@ -52,13 +52,13 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-cream shadow-luxury"
+            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-canvas shadow-luxury"
             role="dialog"
             aria-label="Shopping cart"
           >
-            <div className="flex items-center justify-between border-b border-cream-dark p-6">
-              <h2 className="font-display text-2xl">Your Cart</h2>
-              <button type="button" onClick={onClose} aria-label="Close cart" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-cream-dark/50 transition-colors">
+            <div className="flex items-center justify-between border-b border-line p-6">
+              <h2 className="font-sans font-bold text-2xl">Your Cart</h2>
+              <button type="button" onClick={onClose} aria-label="Close cart" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -73,9 +73,9 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     const isExpanded = Boolean(expandedBundles[itemKey]);
 
                     return (
-                      <li key={itemKey} className="flex flex-col border-b border-cream-dark/60 pb-5 last:border-0 last:pb-0">
+                      <li key={itemKey} className="flex flex-col border-b border-line/60 pb-5 last:border-0 last:pb-0">
                         <div className="flex gap-4">
-                          <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+                          <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
                             <SafeImage
                               src={item.imageUrl}
                               alt={item.name}
@@ -89,8 +89,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               <div>
                                 <h3 className="font-body text-base font-semibold leading-tight">{item.name}</h3>
                                 {item.isBundle ? (
-                                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brown uppercase">
-                                    <Sparkles className="h-2.5 w-2.5 text-gold" />
+                                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
+                                    <Sparkles className="h-2.5 w-2.5 text-primary" />
                                     Bundle
                                   </span>
                                 ) : (
@@ -108,7 +108,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             </div>
 
                             <div className="mt-1 flex items-baseline gap-2">
-                              <span className="text-sm font-semibold text-brown">
+                              <span className="text-sm font-semibold text-primary">
                                 {formatPrice(item.price * item.quantity)}
                               </span>
                               {item.isBundle && item.regularTotal && item.regularTotal > item.price && (
@@ -125,11 +125,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             ) : null}
 
                             <div className="mt-2.5 flex items-center justify-between">
-                              <div className="flex items-center rounded border border-cream-dark bg-white">
+                              <div className="flex items-center rounded border border-line bg-white">
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
-                                  className="flex h-8 w-8 items-center justify-center hover:bg-cream/50"
+                                  className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
                                   aria-label="Decrease quantity"
                                 >
                                   <Minus className="h-3 w-3" />
@@ -138,7 +138,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
-                                  className="flex h-8 w-8 items-center justify-center hover:bg-cream/50"
+                                  className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
                                   aria-label="Increase quantity"
                                 >
                                   <Plus className="h-3 w-3" />
@@ -149,7 +149,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 <button
                                   type="button"
                                   onClick={() => toggleExpand(itemKey)}
-                                  className="flex items-center gap-1 text-[11px] font-medium text-black/70 hover:text-brown transition-colors"
+                                  className="flex items-center gap-1 text-[11px] font-medium text-black/70 hover:text-primary transition-colors"
                                 >
                                   <span>{item.components.length} items</span>
                                   {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -161,12 +161,12 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
                         {/* Expandable bundle components list */}
                         {item.isBundle && isExpanded && item.components && (
-                          <div className="mt-3 rounded-lg border border-gold/30 bg-gold/5 p-2.5 text-xs space-y-1.5 animate-in fade-in-50 duration-200">
-                            <p className="text-[11px] font-bold text-brown uppercase tracking-wider">
+                          <div className="mt-3 rounded-lg border border-line/30 bg-primary/5 p-2.5 text-xs space-y-1.5 animate-in fade-in-50 duration-200">
+                            <p className="text-[11px] font-bold text-primary uppercase tracking-wider">
                               Included in this bundle:
                             </p>
                             {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between pl-2 border-l-2 border-gold/50 text-[11px]">
+                              <div key={cIdx} className="flex justify-between pl-2 border-l-2 border-line text-[11px]">
                                 <span className="text-black/80">
                                   {c.quantity * item.quantity}× {c.productName}
                                   {c.variantSize ? ` (${c.variantSize})` : ""}
@@ -186,10 +186,10 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-cream-dark p-6">
-                <div className="mb-3 flex justify-between border-t border-cream-dark pt-4">
+              <div className="border-t border-line p-6">
+                <div className="mb-3 flex justify-between border-t border-line pt-4">
                   <span className="text-sm uppercase tracking-wider font-semibold">Subtotal</span>
-                  <span className="font-body text-xl text-brown">{formatPrice(subtotal)}</span>
+                  <span className="font-body text-xl text-primary">{formatPrice(subtotal)}</span>
                 </div>
                 <PolicyNote className="mb-6" />
                 <div className="flex flex-col gap-3">

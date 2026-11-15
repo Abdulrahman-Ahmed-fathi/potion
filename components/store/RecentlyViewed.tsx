@@ -25,14 +25,14 @@ export function addRecentlyViewed(product: RecentProduct) {
 
 function RecentlyViewedSkeleton() {
   return (
-    <section className="py-16 border-t border-cream-dark/30 mt-16">
-      <h2 className="mb-8 font-body text-2xl text-brown">Recently Viewed</h2>
+    <section className="py-16 border-t border-line/30 mt-16">
+      <h2 className="mb-8 font-body text-2xl text-primary">Recently Viewed</h2>
       <div className="flex gap-5 overflow-hidden">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="w-[68%] shrink-0 sm:w-[42%] lg:w-[260px] space-y-4">
-            <div className="aspect-[3/4] w-full rounded-xl bg-cream-dark/40 animate-pulse" />
-            <div className="h-4 w-2/3 rounded bg-cream-dark/40 animate-pulse" />
-            <div className="h-4 w-1/3 rounded bg-cream-dark/40 animate-pulse" />
+            <div className="aspect-[3/4] w-full rounded-xl bg-blush/40 animate-pulse" />
+            <div className="h-4 w-2/3 rounded bg-blush/40 animate-pulse" />
+            <div className="h-4 w-1/3 rounded bg-blush/40 animate-pulse" />
           </div>
         ))}
       </div>
@@ -79,8 +79,8 @@ export function RecentlyViewed({ currentId }: { currentId: string }) {
   if (products.length === 0) return null;
 
   return (
-    <section className="py-16 border-t border-cream-dark/30 mt-16">
-      <h2 className="mb-8 font-body text-2xl text-brown">Recently Viewed</h2>
+    <section className="py-16 border-t border-line/30 mt-16">
+      <h2 className="mb-8 font-body text-2xl text-primary">Recently Viewed</h2>
       <ProductCarousel>
         {products.map((p, i) => (
           <div key={p.id} className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-[260px]">

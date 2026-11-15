@@ -66,19 +66,19 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
             aria-label="Quick shop"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl">Quick Shop</h2>
-              <button type="button" onClick={onClose} aria-label="Close" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-cream-dark/50 transition-colors">
+              <h2 className="font-sans font-bold text-xl">Quick Shop</h2>
+              <button type="button" onClick={onClose} aria-label="Close" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="mt-5 flex gap-4">
-              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-dark">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
                 <SafeImage src={product.imageUrl} alt={product.name} fill className="object-cover" sizes="64px" />
               </div>
               <div>
                 {product.category && (
-                  <p className="text-xs uppercase tracking-widest text-brown">
+                  <p className="text-xs uppercase tracking-widest text-primary">
                     {product.category.name}
                   </p>
                 )}
@@ -89,7 +89,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
                   )}
                 </h3>
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="font-medium text-brown">{formatPrice(pricing.price)}</span>
+                  <span className="font-medium text-primary">{formatPrice(pricing.price)}</span>
                   {pricing.comparePrice && (
                     <span className="text-sm text-black/40 line-through">
                       {formatPrice(pricing.comparePrice)}
@@ -124,7 +124,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
                 onClose();
                 router.push(`/products/${product.slug}`);
               }}
-              className="mt-4 w-full text-center text-sm text-brown underline-offset-4 hover:underline"
+              className="mt-4 w-full text-center text-sm text-primary underline-offset-4 hover:underline"
             >
               View product page
             </button>

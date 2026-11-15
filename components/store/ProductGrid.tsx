@@ -12,7 +12,7 @@ export function ProductGrid({ products }: ProductGridProps) {
         <h3 className="font-body text-2xl">No products found</h3>
         <p className="mt-2 text-black/60">
           Try adjusting your filters or{" "}
-          <a href="/products" className="text-brown underline">
+          <a href="/products" className="text-primary underline">
             reset filters
           </a>
         </p>

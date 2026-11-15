@@ -39,7 +39,7 @@ export function WishlistButton({ productId, className, size = "sm" }: WishlistBu
       <Heart
         className={cn(
           iconSize,
-          inWishlist ? "fill-brown text-brown" : "text-black/60"
+          inWishlist ? "fill-brown text-primary" : "text-black/60"
         )}
       />
     </button>

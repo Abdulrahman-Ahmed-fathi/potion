@@ -19,7 +19,7 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
     >
       <Link
         href="/"
-        className="flex items-center gap-1 hover:text-brown transition-colors"
+        className="flex items-center gap-1 hover:text-primary transition-colors"
       >
         <Home className="h-3.5 w-3.5" />
         <span className="sr-only">Home</span>
@@ -32,7 +32,7 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
             {item.href && !isLast ? (
               <Link
                 href={item.href}
-                className="hover:text-brown transition-colors truncate max-w-[140px] sm:max-w-none"
+                className="hover:text-primary transition-colors truncate max-w-[140px] sm:max-w-none"
               >
                 {item.label}
               </Link>

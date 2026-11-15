@@ -5,7 +5,7 @@ const Card = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("rounded-none border border-cream-dark bg-white shadow-sm", className)}
+    className={cn("rounded-none border border-line bg-white shadow-sm", className)}
     {...props}
   />
 );

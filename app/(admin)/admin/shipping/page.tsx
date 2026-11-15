@@ -140,7 +140,7 @@ export default function AdminShippingPage() {
         <p className="text-sm text-black/50">Loading…</p>
       ) : (
         <>
-          <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-cream-dark bg-white p-4">
+          <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-line bg-white p-4">
             <div className="min-w-[140px] flex-1">
               <label htmlFor="bulk" className="mb-1 block text-xs font-medium text-black/60">
                 Same price for many governorates
@@ -173,7 +173,7 @@ export default function AdminShippingPage() {
             </p>
           </div>
 
-          <ul className="divide-y divide-cream-dark overflow-hidden rounded-lg border border-cream-dark bg-white">
+          <ul className="divide-y divide-cream-dark overflow-hidden rounded-lg border border-line bg-white">
             {visible.map((d) => {
               const bad = parseFee(d.fee) === undefined;
               const empty = d.fee.trim() === "";
@@ -183,7 +183,7 @@ export default function AdminShippingPage() {
                     <p className="truncate text-sm font-medium">
                       {d.governorate}
                       {isDirty(d) && (
-                        <span className="ml-2 text-[10px] font-semibold uppercase text-brown">
+                        <span className="ml-2 text-[10px] font-semibold uppercase text-primary">
                           edited
                         </span>
                       )}
@@ -226,7 +226,7 @@ export default function AdminShippingPage() {
             )}
           </ul>
 
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
             <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
               <p className="text-sm text-black/60">
                 {invalid.length > 0

@@ -17,7 +17,7 @@ export function PolicyNote({
   return (
     <div
       className={cn(
-        "rounded-lg bg-cream-dark/40 px-3 py-2 text-xs leading-relaxed text-black/70",
+        "rounded-lg bg-blush/40 px-3 py-2 text-xs leading-relaxed text-black/70",
         className
       )}
     >

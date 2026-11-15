@@ -112,8 +112,8 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-cream-dark/60 bg-white p-4 sm:p-6 shadow-luxury-sm">
-          <h2 className="mb-4 font-body text-base sm:text-lg tracking-wide text-brown uppercase">Orders (Last 30 Days)</h2>
+        <div className="rounded-2xl border border-line/60 bg-white p-4 sm:p-6 shadow-luxury-sm">
+          <h2 className="mb-4 font-body text-base sm:text-lg tracking-wide text-primary uppercase">Orders (Last 30 Days)</h2>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={stats.ordersPerDay}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
@@ -125,8 +125,8 @@ export default function AdminDashboardPage() {
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-2xl border border-cream-dark/60 bg-white p-4 sm:p-6 shadow-luxury-sm">
-          <h2 className="mb-4 font-body text-base sm:text-lg tracking-wide text-brown uppercase">Orders by Status</h2>
+        <div className="rounded-2xl border border-line/60 bg-white p-4 sm:p-6 shadow-luxury-sm">
+          <h2 className="mb-4 font-body text-base sm:text-lg tracking-wide text-primary uppercase">Orders by Status</h2>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -148,9 +148,9 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-cream-dark/60 bg-white shadow-luxury-sm">
+      <div className="overflow-hidden rounded-2xl border border-line/60 bg-white shadow-luxury-sm">
         <div className="border-b border-stone-100 px-6 py-4 bg-white">
-          <h2 className="font-body text-lg tracking-wide text-brown uppercase">Recent Orders</h2>
+          <h2 className="font-body text-lg tracking-wide text-primary uppercase">Recent Orders</h2>
         </div>
         <div className="overflow-x-auto">
           <Table>
@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
                   <TableCell>
                     <Link
                       href={`/admin/orders/${order.id}`}
-                      className="text-brown hover:underline"
+                      className="text-primary hover:underline"
                     >
                       View
                     </Link>

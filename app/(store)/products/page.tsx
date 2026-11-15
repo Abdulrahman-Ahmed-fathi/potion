@@ -41,9 +41,9 @@ function ProductSkeleton() {
     <div className="grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, i) => (
         <div key={i} className="space-y-4">
-          <div className="aspect-[3/4] rounded-2xl bg-cream-dark/60 skeleton animate-pulse" />
-          <div className="h-4 w-2/3 rounded bg-cream-dark/60 skeleton animate-pulse" />
-          <div className="h-4 w-1/3 rounded bg-cream-dark/60 skeleton animate-pulse" />
+          <div className="aspect-[3/4] rounded-2xl bg-blush/60 skeleton animate-pulse" />
+          <div className="h-4 w-2/3 rounded bg-blush/60 skeleton animate-pulse" />
+          <div className="h-4 w-1/3 rounded bg-blush/60 skeleton animate-pulse" />
         </div>
       ))}
     </div>
@@ -86,7 +86,7 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
         maxPrice={maxPrice}
       />
       <div className="flex-1 min-w-0">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-cream-dark/60 pb-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line/60 pb-4">
           <div className="text-sm text-stone-600">
             {searchParams.q ? (
               <span>
@@ -112,7 +112,7 @@ export default function ProductsPage({ searchParams }: ProductsPageProps) {
         <Breadcrumbs items={[{ label: "Products" }]} />
       </div>
       <div className="mb-8 md:mb-10">
-        <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-brown tracking-tight">
+        <h1 className="font-sans text-3xl md:text-4xl lg:text-5xl text-primary tracking-tight">
           All Products
         </h1>
         <p className="mt-2 max-w-2xl text-sm md:text-base text-stone-600">

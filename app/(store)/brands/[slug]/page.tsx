@@ -62,9 +62,9 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
       </div>
 
       {/* Brand Header Banner */}
-      <div className="mb-12 rounded-3xl border border-cream-dark/80 bg-gradient-to-br from-cream via-cream to-cream-dark/40 p-6 sm:p-10 shadow-luxury-sm">
+      <div className="mb-12 rounded-3xl border border-line/80 bg-gradient-to-br from-cream via-cream to-cream-dark/40 p-6 sm:p-10 shadow-luxury-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl border border-cream-dark bg-white p-3 shadow-inner">
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl border border-line bg-white p-3 shadow-inner">
             {brand.logoUrl ? (
               <SafeImage
                 src={brand.logoUrl}
@@ -73,7 +73,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 className="object-contain"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center font-serif text-3xl font-bold text-brown">
+              <div className="flex h-full w-full items-center justify-center font-sans text-3xl font-bold text-primary">
                 {brand.name.charAt(0)}
               </div>
             )}
@@ -82,12 +82,12 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               {brand.isOwn ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brown text-cream px-3 py-0.5 text-xs font-medium">
-                  <Sparkles className="h-3 w-3 text-gold" /> POTION House Line
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary text-white px-3 py-0.5 text-xs font-medium">
+                  <Sparkles className="h-3 w-3 text-primary" /> POTION House Line
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-cream-dark text-stone-700 px-3 py-0.5 text-xs font-medium">
-                  <ShieldCheck className="h-3 w-3 text-brown" /> Original Partner Brand
+                <span className="inline-flex items-center gap-1 rounded-full bg-blush text-stone-700 px-3 py-0.5 text-xs font-medium">
+                  <ShieldCheck className="h-3 w-3 text-primary" /> Original Partner Brand
                 </span>
               )}
               <span className="text-xs text-stone-500">
@@ -95,7 +95,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-brown tracking-tight">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight">
               {brand.name}
             </h1>
 
@@ -110,8 +110,8 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
 
       {/* Products Grid */}
       <div>
-        <div className="mb-6 flex items-center justify-between border-b border-cream-dark/60 pb-3">
-          <h2 className="font-serif text-xl sm:text-2xl text-brown">
+        <div className="mb-6 flex items-center justify-between border-b border-line/60 pb-3">
+          <h2 className="font-sans text-xl sm:text-2xl text-primary">
             Products by {brand.name}
           </h2>
           <span className="text-xs font-medium text-stone-500">

@@ -132,7 +132,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 </Badge>
               ) : null}
               {!isBundle && pricing.hasSale && (
-                <Badge className="bg-brown text-cream shadow-sm">Sale</Badge>
+                <Badge className="bg-primary text-white shadow-sm">Sale</Badge>
               )}
               {product.isBestSeller && (
                 <Badge className="flex items-center gap-1 bg-black/85 text-white shadow-sm">
@@ -140,7 +140,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 </Badge>
               )}
               {product.isNew && !isBundle && (
-                <Badge className="flex items-center gap-1 bg-white/95 text-brown shadow-sm">
+                <Badge className="flex items-center gap-1 bg-white/95 text-primary shadow-sm">
                   <Sparkles className="h-3 w-3" /> New
                 </Badge>
               )}

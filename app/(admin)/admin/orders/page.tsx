@@ -110,7 +110,7 @@ export default function AdminOrdersPage() {
             onClick={() => setStatus(status === s ? "" : s)}
             className={`rounded-2xl border p-5 text-start shadow-sm transition-colors ${
               status === s
-                ? "border-stone-900 bg-brown text-white"
+                ? "border-stone-900 bg-primary text-white"
                 : "border-stone-200 bg-white hover:border-stone-300"
             }`}
           >
@@ -128,7 +128,7 @@ export default function AdminOrdersPage() {
             onClick={() => setStatus(status === s ? "" : s)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               status === s
-                ? "bg-brown text-white"
+                ? "bg-primary text-white"
                 : "bg-stone-100 text-stone-600 hover:bg-stone-200"
             }`}
           >
@@ -190,7 +190,7 @@ export default function AdminOrdersPage() {
                   <button
                     type="button"
                     onClick={() => setReloadKey((k) => k + 1)}
-                    className="text-brown underline"
+                    className="text-primary underline"
                   >
                     Retry
                   </button>
@@ -214,7 +214,7 @@ export default function AdminOrdersPage() {
                   <TableCell><OrderStatusBadge status={order.status} /></TableCell>
                   <TableCell>{new Date(order.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell>
-                    <Link href={`/admin/orders/${order.id}`} className="text-brown hover:underline">
+                    <Link href={`/admin/orders/${order.id}`} className="text-primary hover:underline">
                       View
                     </Link>
                   </TableCell>

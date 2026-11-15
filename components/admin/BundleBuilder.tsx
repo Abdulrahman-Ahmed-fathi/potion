@@ -205,7 +205,7 @@ export function BundleBuilder({
   return (
     <div className="space-y-6">
       {/* 1. Choose Side (POTION vs Partner) */}
-      <div className="rounded-2xl border border-cream-dark bg-cream/20 p-5 space-y-4">
+      <div className="rounded-2xl border border-line bg-canvas/20 p-5 space-y-4">
         <div>
           <Label className="text-sm font-semibold text-black">Bundle Product Origin (Choose Side)</Label>
           <p className="text-xs text-black/60 mt-0.5">
@@ -219,13 +219,13 @@ export function BundleBuilder({
             onClick={() => handleSideChange("own")}
             className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
               side === "own"
-                ? "border-gold bg-white shadow-luxury-sm ring-1 ring-gold"
-                : "border-cream-dark bg-white/60 hover:bg-white"
+                ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
+                : "border-line bg-white/60 hover:bg-white"
             }`}
           >
             <div
               className={`h-9 w-9 rounded-lg flex items-center justify-center ${
-                side === "own" ? "bg-gold text-brown" : "bg-cream-dark/40 text-black/40"
+                side === "own" ? "bg-primary text-primary" : "bg-blush/40 text-black/40"
               }`}
             >
               <Sparkles className="h-5 w-5" />
@@ -241,13 +241,13 @@ export function BundleBuilder({
             onClick={() => handleSideChange("partner")}
             className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
               side === "partner"
-                ? "border-gold bg-white shadow-luxury-sm ring-1 ring-gold"
-                : "border-cream-dark bg-white/60 hover:bg-white"
+                ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
+                : "border-line bg-white/60 hover:bg-white"
             }`}
           >
             <div
               className={`h-9 w-9 rounded-lg flex items-center justify-center ${
-                side === "partner" ? "bg-gold text-brown" : "bg-cream-dark/40 text-black/40"
+                side === "partner" ? "bg-primary text-primary" : "bg-blush/40 text-black/40"
               }`}
             >
               <Building2 className="h-5 w-5" />
@@ -279,11 +279,11 @@ export function BundleBuilder({
       </div>
 
       {/* 2. Component Picker */}
-      <div className="rounded-2xl border border-cream-dark bg-white p-5 shadow-luxury-sm space-y-4">
+      <div className="rounded-2xl border border-line bg-white p-5 shadow-luxury-sm space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-black flex items-center gap-2">
-              <Package className="h-4 w-4 text-gold" />
+              <Package className="h-4 w-4 text-primary" />
               Add Component Products
             </h3>
             <p className="text-xs text-black/50">Pick variants from {side === "own" ? "POTION" : "the selected brand"}</p>
@@ -342,8 +342,8 @@ export function BundleBuilder({
 
       {/* 3. Selected Components List */}
       {items.length > 0 && (
-        <div className="rounded-2xl border border-cream-dark bg-white overflow-hidden shadow-luxury-sm">
-          <div className="p-4 bg-cream/30 border-b border-cream-dark flex items-center justify-between">
+        <div className="rounded-2xl border border-line bg-white overflow-hidden shadow-luxury-sm">
+          <div className="p-4 bg-canvas/30 border-b border-line flex items-center justify-between">
             <span className="text-xs font-bold text-black uppercase tracking-wider">
               Bundle Component Breakdown ({items.length} lines)
             </span>
@@ -378,7 +378,7 @@ export function BundleBuilder({
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
                     <div className="text-right">
-                      <p className="text-xs font-bold text-brown">
+                      <p className="text-xs font-bold text-primary">
                         Effective: {line.effectiveUnitPrice} EGP each
                       </p>
                       <p className="text-[11px] text-black/50">
@@ -416,7 +416,7 @@ export function BundleBuilder({
       )}
 
       {/* 4. Single Bundle Price & Live Math Preview */}
-      <div className="rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury space-y-4">
+      <div className="rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div className="space-y-2">
             <Label htmlFor="bundle-price-input" className="text-sm font-bold text-black">
@@ -442,7 +442,7 @@ export function BundleBuilder({
             </p>
           </div>
 
-          <div className="rounded-xl border border-cream-dark bg-cream/30 p-4 space-y-1">
+          <div className="rounded-xl border border-line bg-canvas/30 p-4 space-y-1">
             <p className="text-xs text-black/50">Regular Component Total</p>
             <p className="text-xl font-bold line-through text-black/60">
               {pricing.regularTotal} EGP
@@ -450,17 +450,17 @@ export function BundleBuilder({
             <p className="text-xs text-black/50">Sum of components bought separately</p>
           </div>
 
-          <div className="rounded-xl border border-gold/30 bg-gold/5 p-4 space-y-1">
-            <p className="text-xs text-brown/70 font-semibold">Customer Savings</p>
+          <div className="rounded-xl border border-line/30 bg-primary/5 p-4 space-y-1">
+            <p className="text-xs text-primary/70 font-semibold">Customer Savings</p>
             <div className="flex items-baseline gap-2">
-              <p className="text-xl font-extrabold text-brown">
+              <p className="text-xl font-extrabold text-primary">
                 {pricing.savingsAmount} EGP
               </p>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gold text-brown">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-primary">
                 Save {pricing.savingsPercent}%
               </span>
             </div>
-            <p className="text-xs text-brown/60">
+            <p className="text-xs text-primary/60">
               Guaranteed lower than regular purchase price
             </p>
           </div>
