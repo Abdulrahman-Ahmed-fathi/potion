@@ -17,18 +17,24 @@ interface ImageUploadProps {
   label: string;
   value: string;
   onChange: (path: string) => void;
+  onUploadSuccess?: (info: { path: string; width?: number; height?: number }) => void;
   required?: boolean;
   aspectClass?: string;
   imageClassName?: string;
+  helperText?: string;
+  accept?: string;
 }
 
 export function ImageUpload({
   label,
   value,
   onChange,
+  onUploadSuccess,
   required,
   aspectClass = "aspect-[3/4] w-32",
   imageClassName = "object-cover",
+  helperText,
+  accept = UPLOAD_ACCEPT,
 }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -40,12 +46,36 @@ export function ImageUpload({
       if (inputRef.current) inputRef.current.value = "";
       return;
     }
+
+    // Also read client-side dimensions as fallback
+    let clientWidth: number | undefined;
+    let clientHeight: number | undefined;
+    try {
+      const url = URL.createObjectURL(file);
+      const img = new window.Image();
+      await new Promise<void>((resolve) => {
+        img.onload = () => {
+          clientWidth = img.naturalWidth;
+          clientHeight = img.naturalHeight;
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        img.src = url;
+      });
+    } catch {
+      // ignore
+    }
+
     setUploading(true);
     try {
       const formData = new FormData();
       formData.append("file", file);
       const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
-      const data = await readJson<{ path?: string; error?: string }>(res);
+      const data = await readJson<{ path?: string; width?: number; height?: number; error?: string }>(res);
       if (!res.ok || !data.path) {
         toast.error(
           res.status === 413
@@ -55,6 +85,11 @@ export function ImageUpload({
         return;
       }
       onChange(data.path);
+      onUploadSuccess?.({
+        path: data.path,
+        width: data.width || clientWidth,
+        height: data.height || clientHeight,
+      });
       toast.success("Image uploaded");
     } catch {
       toast.error("Failed to upload image");
@@ -73,13 +108,14 @@ export function ImageUpload({
       <input
         ref={inputRef}
         type="file"
-        accept={UPLOAD_ACCEPT}
+        accept={accept}
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) upload(file);
         }}
       />
+      {helperText && <p className="text-xs text-stone-500">{helperText}</p>}
       {value ? (
         <div className="flex items-start gap-4">
           <div className={`relative overflow-hidden rounded-lg bg-stone-100 ${aspectClass}`}>

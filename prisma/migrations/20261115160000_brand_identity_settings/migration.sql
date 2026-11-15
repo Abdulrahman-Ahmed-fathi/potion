@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "logoLightUrl" TEXT;
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "logoWidth" INTEGER;
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "logoHeight" INTEGER;
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "faviconUrl" TEXT;

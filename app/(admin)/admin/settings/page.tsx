@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Save,
   Package,
+  Palette,
+  Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { fetchJson, fetchList } from "@/lib/api-client";
 
 interface TrustItem {
@@ -48,6 +51,10 @@ interface SettingsForm {
   heroSubtitle: string;
   heroImageUrl: string;
   logoUrl: string;
+  logoLightUrl: string;
+  logoWidth: number | null;
+  logoHeight: number | null;
+  faviconUrl: string;
   showWhatsAppButton: boolean;
 
   // Homepage content control
@@ -139,7 +146,11 @@ export default function AdminSettingsPage() {
     heroTitle: "Welcome to POTION",
     heroSubtitle: "",
     heroImageUrl: "",
-    logoUrl: "",
+    logoUrl: "/potion-logo.png",
+    logoLightUrl: "/potion-logo-light.png",
+    logoWidth: 1024,
+    logoHeight: 372,
+    faviconUrl: "",
     showWhatsAppButton: true,
     heroPrimaryCtaText: "Shop Products",
     heroPrimaryCtaLink: "/products",
@@ -189,6 +200,11 @@ export default function AdminSettingsPage() {
 
         setForm({
           ...settingsData,
+          logoUrl: settingsData.logoUrl || "/potion-logo.png",
+          logoLightUrl: settingsData.logoLightUrl || "/potion-logo-light.png",
+          logoWidth: settingsData.logoWidth || 1024,
+          logoHeight: settingsData.logoHeight || 372,
+          faviconUrl: settingsData.faviconUrl || "",
           showWhatsAppButton: settingsData.showWhatsAppButton ?? true,
           aboutHeroImageUrl: settingsData.aboutHeroImageUrl || "",
           aboutGalleryImages: Array.isArray(settingsData.aboutGalleryImages)
@@ -663,7 +679,130 @@ export default function AdminSettingsPage() {
         </div>
       </section>
 
-      {/* 6. GENERAL IDENTITY & CONTACT */}
+      {/* 6. BRAND IDENTITY & LOGOS */}
+      <section className="space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <div className="border-b border-line pb-3">
+          <h2 className="text-base font-bold text-ink flex items-center gap-2">
+            <Palette className="h-5 w-5 text-primary" />
+            Brand Identity & Logos
+          </h2>
+          <p className="text-xs text-muted mt-0.5">
+            Manage your official brand logo, optional light logo for dark backgrounds (footer, admin sidebar), and favicon. Updates reflect storefront-wide immediately upon saving.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Main Logo */}
+          <div className="space-y-2">
+            <ImageUpload
+              label="Primary Logo (Header & Storefront)"
+              value={form.logoUrl}
+              onChange={(path) => update("logoUrl", path)}
+              onUploadSuccess={({ path, width, height }) => {
+                update("logoUrl", path);
+                if (width) update("logoWidth", width);
+                if (height) update("logoHeight", height);
+              }}
+              helperText="Recommended transparent PNG or WebP, at least 600 px wide. Max 4MB. SVG uploads are blocked for security."
+              aspectClass="aspect-[2.75/1] w-48 bg-white"
+              imageClassName="object-contain p-2"
+              accept="image/png,image/webp,image/jpeg"
+            />
+          </div>
+
+          {/* Light Logo */}
+          <div className="space-y-2">
+            <ImageUpload
+              label="Light Logo (Footer & Admin Sidebar)"
+              value={form.logoLightUrl}
+              onChange={(path) => update("logoLightUrl", path)}
+              helperText="White/light monochrome version for burgundy backgrounds. If omitted, primary logo on a light badge is shown."
+              aspectClass="aspect-[2.75/1] w-48 bg-burgundy"
+              imageClassName="object-contain p-2"
+              accept="image/png,image/webp,image/jpeg"
+            />
+          </div>
+        </div>
+
+        {/* Favicon */}
+        <div className="pt-2">
+          <ImageUpload
+            label="Favicon (Browser Tab Icon - Optional)"
+            value={form.faviconUrl}
+            onChange={(path) => update("faviconUrl", path)}
+            helperText="Square 32x32 or 64x64 PNG or WebP icon. Max 4MB."
+            aspectClass="aspect-square w-16 bg-white"
+            imageClassName="object-contain p-1"
+            accept="image/png,image/webp,image/jpeg,image/x-icon"
+          />
+        </div>
+
+        {/* Live Previews */}
+        <div className="border-t border-line pt-4 space-y-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Live Logo Previews
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* White surface preview */}
+            <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
+              <span className="text-[11px] font-medium text-muted block">Light Surface / Header</span>
+              <div className="h-16 flex items-center justify-center bg-white rounded-lg border border-line/50 px-3">
+                <BrandLogo
+                  logoUrl={form.logoUrl}
+                  logoWidth={form.logoWidth}
+                  logoHeight={form.logoHeight}
+                  asLink={false}
+                  size="header"
+                />
+              </div>
+            </div>
+
+            {/* Burgundy background preview */}
+            <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
+              <span className="text-[11px] font-medium text-muted block">Burgundy Footer Background</span>
+              <div className="h-16 flex items-center justify-center bg-burgundy rounded-lg px-3">
+                <BrandLogo
+                  variant="footer"
+                  logoUrl={form.logoUrl}
+                  logoLightUrl={form.logoLightUrl}
+                  logoWidth={form.logoWidth}
+                  logoHeight={form.logoHeight}
+                  asLink={false}
+                  size="footer"
+                />
+              </div>
+            </div>
+
+            {/* Mobile Header Preview */}
+            <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
+              <span className="text-[11px] font-medium text-muted flex items-center justify-center gap-1">
+                <Smartphone className="h-3.5 w-3.5" /> Mobile Header (~390px)
+              </span>
+              <div className="h-16 flex items-center justify-between bg-canvas rounded-lg border border-line px-3 shadow-xs">
+                <div className="w-5 h-4 flex flex-col justify-between">
+                  <span className="w-full h-0.5 bg-ink rounded"></span>
+                  <span className="w-full h-0.5 bg-ink rounded"></span>
+                  <span className="w-full h-0.5 bg-ink rounded"></span>
+                </div>
+                <BrandLogo
+                  logoUrl={form.logoUrl}
+                  logoWidth={form.logoWidth}
+                  logoHeight={form.logoHeight}
+                  asLink={false}
+                  size="header"
+                />
+                <div className="relative">
+                  <div className="w-5 h-5 rounded-full border border-ink flex items-center justify-center text-[10px] font-bold">
+                    0
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. GENERAL IDENTITY & CONTACT */}
       <section className="space-y-4 rounded-2xl border border-cream-dark bg-white p-6 shadow-luxury">
         <h2 className="text-base font-bold text-black font-display">Store Identity & Contact</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -20,3 +20,31 @@ export async function getStoreName(): Promise<string> {
     return BRAND_NAME;
   }
 }
+
+/** Brand logo metadata with fallbacks, cached per request */
+export async function getStoreLogo(): Promise<{
+  logoUrl: string | null;
+  logoLightUrl: string | null;
+  logoWidth: number | null;
+  logoHeight: number | null;
+  storeName: string;
+}> {
+  try {
+    const settings = await getSiteSettingsCached();
+    return {
+      logoUrl: settings.logoUrl?.trim() || "/potion-logo.png",
+      logoLightUrl: settings.logoLightUrl?.trim() || "/potion-logo-light.png",
+      logoWidth: settings.logoWidth || 1024,
+      logoHeight: settings.logoHeight || 372,
+      storeName: settings.storeName?.trim() || BRAND_NAME,
+    };
+  } catch {
+    return {
+      logoUrl: "/potion-logo.png",
+      logoLightUrl: "/potion-logo-light.png",
+      logoWidth: 1024,
+      logoHeight: 372,
+      storeName: BRAND_NAME,
+    };
+  }
+}
