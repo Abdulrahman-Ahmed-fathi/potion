@@ -109,7 +109,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     <>
       <article className="group relative flex h-full flex-col">
         <Link href={`/products/${product.slug}`} className="flex h-full flex-col">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-cream-dark shadow-sm transition-shadow duration-300 group-hover:shadow-luxury-sm">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-blush shadow-sm transition-shadow duration-300 group-hover:shadow-luxury-sm">
             <SafeImage
               src={product.imageUrl}
               alt={product.name}
@@ -122,7 +122,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
               {isBundle ? (
-                <Badge className="bg-gold text-brown font-bold tracking-wider shadow-sm flex items-center gap-1">
+                <Badge className="bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1">
                   <Sparkles className="h-3 w-3" /> BUNDLE
                 </Badge>
               ) : null}
@@ -135,7 +135,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 <Badge className="bg-brown text-cream shadow-sm">Sale</Badge>
               )}
               {product.isBestSeller && (
-                <Badge className="flex items-center gap-1 bg-black/85 text-gold shadow-sm">
+                <Badge className="flex items-center gap-1 bg-black/85 text-white shadow-sm">
                   <Crown className="h-3 w-3" /> Best Seller
                 </Badge>
               )}
@@ -170,7 +170,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 <button
                   type="button"
                   onClick={handleDesktopAdd}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-brown py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-brown-light"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" /> {isBundle ? "Add Bundle to Bag" : "Add to Bag"}
                 </button>
@@ -181,7 +181,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <div className="mt-4 flex flex-1 flex-col px-1 min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-black/50 truncate">
               {product.brand && (
-                <span className="font-semibold text-brown truncate">
+                <span className="font-semibold text-primary truncate">
                   {product.brand.name}
                 </span>
               )}
@@ -191,13 +191,13 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               )}
             </div>
 
-            <h3 className="mt-1 font-body text-base sm:text-lg leading-snug line-clamp-2 text-black/90 group-hover:text-brown transition-colors">
+            <h3 className="mt-1 font-body text-base sm:text-lg leading-snug line-clamp-2 text-black/90 group-hover:text-primary transition-colors">
               {product.name}
             </h3>
 
             <p className="mt-1 flex items-center gap-1.5 text-xs text-black/50 truncate">
               {isBundle ? (
-                <span className="font-medium text-gold-dark truncate">
+                <span className="font-medium text-primary truncate">
                   {product.bundleItems?.length || 0} Products Included
                 </span>
               ) : (
@@ -225,7 +225,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             <div className="mt-auto flex items-end justify-between gap-1 pt-3">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-                <span className="font-semibold text-brown text-base sm:text-lg whitespace-nowrap">
+                <span className="font-semibold text-primary text-base sm:text-lg whitespace-nowrap">
                   {formatPrice(pricing.price)}
                 </span>
                 {isBundle && product.bundlePricing?.regularTotal && product.bundlePricing.regularTotal > pricing.price ? (
@@ -245,7 +245,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 type="button"
                 onClick={handleMobileIconClick}
                 disabled={outOfStock}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brown text-white shadow-md transition-all hover:scale-105 hover:bg-brown-light active:scale-95 disabled:cursor-not-allowed disabled:bg-black/20 disabled:hover:scale-100 sm:h-9 sm:w-9 lg:hidden"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-md transition-all hover:scale-105 hover:bg-primary-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-black/20 disabled:hover:scale-100 sm:h-9 sm:w-9 lg:hidden"
                 aria-label="Quick shop"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
