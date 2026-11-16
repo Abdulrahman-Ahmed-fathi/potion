@@ -125,7 +125,7 @@ export function AdminSidebar({
 
   return (
     <>
-      <aside className="hidden min-h-screen w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-r border-white/10 shadow-luxury">
+      <aside className="hidden sticky top-0 h-screen overflow-y-auto w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-r border-white/10 shadow-luxury shrink-0 z-30">
         <div className="border-b border-white/10 px-5 py-4 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
             <div className="hidden lg:block">

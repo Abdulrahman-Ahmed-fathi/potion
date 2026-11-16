@@ -33,9 +33,9 @@ export default async function AdminLayout({
         logoHeight={settings.logoHeight}
         storeName={settings.storeName || undefined}
       />
-      <div className="flex flex-1 flex-col pb-16 md:ml-16 md:pb-0 lg:ml-0">
-        <AdminTopbar title="Admin" email={session?.user?.email} />
-        <div className="flex-1 p-6">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col pb-16 md:pb-0">
+        <AdminTopbar email={session?.user?.email} storeName={settings.storeName || undefined} />
+        <main className="flex-1 p-6">{children}</main>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Bell, LogOut } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
@@ -9,8 +10,21 @@ import { OrderStatusBadge } from "./OrderStatusBadge";
 import { cn } from "@/lib/utils";
 
 interface AdminTopbarProps {
-  title: string;
+  title?: string;
+  storeName?: string;
   email?: string | null;
+}
+
+function getSectionName(pathname: string): string {
+  if (pathname === "/admin") return "Dashboard";
+  if (pathname.startsWith("/admin/orders")) return "Orders";
+  if (pathname.startsWith("/admin/products")) return "Products";
+  if (pathname.startsWith("/admin/brands")) return "Brands";
+  if (pathname.startsWith("/admin/categories")) return "Categories";
+  if (pathname.startsWith("/admin/shipping")) return "Shipping";
+  if (pathname.startsWith("/admin/messages")) return "Messages";
+  if (pathname.startsWith("/admin/settings")) return "Settings";
+  return "Overview";
 }
 
 interface RecentOrder {
@@ -22,10 +36,13 @@ interface RecentOrder {
   status: "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 }
 
-export function AdminTopbar({ title, email }: AdminTopbarProps) {
+export function AdminTopbar({ title, storeName = "POTION", email }: AdminTopbarProps) {
+  const pathname = usePathname();
   const [showNotifications, setShowNotifications] = useState(false);
   const [recentOrders, setRecentOrders] = useState<RecentOrder[]>([]);
   const [pendingCount, setPendingCount] = useState(0);
+
+  const displayTitle = title || getSectionName(pathname);
 
   useEffect(() => {
     fetch("/api/admin/stats")
@@ -35,12 +52,17 @@ export function AdminTopbar({ title, email }: AdminTopbarProps) {
         setPendingCount(d.pendingOrders || 0);
       })
       .catch(() => {});
-  }, []);
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-surface/90 backdrop-blur-md px-6 py-4 shadow-xs">
+    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface/90 backdrop-blur-md px-6 py-3.5 shadow-xs">
       <div>
-        <h1 className="font-sans text-2xl font-bold tracking-tight text-ink">{title}</h1>
+        <div className="flex items-center gap-1.5 text-xs text-muted mb-0.5">
+          <span className="font-semibold text-primary">{storeName}</span>
+          <span className="text-line">•</span>
+          <span>Admin Portal</span>
+        </div>
+        <h1 className="font-sans text-xl font-bold tracking-tight text-ink md:text-2xl">{displayTitle}</h1>
         {pendingCount > 0 && (
           <p className="text-xs font-semibold text-primary mt-0.5">
             {pendingCount} pending order{pendingCount !== 1 ? "s" : ""} requiring action
