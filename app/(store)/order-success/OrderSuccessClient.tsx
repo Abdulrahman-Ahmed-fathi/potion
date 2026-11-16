@@ -1,101 +1,298 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { OrderTimeline } from "@/components/store/OrderTimeline";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Check,
+  Copy,
+  PhoneCall,
+  Package,
+  DollarSign,
+  MessageCircle,
+  Truck,
+  ArrowRight,
+  ShieldCheck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PAYMENT_NOTE } from "@/lib/store-policy";
 import { formatPrice } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { parseBundleSnapshot } from "@/lib/bundle";
+
+interface ReceiptItem {
+  id: string;
+  name: string;
+  size?: string | null;
+  quantity: number;
+  price: number;
+  bundleItemsSnapshot?: string | null;
+}
+
+interface ReceiptData {
+  orderNumber: string;
+  status: string;
+  confirmationStatus: string;
+  lastEmailStatus: string | null;
+  subtotal: number;
+  discount: number;
+  deliveryFee: number | null;
+  amountDue: number;
+  governorate: string;
+  city: string;
+  maskedPhone: string;
+  maskedEmail: string;
+  createdAt: string;
+  items: ReceiptItem[];
+}
 
 export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) {
   const searchParams = useSearchParams();
-  const orderNumber = searchParams.get("order");
-  const [orderInfo, setOrderInfo] = useState<{
-    firstName?: string;
-    phone?: string;
-    total?: number;
-    shippingFee?: number | null;
-  }>({});
+  const orderNumber = searchParams.get("order") || "";
+  const token = searchParams.get("t") || "";
+  const shouldReduceMotion = useReducedMotion();
+
+  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
+  const [loading, setLoading] = useState(Boolean(token && orderNumber));
+  const [copied, setCopied] = useState(false);
+
+  const loadReceipt = useCallback(async () => {
+    if (!token || !orderNumber) return;
+    try {
+      setLoading(true);
+      const res = await fetch(`/api/orders/receipt?order=${encodeURIComponent(orderNumber)}&t=${encodeURIComponent(token)}`);
+      if (res.ok) {
+        const data = await res.json();
+        setReceipt(data);
+      }
+    } catch {
+      // Receipt loading failed gracefully
+    } finally {
+      setLoading(false);
+    }
+  }, [orderNumber, token]);
 
   useEffect(() => {
-    try {
-      const stored = sessionStorage.getItem("lastOrder");
-      if (stored) setOrderInfo(JSON.parse(stored));
-    } catch {
-      // Storage blocked or corrupted: the confirmation still works without it.
-    }
-  }, []);
+    void loadReceipt();
+  }, [loadReceipt]);
 
-  const whatsappUrl = buildWhatsAppUrl(
-    whatsapp,
-    `Hello, I placed order ${orderNumber}. I'd like to track my order.`
-  );
+  const copyOrderNumber = () => {
+    if (!orderNumber) return;
+    navigator.clipboard.writeText(orderNumber);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const whatsappMessage = `Hello, I placed order ${orderNumber}. I'd like to check on my delivery.`;
+  const whatsappUrl = buildWhatsAppUrl(whatsapp, whatsappMessage);
+  const trackingUrl = `/order-status?order=${encodeURIComponent(orderNumber)}${token ? `&t=${encodeURIComponent(token)}` : ""}`;
 
   return (
-    <div className="mx-auto max-w-container px-4 py-24 text-center lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-12 md:py-20 text-center lg:px-8">
+      {/* Celebration Checkmark */}
       <motion.div
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 200 }}
-        className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-green-100"
+        initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={shouldReduceMotion ? { duration: 0.1 } : { type: "spring", stiffness: 260, damping: 20 }}
+        className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 shadow-luxury-sm"
       >
-        <svg viewBox="0 0 52 52" className="h-12 w-12">
+        <svg viewBox="0 0 52 52" className="h-10 w-10">
           <motion.path
             fill="none"
             stroke="#16a34a"
-            strokeWidth="3"
+            strokeWidth="4"
             strokeLinecap="round"
             d="M14 27l8 8 16-16"
-            initial={{ pathLength: 0 }}
+            initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           />
         </svg>
       </motion.div>
 
-      <h1 className="font-body text-4xl md:text-5xl">Order Confirmed</h1>
+      {/* Main Heading — Order Received */}
+      <h1 className="font-sans font-bold text-3xl md:text-5xl text-ink">
+        Order Received!
+      </h1>
 
+      {/* Order Number with Copy Button */}
       {orderNumber && (
-        <p className="mt-6 font-body text-2xl text-primary">{orderNumber}</p>
+        <div className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-2 shadow-luxury-sm">
+          <span className="text-xs uppercase tracking-wider text-muted font-medium">Order Number:</span>
+          <span className="font-mono text-base font-bold text-primary">{orderNumber}</span>
+          <button
+            type="button"
+            onClick={copyOrderNumber}
+            className="p-1 rounded-lg hover:bg-blush/40 text-muted hover:text-primary transition-colors"
+            title="Copy order number"
+            aria-label="Copy order number"
+          >
+            {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
+          </button>
+        </div>
       )}
 
-      <p className="mx-auto mt-6 max-w-md text-black/70">
-        Thank you for your order. We have received it and will contact you shortly.
-      </p>
-      <p className="mx-auto mt-6 max-w-md text-black/70">
-        Save this order number {orderNumber} to track your order.
-      </p>
-      <p className="mx-auto mt-6 max-w-md text-black/70">
-        {PAYMENT_NOTE}{" "}
-        {typeof orderInfo.shippingFee === "number" && typeof orderInfo.total === "number"
-          ? `Delivery fee ${formatPrice(orderInfo.shippingFee)} is included: you pay ${formatPrice(
-              orderInfo.total + orderInfo.shippingFee
-            )} to the courier.`
-          : "We'll confirm the delivery fee with you shortly."}
-      </p>
-
-      {orderInfo.firstName && (
-        <p className="mt-4 text-sm text-black/60">
-          {orderInfo.firstName} · {orderInfo.phone}
+      {/* Reassuring Notification */}
+      <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-4 text-ink">
+        <p className="font-semibold text-sm md:text-base text-primary">
+          We will call you shortly to confirm your order and delivery details.
         </p>
+        <p className="mt-1 text-xs text-muted">
+          Our team prepares each order with care. Please keep your phone nearby so we can reach you.
+        </p>
+      </div>
+
+      {/* "What Happens Next?" 3-Step Visual Guide */}
+      <div className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-left">
+        <h2 className="font-sans font-bold text-base text-ink mb-6 text-center md:text-left">
+          What happens next?
+        </h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white font-bold text-sm">
+              1
+            </div>
+            <div>
+              <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
+                <PhoneCall className="h-3.5 w-3.5 text-primary" />
+                Phone Confirmation
+              </p>
+              <p className="mt-1 text-xs text-muted leading-relaxed">
+                We call to verify your address and confirm your selected items.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white font-bold text-sm">
+              2
+            </div>
+            <div>
+              <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
+                <Package className="h-3.5 w-3.5 text-primary" />
+                Preparation &amp; Dispatch
+              </p>
+              <p className="mt-1 text-xs text-muted leading-relaxed">
+                Your order is packaged in our luxury boxes and handed to our trusted courier.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white font-bold text-sm">
+              3
+            </div>
+            <div>
+              <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
+                <DollarSign className="h-3.5 w-3.5 text-primary" />
+                Pay on Delivery
+              </p>
+              <p className="mt-1 text-xs text-muted leading-relaxed">
+                Inspect your package and pay the exact amount in cash directly to the courier.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Signed Order Summary (from Token API) */}
+      {loading && (
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm animate-pulse space-y-3">
+          <div className="h-6 w-36 rounded bg-blush/30" />
+          <div className="h-16 w-full rounded bg-blush/15" />
+          <div className="h-8 w-full rounded bg-blush/15" />
+        </div>
       )}
 
-      <OrderTimeline status="PENDING" />
+      {receipt && !loading && (
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-left space-y-4">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <h3 className="font-sans font-bold text-base text-ink">Order Summary</h3>
+            <span className="text-xs text-muted">Destination: {receipt.city}, {receipt.governorate}</span>
+          </div>
 
-      <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <Button asChild>
-          <Link href="/products">Shop More</Link>
+          <div className="divide-y divide-line/60">
+            {receipt.items.map((item, idx) => {
+              const snapshot = item.bundleItemsSnapshot ? parseBundleSnapshot(item.bundleItemsSnapshot) : null;
+              return (
+                <div key={idx} className="py-2.5 first:pt-0 last:pb-0 text-sm">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <span className="font-medium text-ink">
+                        {item.name} {item.size && `(${item.size})`}
+                      </span>
+                      <span className="text-muted ml-2 text-xs">× {item.quantity}</span>
+                    </div>
+                    <span className="font-semibold text-ink">{formatPrice(item.price * item.quantity)}</span>
+                  </div>
+                  {snapshot && (
+                    <div className="mt-1 pl-3 border-l-2 border-primary/30 text-xs text-muted space-y-0.5">
+                      {snapshot.map((comp, cIdx) => (
+                        <div key={cIdx}>
+                          ↳ {comp.quantity * item.quantity}× {comp.name} {comp.size && `(${comp.size})`}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="space-y-1.5 text-xs text-muted pt-3 border-t border-line">
+            <div className="flex justify-between">
+              <span>Items Total:</span>
+              <span className="font-medium text-ink">{formatPrice(receipt.subtotal)}</span>
+            </div>
+            {receipt.discount > 0 && (
+              <div className="flex justify-between text-green-700">
+                <span>Discount:</span>
+                <span>-{formatPrice(receipt.discount)}</span>
+              </div>
+            )}
+            <div className="flex justify-between">
+              <span>Delivery Fee ({receipt.governorate}):</span>
+              <span className="font-medium text-ink">
+                {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : "Confirmed on call"}
+              </span>
+            </div>
+            <div className="flex justify-between text-sm font-bold text-ink pt-2 border-t border-line/60">
+              <span>Total to Pay on Delivery:</span>
+              <span className="text-primary text-base">{formatPrice(receipt.amountDue)}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Action Buttons */}
+      <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Button asChild className="w-full sm:w-auto h-11 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold px-6 shadow-luxury-sm">
+          <Link href={trackingUrl} className="flex items-center gap-2">
+            <Truck className="h-4 w-4" />
+            Track My Order
+          </Link>
         </Button>
+
         {whatsappUrl && (
-          <Button variant="outline" asChild>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              Track via WhatsApp
+          <Button asChild variant="outline" className="w-full sm:w-auto h-11 rounded-xl border-green-300 text-green-700 bg-green-50 hover:bg-green-100 font-semibold px-6">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp Shop
             </a>
           </Button>
         )}
+
+        <Button asChild variant="ghost" className="w-full sm:w-auto h-11 rounded-xl text-muted hover:text-ink">
+          <Link href="/products" className="flex items-center gap-1.5">
+            Continue Shopping
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
+
+      <div className="mt-12 flex items-center justify-center gap-2 text-xs text-muted">
+        <ShieldCheck className="h-4 w-4 text-green-600" />
+        <span>Cash on delivery guaranteed. Inspect before you pay.</span>
       </div>
     </div>
   );

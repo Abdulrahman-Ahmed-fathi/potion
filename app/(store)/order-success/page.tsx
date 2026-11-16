@@ -1,6 +1,15 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { getSiteSettingsCached } from "@/lib/site-settings";
 import OrderSuccessClient from "./OrderSuccessClient";
+
+export const metadata: Metadata = {
+  title: "Order Received - POTION",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function OrderSuccessPage() {
   // The store's WhatsApp number lives in Settings (single source of truth).

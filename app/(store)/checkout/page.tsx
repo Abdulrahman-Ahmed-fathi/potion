@@ -1,17 +1,26 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
+import {
+  ShieldCheck,
+  DollarSign,
+  ChevronDown,
+  ChevronUp,
+  Package,
+  RotateCcw,
+  Sparkles,
+  Lock,
+} from "lucide-react";
 import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
-import { PolicyNote } from "@/components/store/PolicyNote";
-import { SHIPPING_PENDING_LABEL } from "@/lib/store-policy";
 import type { PublicShippingRate } from "@/lib/shipping-types";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Button } from "@/components/ui/button";
@@ -25,7 +34,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+const LOCAL_STORAGE_KEY = "potion_checkout_customer";
+
+function normalizeArabicDigits(input: string): string {
+  const arabicNumbers = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+  let out = input;
+  arabicNumbers.forEach((digit, i) => {
+    out = out.split(digit).join(String(i));
+  });
+  return out;
+}
+
+function normalizeEgyptianPhone(input: string): string {
+  let val = normalizeArabicDigits(input).replace(/[^\d+]/g, "");
+  if (val.startsWith("+20")) val = "0" + val.slice(3);
+  else if (val.startsWith("20")) val = "0" + val.slice(2);
+  else if (val.startsWith("0020")) val = "0" + val.slice(4);
+  return val;
+}
 
 function newIdempotencyKey(): string {
   try {
@@ -33,21 +61,20 @@ function newIdempotencyKey(): string {
       return crypto.randomUUID();
     }
   } catch {
-    // fall through (insecure context)
+    // fall through
   }
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random()
-    .toString(36)
-    .slice(2)}`;
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 }
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
   const hydrated = useHydrated();
-  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
-  // One key per checkout: a double click or a retry after a network drop
-  // returns the same order instead of creating a duplicate.
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
+  const [hasRememberedDetails, setHasRememberedDetails] = useState(false);
+
   const idempotencyKey = useRef(newIdempotencyKey());
 
   const {
@@ -55,18 +82,19 @@ export default function CheckoutPage() {
     handleSubmit,
     setValue,
     watch,
-    trigger,
+    setFocus,
     formState: { errors },
   } = useForm<CheckoutFormData>({
-    resolver: zodResolver(checkoutSchema) as never,
+    resolver: zodResolver(checkoutSchema),
+    mode: "onBlur",
   });
 
   const formData = watch();
   const subtotal = getSubtotal();
 
-  // Delivery fee per governorate, set by the store owner in the admin.
+  // Shipping rates per governorate
   const [rates, setRates] = useState<PublicShippingRate[]>([]);
-  const loadRates = async (): Promise<PublicShippingRate[]> => {
+  const loadRates = useCallback(async (): Promise<PublicShippingRate[]> => {
     try {
       const res = await fetch("/api/shipping-rates", { cache: "no-store" });
       const data: unknown = await res.json();
@@ -74,34 +102,73 @@ export default function CheckoutPage() {
       setRates(list);
       return list;
     } catch {
-      return rates; // checkout still works: fee is then confirmed after the order
+      return rates;
     }
-  };
+  }, [rates]);
+
   useEffect(() => {
     void loadRates();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const shippingFee: number | null = formData.governorate
-    ? (rates.find((r) => r.governorate === formData.governorate)?.fee ?? null)
-    : null;
-  const total = Math.round((subtotal + (shippingFee ?? 0)) * 100) / 100;
+  // Restore remembered details from localStorage
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.firstName) setValue("firstName", parsed.firstName);
+          if (parsed.lastName) setValue("lastName", parsed.lastName);
+          if (parsed.email) setValue("email", parsed.email);
+          if (parsed.phone) setValue("phone", parsed.phone);
+          if (parsed.governorate) setValue("governorate", parsed.governorate);
+          if (parsed.city) setValue("city", parsed.city);
+          if (parsed.address) setValue("address", parsed.address);
+          setHasRememberedDetails(true);
+        }
+      }
+    } catch {
+      // localStorage unavailable / sandboxed
+    }
+  }, [setValue]);
 
-  // A cart restored from localStorage may be days old: re-check it against the
-  // live catalogue as soon as checkout opens.
+  const clearRememberedDetails = () => {
+    try {
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setValue("firstName", "");
+    setValue("lastName", "");
+    setValue("email", "");
+    setValue("phone", "");
+    setValue("governorate", "");
+    setValue("city", "");
+    setValue("address", "");
+    setValue("notes", "");
+    setHasRememberedDetails(false);
+    toast.success("Saved details cleared.");
+  };
+
+  const selectedGovRate = formData.governorate
+    ? rates.find((r) => r.governorate === formData.governorate)?.fee ?? null
+    : null;
+
+  const total = Math.round((subtotal + (selectedGovRate ?? 0)) * 100) / 100;
+
+  // Cart re-sync on mount
   useEffect(() => {
     syncCartWithServer().then(notifyCartSync);
   }, []);
 
-  // The cart lives in localStorage: until the client has hydrated, "empty"
-  // would only mean "not read yet" (and would flash on every page load).
   if (!hydrated) {
     return (
       <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
-        <div className="mb-8 h-8 w-48 skeleton" />
+        <div className="mb-8 h-8 w-48 rounded-xl bg-blush/30 animate-pulse" />
         <div className="grid gap-8 lg:grid-cols-3">
-          <div className="h-64 skeleton lg:col-span-2" />
-          <div className="h-64 skeleton" />
+          <div className="h-96 rounded-2xl bg-blush/20 animate-pulse lg:col-span-2" />
+          <div className="h-96 rounded-2xl bg-blush/20 animate-pulse" />
         </div>
       </div>
     );
@@ -110,8 +177,10 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-container px-4 py-20 text-center lg:px-8">
-        <p>Your cart is empty.</p>
-        <Button className="mt-4" asChild>
+        <Package className="mx-auto h-16 w-16 text-muted/40 mb-4" />
+        <h1 className="font-sans font-bold text-3xl text-ink">Your cart is empty</h1>
+        <p className="mt-2 text-sm text-muted">Add some products before proceeding to checkout.</p>
+        <Button className="mt-6 rounded-xl bg-primary text-white hover:bg-primary-hover" asChild>
           <Link href="/products">Browse Products</Link>
         </Button>
       </div>
@@ -120,13 +189,14 @@ export default function CheckoutPage() {
 
   const onSubmit = async (data: CheckoutFormData) => {
     setLoading(true);
+    setErrorMessage(null);
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          expectedShippingFee: shippingFee,
+          expectedShippingFee: selectedGovRate,
           idempotencyKey: idempotencyKey.current,
           items: items.map((i) => ({
             productId: i.productId,
@@ -139,319 +209,459 @@ export default function CheckoutPage() {
       const result = await res.json().catch(() => ({}));
 
       if (res.status === 409 && result.code === "SHIPPING_FEE_CHANGED") {
-        // The store changed the delivery price while the customer was checking out.
         await loadRates();
-        toast.error(result.error || "The delivery fee changed. Please review the total and confirm again.");
+        const msg = result.error || "The delivery fee changed. Please review the updated total.";
+        setErrorMessage(msg);
+        toast.error(msg);
         setLoading(false);
         return;
       }
 
       if (res.status === 409) {
-        // Stock/availability changed since the cart was filled. Re-sync the
-        // cart so unavailable lines are removed and quantities corrected, and
-        // tell the customer exactly what changed instead of a generic error.
         const sync = await syncCartWithServer();
         if (sync.messages.length > 0 || sync.failed) {
           notifyCartSync(sync);
         } else {
-          toast.error(
-            result.error || "Some items in your cart changed. Please review your cart and try again."
-          );
+          const msg = result.error || "Some items in your cart changed. Please review and try again.";
+          setErrorMessage(msg);
+          toast.error(msg);
         }
         setLoading(false);
         return;
       }
 
-      if (!res.ok) {
-        toast.error(result.error || "Failed to place order.");
+      if (res.status === 503) {
+        // Safe retry with same idempotency key
+        const msg = result.error || "The server is temporarily busy. Your information is safe — please click 'Place Order' again.";
+        setErrorMessage(msg);
+        toast.error(msg);
         setLoading(false);
         return;
       }
 
+      if (!res.ok) {
+        const msg = result.error || "Failed to place order. Please check your information.";
+        setErrorMessage(msg);
+        toast.error(msg);
+        setLoading(false);
+        return;
+      }
+
+      // Save customer details to localStorage for next time (excluding notes)
+      try {
+        localStorage.setItem(
+          LOCAL_STORAGE_KEY,
+          JSON.stringify({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+            phone: data.phone,
+            governorate: data.governorate,
+            city: data.city,
+            address: data.address,
+          })
+        );
+      } catch {
+        // ignore
+      }
+
+      // Clear cart once after confirmed creation
       clearCart();
-      idempotencyKey.current = newIdempotencyKey();
-      sessionStorage.setItem(
-        "lastOrder",
-        JSON.stringify({
-          orderNumber: result.orderNumber,
-          firstName: data.firstName,
-          phone: data.phone,
-          total: result.total,
-          shippingFee: result.shippingFee ?? null,
-        })
-      );
-      router.push(`/order-success?order=${result.orderNumber}`);
+
+      const receiptToken = result.receiptToken || "";
+      const tokenParam = receiptToken ? `&t=${encodeURIComponent(receiptToken)}` : "";
+      router.push(`/order-success?order=${encodeURIComponent(result.orderNumber)}${tokenParam}`);
     } catch {
-      toast.error("Something went wrong. Please try again.");
+      const msg = "A network error occurred. Please try again.";
+      setErrorMessage(msg);
+      toast.error(msg);
       setLoading(false);
     }
   };
 
-  const goToStep2 = async () => {
-    const valid = await trigger(["firstName", "lastName", "email", "phone"]);
-    if (valid) setStep(2);
-    else toast.error("Please fill in all required fields.");
+  const onError = () => {
+    // Focus first invalid input
+    if (errors.firstName) setFocus("firstName");
+    else if (errors.lastName) setFocus("lastName");
+    else if (errors.email) setFocus("email");
+    else if (errors.phone) setFocus("phone");
+    else if (errors.governorate) setFocus("governorate");
+    else if (errors.city) setFocus("city");
+    else if (errors.address) setFocus("address");
   };
-
-  const goToStep3 = async () => {
-    if (!formData.governorate) {
-      toast.error("Please select a governorate.");
-      return;
-    }
-    const valid = await trigger(["address", "city", "governorate"]);
-    if (valid) setStep(3);
-    else toast.error("Please fill in all required fields.");
-  };
-
-  const steps = [
-    { num: 1, label: "Personal Info" },
-    { num: 2, label: "Delivery" },
-    { num: 3, label: "Review" },
-  ];
 
   return (
-    <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
-      <h1 className="mb-8 font-sans font-bold text-4xl md:text-5xl">Checkout</h1>
-
-      <div className="mb-8 flex gap-2 sm:gap-4">
-        {steps.map((s) => (
-          <button
-            key={s.num}
-            type="button"
-            onClick={() => s.num < step && setStep(s.num)}
-            className={`flex-1 border-b-2 pb-2 text-xs sm:text-sm uppercase tracking-wider transition-colors truncate ${
-              step >= s.num ? "border-brown text-primary font-medium" : "border-line text-black/40"
-            }`}
-          >
-            <span className="inline sm:hidden">{s.num}. </span>
-            {s.label}
-          </button>
-        ))}
+    <div className="mx-auto max-w-container px-4 py-8 lg:px-8 lg:py-12">
+      <div className="mb-8">
+        <h1 className="font-sans font-bold text-3xl md:text-4xl text-ink">Checkout</h1>
+        <p className="mt-1 text-sm text-muted">Complete your details to place your Cash on Delivery order.</p>
       </div>
 
-      <form
-        onSubmit={(e) => {
-          // Pressing Enter in a field (e.g. City) submits the form natively.
-          // Only the final "Place order" step may submit; earlier steps just advance.
-          if (step === 1) {
-            e.preventDefault();
-            void goToStep2();
-            return;
-          }
-          if (step === 2) {
-            e.preventDefault();
-            void goToStep3();
-            return;
-          }
-          void handleSubmit(onSubmit)(e);
-        }}
-      >
-        <div className="grid gap-8 lg:gap-12 lg:grid-cols-3">
-          <div className="order-2 lg:order-1 space-y-6 lg:col-span-2">
-            {step === 1 && (
-              <div className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="firstName">First Name *</Label>
-                    <Input id="firstName" {...register("firstName")} className="mt-1" />
-                    {errors.firstName && (
-                      <p className="mt-1 text-xs text-red-600">{errors.firstName.message}</p>
-                    )}
-                  </div>
-                  <div>
-                    <Label htmlFor="lastName">Last Name *</Label>
-                    <Input id="lastName" {...register("lastName")} className="mt-1" />
-                    {errors.lastName && (
-                      <p className="mt-1 text-xs text-red-600">{errors.lastName.message}</p>
-                    )}
-                  </div>
+      {/* Mobile Collapsible Order Summary (<1024px) */}
+      <div className="mb-6 rounded-2xl border border-line bg-surface p-4 lg:hidden shadow-luxury-sm">
+        <button
+          type="button"
+          onClick={() => setMobileSummaryOpen(!mobileSummaryOpen)}
+          className="flex w-full items-center justify-between text-sm font-semibold text-ink"
+        >
+          <span className="flex items-center gap-2">
+            <span>Order Summary ({items.length} items)</span>
+            {mobileSummaryOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
+          <span className="font-bold text-primary">{formatPrice(total)}</span>
+        </button>
+
+        {mobileSummaryOpen && (
+          <div className="mt-4 space-y-3 pt-3 border-t border-line/60">
+            {items.map((i, idx) => (
+              <div key={idx} className="flex items-center justify-between text-xs">
+                <span className="truncate max-w-[200px]">
+                  {i.quantity}× {i.name} {i.size && `(${i.size})`}
+                </span>
+                <span className="font-semibold text-ink">{formatPrice(i.price * i.quantity)}</span>
+              </div>
+            ))}
+            <div className="pt-2 border-t border-line/40 flex justify-between text-xs text-muted">
+              <span>Subtotal:</span>
+              <span>{formatPrice(subtotal)}</span>
+            </div>
+            <div className="flex justify-between text-xs text-muted">
+              <span>Delivery:</span>
+              <span>{selectedGovRate !== null ? formatPrice(selectedGovRate) : "Select governorate"}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Main 2-column layout */}
+      <form onSubmit={handleSubmit(onSubmit, onError)}>
+        <div className="grid gap-8 lg:grid-cols-3">
+          {/* Left Column: 3 Form Sections (Contact, Delivery, Payment) */}
+          <div className="space-y-6 lg:col-span-2">
+            {/* Section 1: Contact Details */}
+            <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <div className="flex items-center gap-2 font-bold text-ink">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-white">
+                    1
+                  </span>
+                  <h2 className="text-base">Contact Information</h2>
                 </div>
+                {hasRememberedDetails && (
+                  <button
+                    type="button"
+                    onClick={clearRememberedDetails}
+                    className="text-xs text-primary hover:underline flex items-center gap-1"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    Not you? Clear
+                  </button>
+                )}
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="email">Email *</Label>
-                  <Input id="email" type="email" {...register("email")} className="mt-1" />
-                  {errors.email && (
-                    <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+                  <Label htmlFor="firstName" className="text-xs font-semibold text-ink">
+                    First Name *
+                  </Label>
+                  <Input
+                    id="firstName"
+                    {...register("firstName")}
+                    placeholder="e.g. Ahmed"
+                    className={cn("mt-1 rounded-xl border-line", errors.firstName && "border-red-500")}
+                  />
+                  {errors.firstName && (
+                    <p className="mt-1 text-xs text-red-600">{errors.firstName.message}</p>
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="phone">Phone *</Label>
-                  <Input id="phone" {...register("phone")} placeholder="01012345678" className="mt-1" />
+                  <Label htmlFor="lastName" className="text-xs font-semibold text-ink">
+                    Last Name *
+                  </Label>
+                  <Input
+                    id="lastName"
+                    {...register("lastName")}
+                    placeholder="e.g. Fathi"
+                    className={cn("mt-1 rounded-xl border-line", errors.lastName && "border-red-500")}
+                  />
+                  {errors.lastName && (
+                    <p className="mt-1 text-xs text-red-600">{errors.lastName.message}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="phone" className="text-xs font-semibold text-ink">
+                    Mobile Phone *
+                  </Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    inputMode="numeric"
+                    placeholder="01012345678"
+                    {...register("phone", {
+                      onChange: (e) => {
+                        const clean = normalizeEgyptianPhone(e.target.value);
+                        setValue("phone", clean);
+                      },
+                    })}
+                    className={cn("mt-1 rounded-xl border-line font-mono", errors.phone && "border-red-500")}
+                  />
+                  <p className="mt-1 text-[11px] text-muted">We will call this number to confirm delivery.</p>
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
                   )}
                 </div>
-                <Button type="button" onClick={goToStep2}>
-                  Continue to Delivery
-                </Button>
-              </div>
-            )}
 
-            {step === 2 && (
-              <div className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
                 <div>
-                  <Label htmlFor="address">Address *</Label>
-                  <Textarea id="address" {...register("address")} className="mt-1" />
-                  {errors.address && (
-                    <p className="mt-1 text-xs text-red-600">{errors.address.message}</p>
+                  <Label htmlFor="email" className="text-xs font-semibold text-ink">
+                    Email Address *
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    {...register("email")}
+                    className={cn("mt-1 rounded-xl border-line", errors.email && "border-red-500")}
+                  />
+                  <p className="mt-1 text-[11px] text-muted">Required for your order receipt &amp; status link.</p>
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
                   )}
                 </div>
-                <div>
-                  <Label htmlFor="city">City *</Label>
-                  <Input id="city" {...register("city")} className="mt-1" />
-                  {errors.city && (
-                    <p className="mt-1 text-xs text-red-600">{errors.city.message}</p>
-                  )}
-                </div>
-                <div>
-                  <Label>Governorate *</Label>
-                  <Select
-                    value={formData.governorate || ""}
-                    onValueChange={(v) => setValue("governorate", v, { shouldValidate: true })}
+              </div>
+            </div>
+
+            {/* Section 2: Delivery Details */}
+            <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
+              <div className="flex items-center gap-2 font-bold text-ink border-b border-line pb-3">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-white">
+                  2
+                </span>
+                <h2 className="text-base">Delivery Address</h2>
+              </div>
+
+              {/* Governorate Selection FIRST so delivery fee is immediate */}
+              <div>
+                <Label htmlFor="governorate" className="text-xs font-semibold text-ink">
+                  Governorate *
+                </Label>
+                <Select
+                  value={formData.governorate || ""}
+                  onValueChange={(val) => setValue("governorate", val, { shouldValidate: true })}
+                >
+                  <SelectTrigger
+                    id="governorate"
+                    className={cn("mt-1 rounded-xl border-line bg-surface", errors.governorate && "border-red-500")}
                   >
-                    <SelectTrigger className="mt-1">
-                      <SelectValue placeholder="Select Governorate" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {EGYPTIAN_GOVERNORATES.map((g) => {
-                        const fee = rates.find((r) => r.governorate === g)?.fee;
-                        return (
-                          <SelectItem key={g} value={g}>
-                            {g}
-                            {fee !== undefined ? ` — ${formatPrice(fee)} delivery` : ""}
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectContent>
-                  </Select>
-                  {errors.governorate && (
-                    <p className="mt-1 text-xs text-red-600">{errors.governorate.message}</p>
-                  )}
-                </div>
-                <div>
-                  <Label htmlFor="notes">Order Notes</Label>
-                  <Textarea id="notes" {...register("notes")} className="mt-1" />
-                </div>
-                <div className="flex gap-3">
-                  <Button type="button" variant="outline" onClick={() => setStep(1)}>
-                    Back
-                  </Button>
-                  <Button type="button" onClick={goToStep3}>
-                    Review Order
-                  </Button>
-                </div>
+                    <SelectValue placeholder="Select your governorate..." />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-60 rounded-xl border-line bg-surface">
+                    {EGYPTIAN_GOVERNORATES.map((gov) => {
+                      const rate = rates.find((r) => r.governorate === gov);
+                      return (
+                        <SelectItem key={gov} value={gov}>
+                          {gov} {rate ? `(${formatPrice(rate.fee)})` : ""}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+                {selectedGovRate !== null && (
+                  <p className="mt-1 text-xs font-medium text-primary">
+                    ✓ Delivery fee for {formData.governorate}: {formatPrice(selectedGovRate)}
+                  </p>
+                )}
+                {errors.governorate && (
+                  <p className="mt-1 text-xs text-red-600">{errors.governorate.message}</p>
+                )}
               </div>
-            )}
 
-            {step === 3 && (
-              <div className="space-y-6">
-                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
-                  <h3 className="font-body text-lg">Personal Information</h3>
-                  <p className="mt-2 text-sm text-black/70">
-                    {formData.firstName} {formData.lastName}<br />
-                    {formData.email}<br />
-                    {formData.phone}
-                  </p>
+              <div>
+                <Label htmlFor="city" className="text-xs font-semibold text-ink">
+                  City / District / Area *
+                </Label>
+                <Input
+                  id="city"
+                  {...register("city")}
+                  placeholder="e.g. Nasr City, Maadi, Dokki"
+                  className={cn("mt-1 rounded-xl border-line", errors.city && "border-red-500")}
+                />
+                {errors.city && (
+                  <p className="mt-1 text-xs text-red-600">{errors.city.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="address" className="text-xs font-semibold text-ink">
+                  Street Address &amp; Building Details *
+                </Label>
+                <Textarea
+                  id="address"
+                  {...register("address")}
+                  placeholder="Building number, street name, apartment / floor details"
+                  rows={2}
+                  className={cn("mt-1 rounded-xl border-line resize-none", errors.address && "border-red-500")}
+                />
+                {errors.address && (
+                  <p className="mt-1 text-xs text-red-600">{errors.address.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="notes" className="text-xs font-semibold text-ink">
+                  Delivery Notes (Optional)
+                </Label>
+                <Input
+                  id="notes"
+                  {...register("notes")}
+                  placeholder="e.g. landmark nearby, best call time"
+                  className="mt-1 rounded-xl border-line"
+                />
+              </div>
+            </div>
+
+            {/* Section 3: Payment Method */}
+            <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
+              <div className="flex items-center gap-2 font-bold text-ink border-b border-line pb-3">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-white">
+                  3
+                </span>
+                <h2 className="text-base">Payment Method</h2>
+              </div>
+
+              {/* Cash On Delivery Card */}
+              <div className="rounded-2xl border-2 border-primary bg-blush/20 p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+                      <DollarSign className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-sans font-bold text-sm text-ink">Cash on Delivery (COD)</h3>
+                      <p className="text-xs text-muted">Pay in cash when you receive your order.</p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
+                    Selected
+                  </span>
                 </div>
-                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
-                  <h3 className="font-body text-lg">Delivery</h3>
-                  <p className="mt-2 text-sm text-black/70">
-                    {formData.address}<br />
-                    {formData.city}, {formData.governorate}
-                    {formData.notes && <><br />Notes: {formData.notes}</>}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
-                  <h3 className="font-body text-lg">Items</h3>
-                  <ul className="mt-2 space-y-3 text-sm">
-                    {items.map((item) => (
-                      <li key={`${item.productId}-${item.variantId}`} className="border-b border-line/50 pb-2.5 last:border-0 last:pb-0">
-                        <div className="flex justify-between">
-                          <span>
-                            {item.name}
-                            {item.size && ` (${item.size})`} × {item.quantity}
-                            {item.isBundle && (
-                              <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
-                                Bundle
-                              </span>
-                            )}
-                          </span>
-                          <span className="font-semibold">{formatPrice(item.price * item.quantity)}</span>
-                        </div>
-                        {item.isBundle && item.components && item.components.length > 0 && (
-                          <div className="mt-1.5 rounded-lg bg-canvas/40 p-2 text-xs text-black/70 space-y-0.5">
-                            {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between pl-2 border-l border-line text-[11px]">
-                                <span>
-                                  {c.quantity * item.quantity}× {c.productName}
-                                  {c.variantSize ? ` (${c.variantSize})` : ""}
-                                </span>
-                                <span className="font-mono text-black/60">
-                                  {formatPrice(c.effectivePrice)} ea
-                                </span>
-                              </div>
-                            ))}
-                            {item.savingsAmount && item.savingsAmount > 0 && (
-                              <div className="text-[11px] text-green-700 font-medium pt-0.5">
-                                Save {formatPrice(item.savingsAmount * item.quantity)} ({item.savingsPercent}%)
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex gap-3">
-                  <Button type="button" variant="outline" onClick={() => setStep(2)}>
-                    Back
-                  </Button>
-                  <Button type="submit" disabled={loading}>
-                    {loading ? "Placing Order..." : "Place Order"}
-                  </Button>
-                </div>
+                <p className="text-xs text-ink/80 pt-2 border-t border-primary/20">
+                  Please prepare the exact amount of <strong className="text-primary">{formatPrice(total)}</strong> in cash for the courier.
+                </p>
+              </div>
+            </div>
+
+            {/* Error Message Alert */}
+            {errorMessage && (
+              <div className="rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+                <p className="font-semibold">Unable to place order:</p>
+                <p className="mt-0.5">{errorMessage}</p>
               </div>
             )}
           </div>
 
-          <div className="order-1 lg:order-2">
-            <Card className="rounded-2xl shadow-luxury-sm lg:sticky lg:top-24">
-              <CardContent className="p-6">
-                <h2 className="font-body text-xl">Order Summary</h2>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {items.map((item) => (
-                    <li key={`${item.productId}-${item.variantId}`} className="flex justify-between gap-2">
-                      <span className="truncate">
-                        {item.name}
-                        {item.size && ` (${item.size})`} × {item.quantity}
-                      </span>
-                      <span className="shrink-0">{formatPrice(item.price * item.quantity)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex justify-between text-sm">
-                  <span>Subtotal</span>
-                  <span>{formatPrice(subtotal)}</span>
+          {/* Right Column: Sticky Order Summary (Desktop) */}
+          <div className="space-y-6">
+            <div className="sticky top-20 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-5">
+              <h2 className="font-sans font-bold text-base text-ink border-b border-line pb-3">
+                Order Summary
+              </h2>
+
+              {/* Items List */}
+              <div className="max-h-72 overflow-y-auto divide-y divide-line/60 space-y-2 pr-1">
+                {items.map((item, idx) => (
+                  <div key={idx} className="flex items-center justify-between py-2 text-xs">
+                    <div className="flex items-center gap-2.5">
+                      <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-line bg-canvas shrink-0">
+                        {item.imageUrl ? (
+                          <Image src={item.imageUrl} alt={item.name} fill sizes="40px" className="object-cover" />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-muted">
+                            <Package className="h-4 w-4" />
+                          </div>
+                        )}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-ink truncate max-w-[150px]">{item.name}</p>
+                        <p className="text-muted">
+                          {item.quantity} × {formatPrice(item.price)}
+                          {item.size && ` (${item.size})`}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-bold text-ink">{formatPrice(item.price * item.quantity)}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Totals */}
+              <div className="space-y-2 text-xs border-t border-line pt-3">
+                <div className="flex justify-between text-muted">
+                  <span>Subtotal:</span>
+                  <span className="font-semibold text-ink">{formatPrice(subtotal)}</span>
                 </div>
-                <div className="mt-2 flex justify-between text-sm">
-                  <span>Delivery fee</span>
-                  {shippingFee !== null ? (
-                    <span>{formatPrice(shippingFee)}</span>
-                  ) : (
-                    <span className="text-black/60">
-                      {formData.governorate ? SHIPPING_PENDING_LABEL : "Select governorate"}
-                    </span>
-                  )}
+                <div className="flex justify-between text-muted">
+                  <span>Delivery Fee:</span>
+                  <span className={cn("font-semibold", selectedGovRate !== null ? "text-ink" : "text-primary")}>
+                    {selectedGovRate !== null ? formatPrice(selectedGovRate) : "Select governorate"}
+                  </span>
                 </div>
-                <div className="mt-4 flex justify-between border-t border-line pt-4 font-body text-xl">
-                  <span>Total</span>
-                  <span className="text-primary">{formatPrice(total)}</span>
+                <div className="flex justify-between text-sm font-bold text-ink pt-2 border-t border-line/60">
+                  <span>Total Due:</span>
+                  <span className="text-primary text-base">{formatPrice(total)}</span>
                 </div>
-                {shippingFee === null && (
-                  <p className="mt-1 text-right text-xs text-black/50">excluding delivery</p>
+              </div>
+
+              {/* Submit Button */}
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full h-12 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold text-sm shadow-luxury"
+              >
+                {loading ? (
+                  <span className="flex items-center gap-2">
+                    <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                    Placing Order...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <Lock className="h-4 w-4" />
+                    Place Cash on Delivery Order
+                  </span>
                 )}
-                <PolicyNote className="mt-4" shippingKnown={shippingFee !== null} />
-              </CardContent>
-            </Card>
+              </Button>
+
+              {/* Trust Row */}
+              <div className="space-y-2 pt-2 border-t border-line/40 text-center">
+                <div className="flex items-center justify-center gap-1.5 text-xs text-muted">
+                  <ShieldCheck className="h-4 w-4 text-green-600" />
+                  <span>Pay only when your package arrives</span>
+                </div>
+                <div className="flex items-center justify-center gap-1.5 text-xs text-muted">
+                  <Sparkles className="h-4 w-4 text-primary" />
+                  <span>100% Authentic POTION Products</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Sticky Bottom Place Order Bar */}
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur-md p-3 lg:hidden shadow-luxury">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] text-muted block uppercase tracking-wider">Total Amount</span>
+              <span className="text-base font-bold text-primary">{formatPrice(total)}</span>
+            </div>
+            <Button
+              type="submit"
+              disabled={loading}
+              className="flex-1 h-11 rounded-xl bg-primary text-white hover:bg-primary-hover text-xs font-semibold"
+            >
+              {loading ? "Placing Order..." : "Place Order (COD)"}
+            </Button>
           </div>
         </div>
       </form>
