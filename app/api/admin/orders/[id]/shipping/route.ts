@@ -4,6 +4,8 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 // null clears the fee (back to "to be confirmed").
 const shippingSchema = z.object({
   shippingFee: z.number().min(0).max(100000).nullable(),
@@ -36,7 +38,7 @@ export async function PATCH(
   try {
     const order = await prisma.order.findUnique({
       where: { id: params.id },
-      select: { status: true },
+      select: { status: true, shippingFee: true },
     });
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -53,10 +55,26 @@ export async function PATCH(
         ? null
         : Math.round(parsed.data.shippingFee * 100) / 100;
 
-    const updated = await prisma.order.update({
-      where: { id: params.id },
-      data: { shippingFee: fee },
-      select: { id: true, total: true, shippingFee: true },
+    const updated = await prisma.$transaction(async (tx) => {
+      const ord = await tx.order.update({
+        where: { id: params.id },
+        data: { shippingFee: fee },
+        select: { id: true, total: true, shippingFee: true },
+      });
+
+      await tx.orderEvent.create({
+        data: {
+          orderId: params.id,
+          type: "FEE_CHANGE",
+          message:
+            fee !== null
+              ? `Delivery fee updated to ${fee.toFixed(2)} EGP`
+              : "Delivery fee cleared (pending)",
+          actorEmail: session.user?.email || null,
+        },
+      });
+
+      return ord;
     });
 
     return NextResponse.json(updated);
