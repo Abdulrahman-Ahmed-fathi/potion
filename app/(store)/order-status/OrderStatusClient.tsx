@@ -33,26 +33,41 @@ interface OrderLookupResult {
 export default function OrderStatusClient() {
   const searchParams = useSearchParams();
   const prefilled = searchParams.get("order") || "";
+  const token = searchParams.get("t") || "";
   const [orderNumber, setOrderNumber] = useState(prefilled);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [order, setOrder] = useState<OrderLookupResult | null>(null);
 
-  const lookup = useCallback(async (value: string) => {
+  const lookup = useCallback(async (value: string, authToken?: string) => {
     if (!value.trim()) return;
     setLoading(true);
     setOrder(null);
+    setErrorMsg(null);
     try {
-      const res = await fetch(
-        `/api/orders/lookup?orderNumber=${encodeURIComponent(value.trim())}`
-      );
+      const endpoint = authToken
+        ? `/api/orders/receipt?order=${encodeURIComponent(value.trim())}&t=${encodeURIComponent(authToken)}`
+        : `/api/orders/lookup?orderNumber=${encodeURIComponent(value.trim())}`;
+      const res = await fetch(endpoint);
       const data = await res.json();
       if (!res.ok) {
-        toast.error("We could not find that order.");
+        const msg = data.error || "We could not find that order.";
+        setErrorMsg(msg);
+        toast.error(msg);
         return;
       }
-      setOrder(data);
+      setOrder({
+        orderNumber: data.orderNumber,
+        status: data.status,
+        total: data.total ?? data.subtotal,
+        shippingFee: data.deliveryFee ?? data.shippingFee,
+        createdAt: data.createdAt,
+        items: data.items || [],
+      });
     } catch {
-      toast.error("Something went wrong. Please try again.");
+      const msg = "Something went wrong. Please try again.";
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -61,10 +76,10 @@ export default function OrderStatusClient() {
   // Auto-lookup when arriving with ?order=... in the URL (e.g. from the confirmation email)
   useEffect(() => {
     if (prefilled) {
-      lookup(prefilled);
+      lookup(prefilled, token || undefined);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefilled]);
+  }, [prefilled, token]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,7 +109,26 @@ export default function OrderStatusClient() {
         </Button>
       </form>
 
-      {order && (
+      {loading && (
+        <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-line bg-white p-8 shadow-luxury-sm animate-pulse space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="h-6 w-32 bg-blush/40 rounded" />
+            <div className="h-6 w-20 bg-blush/40 rounded-full" />
+          </div>
+          <div className="h-4 w-24 bg-blush/30 rounded" />
+          <div className="h-16 w-full bg-blush/20 rounded mt-6" />
+          <div className="h-24 w-full bg-blush/10 rounded mt-4" />
+        </div>
+      )}
+
+      {errorMsg && !loading && (
+        <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-6 text-center text-sm text-ink">
+          <p className="font-semibold text-primary">{errorMsg}</p>
+          <p className="mt-1 text-muted">Double-check the order number or check your confirmation email.</p>
+        </div>
+      )}
+
+      {order && !loading && (
         <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-line bg-white p-8 shadow-luxury-sm">
           <div className="flex items-center justify-between">
             <p className="font-body text-2xl text-primary">{order.orderNumber}</p>

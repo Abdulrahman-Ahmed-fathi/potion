@@ -17,6 +17,7 @@ import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
 import { revalidateStock } from "@/lib/revalidate";
 import { calculateBundleStock, calculateBundlePricing, formatBundleSnapshot } from "@/lib/bundle";
+import { generateReceiptToken } from "@/lib/receipt-token";
 
 // Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
 //  - PLACED:   orders actually created. Strict, but counts only successes, so a
@@ -326,7 +327,7 @@ export async function POST(request: NextRequest) {
           await syncProductStock(tx, pId);
         }
 
-        return tx.order.create({
+        const created = await tx.order.create({
           data: {
             orderNumber,
             firstName: data.firstName,
@@ -346,6 +347,16 @@ export async function POST(request: NextRequest) {
           },
           include: { items: { include: { product: true } } },
         });
+
+        await tx.orderEvent.create({
+          data: {
+            orderId: created.id,
+            type: "STATUS_CHANGE",
+            message: "Order placed — status: PENDING",
+          },
+        });
+
+        return created;
         // Interactive transactions default to 5 s, which a remote database
         // (Neon, cold start) can exceed: give them room instead of failing.
       }, { maxWait: 10000, timeout: 30000 });
@@ -359,9 +370,12 @@ export async function POST(request: NextRequest) {
       ) {
         const existing = await prisma.order.findUnique({
           where: { idempotencyKey: data.idempotencyKey },
-          select: { orderNumber: true, status: true, total: true, shippingFee: true },
+          select: { orderNumber: true, status: true, total: true, shippingFee: true, createdAt: true },
         });
-        if (existing) return NextResponse.json(existing, { status: 200 });
+        if (existing) {
+          const receiptToken = generateReceiptToken(existing.orderNumber, existing.createdAt);
+          return NextResponse.json({ ...existing, receiptToken }, { status: 200 });
+        }
       }
       if (error instanceof StockConflictError) {
         // Someone else bought the stock between our check and the transaction.
@@ -394,12 +408,37 @@ export async function POST(request: NextRequest) {
     // Emails must never fail or delay a placed order. sendOrderEmails never
     // throws and has its own SMTP timeouts; we additionally cap how long the
     // customer waits for it.
+    let emailStatus = "not_sent";
     try {
       const settings = await getSiteSettings();
       await withTimeout(sendOrderEmails(order, settings.storeName), EMAIL_WAIT_MS);
+      emailStatus = "sent";
     } catch (error) {
       console.error(`[Email] Order ${order.orderNumber} emails not confirmed sent:`, error);
+      emailStatus = "failed";
     }
+
+    // Record email status in an OrderEvent and Order field
+    try {
+      await prisma.$transaction([
+        prisma.orderEvent.create({
+          data: {
+            orderId: order.id,
+            type: "EMAIL",
+            message: `Order confirmation emails: ${emailStatus}`,
+            meta: JSON.stringify({ emailStatus }),
+          },
+        }),
+        prisma.order.update({
+          where: { id: order.id },
+          data: { lastEmailStatus: emailStatus },
+        }),
+      ]);
+    } catch (e) {
+      console.error("[Email] Failed to record email event:", e);
+    }
+
+    const receiptToken = generateReceiptToken(order.orderNumber, order.createdAt);
 
     return NextResponse.json(
       {
@@ -407,6 +446,7 @@ export async function POST(request: NextRequest) {
         status: order.status,
         total: order.total,
         shippingFee: order.shippingFee,
+        receiptToken,
       },
       { status: 201 }
     );

@@ -17,6 +17,27 @@ enum ProductType {
   OTHER
 }
 
+enum OrderEventType {
+  STATUS_CHANGE
+  NOTE
+  CONTACT
+  CONFIRMATION
+  FEE_CHANGE
+  PAYMENT
+  EMAIL
+}
+
+enum PaymentStatus {
+  PENDING
+  COLLECTED
+}
+
+enum ConfirmationStatus {
+  NOT_CONTACTED
+  NO_ANSWER
+  CONFIRMED
+}
+
 model AdminUser {
   id        String   @id @default(cuid())
   email     String   @unique
@@ -146,9 +167,30 @@ model Order {
   // Client-generated key that makes "place order" safe to retry (double click,
   // flaky network): the same key never creates a second order.
   idempotencyKey String? @unique
+  paymentStatus          PaymentStatus      @default(PENDING)
+  paymentCollectedAt     DateTime?
+  paymentCollectedAmount Float?
+  confirmationStatus     ConfirmationStatus @default(NOT_CONTACTED)
+  confirmedAt            DateTime?
+  adminNote              String?
+  lastEmailStatus        String?
   items       OrderItem[]
+  events      OrderEvent[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+}
+
+model OrderEvent {
+  id         String         @id @default(cuid())
+  orderId    String
+  order      Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type       OrderEventType
+  message    String
+  meta       String?
+  actorEmail String?
+  createdAt  DateTime       @default(now())
+
+  @@index([orderId, createdAt])
 }
 
 model OrderItem {
