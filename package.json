@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --experimental-strip-types --test tests/**/*.test.*",
+    "email:preview": "node scripts/email-preview.mjs",
     "postinstall": "prisma generate"
   },
   "prisma": {
