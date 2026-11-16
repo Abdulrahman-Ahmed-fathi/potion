@@ -1,256 +1,176 @@
-"use client";
+import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { OrderFilters } from "@/components/admin/orders/OrderFilters";
+import { OrdersTable, type EnrichedOrder } from "@/components/admin/orders/OrdersTable";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
-import { formatPrice } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+export const dynamic = "force-dynamic";
 
-const STATUS_KEYS = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"] as const;
+interface AdminOrdersPageProps {
+  searchParams: {
+    status?: string;
+    q?: string;
+    search?: string;
+    from?: string;
+    to?: string;
+    governorate?: string;
+    page?: string;
+    limit?: string;
+    sort?: string;
+  };
+}
 
-export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<Array<{
-    id: string;
-    orderNumber: string;
-    firstName: string;
-    lastName: string;
-    phone: string;
-    city: string;
-    total: number;
-    status: "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED";
-    createdAt: string;
-    _count: { items: number };
-  }>>([]);
-  const [total, setTotal] = useState(0); // orders matching the current filters
-  const [totalPages, setTotalPages] = useState(1);
-  const [page, setPage] = useState(1);
-  const [statusCounts, setStatusCounts] = useState<Record<string, number>>({});
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [status, setStatus] = useState(""); // "" = all statuses
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
+export default async function AdminOrdersPage({
+  searchParams,
+}: AdminOrdersPageProps) {
+  const page = Math.max(1, Number(searchParams.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(searchParams.limit) || 20));
+  const searchTerm = (searchParams.q || searchParams.search || "").trim();
+  const rawStatus = (searchParams.status || "NEEDS_CONFIRMATION").trim().toUpperCase();
+  const gov = searchParams.governorate?.trim();
+  const sort = searchParams.sort || "createdAt_desc";
 
-  // Don't hit the API on every keystroke.
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search.trim()), 300);
-    return () => clearTimeout(t);
-  }, [search]);
+  const where: Prisma.OrderWhereInput = {};
 
-  // A new filter always starts from the first page.
-  useEffect(() => {
-    setPage(1);
-  }, [debouncedSearch, status]);
+  // Status filtering: default is NEEDS_CONFIRMATION (= PENDING)
+  if (rawStatus === "NEEDS_CONFIRMATION") {
+    where.status = "PENDING";
+  } else if (rawStatus !== "ALL" && (ORDER_STATUSES as readonly string[]).includes(rawStatus)) {
+    where.status = rawStatus as OrderStatus;
+  }
 
-  useEffect(() => {
-    const params = new URLSearchParams({ page: String(page) });
-    if (debouncedSearch) params.set("search", debouncedSearch);
-    if (status) params.set("status", status);
+  // Search by orderNumber, customer name, phone
+  if (searchTerm) {
+    where.OR = [
+      { orderNumber: { contains: searchTerm, mode: "insensitive" } },
+      { firstName: { contains: searchTerm, mode: "insensitive" } },
+      { lastName: { contains: searchTerm, mode: "insensitive" } },
+      { phone: { contains: searchTerm, mode: "insensitive" } },
+    ];
+  }
 
-    // Ignore a slow response that arrives after a newer request was made.
-    let ignore = false;
-    setLoading(true);
-    setError(null);
-    fetch(`/api/admin/orders?${params}`)
-      .then(async (r) => {
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error || "Failed to load orders");
-        return d;
-      })
-      .then((d) => {
-        if (ignore) return;
-        setOrders(d.orders || []);
-        setTotal(d.total || 0);
-        setTotalPages(Math.max(1, d.totalPages || 1));
-        setStatusCounts(d.statusCounts || {});
-        // Page no longer exists (e.g. orders were removed): go to the last one.
-        if (d.totalPages >= 1 && page > d.totalPages) setPage(d.totalPages);
-      })
-      .catch((e: Error) => {
-        if (!ignore) setError(e.message || "Failed to load orders");
-      })
-      .finally(() => {
-        if (!ignore) setLoading(false);
-      });
-    return () => {
-      ignore = true;
+  // Governorate
+  if (gov && gov.toLowerCase() !== "all") {
+    where.governorate = { equals: gov, mode: "insensitive" };
+  }
+
+  // Date range
+  if (searchParams.from || searchParams.to) {
+    where.createdAt = {};
+    if (searchParams.from) {
+      const fromDate = new Date(searchParams.from);
+      if (!isNaN(fromDate.getTime())) {
+        fromDate.setHours(0, 0, 0, 0);
+        where.createdAt.gte = fromDate;
+      }
+    }
+    if (searchParams.to) {
+      const toDate = new Date(searchParams.to);
+      if (!isNaN(toDate.getTime())) {
+        toDate.setHours(23, 59, 59, 999);
+        where.createdAt.lte = toDate;
+      }
+    }
+  }
+
+  let orderBy: Prisma.OrderOrderByWithRelationInput = { createdAt: "desc" };
+  if (sort === "createdAt_asc") orderBy = { createdAt: "asc" };
+  else if (sort === "total_desc") orderBy = { total: "desc" };
+  else if (sort === "total_asc") orderBy = { total: "asc" };
+
+  const [orders, total, statusCountsRaw] = await Promise.all([
+    prisma.order.findMany({
+      where,
+      include: {
+        items: {
+          select: {
+            name: true,
+            size: true,
+            quantity: true,
+            price: true,
+            bundleItemsSnapshot: true,
+          },
+        },
+        _count: { select: { items: true } },
+      },
+      orderBy,
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.order.count({ where }),
+    prisma.order.groupBy({
+      by: ["status"],
+      _count: { status: true },
+    }),
+  ]);
+
+  const counts: Record<string, number> = Object.fromEntries(
+    statusCountsRaw.map((s) => [s.status, s._count.status])
+  );
+  counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
+  counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
+
+  const now = Date.now();
+  const enrichedOrders: EnrichedOrder[] = orders.map((order) => {
+    const shippingFeeMissing = order.shippingFee === null || order.shippingFee === undefined;
+    const amountDue = order.total + (order.shippingFee ?? 0) - (order.discount ?? 0);
+    const isPendingLong =
+      order.status === "PENDING" && now - new Date(order.createdAt).getTime() > 30 * 60 * 1000;
+    const firstItem = order.items[0];
+    const itemsPreview = firstItem
+      ? `${firstItem.quantity}× ${firstItem.name}${order.items.length > 1 ? ` +${order.items.length - 1} more` : ""}`
+      : "No items";
+
+    return {
+      id: order.id,
+      orderNumber: order.orderNumber,
+      status: order.status as OrderStatus,
+      confirmationStatus: order.confirmationStatus as "NOT_CONTACTED" | "NO_ANSWER" | "CONFIRMED",
+      paymentStatus: order.paymentStatus as "PENDING" | "COLLECTED",
+      firstName: order.firstName,
+      lastName: order.lastName,
+      email: order.email,
+      phone: order.phone,
+      governorate: order.governorate,
+      city: order.city,
+      address: order.address,
+      subtotal: order.subtotal,
+      discount: order.discount,
+      total: order.total,
+      shippingFee: order.shippingFee,
+      amountDue,
+      shippingFeeMissing,
+      isPendingLong,
+      itemsCount: order._count.items,
+      itemsPreview,
+      items: order.items,
+      createdAt: order.createdAt.toISOString(),
     };
-  }, [page, debouncedSearch, status, reloadKey]);
+  });
 
-  const allOrders = Object.values(statusCounts).reduce((sum, n) => sum + n, 0);
+  const totalPages = Math.ceil(total / limit) || 1;
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-stone-500">Total Orders</p>
-          <p className="mt-1 text-3xl font-semibold text-stone-900">{allOrders}</p>
-        </div>
-        {STATUS_KEYS.slice(0, 3).map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setStatus(status === s ? "" : s)}
-            className={`rounded-2xl border p-5 text-start shadow-sm transition-colors ${
-              status === s
-                ? "border-stone-900 bg-primary text-white"
-                : "border-stone-200 bg-white hover:border-stone-300"
-            }`}
-          >
-            <p className={`text-sm ${status === s ? "text-stone-300" : "text-stone-500"}`}>{s}</p>
-            <p className="mt-1 text-2xl font-semibold">{statusCounts[s] || 0}</p>
-          </button>
-        ))}
-      </div>
+      <PageHeader
+        title="Orders"
+        description="Manage customer orders, track confirmation and process cash on delivery."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin" },
+          { label: "Orders" },
+        ]}
+      />
 
-      <div className="flex flex-wrap gap-2">
-        {STATUS_KEYS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setStatus(status === s ? "" : s)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              status === s
-                ? "bg-primary text-white"
-                : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-            }`}
-          >
-            {s} ({statusCounts[s] || 0})
-          </button>
-        ))}
-      </div>
+      <OrderFilters statusCounts={counts} totalOrders={total} />
 
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <Input
-          placeholder="Search orders..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full sm:max-w-sm"
-        />
-        <Select
-          value={status || "all"}
-          onValueChange={(v) => setStatus(v === "all" ? "" : v)}
-        >
-          <SelectTrigger className="w-full sm:w-48">
-            <SelectValue placeholder="All statuses" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            {STATUS_KEYS.map((s) => (
-              <SelectItem key={s} value={s}>
-                {s}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Order #</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>City</TableHead>
-              <TableHead>Items</TableHead>
-              <TableHead>Total</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading ? (
-              <TableRow>
-                <TableCell colSpan={9} className="text-center">Loading...</TableCell>
-              </TableRow>
-            ) : error ? (
-              <TableRow>
-                <TableCell colSpan={9} className="text-center">
-                  <span className="text-red-600">{error}</span>{" "}
-                  <button
-                    type="button"
-                    onClick={() => setReloadKey((k) => k + 1)}
-                    className="text-primary underline"
-                  >
-                    Retry
-                  </button>
-                </TableCell>
-              </TableRow>
-            ) : orders.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={9} className="text-center text-stone-500">
-                  No orders found
-                </TableCell>
-              </TableRow>
-            ) : (
-              orders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="font-medium">{order.orderNumber}</TableCell>
-                  <TableCell>{order.firstName} {order.lastName}</TableCell>
-                  <TableCell>{order.phone}</TableCell>
-                  <TableCell>{order.city}</TableCell>
-                  <TableCell>{order._count.items}</TableCell>
-                  <TableCell>{formatPrice(order.total)}</TableCell>
-                  <TableCell><OrderStatusBadge status={order.status} /></TableCell>
-                  <TableCell>{new Date(order.createdAt).toLocaleDateString()}</TableCell>
-                  <TableCell>
-                    <Link href={`/admin/orders/${order.id}`} className="text-primary hover:underline">
-                      View
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-        </div>
-      </div>
-
-      {!error && totalPages > 1 && (
-        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-          <p className="text-sm text-stone-500">
-            Page {page} of {totalPages} · {total} {total === 1 ? "order" : "orders"}
-          </p>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page <= 1 || loading}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-            >
-              Previous
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page >= totalPages || loading}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <OrdersTable
+        orders={enrichedOrders}
+        page={page}
+        limit={limit}
+        total={total}
+        totalPages={totalPages}
+      />
     </div>
   );
 }

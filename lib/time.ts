@@ -33,3 +33,26 @@ export function formatStoreDateTime(date: Date | string): string {
     timeStyle: "short",
   }).format(new Date(date));
 }
+
+/** Short relative time string (e.g. "5m ago", "2h ago", "3d ago"). */
+export function formatRelativeTime(date: Date | string, now: Date = new Date()): string {
+  const diffMs = now.getTime() - new Date(date).getTime();
+  const diffSec = Math.floor(diffMs / 1000);
+  if (diffSec < 60) return "just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDays = Math.floor(diffHr / 24);
+  return `${diffDays}d ago`;
+}
+
+/** True when an order has been waiting without confirmation past the threshold (default 30 mins). */
+export function isWaitingConfirmationTooLong(
+  createdAt: Date | string,
+  thresholdMinutes = 30,
+  now: Date = new Date()
+): boolean {
+  const diffMs = now.getTime() - new Date(createdAt).getTime();
+  return diffMs > thresholdMinutes * 60 * 1000;
+}
