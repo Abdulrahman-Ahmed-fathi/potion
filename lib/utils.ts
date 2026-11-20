@@ -38,7 +38,7 @@ export function slugOrFallback(name: string, fallbackPrefix = "item"): string {
   return generateSlug(name) || `${fallbackPrefix}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-export function generateOrderNumber(sequence: number): string {
+export function generateOrderNumber(sequence: number, now: Date = new Date()): string {
   // Egypt calendar date (servers run in UTC; an order at 1 AM Cairo time is "today").
   const date = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Africa/Cairo",
@@ -46,10 +46,11 @@ export function generateOrderNumber(sequence: number): string {
     month: "2-digit",
     day: "2-digit",
   })
-    .format(new Date())
+    .format(now)
     .replace(/-/g, "");
   const seq = String(sequence).padStart(4, "0");
-  const rand = Math.random().toString(36).substring(2, 5).toUpperCase();
+  // 5-character alphanumeric random part to reduce collision probability.
+  const rand = Math.random().toString(36).substring(2, 7).toUpperCase().padEnd(5, "0");
   return `ORD-${date}-${seq}-${rand}`;
 }
 

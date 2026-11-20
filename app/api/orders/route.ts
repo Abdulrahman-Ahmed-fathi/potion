@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { createOrderSchema } from "@/lib/validations";
 import { generateOrderNumber } from "@/lib/utils";
+import { startOfCairoDay } from "@/lib/time";
 import { sendOrderEmails } from "@/lib/email";
 import {
   checkRateLimit,
@@ -287,15 +288,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const cairoDay = startOfCairoDay();
     const todayOrders = await prisma.order.count({
-      where: { createdAt: { gte: today } },
+      where: { createdAt: { gte: cairoDay } },
     });
-    const orderNumber = generateOrderNumber(todayOrders + 1);
+    let orderNumber = generateOrderNumber(todayOrders + 1);
 
     let order;
-    try {
+    let attempts = 0;
+    while (true) {
+      attempts++;
+      try {
       order = await prisma.$transaction(async (tx) => {
         // Atomic conditional decrement: succeeds only while enough stock is
         // left, so two customers racing for the last unit cannot both win.
@@ -360,7 +363,9 @@ export async function POST(request: NextRequest) {
         // Interactive transactions default to 5 s, which a remote database
         // (Neon, cold start) can exceed: give them room instead of failing.
       }, { maxWait: 10000, timeout: 30000 });
-    } catch (error) {
+      // Success — exit the retry loop.
+      break;
+      } catch (error) {
       // Two identical requests raced past the lookup above: the unique key let
       // only one create the order (the other's stock changes were rolled back).
       if (
@@ -368,13 +373,27 @@ export async function POST(request: NextRequest) {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
-        const existing = await prisma.order.findUnique({
-          where: { idempotencyKey: data.idempotencyKey },
-          select: { orderNumber: true, status: true, total: true, shippingFee: true, createdAt: true },
-        });
-        if (existing) {
-          const receiptToken = generateReceiptToken(existing.orderNumber, existing.createdAt);
-          return NextResponse.json({ ...existing, receiptToken }, { status: 200 });
+        // Check whether it was the idempotencyKey that conflicted (duplicate
+        // request) or the orderNumber (two orders landed in the same millisecond).
+        const conflictFields =
+          (error.meta?.target as string[] | undefined) ?? [];
+        const isIdempotencyConflict = conflictFields.some((f) =>
+          f.toLowerCase().includes("idempotency")
+        );
+        if (isIdempotencyConflict) {
+          const existing = await prisma.order.findUnique({
+            where: { idempotencyKey: data.idempotencyKey },
+            select: { orderNumber: true, status: true, total: true, shippingFee: true, createdAt: true },
+          });
+          if (existing) {
+            const receiptToken = generateReceiptToken(existing.orderNumber, existing.createdAt);
+            return NextResponse.json({ ...existing, receiptToken }, { status: 200 });
+          }
+        }
+        // orderNumber conflict: regenerate and retry once.
+        if (attempts < 2) {
+          orderNumber = generateOrderNumber(todayOrders + 1);
+          continue;
         }
       }
       if (error instanceof StockConflictError) {
@@ -398,6 +417,7 @@ export async function POST(request: NextRequest) {
         );
       }
       throw error;
+      }
     }
 
     // The order exists: now it counts against this client's quota.

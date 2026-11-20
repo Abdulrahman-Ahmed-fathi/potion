@@ -79,34 +79,12 @@ export function OrdersTable({
 }: OrdersTableProps) {
   const router = useRouter();
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   const copyOrderNumber = (orderNumber: string, id: string) => {
     navigator.clipboard.writeText(orderNumber);
     setCopiedId(id);
     toast.success(`Copied ${orderNumber}`);
     setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const handleQuickConfirm = async (orderId: string) => {
-    setConfirmingId(orderId);
-    try {
-      const res = await fetch(`/api/admin/orders/${orderId}/status`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "CONFIRMED" }),
-      });
-      if (!res.ok) {
-        const d = await res.json().catch(() => ({}));
-        throw new Error(d.error || "Failed to confirm order");
-      }
-      toast.success("Order confirmed!");
-      router.refresh();
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Confirmation failed");
-    } finally {
-      setConfirmingId(null);
-    }
   };
 
   if (orders.length === 0) {
@@ -149,7 +127,6 @@ export function OrdersTable({
             <TableBody>
               {orders.map((order) => {
                 const isCopied = copiedId === order.id;
-                const isConfirming = confirmingId === order.id;
                 const exactEgyptTime = formatStoreDateTime(order.createdAt);
                 const relativeTime = formatRelativeTime(order.createdAt);
                 const whatsappUrl = buildWhatsAppOrderLink({
@@ -275,20 +252,6 @@ export function OrdersTable({
                     {/* Actions */}
                     <TableCell className="py-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        {/* One-click Confirm for pending */}
-                        {order.status === "PENDING" && (
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleQuickConfirm(order.id)}
-                            disabled={isConfirming}
-                            className="h-8 px-2.5 text-xs rounded-xl bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
-                          >
-                            {isConfirming ? "..." : "Confirm"}
-                          </Button>
-                        )}
-
                         {/* Call button */}
                         <a
                           href={`tel:${order.phone}`}
@@ -336,7 +299,6 @@ export function OrdersTable({
       <div className="space-y-3 md:hidden">
         {orders.map((order) => {
           const isCopied = copiedId === order.id;
-          const isConfirming = confirmingId === order.id;
           const relativeTime = formatRelativeTime(order.createdAt);
           const whatsappUrl = buildWhatsAppOrderLink({
             orderNumber: order.orderNumber,
@@ -395,16 +357,6 @@ export function OrdersTable({
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  {order.status === "PENDING" && (
-                    <Button
-                      size="sm"
-                      onClick={() => handleQuickConfirm(order.id)}
-                      disabled={isConfirming}
-                      className="h-8 px-3 rounded-xl bg-green-600 text-white hover:bg-green-700 text-xs"
-                    >
-                      {isConfirming ? "..." : "Confirm"}
-                    </Button>
-                  )}
                   {whatsappUrl && (
                     <a
                       href={whatsappUrl}
