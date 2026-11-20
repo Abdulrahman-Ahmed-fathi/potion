@@ -1,6 +1,7 @@
 import { emailLayout, brandColors } from "./layout";
 import { escapeHtml, singleLine } from "./escape";
 import { parseBundleSnapshot } from "@/lib/bundle";
+import { getSiteUrl } from "@/lib/site-url";
 
 export interface OwnerEmailOrder {
   id: string;
@@ -34,12 +35,13 @@ export interface OwnerEmailOptions {
 
 export function buildOwnerNewOrderEmail({
   order,
-  siteUrl = "http://localhost:3000",
+  siteUrl,
   storeName = "POTION",
 }: OwnerEmailOptions): { subject: string; html: string; text: string } {
   const customerName = `${order.firstName} ${order.lastName || ""}`.trim();
   const fee = order.shippingFee ?? 0;
   const grandTotal = (order.total + fee).toFixed(2);
+  const effectiveSiteUrl = siteUrl || getSiteUrl();
 
   // Subject & Preheader per specification
   const subject = singleLine(
@@ -47,7 +49,7 @@ export function buildOwnerNewOrderEmail({
   );
   const preheader = `${customerName} (${order.phone}) placed an order for ${grandTotal} EGP in ${order.governorate}.`;
 
-  const adminOrderUrl = `${siteUrl}/admin/orders/${order.id}`;
+  const adminOrderUrl = `${effectiveSiteUrl}/admin/orders/${order.id}`;
 
   // Items table
   const itemsRowsHtml = order.items

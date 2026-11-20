@@ -1,6 +1,7 @@
 import { emailLayout, brandColors } from "./layout";
 import { escapeHtml, singleLine } from "./escape";
 import { parseBundleSnapshot } from "@/lib/bundle";
+import { getSiteUrl } from "@/lib/site-url";
 
 export interface CustomerEmailOrder {
   orderNumber: string;
@@ -36,7 +37,7 @@ export interface CustomerEmailOptions {
 export function buildCustomerOrderReceivedEmail({
   order,
   receiptToken,
-  siteUrl = "http://localhost:3000",
+  siteUrl,
   storeName = "POTION",
   storePhone,
   storeWhatsApp,
@@ -44,6 +45,7 @@ export function buildCustomerOrderReceivedEmail({
   const customerName = `${order.firstName} ${order.lastName || ""}`.trim();
   const fee = order.shippingFee ?? 0;
   const grandTotal = (order.total + fee).toFixed(2);
+  const effectiveSiteUrl = siteUrl || getSiteUrl();
 
   // Subject & Preheader
   const subject = singleLine(`Order received #${order.orderNumber} - ${storeName}`);
@@ -51,7 +53,7 @@ export function buildCustomerOrderReceivedEmail({
 
   // Tracking Link with Token
   const tokenParam = receiptToken ? `&t=${encodeURIComponent(receiptToken)}` : "";
-  const trackingUrl = `${siteUrl}/order-status?order=${encodeURIComponent(order.orderNumber)}${tokenParam}`;
+  const trackingUrl = `${effectiveSiteUrl}/order-status?order=${encodeURIComponent(order.orderNumber)}${tokenParam}`;
 
   // Items Table Rows
   const itemsRowsHtml = order.items

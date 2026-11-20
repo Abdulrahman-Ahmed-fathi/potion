@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import type { Order, OrderItem, Product } from "@prisma/client";
 import { BRAND_NAME } from "@/lib/brand";
+import { getSiteUrl } from "@/lib/site-url";
 import { generateReceiptToken } from "@/lib/receipt-token";
 import { buildCustomerOrderReceivedEmail } from "./customer-order-received";
 import { buildOwnerNewOrderEmail } from "./owner-new-order";
@@ -49,7 +50,7 @@ export async function sendOrderEmails(
   const transporter = createTransporter();
   const adminEmail = process.env.ADMIN_EMAIL;
   const storeContactEmail = process.env.STORE_EMAIL || adminEmail;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   let receiptToken = "";
   try {

@@ -4,6 +4,7 @@ import { ToastProvider } from "@/components/providers/ToastProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import type { Metadata, Viewport } from "next";
 import { getStoreName, getStoreFavicon } from "@/lib/site-settings";
+import { getSiteUrl } from "@/lib/site-url";
 
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const [name, favicon] = await Promise.all([getStoreName(), getStoreFavicon()]);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(getSiteUrl()),
     applicationName: name,
     title: { default: name, template: `%s | ${name}` },
     openGraph: { siteName: name },
