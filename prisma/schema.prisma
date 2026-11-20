@@ -74,6 +74,8 @@ model ContactMessage {
   message   String
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
 }
 
 model Product {
@@ -114,6 +116,11 @@ model Product {
   bundleItems     BundleItem[]     @relation("BundleToItems")
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
+
+  @@index([isActive, createdAt])
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([type, isActive])
 }
 
 model ProductVariant {
@@ -129,6 +136,8 @@ model ProductVariant {
   bundleItems BundleItem[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+
+  @@index([productId])
 }
 
 model BundleItem {
@@ -178,6 +187,10 @@ model Order {
   events      OrderEvent[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([governorate])
 }
 
 model OrderEvent {
@@ -206,6 +219,10 @@ model OrderItem {
   price               Float
   name                String
   bundleItemsSnapshot String?
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([variantId])
 }
 
 model SiteSettings {
