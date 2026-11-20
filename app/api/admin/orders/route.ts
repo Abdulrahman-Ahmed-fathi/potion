@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
+import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,8 @@ const querySchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
-  const session = await auth();
+  const timing = createServerTiming();
+  const session = await timing.time("auth", () => auth());
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -87,31 +89,33 @@ export async function GET(request: NextRequest) {
     else if (sort === "total_desc") orderBy = { total: "desc" };
     else if (sort === "total_asc") orderBy = { total: "asc" };
 
-    const [orders, total, statusCountsRaw] = await Promise.all([
-      prisma.order.findMany({
-        where,
-        include: {
-          items: {
-            select: {
-              name: true,
-              size: true,
-              quantity: true,
-              price: true,
-              bundleItemsSnapshot: true,
+    const [orders, total, statusCountsRaw] = await timing.time("db", () =>
+      Promise.all([
+        prisma.order.findMany({
+          where,
+          include: {
+            items: {
+              select: {
+                name: true,
+                size: true,
+                quantity: true,
+                price: true,
+                bundleItemsSnapshot: true,
+              },
             },
+            _count: { select: { items: true } },
           },
-          _count: { select: { items: true } },
-        },
-        orderBy,
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      prisma.order.count({ where }),
-      prisma.order.groupBy({
-        by: ["status"],
-        _count: { status: true },
-      }),
-    ]);
+          orderBy,
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        prisma.order.count({ where }),
+        prisma.order.groupBy({
+          by: ["status"],
+          _count: { status: true },
+        }),
+      ])
+    );
 
     const counts: Record<string, number> = Object.fromEntries(
       statusCountsRaw.map((s) => [s.status, s._count.status])
@@ -158,7 +162,7 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       orders: enrichedOrders,
       total,
       page,
@@ -166,6 +170,8 @@ export async function GET(request: NextRequest) {
       totalPages: Math.ceil(total / limit) || 1,
       statusCounts: counts,
     });
+    response.headers.set("Server-Timing", timing.header());
+    return response;
   } catch (error) {
     console.error("Failed to fetch orders:", error);
     return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });

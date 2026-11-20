@@ -32,11 +32,36 @@ function getDatabaseUrl(): string | undefined {
 
 const dbUrl = getDatabaseUrl();
 
+const isDev = process.env.NODE_ENV === "development";
+
 export const prisma =
   globalForPrisma.prisma ??
-  new PrismaClient({
-    log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
-    ...(dbUrl ? { datasources: { db: { url: dbUrl } } } : {}),
-  });
+  (() => {
+    const client = new PrismaClient({
+      log: isDev
+        ? [
+            { emit: "event", level: "query" },
+            { emit: "stdout", level: "error" },
+            { emit: "stdout", level: "warn" },
+          ]
+        : ["error"],
+      ...(dbUrl ? { datasources: { db: { url: dbUrl } } } : {}),
+    });
+
+    if (isDev) {
+      // Development-only query logging for queries taking over 300 ms
+      type QueryEvent = { query: string; duration: number; params: string };
+      const emitter = client as unknown as {
+        $on(event: "query", cb: (e: QueryEvent) => void): void;
+      };
+      emitter.$on("query", (e: QueryEvent) => {
+        if (e.duration >= 300) {
+          console.warn(`[Prisma Slow Query] ${e.duration}ms: ${e.query}`);
+        }
+      });
+    }
+
+    return client;
+  })();
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;

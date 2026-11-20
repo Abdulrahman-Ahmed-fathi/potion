@@ -9,11 +9,13 @@ import {
   type BundleComponentInput,
 } from "@/lib/bundle";
 import { enrichProductWithBundleData, productInclude } from "@/lib/products";
+import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const session = await auth();
+  const timing = createServerTiming();
+  const session = await timing.time("auth", () => auth());
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -41,17 +43,21 @@ export async function GET(request: NextRequest) {
       where.isActive = active === "true";
     }
 
-    const products = await prisma.product.findMany({
-      where,
-      include: {
-        ...productInclude,
-        _count: { select: { orderItems: true } },
-      },
-      orderBy: { createdAt: "desc" },
-    });
+    const products = await timing.time("db", () =>
+      prisma.product.findMany({
+        where,
+        include: {
+          ...productInclude,
+          _count: { select: { orderItems: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      })
+    );
 
     const enriched = products.map(enrichProductWithBundleData);
-    return NextResponse.json(enriched);
+    const response = NextResponse.json(enriched);
+    response.headers.set("Server-Timing", timing.header());
+    return response;
   } catch (error) {
     console.error("Failed to fetch products:", error);
     return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
