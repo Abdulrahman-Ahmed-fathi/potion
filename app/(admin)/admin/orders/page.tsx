@@ -27,13 +27,30 @@ export default async function AdminOrdersPage({
   const page = Math.max(1, Number(searchParams.page) || 1);
   const limit = Math.min(100, Math.max(1, Number(searchParams.limit) || 20));
   const searchTerm = (searchParams.q || searchParams.search || "").trim();
-  const rawStatus = (searchParams.status || "NEEDS_CONFIRMATION").trim().toUpperCase();
   const gov = searchParams.governorate?.trim();
   const sort = searchParams.sort || "createdAt_desc";
 
+  // First fetch status counts across all orders
+  const statusCountsRaw = await prisma.order.groupBy({
+    by: ["status"],
+    _count: { status: true },
+  });
+
+  const counts: Record<string, number> = Object.fromEntries(
+    statusCountsRaw.map((s) => [s.status, s._count.status])
+  );
+  counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
+  counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
+
+  // Determine effective status:
+  // "All Orders" is the default setting when opening the page, UNLESS there are orders requiring confirmation.
+  const hasOrdersRequiringConfirmation = (counts["NEEDS_CONFIRMATION"] || 0) > 0;
+  const defaultStatus = hasOrdersRequiringConfirmation ? "NEEDS_CONFIRMATION" : "ALL";
+  const rawStatus = (searchParams.status ? searchParams.status.trim().toUpperCase() : defaultStatus);
+
   const where: Prisma.OrderWhereInput = {};
 
-  // Status filtering: default is NEEDS_CONFIRMATION (= PENDING)
+  // Status filtering:
   if (rawStatus === "NEEDS_CONFIRMATION") {
     where.status = "PENDING";
   } else if (rawStatus !== "ALL" && (ORDER_STATUSES as readonly string[]).includes(rawStatus)) {
@@ -79,7 +96,7 @@ export default async function AdminOrdersPage({
   else if (sort === "total_desc") orderBy = { total: "desc" };
   else if (sort === "total_asc") orderBy = { total: "asc" };
 
-  const [orders, total, statusCountsRaw] = await Promise.all([
+  const [orders, total] = await Promise.all([
     prisma.order.findMany({
       where,
       include: {
@@ -99,17 +116,7 @@ export default async function AdminOrdersPage({
       take: limit,
     }),
     prisma.order.count({ where }),
-    prisma.order.groupBy({
-      by: ["status"],
-      _count: { status: true },
-    }),
   ]);
-
-  const counts: Record<string, number> = Object.fromEntries(
-    statusCountsRaw.map((s) => [s.status, s._count.status])
-  );
-  counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
-  counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
 
   const now = Date.now();
   const enrichedOrders: EnrichedOrder[] = orders.map((order) => {

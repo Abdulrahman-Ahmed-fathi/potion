@@ -1,10 +1,19 @@
+
 import Link from "next/link";
 import { getBrands } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { SafeImage } from "@/components/store/SafeImage";
 import { BRAND_NAME } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site-url";
-import { Sparkles, ArrowRight, ShieldCheck, Building2 } from "lucide-react";
+import {
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Building2,
+  Gem,
+  Package,
+  MoveUpRight,
+} from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -29,7 +38,8 @@ export default async function BrandsPage() {
     name: BRAND_NAME,
     slug: "potion",
     logoUrl: null,
-    description: "House-crafted luxury fragrances and personal care made in Egypt with world-class natural ingredients.",
+    description:
+      "House-crafted luxury fragrances and personal care made in Egypt with world-class natural ingredients.",
     isOwn: true,
     _count: { products: 0 },
   };
@@ -37,151 +47,451 @@ export default async function BrandsPage() {
   const partnerBrands = brands.filter((b) => !b.isOwn);
 
   return (
-    <div className="mx-auto max-w-container px-4 py-8 md:py-12 lg:px-8">
-      <div className="mb-6">
-        <Breadcrumbs items={[{ label: "Brands" }]} />
-      </div>
+    <main className="min-h-screen bg-canvas">
 
-      <div className="mb-10 text-center max-w-2xl mx-auto">
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-          Curated Catalog
-        </span>
-        <h1 className="mt-2 font-sans text-3xl md:text-5xl text-primary tracking-tight">
-          Our Brand Directory
-        </h1>
-        <p className="mt-3 text-stone-600 text-sm md:text-base leading-relaxed">
-          From our in-house perfumery and body care formulations to prestigious partner fragrance houses, each brand meets our strict standard for authenticity and longevity.
-        </p>
-      </div>
+      {/* Page Container */}
+      <div className="mx-auto max-w-container px-4 pb-16 pt-6 md:px-6 md:pb-24 md:pt-8 lg:px-8">
 
-      {/* House Brand Feature */}
-      <section className="mb-14">
-        <div className="relative overflow-hidden rounded-3xl border border-brown/20 bg-gradient-to-br from-cream via-cream to-cream-dark/50 p-6 sm:p-10 md:p-12 shadow-luxury-sm">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-4">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Our Signature House Line</span>
+        {/* Breadcrumbs */}
+        <div className="mb-8">
+          <Breadcrumbs items={[{ label: "Brands" }]} />
+        </div>
+
+        {/* ========================================= */}
+        {/* PAGE HERO */}
+        {/* ========================================= */}
+
+        <header className="relative mb-12 overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-blush/50 via-canvas to-surface px-6 py-10 sm:px-10 sm:py-14 lg:mb-16 lg:px-14 lg:py-16">
+
+          {/* Decorative Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-blush/60 blur-3xl"
+          />
+
+          <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+
+            {/* Hero Text */}
+            <div className="max-w-3xl">
+
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                <Gem className="h-3.5 w-3.5" />
+                The Potion Brand Directory
               </div>
-              <h2 className="font-sans text-3xl md:text-4xl text-primary">
-                {ownBrand.name}
-              </h2>
-              <p className="mt-3 text-stone-700 text-sm md:text-base leading-relaxed">
-                {ownBrand.description ||
-                  "Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship."}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-medium text-stone-600">
-                <span className="flex items-center gap-1">
-                  <ShieldCheck className="h-4 w-4 text-primary" /> 100% In-House Formulas
+
+              <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+                Discover
+                <br />
+                <span className="text-primary">
+                  Exceptional Brands.
                 </span>
-                <span>•</span>
-                <span>{ownBrand._count.products} Products Available</span>
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+                Explore our signature house collection alongside a carefully
+                curated selection of prestigious international and regional
+                fragrance houses.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-medium text-muted">
+
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-primary" />
+                  Carefully Curated Collections
+                </span>
+
+                <span className="hidden h-4 w-px bg-line sm:block" />
+
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-primary" />
+                  A World of Beauty
+                </span>
+
               </div>
-              <div className="mt-6">
-                <Link
-                  href={`/brands/${ownBrand.slug}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary/90 transition-all shadow-sm"
-                >
-                  Explore {ownBrand.name} <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+
             </div>
 
-            <div className="relative h-44 w-44 sm:h-56 sm:w-56 shrink-0 rounded-2xl bg-canvas border border-line p-6 flex items-center justify-center shadow-inner">
-              {ownBrand.logoUrl ? (
+            {/* Hero Statistics */}
+            <div className="relative flex w-full shrink-0 items-center gap-4 rounded-2xl border border-line bg-surface/80 p-5 shadow-sm backdrop-blur-sm sm:w-fit sm:min-w-[220px] sm:p-6">
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blush text-primary">
+                <Building2 className="h-6 w-6" />
+              </div>
+
+              <div>
+                <span className="block font-serif text-3xl font-bold text-primary">
+                  {partnerBrands.length + 1}
+                </span>
+
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
+                  Featured Houses
+                </span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </header>
+
+
+        {/* ========================================= */}
+        {/* POTION SIGNATURE HOUSE */}
+        {/* ========================================= */}
+
+        <section className="mb-16 lg:mb-20">
+
+          {/* Section Heading */}
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                The Signature Collection
+              </span>
+
+              <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
+                Our House Brand
+              </h2>
+            </div>
+
+            <span className="rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted">
+              Exclusive to {BRAND_NAME}
+            </span>
+
+          </div>
+
+
+          {/* Main Signature Card */}
+          <div className="group relative isolate overflow-hidden rounded-[28px] bg-burgundy shadow-xl shadow-burgundy/10">
+
+            {/* Background Decorations */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full border border-white/[0.08]"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-[290px] w-[290px] rounded-full border border-white/[0.08]"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-white/[0.04] blur-3xl"
+            />
+
+            <div className="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr]">
+
+              {/* Signature Content */}
+              <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+
+                <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Our Signature House Line
+                </div>
+
+                <h2 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                  {ownBrand.name}
+                  <span className="mt-1 block text-2xl font-normal italic text-white/60 sm:text-3xl">
+                    Signature Collection
+                  </span>
+                </h2>
+
+                <p className="mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+                  {ownBrand.description ||
+                    "Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship."}
+                </p>
+
+                {/* Features */}
+                <div className="mt-7 flex flex-wrap gap-3">
+
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
+                    <ShieldCheck className="h-4 w-4 text-white/80" />
+                    In-House Collection
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
+                    <Package className="h-4 w-4 text-white/80" />
+                    {ownBrand._count.products} Products
+                  </span>
+
+                </div>
+
+                {/* CTA */}
+                <div className="mt-9">
+
+                  <Link
+                    href={`/brands/${ownBrand.slug}`}
+                    className="group/button inline-flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-xs font-bold text-burgundy transition-all duration-300 hover:bg-blush hover:shadow-lg"
+                  >
+                    <span>Explore {ownBrand.name}</span>
+
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy/10 transition-all duration-300 group-hover/button:bg-burgundy group-hover/button:text-white">
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5" />
+                    </span>
+                  </Link>
+
+                </div>
+
+              </div>
+
+
+              {/* Signature Visual */}
+              <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden px-6 pb-10 sm:px-12 lg:min-h-[440px] lg:px-10 lg:py-12">
+
+                {/* Visual Background */}
+                <div
+                  aria-hidden="true"
+                  className="absolute h-[280px] w-[280px] rounded-full border border-white/10 sm:h-[340px] sm:w-[340px]"
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="absolute h-[220px] w-[220px] rounded-full border border-white/10 sm:h-[280px] sm:w-[280px]"
+                />
+
+                {/* Logo Frame */}
+                <div className="relative z-10 flex h-52 w-52 items-center justify-center rounded-[28px] border border-white/20 bg-white/[0.95] p-8 shadow-2xl shadow-black/20 transition-transform duration-500 group-hover:scale-105 sm:h-64 sm:w-64 sm:rounded-[36px] sm:p-10">
+
+                  {ownBrand.logoUrl ? (
+                    <div className="relative h-full w-full">
+                      <SafeImage
+                        src={ownBrand.logoUrl}
+                        alt={ownBrand.name}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="text-center">
+                      <span className="font-serif text-4xl font-bold tracking-wide text-primary sm:text-5xl">
+                        {BRAND_NAME}
+                      </span>
+
+                      <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted">
+                        Signature Atelier
+                      </span>
+                    </div>
+                  )}
+
+                </div>
+
+                {/* Floating Product Count */}
+                <div className="absolute bottom-5 right-5 z-20 rounded-xl border border-white/15 bg-black/15 px-4 py-3 text-white backdrop-blur-md sm:bottom-10 sm:right-10">
+
+                  <span className="block font-serif text-xl font-bold">
+                    {ownBrand._count.products}
+                  </span>
+
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-white/65">
+                    Available Products
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        
+{/* ========================================= */}
+{/* EDITORIAL PARTNER BRANDS DIRECTORY */}
+{/* ========================================= */}
+
+<section id="partner-brands">
+
+  {/* Section Header */}
+  <div className="mb-9 flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
+
+    <div>
+      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+        The Brands We Curate
+      </span>
+
+      <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+        Meet Our Partners
+      </h2>
+
+      <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
+        A carefully curated collection of exceptional fragrance and beauty
+        houses, each bringing its own distinctive identity.
+      </p>
+    </div>
+
+    <div className="flex items-center gap-3">
+      <span className="font-serif text-4xl font-bold text-primary">
+        {partnerBrands.length.toString().padStart(2, "0")}
+      </span>
+
+      <span className="text-[10px] font-bold uppercase leading-relaxed tracking-widest text-muted">
+        Curated<br />Partner Houses
+      </span>
+    </div>
+
+  </div>
+
+
+  {/* Partner Brands Editorial Grid */}
+  {partnerBrands.length === 0 ? (
+
+    <div className="rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
+      <Building2 className="mx-auto h-10 w-10 text-primary/50" />
+
+      <h3 className="mt-5 font-serif text-2xl font-bold text-ink">
+        Partner Houses Coming Soon
+      </h3>
+
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+        We are currently onboarding new fragrance and beauty partners.
+      </p>
+    </div>
+
+  ) : (
+
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-5">
+
+      {partnerBrands.map((brand) => (
+
+        <Link
+          key={brand.id}
+          href={`/brands/${brand.slug}`}
+          aria-label={`Explore ${brand.name} products`}
+          className="group relative isolate grid min-h-[190px] grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[22px] border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/[0.06] sm:min-h-[220px] sm:grid-cols-[155px_minmax(0,1fr)] sm:rounded-[26px]"
+        >
+
+          {/* LEFT: BRAND VISUAL PANEL */}
+          <div className="relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#F6EAE8] via-[#F9F3F0] to-[#EEDDD9] p-3 sm:p-5">
+
+
+            {/* Brand Logo Frame */}
+            <div className="relative z-10 flex h-[86px] w-[86px] items-center justify-center rounded-2xl border border-white bg-white/90 p-3 shadow-[0_8px_30px_rgba(90,30,40,0.08)] transition-all duration-500 group-hover:scale-105 group-hover:shadow-lg sm:h-[112px] sm:w-[112px] sm:rounded-[22px] sm:p-5">
+
+              {brand.logoUrl ? (
                 <div className="relative h-full w-full">
                   <SafeImage
-                    src={ownBrand.logoUrl}
-                    alt={ownBrand.name}
+                    src={brand.logoUrl}
+                    alt={brand.name}
                     fill
                     className="object-contain"
                   />
                 </div>
               ) : (
-                <div className="text-center">
-                  <span className="font-sans text-3xl sm:text-4xl font-bold tracking-widest text-primary">
-                    {BRAND_NAME}
-                  </span>
-                  <span className="block mt-1 text-[10px] tracking-widest uppercase text-stone-500">
-                    Atelier
-                  </span>
-                </div>
+                <span className="font-serif text-4xl font-bold text-primary">
+                  {brand.name.charAt(0).toUpperCase()}
+                </span>
               )}
+
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Partner Brands Grid */}
-      <section>
-        <div className="mb-6 flex items-center justify-between border-b border-line/60 pb-4">
-          <div>
-            <h2 className="font-sans text-2xl md:text-3xl text-primary">
-              Original Partner Brands
-            </h2>
-            <p className="text-xs md:text-sm text-stone-600 mt-1">
-              Guaranteed genuine original fragrances from recognized regional perfume artisans.
-            </p>
-          </div>
-          <span className="text-xs font-medium text-stone-500">
-            {partnerBrands.length} {partnerBrands.length === 1 ? "Brand" : "Brands"}
-          </span>
-        </div>
+            {/* Small Decorative Accent */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-4 right-4 h-2 w-2 rounded-full bg-primary/40"
+            />
 
-        {partnerBrands.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line p-12 text-center">
-            <Building2 className="mx-auto h-10 w-10 text-stone-400 mb-3" />
-            <h3 className="font-sans text-lg text-primary">Partner Houses Coming Soon</h3>
-            <p className="mt-1 text-sm text-stone-500 max-w-md mx-auto">
-              We are currently onboarding authorized original fragrance partners including Musal Assaf and Abraq.
-            </p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {partnerBrands.map((brand) => (
-              <Link
-                key={brand.id}
-                href={`/brands/${brand.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-line/80 bg-canvas/60 p-6 transition-all hover:border-brown/40 hover:bg-canvas hover:shadow-luxury-sm"
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line bg-white p-2">
-                      {brand.logoUrl ? (
-                        <SafeImage
-                          src={brand.logoUrl}
-                          alt={brand.name}
-                          fill
-                          className="object-contain"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center font-sans text-lg font-bold text-primary">
-                          {brand.name.charAt(0)}
-                        </div>
-                      )}
-                    </div>
-                    <span className="rounded-full bg-blush/80 px-2.5 py-1 text-xs font-medium text-stone-700">
-                      {brand._count.products} {brand._count.products === 1 ? "item" : "items"}
-                    </span>
-                  </div>
 
-                  <h3 className="font-sans text-xl text-primary group-hover:text-primary transition-colors">
-                    {brand.name}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 text-xs md:text-sm text-stone-600 leading-relaxed">
-                    {brand.description || "Original luxury fragrances curated for modern refinement."}
-                  </p>
-                </div>
 
-                <div className="mt-6 flex items-center gap-1 text-xs font-medium text-primary">
-                  <span>View Products</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
+          {/* RIGHT: BRAND INFORMATION */}
+          <div className="relative flex min-w-0 flex-col justify-between p-4 sm:p-6">
+
+            {/* Top Information */}
+            <div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+
+                
+              <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]">
+                 {brand._count.products} Products
+                </span>
+               
+
+              </div>
+
+              {/* Brand Name */}
+              <h3 className="mt-4 line-clamp-1 font-serif text-xl font-bold leading-tight text-ink transition-colors duration-300 group-hover:text-primary sm:mt-5 sm:text-2xl lg:text-[28px]">
+                {brand.name}
+              </h3>
+
+              {/* Brand Description */}
+              <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-muted sm:text-xs sm:leading-6">
+                {brand.description ||
+                  "Discover the distinctive collection and signature creations of this carefully selected brand."}
+              </p>
+
+            </div>
+
+
+            {/* Bottom Action */}
+            <div className="mt-5 flex items-center justify-between border-t border-line/80 pt-3 sm:mt-6 sm:pt-4">
+
+              <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]">
+                Explore Collection
+              </span>
+
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-canvas text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:h-9 sm:w-9">
+
+                <MoveUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+
+              </span>
+
+            </div>
+
           </div>
-        )}
-      </section>
+
+        </Link>
+
+      ))}
+
     </div>
+
+  )}
+
+</section>
+
+
+        {/* ========================================= */}
+        {/* BOTTOM CTA */}
+        {/* ========================================= */}
+
+        <section className="mt-16 overflow-hidden rounded-[24px] border border-line bg-blush/30 px-6 py-9 text-center sm:mt-20 sm:px-12 sm:py-12">
+
+          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <Sparkles className="h-4 w-4" />
+            The Potion Experience
+          </span>
+
+          <h2 className="mt-4 font-serif text-2xl font-bold text-ink sm:text-3xl">
+            Your Next Favorite Collection Awaits.
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
+            Discover fragrances and beauty essentials from the brands
+            selected to be part of the Potion experience.
+          </p>
+
+          <Link
+            href="/products"
+            className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
+          >
+            <span>Explore Products</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+        </section>
+
+      </div>
+
+    </main>
   );
 }

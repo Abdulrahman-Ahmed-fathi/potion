@@ -1,26 +1,24 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 // ---------------------------------------------------------------------------
 // SmoothScrollProvider — performance-hardened Lenis wrapper
 //
-// Two optimisations over the naive always-on implementation:
+// Optimisations:
+//  1. ADMIN BYPASS  ─ When navigating inside /admin or /login, Lenis is disabled
+//     completely so that native mouse wheel, trackpad, and nested container
+//     scrolling in dashboard tables/views function with native performance.
 //
-//  1. LAZY INIT  ─ Lenis (and its RAF loop) is not created until the first
+//  2. LAZY INIT  ─ Lenis (and its RAF loop) is not created until the first
 //     user interaction that could produce scrolling (wheel, touchstart,
-//     keydown, pointerdown).  Pages where the user never interacts at all
-//     (e.g. quick back-navigations, server-rendered previews) pay zero cost.
+//     keydown, pointerdown).
 //
-//  2. VISIBILITY PAUSE  ─ While document.visibilityState === "hidden" the RAF
+//  3. VISIBILITY PAUSE  ─ While document.visibilityState === "hidden" the RAF
 //     handle is cancelled so the browser doesn't keep running physics
-//     calculations in a background tab.  The loop is restarted the moment the
-//     tab becomes visible again.
-//
-// lenis.stop() / lenis.start() are used alongside cancelAnimationFrame so
-// that Lenis's internal stopped flag stays in sync.  This prevents a stale
-// scroll position being applied on the first resumed frame.
+//     calculations in a background tab.
 // ---------------------------------------------------------------------------
 
 const INIT_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
@@ -30,11 +28,26 @@ export function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
-  // Stores the current requestAnimationFrame handle so we can cancel it.
   const rafIdRef = useRef<number | null>(null);
 
+  const isAdmin = pathname?.startsWith("/admin") || pathname?.startsWith("/login");
+
   useEffect(() => {
+    // If on admin or login routes, never run Lenis smooth scroll physics; allow native browser scrolling.
+    if (isAdmin) {
+      if (lenisRef.current) {
+        if (rafIdRef.current !== null) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
+      return;
+    }
+
     let initialized = false;
 
     // ------------------------------------------------------------------
@@ -107,10 +120,9 @@ export function SmoothScrollProvider({
     );
 
     // ------------------------------------------------------------------
-    // Cleanup — runs on unmount or React strict-mode double-mount.
+    // Cleanup — runs on unmount, route change, or strict-mode remount.
     // ------------------------------------------------------------------
     return () => {
-      // Remove bootstrap listeners in case init never fired.
       INIT_EVENTS.forEach((evt) =>
         window.removeEventListener(evt, initLenis, { capture: true })
       );
@@ -123,7 +135,7 @@ export function SmoothScrollProvider({
       }
       initialized = false;
     };
-  }, []);
+  }, [isAdmin]);
 
   return <>{children}</>;
 }

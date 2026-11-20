@@ -23,7 +23,7 @@ export default async function AdminLayout({
   ]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-canvas">
+    <div className="flex h-screen overflow-hidden bg-canvas" data-lenis-prevent>
       <AdminSidebar
         pendingCount={pendingCount}
         unreadMessages={unreadMessages}
@@ -35,7 +35,9 @@ export default async function AdminLayout({
       />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden pb-16 md:pb-0">
         <AdminTopbar email={session?.user?.email} storeName={settings.storeName || undefined} />
-        <main className="flex-1 overflow-y-auto p-6">{children}</main>
+        <main className="flex-1 overflow-y-auto overscroll-contain p-6" data-lenis-prevent>
+          {children}
+        </main>
       </div>
     </div>
   );

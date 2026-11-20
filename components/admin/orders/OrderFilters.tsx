@@ -21,8 +21,8 @@ interface OrderFiltersProps {
 }
 
 const TABS = [
-  { key: "NEEDS_CONFIRMATION", label: "Needs Confirmation", countKey: "NEEDS_CONFIRMATION" },
   { key: "ALL", label: "All Orders", countKey: "ALL" },
+  { key: "NEEDS_CONFIRMATION", label: "Requires Confirmation", countKey: "NEEDS_CONFIRMATION" },
   { key: "CONFIRMED", label: "Confirmed", countKey: "CONFIRMED" },
   { key: "PROCESSING", label: "Processing", countKey: "PROCESSING" },
   { key: "SHIPPED", label: "Shipped", countKey: "SHIPPED" },
@@ -40,11 +40,18 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
   const currentGov = searchParams.get("governorate") || "ALL";
   const currentSort = searchParams.get("sort") || "createdAt_desc";
 
+  // Default status:
+  // Default is "ALL" when this page is opened, UNLESS there are orders requiring confirmation (pending > 0).
+  const hasNeedsConfirmation = (statusCounts["NEEDS_CONFIRMATION"] || 0) > 0;
+  const defaultStatus = hasNeedsConfirmation ? "NEEDS_CONFIRMATION" : "ALL";
+  const statusParam = searchParams.get("status");
+  const activeStatus = statusParam ? statusParam.trim().toUpperCase() : defaultStatus;
+
   const updateFilters = useCallback(
     (updates: Record<string, string | null>) => {
       const params = new URLSearchParams(searchParams.toString());
       Object.entries(updates).forEach(([key, value]) => {
-        if (value === null || value === "" || value === "ALL") {
+        if (value === null || value === "") {
           params.delete(key);
         } else {
           params.set(key, value);
@@ -62,7 +69,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
   );
 
   const handleTabChange = (key: string) => {
-    updateFilters({ status: key === "NEEDS_CONFIRMATION" ? null : key });
+    updateFilters({ status: key });
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,25 +92,27 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
 
   // Build export CSV URL with current filters
   const exportParams = new URLSearchParams(searchParams.toString());
+  if (!exportParams.has("status")) {
+    exportParams.set("status", defaultStatus);
+  }
   exportParams.delete("page");
   exportParams.delete("limit");
   const exportUrl = `/api/admin/orders/export?${exportParams.toString()}`;
 
   const hasActiveFilters =
-    searchParams.has("q") ||
-    searchParams.has("governorate") ||
-    searchParams.has("from") ||
-    searchParams.has("to") ||
-    (searchParams.get("status") && searchParams.get("status") !== "NEEDS_CONFIRMATION");
+    Boolean(searchParams.get("q")) ||
+    Boolean(searchParams.get("governorate")) ||
+    Boolean(searchParams.get("from")) ||
+    Boolean(searchParams.get("to")) ||
+    Boolean(searchParams.get("sort")) ||
+    (searchParams.has("status") && searchParams.get("status")?.toUpperCase() !== defaultStatus);
 
   return (
     <div className="space-y-4">
       {/* Status tabs */}
       <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
         {TABS.map((tab) => {
-          const isActive =
-            (tab.key === "NEEDS_CONFIRMATION" && (!searchParams.get("status") || searchParams.get("status") === "NEEDS_CONFIRMATION")) ||
-            searchParams.get("status") === tab.key;
+          const isActive = activeStatus === tab.key;
           const count = statusCounts[tab.countKey] || 0;
 
           return (

@@ -1,5 +1,17 @@
+
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, Award, FlaskConical, MapPin } from "lucide-react";
+import {
+  Sparkles,
+  ArrowRight,
+  ArrowLeft,
+  Award,
+  FlaskConical,
+  MapPin,
+  Check,
+} from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
 
@@ -14,97 +26,322 @@ export function PotionLineSection({
   title = "Crafted in Egypt with Global Standards",
   storyText,
 }: PotionLineSectionProps) {
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const featuredProducts = products.slice(0, 8);
+
   const defaultStory =
     "POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils.";
 
+  const features = [
+    {
+      icon: MapPin,
+      title: "100% Egyptian Made",
+      description: "Formulated and bottled in Cairo, Egypt",
+    },
+    {
+      icon: FlaskConical,
+      title: "Premium Ingredients",
+      description: "High concentration oils & gentle formulas",
+    },
+    {
+      icon: Award,
+      title: "Authentic Quality",
+      description: "Tested for performance & longevity",
+    },
+  ];
+
+  // Check the available horizontal scroll directions.
+  const updateScrollState = useCallback(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    const isRTL = getComputedStyle(carousel).direction === "rtl";
+
+    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    const position = isRTL
+      ? Math.abs(carousel.scrollLeft)
+      : carousel.scrollLeft;
+
+    const hasOverflow = maxScroll > 2;
+
+    setCanScrollLeft(
+      hasOverflow && (isRTL ? position < maxScroll - 2 : position > 2)
+    );
+
+    setCanScrollRight(
+      hasOverflow && (isRTL ? position > 2 : position < maxScroll - 2)
+    );
+  }, []);
+
+  // Move exactly one product card per click.
+  const scrollCarousel = useCallback((direction: "left" | "right") => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    const firstCard = carousel.firstElementChild as HTMLElement | null;
+    if (!firstCard) return;
+
+    const cardWidth = firstCard.getBoundingClientRect().width;
+    const styles = getComputedStyle(carousel);
+    const gap = parseFloat(styles.columnGap) || 0;
+
+    const distance = cardWidth + gap;
+
+    carousel.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  }, []);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    updateScrollState();
+
+    carousel.addEventListener("scroll", updateScrollState, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateScrollState);
+
+    const resizeObserver = new ResizeObserver(updateScrollState);
+    resizeObserver.observe(carousel);
+
+    return () => {
+      carousel.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+      resizeObserver.disconnect();
+    };
+  }, [updateScrollState, featuredProducts.length]);
+
   return (
-    <section className="bg-canvas py-12 md:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-canvas py-14 md:py-20 lg:py-24">
       <div className="mx-auto max-w-container px-4 lg:px-8">
-        {/* Editorial Story Block */}
-        <div className="rounded-3xl border border-line bg-blush/50 p-8 sm:p-12 lg:p-16 mb-16 shadow-luxury">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
-                <Sparkles className="h-3 w-3 text-primary" />
-                The POTION House Line
-              </span>
-              <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-tight">
+
+        {/* ================================================== */}
+        {/* POTION EDITORIAL STORY */}
+        {/* ================================================== */}
+
+        <div className="relative mb-20 overflow-hidden rounded-[28px] border border-line/70 bg-blush/40 shadow-luxury-sm">
+
+          {/* Decorative Background */}
+          <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-primary/10" />
+          <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-primary/10" />
+          <div className="pointer-events-none absolute -bottom-28 left-[30%] h-72 w-72 rounded-full bg-primary/[0.04] blur-3xl" />
+
+          <div className="relative grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+
+            {/* Story Content */}
+            <div className="lg:col-span-7">
+
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2">
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                  The POTION House Line
+                </span>
+              </div>
+
+              <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">
                 {title}
               </h2>
-              <p className="text-sm sm:text-base text-muted leading-relaxed font-body">
+
+              <div className="mt-5 flex items-center gap-3">
+                <span className="h-[2px] w-10 bg-primary" />
+
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                  Made with purpose. Crafted with care.
+                </span>
+              </div>
+
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
                 {storyText || defaultStory}
               </p>
 
-              <div className="pt-2">
+              <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Link
                   href="/brands/potion"
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-luxury-sm hover:bg-primary-hover transition-all"
+                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md"
                 >
                   <span>Explore House Collection</span>
-                  <ArrowRight className="h-4 w-4" />
+
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
+
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
+                  The Art of Egyptian Beauty
+                </span>
               </div>
+
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
-              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-surface border border-line shadow-xs">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <MapPin className="h-5 w-5 text-primary" />
+            {/* POTION Values */}
+            <div className="relative lg:col-span-5">
+
+              <div className="relative overflow-hidden rounded-2xl bg-burgundy p-6 text-white shadow-luxury sm:p-8">
+
+                {/* Decorative Elements */}
+                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" />
+                <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-white/10" />
+
+                <div className="relative z-10 mb-7 flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
+                      Our Standards
+                    </span>
+
+                    <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
+                      The POTION Difference
+                    </h3>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10">
+                    <Sparkles className="h-5 w-5 text-blush" />
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-ink">100% Egyptian Made</p>
-                  <p className="text-[11px] text-muted">Formulated and bottled in Cairo, Egypt</p>
+
+                <div className="relative z-10 space-y-5">
+                  {features.map((feature, index) => {
+                    const Icon = feature.icon;
+
+                    return (
+                      <div key={feature.title}>
+                        <div className="flex items-center gap-4">
+
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10">
+                            <Icon className="h-5 w-5 text-blush" />
+                          </div>
+
+                          <div className="min-w-0">
+                            <h4 className="text-sm font-semibold text-white">
+                              {feature.title}
+                            </h4>
+
+                            <p className="mt-1 text-xs leading-relaxed text-white/60">
+                              {feature.description}
+                            </p>
+                          </div>
+
+                          <Check className="ml-auto h-4 w-4 shrink-0 text-blush/80" />
+
+                        </div>
+
+                        {index !== features.length - 1 && (
+                          <div className="mt-5 h-px bg-white/10" />
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
+
+                <div className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
+
               </div>
 
-              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-surface border border-line shadow-xs">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FlaskConical className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-ink">Premium Ingredients</p>
-                  <p className="text-[11px] text-muted">High concentration oils &amp; gentle formulas</p>
-                </div>
+              {/* Small Editorial Label */}
+              <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                <span className="h-px w-6 bg-primary/50" />
+                Proudly Made in Egypt
+                <span className="h-px w-6 bg-primary/50" />
               </div>
 
-              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-surface border border-line shadow-xs">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Award className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-ink">Authentic Quality</p>
-                  <p className="text-[11px] text-muted">Tested for performance &amp; longevity</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
 
-        {/* Featured POTION Products Grid */}
+        {/* ================================================== */}
+        {/* FEATURED POTION PRODUCTS */}
+        {/* ================================================== */}
+
         <div className="space-y-8">
-          <div className="flex items-end justify-between">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                House Products
-              </span>
-              <h3 className="font-sans font-bold text-2xl sm:text-3xl text-ink mt-1">
-                Handcrafted by POTION
-              </h3>
-            </div>
-            <Link
-              href="/brands/potion"
-              className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:text-primary-hover"
-            >
-              <span>View All</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+
+          {/* Products Header */}
+          <div className="border-b border-line/70 pb-5">
+            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <Sparkles className="h-3.5 w-3.5" />
+              House Products
+            </span>
+
+            <h3 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              Handcrafted by POTION
+            </h3>
+
+            <p className="mt-2 text-sm text-muted">
+              Discover the signature collection from our house line.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {products.slice(0, 4).map((p, i) => (
-              <ProductCard key={p.id} product={p} index={i} />
-            ))}
+          {/* Products Carousel */}
+          <div className="relative">
+
+            {/* Desktop Previous - Physical Right */}
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollCarousel("right")}
+                aria-label="Scroll products right"
+                className="absolute -right-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            )}
+
+            {/* Desktop Next - Physical Left */}
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollCarousel("left")}
+                aria-label="Scroll products left"
+                className="absolute -left-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+            )}
+
+            <div
+              ref={carouselRef}
+              dir="inherit"
+              className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden"
+              style={{
+                scrollbarWidth: "none",
+                touchAction: "auto",
+              }}
+            >
+              {featuredProducts.map((product, index) => (
+                <div
+                  key={product.id}
+                  className="min-w-0 basis-[72%] shrink-0 snap-start sm:basis-[calc(50%-7.5px)] lg:basis-[calc(25%-11.25px)]"
+                >
+                  <ProductCard
+                    product={product}
+                    index={index}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/* View All - Centered Between Divider Lines */}
+          <div className="flex items-center gap-5 pt-2">
+            <span className="h-px flex-1 bg-primary/30" />
+
+            <Link
+              href="/brands/potion"
+              className="group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs"
+            >
+              <span>View All Products</span>
+
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+
+            <span className="h-px flex-1 bg-primary/30" />
+          </div>
+
         </div>
       </div>
     </section>

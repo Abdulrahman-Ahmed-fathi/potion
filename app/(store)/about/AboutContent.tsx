@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,7 +7,19 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
-import { Mail, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Mail,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  MapPin,
+  MessageCircle,
+  Sparkles,
+  ArrowRight,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
+
 import { SafeImage } from "@/components/store/SafeImage";
 import { contactSchema } from "@/lib/validations";
 import { Button } from "@/components/ui/button";
@@ -14,23 +27,46 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+
 import { z } from "zod";
 import dynamic from "next/dynamic";
+
 import { STORE_MAP_ANCHOR } from "@/lib/store-map-url";
-
-
-
-const AboutGallery = dynamic(
-  () => import("@/components/store/AboutGallery").then((m) => m.AboutGallery),
-  { ssr: false, loading: () => <div className="h-[650px] w-full skeleton rounded-[36px]" /> }
-);
-
 import type { StoreMapProps } from "@/components/store/StoreMap";
 
-const StoreMap = dynamic<StoreMapProps>(
-  () => import("@/components/store/StoreMap").then((m) => m.StoreMap),
-  { ssr: false, loading: () => <div className="h-[450px] w-full skeleton rounded-[32px]" /> }
+// ==================================================
+// DYNAMIC COMPONENTS
+// ==================================================
+
+const AboutGallery = dynamic(
+  () =>
+    import("@/components/store/AboutGallery").then(
+      (m) => m.AboutGallery
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[400px] w-full animate-pulse rounded-[28px] bg-blush/50 sm:h-[550px]" />
+    ),
+  }
 );
+
+const StoreMap = dynamic<StoreMapProps>(
+  () =>
+    import("@/components/store/StoreMap").then(
+      (m) => m.StoreMap
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[400px] w-full animate-pulse rounded-[28px] bg-blush/50" />
+    ),
+  }
+);
+
+// ==================================================
+// TYPES
+// ==================================================
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
@@ -56,6 +92,10 @@ interface AboutContentProps {
   }[];
 }
 
+// ==================================================
+// COMPONENT
+// ==================================================
+
 export function AboutContent({
   aboutText,
   storeName,
@@ -72,26 +112,44 @@ export function AboutContent({
   mapLocations,
 }: AboutContentProps) {
   const whatsappUrl = buildWhatsAppUrl(whatsapp);
+
   const searchParams = useSearchParams();
   const locationParam = searchParams.get("location");
+
   const mapSectionRef = useRef<HTMLDivElement>(null);
+
   const [loading, setLoading] = useState(false);
 
-  // Deep-link: scroll to map section when ?location= or #store-map is present
+  const paragraphs = aboutText ? aboutText.split("\n\n") : [];
+
+  const hasGallery =
+    showGallerySection && galleryImages.length > 0;
+
+  // ==================================================
+  // MAP DEEP LINK
+  // ==================================================
+
   useEffect(() => {
     const shouldScroll =
       locationParam ||
-      (typeof window !== "undefined" && window.location.hash === `#${STORE_MAP_ANCHOR}`);
+      (typeof window !== "undefined" &&
+        window.location.hash === `#${STORE_MAP_ANCHOR}`);
 
     if (!shouldScroll) return;
 
-    // Delay to allow dynamic import / Leaflet to mount
     const timer = setTimeout(() => {
-      mapSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      mapSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }, 600);
 
     return () => clearTimeout(timer);
   }, [locationParam]);
+
+  // ==================================================
+  // CONTACT FORM
+  // ==================================================
 
   const {
     register,
@@ -104,306 +162,720 @@ export function AboutContent({
 
   const onSubmit = async (data: ContactFormData) => {
     setLoading(true);
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(data),
       });
+
       const result = await res.json();
+
       if (!res.ok) {
-        toast.error(result.error || "We could not send your message. Please try again.");
+        toast.error(
+          result.error ||
+            "We could not send your message. Please try again."
+        );
         return;
       }
+
       toast.success("Your message has been sent.");
       reset();
     } catch {
-      toast.error("We could not send your message. Please try again.");
+      toast.error(
+        "We could not send your message. Please try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  const paragraphs = aboutText ? aboutText.split("\n\n") : [];
-  const hasGallery = showGallerySection && galleryImages.length > 0;
+  // ==================================================
+  // RENDER
+  // ==================================================
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#faf8f5]">
-        <div className="absolute -left-40 top-20 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" />
-        <div className="absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#d8c2a8]/20 blur-[140px]" />
+    <div className="overflow-hidden bg-canvas">
 
-        <div className="mx-auto grid max-w-7xl items-center gap-20 px-6 py-24 lg:grid-cols-2 lg:px-10 lg:py-32">
-          {/* Left side */}
-          <div>
-            <motion.p
+      {/* ================================================== */}
+      {/* HERO / OUR STORY */}
+      {/* ================================================== */}
+
+      <section className="relative isolate overflow-hidden bg-canvas">
+
+        {/* Background Decoration */}
+        <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-blush/70 blur-[130px]" />
+
+        <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-primary/[0.07] blur-[140px]" />
+
+        <div className="pointer-events-none absolute right-[45%] top-20 hidden h-64 w-64 rounded-full border border-primary/[0.06] lg:block" />
+
+        <div className="relative mx-auto grid max-w-container items-center gap-12 px-4 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-28">
+
+          {/* LEFT: STORY CONTENT */}
+          <div className="relative z-10">
+
+            {/* Eyebrow */}
+            <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-sm font-medium uppercase tracking-[0.45em] text-primary"
+              transition={{ duration: 0.5 }}
+              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-primary/15 bg-white/70 px-4 py-2.5 shadow-sm backdrop-blur-sm"
             >
-              {storeName}
-            </motion.p>
+              <Sparkles className="h-3.5 w-3.5 text-burgundy" />
 
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-[11px]">
+                Discover {storeName}
+              </span>
+            </motion.div>
+
+            {/* Main Heading */}
             {paragraphs.length > 0 ? (
               <>
                 <motion.h1
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="mt-8 font-sans font-bold text-5xl font-light leading-tight text-[#171717] md:text-7xl"
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="max-w-2xl font-serif text-4xl font-semibold leading-[1.16] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem]"
                 >
                   {paragraphs[0]}
                 </motion.h1>
 
+                {/* Decorative Accent */}
                 <motion.div
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="mt-10 h-px w-28 origin-left bg-primary"
-                />
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="mt-7 flex origin-left items-center gap-3"
+                >
+                  <span className="h-[2px] w-12 bg-burgundy" />
 
-                <div className="mt-10 space-y-6">
-                  {paragraphs.slice(1).map((para, index) => (
-                    <motion.p
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6 + index * 0.15 }}
-                      className="max-w-xl border-l-2 border-line/30 pl-6 text-lg leading-9 text-[#555]"
-                    >
-                      {para}
-                    </motion.p>
-                  ))}
-                </div>
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">
+                    Our Story &amp; Philosophy
+                  </span>
+                </motion.div>
+
+                {/* Remaining Paragraphs */}
+                {paragraphs.length > 1 && (
+                  <div className="mt-8 space-y-5">
+                    {paragraphs.slice(1).map((para, index) => (
+                      <motion.p
+                        key={index}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.5,
+                          delay: 0.5 + index * 0.12,
+                        }}
+                        className="max-w-xl border-s-2 border-primary/20 ps-5 text-sm leading-8 text-muted sm:text-base sm:leading-9"
+                      >
+                        {para}
+                      </motion.p>
+                    ))}
+                  </div>
+                )}
               </>
             ) : (
               <>
                 <motion.h1
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="mt-8 font-sans font-bold text-5xl font-light leading-tight text-[#171717] md:text-7xl"
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="mt-2 font-serif text-5xl font-semibold leading-tight tracking-tight text-ink sm:text-6xl lg:text-7xl"
                 >
                   Our Story
                 </motion.h1>
-                <p className="mt-10 text-lg text-gray-500">Our story is coming soon.</p>
+
+                <p className="mt-7 max-w-xl text-sm leading-8 text-muted sm:text-base">
+                  Our story is coming soon.
+                </p>
+
+                <div className="mt-7 h-[2px] w-12 bg-burgundy" />
               </>
             )}
+
+            {/* Bottom Caption */}
+            <div className="mt-10 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary/30" />
+
+              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
+                The POTION Experience
+              </span>
+            </div>
+
           </div>
 
-          {/* Right side */}
+          {/* RIGHT: HERO IMAGE */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="relative"
+            transition={{ delay: 0.25, duration: 0.8 }}
+            className="relative mx-auto w-full max-w-[550px] lg:ml-auto"
           >
-            <div className="absolute inset-0 rounded-[40px] bg-primary/10 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[40px] bg-white p-8 shadow-[0_40px_100px_rgba(0,0,0,0.12)]">
-              {heroImageUrl ? (
-                <SafeImage
-                  src={heroImageUrl}
-                  alt={storeName}
-                  width={700}
-                  height={700}
-                  className="mx-auto h-[520px] w-full object-contain transition duration-700 hover:scale-105"
-                  priority
-                />
-              ) : (
-                <div className="flex h-[520px] items-center justify-center text-lg text-gray-400">
-                  No Hero Image
-                </div>
-              )}
+
+            {/* Decorative Rings */}
+            <div className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-right-7 sm:-top-7 sm:h-36 sm:w-36 lg:-right-8 lg:-top-8 lg:h-44 lg:w-44" />
+
+            <div className="pointer-events-none absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-blush blur-3xl" />
+
+            {/* Image Frame */}
+            <div className="relative z-10 overflow-hidden rounded-[28px] border-[6px] border-white/80 bg-white p-2 shadow-[0_30px_80px_-25px_rgba(60,35,45,0.22)] sm:rounded-[36px] sm:border-[8px]">
+
+              <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-[21px] bg-blush/40 sm:min-h-[480px] sm:rounded-[27px]">
+
+                {heroImageUrl ? (
+                  <SafeImage
+                    src={heroImageUrl}
+                    alt={storeName}
+                    width={700}
+                    height={700}
+                    className="mx-auto h-[340px] w-full object-contain transition-transform duration-700 hover:scale-[1.03] sm:h-[480px]"
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                  />
+                ) : (
+                  <div className="flex h-[340px] w-full flex-col items-center justify-center gap-5 bg-gradient-to-br from-blush via-blush/70 to-primary/10 text-center sm:h-[480px]">
+
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-primary/15 bg-white/60">
+                      <Sparkles className="h-7 w-7 text-burgundy" />
+                    </div>
+
+                    <div>
+                      <p className="font-serif text-4xl font-semibold text-ink">
+                        {storeName}
+                      </p>
+
+                      <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
+                        Beauty &amp; Fragrance
+                      </p>
+                    </div>
+
+                  </div>
+                )}
+
+              </div>
             </div>
+
+            {/* Image Label */}
+            <div className="relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
+              <span className="h-px w-7 bg-primary/40" />
+              A World of Beauty
+              <span className="h-px w-7 bg-primary/40" />
+            </div>
+
           </motion.div>
+
         </div>
       </section>
 
-      {/* Gallery */}
+      {/* ================================================== */}
+      {/* GALLERY */}
+      {/* ================================================== */}
+
       {hasGallery && (
-        <section className="relative overflow-hidden bg-canvas section-padding">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <section className="relative overflow-hidden border-t border-line/60 bg-white py-16 sm:py-20 lg:py-24">
+
+          {/* Background Details */}
+          <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blush/60 blur-[130px]" />
+
+          <div className="relative mx-auto max-w-container px-4 lg:px-8">
+
+            {/* Gallery Header */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center"
+              transition={{ duration: 0.6 }}
+              className="mx-auto max-w-2xl text-center"
             >
-              <p className="text-sm uppercase tracking-[0.4em] text-primary">Follow Our Journey</p>
-              <h2 className="mt-5 font-sans font-bold text-5xl text-black md:text-6xl">{storeName}</h2>
-              <p className="mx-auto mt-6 max-w-2xl text-lg text-black/60">
-                Swipe to explore our world.
+
+              <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+                <Sparkles className="h-3.5 w-3.5" />
+                Follow Our Journey
+              </span>
+
+              <h2 className="mt-4 font-serif text-3xl font-semibold text-ink sm:text-4xl md:text-5xl">
+                A Glimpse Into Our World
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base">
+                Explore the moments, details and experiences that make{" "}
+                {storeName} special.
               </p>
+
+              <div className="mx-auto mt-6 h-[2px] w-12 bg-burgundy" />
+
             </motion.div>
 
-            <div className="relative mx-auto mt-16 max-w-6xl">
+            {/* Gallery Carousel */}
+            <div className="relative mx-auto mt-12 max-w-6xl sm:mt-16">
+
+              {/* Previous */}
               <button
                 type="button"
-                className="about-gallery-prev absolute left-6 top-1/2 z-30 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white md:flex"
+                className="about-gallery-prev absolute -left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-left-5"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
+
+              {/* Next */}
               <button
                 type="button"
-                className="about-gallery-next absolute right-6 top-1/2 z-30 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white md:flex"
+                className="about-gallery-next absolute -right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-right-5"
                 aria-label="Next"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
 
-              <AboutGallery images={galleryImages} storeName={storeName} />
+              <AboutGallery
+                images={galleryImages}
+                storeName={storeName}
+              />
+
             </div>
 
+            {/* Instagram CTA */}
             {instagramUrl && (
               <div className="mt-12 flex justify-center">
+
                 <Button
                   asChild
                   size="lg"
-                  className="rounded-full bg-primary px-10 text-white hover:bg-primary-hover hover:text-black"
+                  className="group h-auto rounded-full bg-burgundy px-7 py-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg sm:px-9"
                 >
-                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {/* Instagram SVG */}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="me-2"
+                    >
+                      <rect
+                        width="20"
+                        height="20"
+                        x="2"
+                        y="2"
+                        rx="5"
+                        ry="5"
+                      />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle
+                        cx="18"
+                        cy="6"
+                        r="0.5"
+                        fill="currentColor"
+                      />
+                    </svg>
+
                     Follow on Instagram
+
+                    <ArrowRight className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </Button>
+
               </div>
             )}
+
           </div>
         </section>
       )}
 
-      {/* Contact */}
-      <section className="bg-canvas section-padding">
-        <div className="mx-auto max-w-container px-4 lg:px-8">
-          <div className="mx-auto grid max-w-4xl gap-10 overflow-hidden rounded-3xl border border-line bg-white shadow-luxury md:grid-cols-2">
-            <div className="flex flex-col justify-between bg-[#241811] p-8 text-white md:p-10">
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-line/30 bg-primary/40">
-                  <Mail className="h-5 w-5 text-primary" />
+      {/* ================================================== */}
+      {/* CONTACT SECTION */}
+      {/* ================================================== */}
+
+      <section className="relative overflow-hidden bg-canvas py-16 sm:py-20 lg:py-24">
+
+        {/* Background Decoration */}
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-blush/70 blur-[130px]" />
+
+        <div className="relative mx-auto max-w-container px-4 lg:px-8">
+
+          {/* Section Heading */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-10 text-center sm:mb-14"
+          >
+
+            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+              <Mail className="h-3.5 w-3.5" />
+              We Are Here for You
+            </span>
+
+            <h2 className="mt-4 font-serif text-3xl font-semibold text-ink sm:text-4xl md:text-5xl">
+              Let&apos;s Talk
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted">
+              Have a question or need help choosing the right product?
+              Our team is happy to help.
+            </p>
+
+            <div className="mx-auto mt-6 h-[2px] w-12 bg-burgundy" />
+
+          </motion.div>
+
+          {/* Contact Card */}
+          <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[28px] border border-line/70 bg-white shadow-luxury-sm md:grid-cols-2">
+
+            {/* ================================================== */}
+            {/* LEFT: CONTACT INFORMATION */}
+            {/* ================================================== */}
+
+            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-burgundy p-7 text-white sm:p-9 lg:p-11">
+
+              {/* Decorative Elements */}
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
+
+              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10" />
+
+              <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
+
+              <div className="relative z-10">
+
+                {/* Contact Icon */}
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10">
+                  <Mail className="h-6 w-6 text-blush" />
                 </div>
-                <h2 className="mt-6 font-sans font-bold text-3xl">Get in Touch</h2>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
-                  Have a question, or need help choosing the right product? Our team is happy
-                  to help.
+
+                <span className="mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
+                  Get in Touch
+                </span>
+
+                <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
+                  We&apos;d Love to Hear From You
+                </h3>
+
+                <p className="mt-5 max-w-sm text-sm leading-8 text-white/65">
+                  Have a question, need assistance, or simply want to
+                  know more about our collection? Get in touch with us.
                 </p>
+
               </div>
 
-              {/* Dynamic Contact details */}
-              <div className="mt-8 space-y-4 border-t border-line/20 pt-8">
+              {/* Contact Details */}
+              <div className="relative z-10 mt-10 space-y-5 border-t border-white/15 pt-8">
+
                 {phone && (
-                  <div className="flex items-center gap-3 text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <a href={`tel:${phone}`} className="hover:text-primary transition-colors">
+                  <a
+                    href={`tel:${phone}`}
+                    className="group flex items-center gap-4 text-sm transition-colors hover:text-blush"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 transition-colors group-hover:bg-white/20">
+                      <Phone className="h-4 w-4 text-blush" />
+                    </div>
+
+                    <span className="break-all text-white/85 group-hover:text-white">
                       {phone}
-                    </a>
-                  </div>
+                    </span>
+                  </a>
                 )}
+
                 {email && (
-                  <div className="flex items-center gap-3 text-sm">
-                    <Mail className="h-4.5 w-4.5 text-primary shrink-0" />
-                    <a href={`mailto:${email}`} className="hover:text-primary transition-colors">
+                  <a
+                    href={`mailto:${email}`}
+                    className="group flex items-center gap-4 text-sm transition-colors hover:text-blush"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 transition-colors group-hover:bg-white/20">
+                      <Mail className="h-4 w-4 text-blush" />
+                    </div>
+
+                    <span className="break-all text-white/85 group-hover:text-white">
                       {email}
-                    </a>
-                  </div>
+                    </span>
+                  </a>
                 )}
+
                 {address && (
-                  <div className="flex items-start gap-3 text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="shrink-0 mt-0.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span className="text-white/80">{address}</span>
+                  <div className="flex items-start gap-4 text-sm">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10">
+                      <MapPin className="h-4 w-4 text-blush" />
+                    </div>
+
+                    <span className="pt-2 leading-relaxed text-white/80">
+                      {address}
+                    </span>
                   </div>
                 )}
+
               </div>
 
-              {/* Social links */}
+              {/* Social Links */}
               {(instagramUrl || facebookUrl || whatsappUrl) && (
-                <div className="mt-8 border-t border-line/20 pt-6">
-                  <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-3">Connect With Us</p>
-                  <div className="flex items-center gap-4">
+                <div className="relative z-10 mt-9 border-t border-white/15 pt-7">
+
+                  <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.2em] text-blush">
+                    Connect With Us
+                  </p>
+
+                  <div className="flex items-center gap-3">
+
+                    {/* Instagram */}
                     {instagramUrl && (
                       <a
                         href={instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-line/20 bg-primary/20 text-white hover:bg-primary-hover hover:text-[#241811] transition-all duration-300"
-                        title="Instagram"
+                        aria-label="Instagram"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-burgundy"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <rect
+                            width="20"
+                            height="20"
+                            x="2"
+                            y="2"
+                            rx="5"
+                            ry="5"
+                          />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle
+                            cx="18"
+                            cy="6"
+                            r="0.5"
+                            fill="currentColor"
+                          />
+                        </svg>
                       </a>
                     )}
+
+                    {/* Facebook */}
                     {facebookUrl && (
                       <a
                         href={facebookUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-line/20 bg-primary/20 text-white hover:bg-primary-hover hover:text-[#241811] transition-all duration-300"
-                        title="Facebook"
+                        aria-label="Facebook"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-burgundy"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z" />
+                        </svg>
                       </a>
                     )}
+
+                    {/* WhatsApp */}
                     {whatsappUrl && (
                       <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-line/20 bg-primary/20 text-white hover:bg-primary-hover hover:text-[#241811] transition-all duration-300"
-                        title="WhatsApp"
+                        aria-label="WhatsApp"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-burgundy"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <MessageCircle className="h-4 w-4" />
                       </a>
                     )}
+
                   </div>
+
                 </div>
               )}
+
             </div>
 
-            <div className="p-8 md:p-10">
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            {/* ================================================== */}
+            {/* RIGHT: CONTACT FORM */}
+            {/* ================================================== */}
+
+            <div className="p-6 sm:p-9 lg:p-11">
+
+              <div className="mb-7">
+
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                  Send Us a Message
+                </span>
+
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                  How Can We Help?
+                </h3>
+
+                <p className="mt-3 text-xs leading-6 text-muted">
+                  Fill in the form below and our team will get back to you.
+                </p>
+
+              </div>
+
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="space-y-5"
+              >
+
+                {/* Name */}
                 <div>
-                  <Label htmlFor="name">Name *</Label>
-                  <Input id="name" {...register("name")} className="mt-1" />
+                  <Label
+                    htmlFor="name"
+                    className="text-[11px] font-semibold text-ink"
+                  >
+                    Name *
+                  </Label>
+
+                  <Input
+                    id="name"
+                    {...register("name")}
+                    placeholder="Your full name"
+                    className="mt-2 h-12 rounded-xl border-line bg-canvas/40 px-4 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
+                  />
+
                   {errors.name && (
-                    <p className="mt-1 text-xs text-red-600">{errors.name.message}</p>
+                    <p className="mt-1.5 text-xs text-red-600">
+                      {errors.name.message}
+                    </p>
                   )}
                 </div>
+
+                {/* Email */}
                 <div>
-                  <Label htmlFor="email">Email *</Label>
-                  <Input id="email" type="email" {...register("email")} className="mt-1" />
+                  <Label
+                    htmlFor="email"
+                    className="text-[11px] font-semibold text-ink"
+                  >
+                    Email *
+                  </Label>
+
+                  <Input
+                    id="email"
+                    type="email"
+                    {...register("email")}
+                    placeholder="you@example.com"
+                    className="mt-2 h-12 rounded-xl border-line bg-canvas/40 px-4 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
+                  />
+
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+                    <p className="mt-1.5 text-xs text-red-600">
+                      {errors.email.message}
+                    </p>
                   )}
                 </div>
+
+                {/* Message */}
                 <div>
-                  <Label htmlFor="message">Message *</Label>
-                  <Textarea id="message" rows={5} {...register("message")} className="mt-1" />
+                  <Label
+                    htmlFor="message"
+                    className="text-[11px] font-semibold text-ink"
+                  >
+                    Message *
+                  </Label>
+
+                  <Textarea
+                    id="message"
+                    rows={5}
+                    {...register("message")}
+                    placeholder="How can we help you?"
+                    className="mt-2 min-h-[140px] resize-y rounded-xl border-line bg-canvas/40 px-4 py-3 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
+                  />
+
                   {errors.message && (
-                    <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>
+                    <p className="mt-1.5 text-xs text-red-600">
+                      {errors.message.message}
+                    </p>
                   )}
                 </div>
-                <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? "Sending..." : "Send Message"}
+
+                {/* Submit */}
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? (
+                    "Sending..."
+                  ) : (
+                    <>
+                      <span>Send Message</span>
+
+                      <Send className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </>
+                  )}
                 </Button>
+
+                {/* Privacy Note */}
+                <div className="flex items-center justify-center gap-2 pt-1 text-[10px] text-muted">
+                  <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                  Your message is handled with care.
+                </div>
+
               </form>
+
             </div>
           </div>
 
-          {/* Map Section */}
+          {/* ================================================== */}
+          {/* STORE MAP */}
+          {/* ================================================== */}
+
           {showMapSection && mapLocations.length > 0 && (
             <div
               id={STORE_MAP_ANCHOR}
               ref={mapSectionRef}
-              className="mx-auto max-w-4xl mt-12 scroll-mt-8"
+              className="mx-auto mt-12 max-w-5xl scroll-mt-8 sm:mt-16"
             >
-              <StoreMap
-                locations={mapLocations}
-                initialLocationId={locationParam}
-              />
+
+              <div className="mb-7 text-center">
+
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+                  <MapPin className="h-3.5 w-3.5" />
+                  Find Us
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                  Our Locations
+                </h3>
+
+                <p className="mt-3 text-sm text-muted">
+                  Explore our store locations on the map.
+                </p>
+
+                <div className="mx-auto mt-5 h-[2px] w-10 bg-burgundy" />
+
+              </div>
+
+              <div className="overflow-hidden rounded-[24px] border border-line/70 bg-white p-1.5 shadow-luxury-sm sm:rounded-[30px] sm:p-2">
+                <StoreMap
+                  locations={mapLocations}
+                  initialLocationId={locationParam}
+                />
+              </div>
+
             </div>
           )}
+
         </div>
       </section>
+
     </div>
   );
 }

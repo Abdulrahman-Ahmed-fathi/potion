@@ -198,11 +198,10 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled || activeDropdown
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled || activeDropdown
             ? "bg-surface/95 backdrop-blur-md shadow-xs border-b border-line"
             : "bg-canvas/90 backdrop-blur-sm border-b border-line/60"
-        }`}
+          }`}
       >
         <nav className="mx-auto flex max-w-container items-center justify-between px-4 py-3 sm:py-3.5 lg:px-8">
           {/* Brand Logo */}
@@ -231,17 +230,15 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 onClick={() => setActiveDropdown(activeDropdown === "products" ? null : "products")}
                 aria-expanded={activeDropdown === "products"}
                 aria-controls={productsDropdownId}
-                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                  activeDropdown === "products" || pathname.startsWith("/products")
+                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === "products" || pathname.startsWith("/products")
                     ? "text-primary font-semibold"
                     : "text-ink/80 hover:text-primary"
-                }`}
+                  }`}
               >
                 <span>Products</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    activeDropdown === "products" ? "rotate-180 text-primary" : "opacity-60"
-                  }`}
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "products" ? "rotate-180 text-primary" : "opacity-60"
+                    }`}
                 />
               </button>
             </div>
@@ -257,17 +254,15 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 onClick={() => setActiveDropdown(activeDropdown === "brands" ? null : "brands")}
                 aria-expanded={activeDropdown === "brands"}
                 aria-controls={brandsDropdownId}
-                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                  activeDropdown === "brands" || pathname.startsWith("/brands")
+                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === "brands" || pathname.startsWith("/brands")
                     ? "text-primary font-semibold"
                     : "text-ink/80 hover:text-primary"
-                }`}
+                  }`}
               >
                 <span>Brands</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    activeDropdown === "brands" ? "rotate-180 text-primary" : "opacity-60"
-                  }`}
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "brands" ? "rotate-180 text-primary" : "opacity-60"
+                    }`}
                 />
               </button>
             </div>
@@ -275,9 +270,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
             {/* 3. Bundles (No "Save" badge) */}
             <Link
               href="/bundles"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/bundles" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/bundles" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
               Bundles
             </Link>
@@ -285,9 +279,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
             {/* 4. About */}
             <Link
               href="/about"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/about" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/about" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
               About
             </Link>
@@ -295,9 +288,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
             {/* 5. Track Order */}
             <Link
               href="/order-status"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/order-status" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/order-status" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
               Track Order
             </Link>
@@ -329,100 +321,193 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
           </div>
         </nav>
 
-        {/* ============================================================== */}
-        {/* DESKTOP MEGA MENU: BRANDS DROPDOWN (Matches Reference Layout) */}
-        {/* ============================================================== */}
-        <AnimatePresence>
-          {activeDropdown === "brands" && (
-            <motion.div
-              id={brandsDropdownId}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              onMouseEnter={() => handleDropdownMouseEnter("brands")}
-              onMouseLeave={handleDropdownMouseLeave}
-              className="hidden lg:block border-t border-line bg-surface shadow-luxury"
-            >
-              <div className="mx-auto max-w-container px-8 py-8">
-                <div className="grid grid-cols-12 gap-8 items-stretch">
-                  {/* Left Area: Eyebrow + Brand Tiles Grid */}
-                  <div className="col-span-8 flex flex-col justify-between">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.14em] font-semibold text-muted mb-4">
-                        OUR BRANDS — {activeBrandCount}+ AND COUNTING
-                      </p>
 
-                      <div className="grid grid-cols-4 gap-3.5">
-                        {displayBrands.length > 0 ? (
-                          displayBrands.map((b) => (
-                            <Link
-                              key={b.id}
-                              href={`/brands/${b.slug}`}
-                              onClick={() => setActiveDropdown(null)}
-                              className="group relative flex h-20 items-center justify-center rounded-2xl bg-canvas border border-line/60 p-3 transition-all hover:border-primary hover:shadow-xs hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary"
-                            >
-                              {b.logoUrl ? (
-                                <SafeImage
-                                  src={b.logoUrl}
-                                  alt={b.name}
-                                  fill
-                                  sizes="160px"
-                                  className="object-contain p-2.5 transition-transform group-hover:scale-105"
-                                />
-                              ) : (
-                                <span className="font-sans font-semibold text-xs text-ink text-center line-clamp-1 group-hover:text-primary transition-colors">
-                                  {b.name}
-                                </span>
-                              )}
-                              {b.isOwn && (
-                                <span className="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-primary" title="POTION House Brand" />
-                              )}
-                            </Link>
-                          ))
+        
+{/* ============================================================== */}
+{/* DESKTOP MEGA MENU: BRANDS DROPDOWN */}
+{/* ============================================================== */}
+<AnimatePresence>
+  {activeDropdown === "brands" && (
+    <motion.div
+      id={brandsDropdownId}
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -4 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
+      onMouseEnter={() => handleDropdownMouseEnter("brands")}
+      onMouseLeave={handleDropdownMouseLeave}
+      className="hidden lg:block border-t border-line bg-surface shadow-luxury"
+    >
+      <div className="mx-auto max-w-container px-8 py-5">
+        <div className="grid grid-cols-12 items-stretch gap-6">
+
+          {/* Left Area: Compact Circular Brands Showcase */}
+          <div className="col-span-8 flex flex-col">
+
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              OUR BRANDS — {activeBrandCount}+ AND COUNTING
+            </p>
+
+            <div className="grid grid-cols-4 gap-x-3 gap-y-3">
+
+              {displayBrands.length > 0 ? (
+                displayBrands.map((b) => (
+                  <Link
+                    key={b.id}
+                    href={`/brands/${b.slug}`}
+                    aria-label={`Explore ${b.name} products`}
+                    onClick={() => setActiveDropdown(null)}
+                    className="group flex min-w-0 flex-col items-center text-center focus-visible:outline-none"
+                  >
+
+                    {/* Compact Circular Image + Decorative Ring */}
+                    <div className="relative aspect-square w-full max-w-[96px]">
+
+                      {/* Image Container */}
+                      <div className="absolute inset-[8px] overflow-hidden rounded-full border-[4px] border-white bg-white shadow-[0_3px_12px_rgba(0,0,0,0.10)]">
+
+                        {b.logoUrl ? (
+                          <SafeImage
+                            src={b.logoUrl}
+                            alt={b.name}
+                            width={180}
+                            height={180}
+                            className="h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-110"
+                          />
                         ) : (
-                          <div className="col-span-4 py-8 text-center text-xs text-muted">
-                            Loading brand directory...
+                          <div className="flex h-full w-full items-center justify-center bg-blush/40">
+                            <span className="font-serif text-xl font-bold text-primary">
+                              {b.name.slice(0, 2).toUpperCase()}
+                            </span>
                           </div>
                         )}
+
                       </div>
+
+                      {/* Hand-Drawn Burgundy Ring */}
+                      <svg
+                        viewBox="0 0 220 220"
+                        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible transition-transform duration-500 group-hover:rotate-[-8deg]"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        {/* White Outline */}
+                        <path
+                          d="M 176 29 C 203 50, 214 88, 203 124 C 194 156, 173 183, 144 194"
+                          stroke="white"
+                          strokeWidth="17"
+                          strokeLinecap="round"
+                        />
+
+                        <path
+                          d="M 37 177 C 12 153, 5 116, 17 79 C 29 42, 61 17, 99 13"
+                          stroke="white"
+                          strokeWidth="17"
+                          strokeLinecap="round"
+                        />
+
+                        {/* Burgundy Main Ring */}
+                        <path
+                          d="M 176 29 C 203 50, 214 88, 203 124 C 194 156, 173 183, 144 194"
+                          stroke="#86152D"
+                          strokeWidth="12"
+                          strokeLinecap="round"
+                        />
+
+                        <path
+                          d="M 37 177 C 12 153, 5 116, 17 79 C 29 42, 61 17, 99 13"
+                          stroke="#86152D"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                        />
+
+                        {/* Secondary Fine Decorative Line */}
+                        <path
+                          d="M 185 39 C 207 69, 207 111, 188 143"
+                          stroke="#86152D"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          opacity="0.65"
+                        />
+
+                        <path
+                          d="M 28 153 C 16 122, 21 84, 43 57"
+                          stroke="#86152D"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          opacity="0.65"
+                        />
+                      </svg>
+
+                      {/* POTION House Brand Indicator */}
+                      {b.isOwn && (
+                        <span
+                          className="absolute right-1 top-1 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary"
+                          title="POTION House Brand"
+                        />
+                      )}
+
                     </div>
-                  </div>
 
-                  {/* Right Area: Call to Action Card (Burgundy) */}
-                  <div className="col-span-4">
-                    <div className="h-full rounded-2xl bg-burgundy text-white p-7 flex flex-col justify-between shadow-sm relative overflow-hidden">
-                      <div className="space-y-3 relative z-10">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-blush">
-                          Authentic Atelier Standard
-                        </span>
-                        <h3 className="text-xl font-semibold leading-snug text-white">
-                          One standard of luxury, original brands and the POTION line, all in one place.
-                        </h3>
-                      </div>
+                    {/* Brand Name */}
+                    <h3 className="mt-2 w-full truncate px-1 font-serif text-xs font-bold text-ink transition-colors duration-300 group-hover:text-primary">
+                      {b.name}
+                    </h3>
 
-                      <div className="pt-6 relative z-10">
-                        <Link
-                          href="/brands"
-                          onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visible:outline-white"
-                        >
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white">
-                            <ArrowRight className="h-3 w-3" />
-                          </span>
-                          <span>ALL BRANDS</span>
-                        </Link>
-                      </div>
-
-                      {/* Subtle background glow */}
-                      <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl pointer-events-none" />
-                    </div>
-                  </div>
+                  </Link>
+                ))
+              ) : (
+                <div className="col-span-4 py-5 text-center text-xs text-muted">
+                  Loading brand directory...
                 </div>
+              )}
+
+            </div>
+          </div>
+
+          {/* Right Area: Call to Action Card */}
+          <div className="col-span-4">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-burgundy p-5 text-white shadow-sm">
+
+              <div className="relative z-10 space-y-2">
+
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-blush">
+                  Authentic Atelier Standard
+                </span>
+
+                <h3 className="text-lg font-semibold leading-snug text-white">
+                  One standard of luxury, original brands and the POTION line, all in one place.
+                </h3>
+
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <div className="relative z-10 pt-4">
+                <Link
+                  href="/brands"
+                  onClick={() => setActiveDropdown(null)}
+                  className="inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white">
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+
+                  <span>ALL BRANDS</span>
+                </Link>
+              </div>
+
+              {/* Background Glow */}
+              <div className="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl" />
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+
 
         {/* ============================================================== */}
         {/* DESKTOP MEGA MENU: PRODUCTS DROPDOWN */}
@@ -509,19 +594,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
 
                       <div className="pt-6 flex items-center gap-3">
                         <Link
-                          href="/bundles"
+                          href="/products"
                           onClick={() => setActiveDropdown(null)}
                           className="btn-primary text-xs py-2.5 px-4"
                         >
-                          Shop Bundles
-                        </Link>
-                        <Link
-                          href="/products"
-                          onClick={() => setActiveDropdown(null)}
-                          className="text-xs font-medium text-ink hover:text-primary transition-colors px-2"
-                        >
                           View all products →
                         </Link>
+
                       </div>
                     </div>
                   </div>
