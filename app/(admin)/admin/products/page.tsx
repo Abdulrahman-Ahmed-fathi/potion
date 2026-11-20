@@ -93,6 +93,11 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Pagination
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+
   // Filters
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState<string>(ALL);
@@ -113,17 +118,27 @@ export default function AdminProductsPage() {
     setLoading(true);
     setError(null);
     const params = new URLSearchParams();
+    params.set("page", String(page));
+    params.set("limit", "20");
     if (search.trim()) params.set("search", search.trim());
     if (selectedType !== ALL) params.set("type", selectedType);
     if (selectedBrand !== ALL) params.set("brandId", selectedBrand);
     if (selectedCategory !== ALL) params.set("categoryId", selectedCategory);
     if (selectedStatus !== ALL) params.set("active", selectedStatus);
 
-    fetchList<Product>(`/api/admin/products?${params.toString()}`, "Failed to load products")
-      .then(setProducts)
+    fetchJson<{ products: Product[]; total: number; totalPages: number }>(
+      `/api/admin/products?${params.toString()}`,
+      undefined,
+      "Failed to load products"
+    )
+      .then((data) => {
+        setProducts(data.products || []);
+        setTotal(data.total || 0);
+        setTotalPages(data.totalPages || 1);
+      })
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [search, selectedType, selectedBrand, selectedCategory, selectedStatus]);
+  }, [page, search, selectedType, selectedBrand, selectedCategory, selectedStatus]);
 
   useEffect(() => {
     fetchProducts();
@@ -342,13 +357,22 @@ export default function AdminProductsPage() {
             <Input
               placeholder="Search by name, description or brand…"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
               className="pl-9 h-9 text-xs"
             />
           </div>
 
           <div>
-            <Select value={selectedType} onValueChange={setSelectedType}>
+            <Select
+              value={selectedType}
+              onValueChange={(v) => {
+                setSelectedType(v);
+                setPage(1);
+              }}
+            >
               <SelectTrigger className="h-9 text-xs bg-white">
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
@@ -365,7 +389,13 @@ export default function AdminProductsPage() {
           </div>
 
           <div>
-            <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+            <Select
+              value={selectedBrand}
+              onValueChange={(v) => {
+                setSelectedBrand(v);
+                setPage(1);
+              }}
+            >
               <SelectTrigger className="h-9 text-xs bg-white">
                 <SelectValue placeholder="All Brands" />
               </SelectTrigger>
@@ -381,7 +411,13 @@ export default function AdminProductsPage() {
           </div>
 
           <div>
-            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <Select
+              value={selectedCategory}
+              onValueChange={(v) => {
+                setSelectedCategory(v);
+                setPage(1);
+              }}
+            >
               <SelectTrigger className="h-9 text-xs bg-white">
                 <SelectValue placeholder="All Categories" />
               </SelectTrigger>
@@ -397,7 +433,13 @@ export default function AdminProductsPage() {
           </div>
 
           <div>
-            <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+            <Select
+              value={selectedStatus}
+              onValueChange={(v) => {
+                setSelectedStatus(v);
+                setPage(1);
+              }}
+            >
               <SelectTrigger className="h-9 text-xs bg-white">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
@@ -731,6 +773,37 @@ export default function AdminProductsPage() {
               })}
             </TableBody>
           </Table>
+        )}
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between border-t border-line px-6 py-4 bg-surface">
+            <span className="text-xs text-muted">
+              Showing {(page - 1) * 20 + 1}–{Math.min(page * 20, total)} of {total} products
+            </span>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={page <= 1}
+                className="h-8 rounded-lg border-line text-xs"
+              >
+                Previous
+              </Button>
+              <span className="text-xs font-medium text-ink px-2">
+                Page {page} of {totalPages}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={page >= totalPages}
+                className="h-8 rounded-lg border-line text-xs"
+              >
+                Next
+              </Button>
+            </div>
+          </div>
         )}
       </div>
     </div>

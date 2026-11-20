@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { revalidateStock } from "@/lib/revalidate";
+import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import { syncProductStock } from "@/lib/inventory";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import { isValidTransition, type OrderStatus } from "@/lib/order-transitions";
@@ -207,6 +207,7 @@ export async function PATCH(
     }
 
     revalidateStock();
+    revalidateAdminBadges();
     return NextResponse.json(order);
   } catch (error) {
     if (error instanceof OrderConflictError) {

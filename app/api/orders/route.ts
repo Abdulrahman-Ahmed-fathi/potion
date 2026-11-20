@@ -15,7 +15,7 @@ import { syncProductStock } from "@/lib/inventory";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
-import { revalidateStock } from "@/lib/revalidate";
+import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import { calculateBundleStock, calculateBundlePricing, formatBundleSnapshot } from "@/lib/bundle";
 import { generateReceiptToken } from "@/lib/receipt-token";
 
@@ -404,6 +404,7 @@ export async function POST(request: NextRequest) {
     if (placedKey) recordHit(placedKey, WINDOW_MS);
     // Stock changed: product pages must not keep showing the old availability.
     revalidateStock();
+    revalidateAdminBadges();
 
     // Emails must never fail or delay a placed order. sendOrderEmails never
     // throws and has its own SMTP timeouts; we additionally cap how long the

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations";
 import { sendContactEmail } from "@/lib/email";
+import { revalidateAdminBadges } from "@/lib/revalidate";
 import {
   checkRateLimit,
   getClientIp,
@@ -41,6 +42,7 @@ export async function POST(request: NextRequest) {
     await prisma.contactMessage.create({
       data: parsed.data,
     });
+    revalidateAdminBadges();
 
     if (sentKey) recordHit(sentKey, WINDOW_MS);
 

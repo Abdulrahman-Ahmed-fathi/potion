@@ -26,3 +26,8 @@ export function revalidateSettings(): void {
 export function revalidateShipping(): void {
   revalidateTag(CACHE_TAGS.shipping);
 }
+
+/** Admin layout badges (orders count, unread messages). */
+export function revalidateAdminBadges(): void {
+  revalidateTag(CACHE_TAGS.adminBadges);
+}

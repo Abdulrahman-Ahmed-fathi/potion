@@ -31,38 +31,10 @@ export default async function AdminOrdersPage({
   const gov = searchParams.governorate?.trim();
   const sort = searchParams.sort || "createdAt_desc";
 
-  // First fetch status counts across all orders
-  const statusCountsRaw = await withDbRetry(() =>
-    prisma.order.groupBy({
-      by: ["status"],
-      _count: { status: true },
-    })
-  );
-
-  const counts: Record<string, number> = Object.fromEntries(
-    statusCountsRaw.map((s) => [s.status, s._count.status])
-  );
-  counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
-  counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
-
-  // Determine effective status:
-  // "All Orders" is the default setting when opening the page, UNLESS there are orders requiring confirmation.
-  const hasOrdersRequiringConfirmation = (counts["NEEDS_CONFIRMATION"] || 0) > 0;
-  const defaultStatus = hasOrdersRequiringConfirmation ? "NEEDS_CONFIRMATION" : "ALL";
-  const rawStatus = (searchParams.status ? searchParams.status.trim().toUpperCase() : defaultStatus);
-
-  const where: Prisma.OrderWhereInput = {};
-
-  // Status filtering:
-  if (rawStatus === "NEEDS_CONFIRMATION") {
-    where.status = "PENDING";
-  } else if (rawStatus !== "ALL" && (ORDER_STATUSES as readonly string[]).includes(rawStatus)) {
-    where.status = rawStatus as OrderStatus;
-  }
-
   // Search by orderNumber, customer name, phone
+  const searchFilter: Prisma.OrderWhereInput = {};
   if (searchTerm) {
-    where.OR = [
+    searchFilter.OR = [
       { orderNumber: { contains: searchTerm, mode: "insensitive" } },
       { firstName: { contains: searchTerm, mode: "insensitive" } },
       { lastName: { contains: searchTerm, mode: "insensitive" } },
@@ -72,24 +44,24 @@ export default async function AdminOrdersPage({
 
   // Governorate
   if (gov && gov.toLowerCase() !== "all") {
-    where.governorate = { equals: gov, mode: "insensitive" };
+    searchFilter.governorate = { equals: gov, mode: "insensitive" };
   }
 
   // Date range
   if (searchParams.from || searchParams.to) {
-    where.createdAt = {};
+    searchFilter.createdAt = {};
     if (searchParams.from) {
       const fromDate = new Date(searchParams.from);
       if (!isNaN(fromDate.getTime())) {
         fromDate.setHours(0, 0, 0, 0);
-        where.createdAt.gte = fromDate;
+        searchFilter.createdAt.gte = fromDate;
       }
     }
     if (searchParams.to) {
       const toDate = new Date(searchParams.to);
       if (!isNaN(toDate.getTime())) {
         toDate.setHours(23, 59, 59, 999);
-        where.createdAt.lte = toDate;
+        searchFilter.createdAt.lte = toDate;
       }
     }
   }
@@ -99,10 +71,33 @@ export default async function AdminOrdersPage({
   else if (sort === "total_desc") orderBy = { total: "desc" };
   else if (sort === "total_asc") orderBy = { total: "asc" };
 
-  const [orders, total] = await withDbRetry(() =>
+  const rawStatusParam = searchParams.status ? searchParams.status.trim().toUpperCase() : null;
+
+  // Determine initial status filter if specified; if not specified, tentatively query PENDING (Needs Confirmation)
+  let initialStatusWhere: OrderStatus | undefined;
+  if (rawStatusParam === "NEEDS_CONFIRMATION") {
+    initialStatusWhere = "PENDING";
+  } else if (rawStatusParam && rawStatusParam !== "ALL" && (ORDER_STATUSES as readonly string[]).includes(rawStatusParam)) {
+    initialStatusWhere = rawStatusParam as OrderStatus;
+  } else if (!rawStatusParam) {
+    // Default candidate is NEEDS_CONFIRMATION (status = PENDING)
+    initialStatusWhere = "PENDING";
+  }
+
+  const initialWhere: Prisma.OrderWhereInput = {
+    ...searchFilter,
+    ...(initialStatusWhere ? { status: initialStatusWhere } : {}),
+  };
+
+  // Run groupBy, findMany, and count TOGETHER in a single Promise.all
+  const [statusCountsRaw, initialOrders, initialTotal] = await withDbRetry(() =>
     Promise.all([
+      prisma.order.groupBy({
+        by: ["status"],
+        _count: { status: true },
+      }),
       prisma.order.findMany({
-        where,
+        where: initialWhere,
         include: {
           items: {
             select: {
@@ -119,9 +114,53 @@ export default async function AdminOrdersPage({
         skip: (page - 1) * limit,
         take: limit,
       }),
-      prisma.order.count({ where }),
+      prisma.order.count({ where: initialWhere }),
     ])
   );
+
+  let orders = initialOrders;
+  let total = initialTotal;
+
+  const counts: Record<string, number> = Object.fromEntries(
+    statusCountsRaw.map((s) => [s.status, s._count.status])
+  );
+  counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
+  counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
+
+  // If no explicit status was requested and there are NO orders requiring confirmation,
+  // the default is ALL orders, so fetch all orders.
+  if (!rawStatusParam) {
+    const hasOrdersRequiringConfirmation = (counts["NEEDS_CONFIRMATION"] || 0) > 0;
+    if (!hasOrdersRequiringConfirmation) {
+      // Fetch all orders
+      const allWhere: Prisma.OrderWhereInput = { ...searchFilter };
+      const [allOrders, allTotal] = await withDbRetry(() =>
+        Promise.all([
+          prisma.order.findMany({
+            where: allWhere,
+            include: {
+              items: {
+                select: {
+                  name: true,
+                  size: true,
+                  quantity: true,
+                  price: true,
+                  bundleItemsSnapshot: true,
+                },
+              },
+              _count: { select: { items: true } },
+            },
+            orderBy,
+            skip: (page - 1) * limit,
+            take: limit,
+          }),
+          prisma.order.count({ where: allWhere }),
+        ])
+      );
+      orders = allOrders;
+      total = allTotal;
+    }
+  }
 
   const now = Date.now();
   const enrichedOrders: EnrichedOrder[] = orders.map((order) => {

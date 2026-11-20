@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
@@ -61,6 +61,7 @@ export function AdminSidebar({
   storeName,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [pendingCount, setPendingCount] = useState(initialPending);
   const [unreadMessages, setUnreadMessages] = useState(initialUnread);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -69,16 +70,6 @@ export function AdminSidebar({
     setPendingCount(initialPending);
     setUnreadMessages(initialUnread);
   }, [initialPending, initialUnread]);
-
-  useEffect(() => {
-    fetch("/api/admin/stats")
-      .then((r) => r.json())
-      .then((d) => {
-        if (typeof d.pendingOrders === "number") setPendingCount(d.pendingOrders);
-        if (typeof d.unreadMessages === "number") setUnreadMessages(d.unreadMessages);
-      })
-      .catch(() => {});
-  }, [pathname]);
 
   // Close the "More" sheet automatically on navigation.
   useEffect(() => {
@@ -97,6 +88,7 @@ export function AdminSidebar({
     return (
       <Link
         href={item.href}
+        onMouseEnter={() => router.prefetch(item.href)}
         className={cn(
           "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 mx-3 my-0.5",
           active
@@ -192,6 +184,7 @@ export function AdminSidebar({
                   <Link
                     key={item.href}
                     href={item.href}
+                    onMouseEnter={() => router.prefetch(item.href)}
                     className={cn(
                       "flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-colors",
                       active ? "bg-blush/20 text-white font-semibold" : "text-white/70 hover:bg-white/10 hover:text-white"
@@ -215,6 +208,7 @@ export function AdminSidebar({
             <Link
               key={item.href}
               href={item.href}
+              onMouseEnter={() => router.prefetch(item.href)}
               className={cn(
                 "relative flex flex-1 flex-col items-center py-3 text-xs transition-colors duration-200",
                 active ? "text-white font-medium" : "text-white/60"

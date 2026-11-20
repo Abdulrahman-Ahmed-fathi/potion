@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { revalidateAdminBadges } from "@/lib/revalidate";
 
 const updateSchema = z.object({
   id: z.string().min(1),
@@ -47,6 +48,7 @@ export async function PATCH(request: NextRequest) {
       where: { id: parsed.data.id },
       data: { isRead: parsed.data.isRead },
     });
+    revalidateAdminBadges();
     return NextResponse.json(message);
   } catch {
     return NextResponse.json({ error: "Failed to update message" }, { status: 500 });
@@ -65,6 +67,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     await prisma.contactMessage.delete({ where: { id: parsed.data.id } });
+    revalidateAdminBadges();
     return NextResponse.json({ deleted: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete message" }, { status: 500 });

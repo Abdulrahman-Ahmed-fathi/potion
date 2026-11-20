@@ -44,21 +44,84 @@ export async function GET(request: NextRequest) {
       where.isActive = active === "true";
     }
 
+    const pageParam = searchParams.get("page");
+    const isPaginated = pageParam !== null || searchParams.get("paginated") === "true";
+    const page = Math.max(1, Number(pageParam) || 1);
+    const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 20));
+
+    const listSelect = {
+      id: true,
+      name: true,
+      slug: true,
+      description: true,
+      type: true,
+      price: true,
+      comparePrice: true,
+      stock: true,
+      imageUrl: true,
+      images: true,
+      gender: true,
+      isActive: true,
+      isFeatured: true,
+      isBestSeller: true,
+      isNew: true,
+      createdAt: true,
+      brandId: true,
+      categoryId: true,
+      brand: { select: { id: true, name: true, slug: true, isOwn: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      variants: {
+        select: {
+          id: true,
+          size: true,
+          price: true,
+          stock: true,
+          isDefault: true,
+          sortOrder: true,
+        },
+        orderBy: { sortOrder: "asc" as const },
+      },
+      _count: { select: { orderItems: true } },
+    };
+
+    if (isPaginated) {
+      const [products, total] = await timing.time("db", () =>
+        withDbRetry(() =>
+          Promise.all([
+            prisma.product.findMany({
+              where,
+              select: listSelect,
+              orderBy: { createdAt: "desc" },
+              skip: (page - 1) * limit,
+              take: limit,
+            }),
+            prisma.product.count({ where }),
+          ])
+        )
+      );
+
+      const response = NextResponse.json({
+        products,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit) || 1,
+      });
+      response.headers.set("Server-Timing", timing.header());
+      return response;
+    }
+
     const products = await timing.time("db", () =>
       withDbRetry(() =>
         prisma.product.findMany({
           where,
-          include: {
-            ...productInclude,
-            _count: { select: { orderItems: true } },
-          },
+          select: listSelect,
           orderBy: { createdAt: "desc" },
         })
       )
     );
 
-    const enriched = products.map(enrichProductWithBundleData);
-    const response = NextResponse.json(enriched);
+    const response = NextResponse.json(products);
     response.headers.set("Server-Timing", timing.header());
     return response;
   } catch (error) {
