@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbRetry } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { OrderFilters } from "@/components/admin/orders/OrderFilters";
@@ -31,10 +32,12 @@ export default async function AdminOrdersPage({
   const sort = searchParams.sort || "createdAt_desc";
 
   // First fetch status counts across all orders
-  const statusCountsRaw = await prisma.order.groupBy({
-    by: ["status"],
-    _count: { status: true },
-  });
+  const statusCountsRaw = await withDbRetry(() =>
+    prisma.order.groupBy({
+      by: ["status"],
+      _count: { status: true },
+    })
+  );
 
   const counts: Record<string, number> = Object.fromEntries(
     statusCountsRaw.map((s) => [s.status, s._count.status])
@@ -96,27 +99,29 @@ export default async function AdminOrdersPage({
   else if (sort === "total_desc") orderBy = { total: "desc" };
   else if (sort === "total_asc") orderBy = { total: "asc" };
 
-  const [orders, total] = await Promise.all([
-    prisma.order.findMany({
-      where,
-      include: {
-        items: {
-          select: {
-            name: true,
-            size: true,
-            quantity: true,
-            price: true,
-            bundleItemsSnapshot: true,
+  const [orders, total] = await withDbRetry(() =>
+    Promise.all([
+      prisma.order.findMany({
+        where,
+        include: {
+          items: {
+            select: {
+              name: true,
+              size: true,
+              quantity: true,
+              price: true,
+              bundleItemsSnapshot: true,
+            },
           },
+          _count: { select: { items: true } },
         },
-        _count: { select: { items: true } },
-      },
-      orderBy,
-      skip: (page - 1) * limit,
-      take: limit,
-    }),
-    prisma.order.count({ where }),
-  ]);
+        orderBy,
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prisma.order.count({ where }),
+    ])
+  );
 
   const now = Date.now();
   const enrichedOrders: EnrichedOrder[] = orders.map((order) => {

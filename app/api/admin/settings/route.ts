@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { settingsSchema } from "@/lib/validations";
 import { parseJsonArray } from "@/lib/utils";
 import { revalidateSettings } from "@/lib/revalidate";
@@ -28,13 +29,18 @@ export async function GET() {
 
   try {
     // Atomic get-or-create (no "unique constraint on id" race on first run).
-    const settings = await prisma.siteSettings.upsert({
-      where: { id: "singleton" },
-      update: {},
-      create: { id: "singleton" },
-    });
+    const settings = await withDbRetry(() =>
+      prisma.siteSettings.upsert({
+        where: { id: "singleton" },
+        update: {},
+        create: { id: "singleton" },
+      })
+    );
     return NextResponse.json(formatSettingsResponse(settings));
-  } catch {
+  } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
   }
 }

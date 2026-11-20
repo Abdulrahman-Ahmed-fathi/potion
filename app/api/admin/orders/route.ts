@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
@@ -90,31 +91,33 @@ export async function GET(request: NextRequest) {
     else if (sort === "total_asc") orderBy = { total: "asc" };
 
     const [orders, total, statusCountsRaw] = await timing.time("db", () =>
-      Promise.all([
-        prisma.order.findMany({
-          where,
-          include: {
-            items: {
-              select: {
-                name: true,
-                size: true,
-                quantity: true,
-                price: true,
-                bundleItemsSnapshot: true,
+      withDbRetry(() =>
+        Promise.all([
+          prisma.order.findMany({
+            where,
+            include: {
+              items: {
+                select: {
+                  name: true,
+                  size: true,
+                  quantity: true,
+                  price: true,
+                  bundleItemsSnapshot: true,
+                },
               },
+              _count: { select: { items: true } },
             },
-            _count: { select: { items: true } },
-          },
-          orderBy,
-          skip: (page - 1) * limit,
-          take: limit,
-        }),
-        prisma.order.count({ where }),
-        prisma.order.groupBy({
-          by: ["status"],
-          _count: { status: true },
-        }),
-      ])
+            orderBy,
+            skip: (page - 1) * limit,
+            take: limit,
+          }),
+          prisma.order.count({ where }),
+          prisma.order.groupBy({
+            by: ["status"],
+            _count: { status: true },
+          }),
+        ])
+      )
     );
 
     const counts: Record<string, number> = Object.fromEntries(
@@ -173,6 +176,9 @@ export async function GET(request: NextRequest) {
     response.headers.set("Server-Timing", timing.header());
     return response;
   } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("Failed to fetch orders:", error);
     return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
   }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { lastStoreDateKeys, storeDateKey } from "@/lib/time";
 import { createServerTiming } from "@/lib/server-timing";
 
@@ -27,37 +28,39 @@ export async function GET() {
       ordersByStatus,
       unreadMessages,
     ] = await timing.time("db", () =>
-      Promise.all([
-        prisma.order.count(),
-        prisma.order.count({ where: { status: "PENDING" } }),
-        prisma.product.count({ where: { isActive: true } }),
-        prisma.order.aggregate({
-          where: { status: "DELIVERED" },
-          _sum: { total: true },
-        }),
-        prisma.order.findMany({
-          take: 5,
-          orderBy: { createdAt: "desc" },
-          select: {
-            id: true,
-            orderNumber: true,
-            firstName: true,
-            lastName: true,
-            total: true,
-            status: true,
-            createdAt: true,
-          },
-        }),
-        prisma.order.findMany({
-          where: { createdAt: { gte: thirtyDaysAgo } },
-          select: { createdAt: true, total: true },
-        }),
-        prisma.order.groupBy({
-          by: ["status"],
-          _count: { status: true },
-        }),
-        prisma.contactMessage.count({ where: { isRead: false } }),
-      ])
+      withDbRetry(() =>
+        Promise.all([
+          prisma.order.count(),
+          prisma.order.count({ where: { status: "PENDING" } }),
+          prisma.product.count({ where: { isActive: true } }),
+          prisma.order.aggregate({
+            where: { status: "DELIVERED" },
+            _sum: { total: true },
+          }),
+          prisma.order.findMany({
+            take: 5,
+            orderBy: { createdAt: "desc" },
+            select: {
+              id: true,
+              orderNumber: true,
+              firstName: true,
+              lastName: true,
+              total: true,
+              status: true,
+              createdAt: true,
+            },
+          }),
+          prisma.order.findMany({
+            where: { createdAt: { gte: thirtyDaysAgo } },
+            select: { createdAt: true, total: true },
+          }),
+          prisma.order.groupBy({
+            by: ["status"],
+            _count: { status: true },
+          }),
+          prisma.contactMessage.count({ where: { isRead: false } }),
+        ])
+      )
     );
 
     // Buckets are Egypt calendar days (not UTC), so an order placed at 1 AM
@@ -91,7 +94,11 @@ export async function GET() {
     });
     response.headers.set("Server-Timing", timing.header());
     return response;
-  } catch {
+  } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
+    console.error("Failed to fetch stats:", error);
     return NextResponse.json({ error: "Failed to fetch stats" }, { status: 500 });
   }
 }

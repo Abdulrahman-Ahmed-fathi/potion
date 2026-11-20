@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { productSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
 import {
@@ -44,14 +45,16 @@ export async function GET(request: NextRequest) {
     }
 
     const products = await timing.time("db", () =>
-      prisma.product.findMany({
-        where,
-        include: {
-          ...productInclude,
-          _count: { select: { orderItems: true } },
-        },
-        orderBy: { createdAt: "desc" },
-      })
+      withDbRetry(() =>
+        prisma.product.findMany({
+          where,
+          include: {
+            ...productInclude,
+            _count: { select: { orderItems: true } },
+          },
+          orderBy: { createdAt: "desc" },
+        })
+      )
     );
 
     const enriched = products.map(enrichProductWithBundleData);
@@ -59,6 +62,9 @@ export async function GET(request: NextRequest) {
     response.headers.set("Server-Timing", timing.header());
     return response;
   } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("Failed to fetch products:", error);
     return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
   }

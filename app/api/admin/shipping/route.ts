@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { shippingRatesSchema, EGYPTIAN_GOVERNORATES } from "@/lib/validations";
 import { revalidateShipping } from "@/lib/revalidate";
 import { roundMoney } from "@/lib/shipping";
@@ -11,7 +12,7 @@ export async function GET() {
   const session = await auth();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    const rows = await prisma.shippingRate.findMany();
+    const rows = await withDbRetry(() => prisma.shippingRate.findMany());
     const byGov = new Map(rows.map((r) => [r.governorate, r]));
     // Always all governorates, in a fixed order, so the admin sees the full list.
     return NextResponse.json(
@@ -25,6 +26,9 @@ export async function GET() {
       })
     );
   } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("Failed to load shipping rates:", error);
     return NextResponse.json({ error: "Failed to load shipping rates" }, { status: 500 });
   }

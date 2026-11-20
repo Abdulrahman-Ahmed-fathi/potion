@@ -1,5 +1,31 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Database Configuration (Prisma + Neon PostgreSQL)
+
+This application uses Prisma with Neon PostgreSQL. Two connection strings are configured:
+
+1. **`DATABASE_URL` (Runtime / Application Queries)**:
+   Must point to the **pooled** connection endpoint (e.g., `-pooler.region.aws.neon.tech`).
+   Recommended URL parameters:
+   - `pgbouncer=true`: Required when connecting through PgBouncer.
+   - `connect_timeout=15`: Connection establishment timeout in seconds.
+   - `pool_timeout=20`: Pool wait timeout in seconds.
+   - `connection_limit=5`: Per-process connection limit (or `1` in serverless edge/lambda environments).
+
+   Example:
+   ```
+   DATABASE_URL="postgresql://user:password@ep-xyz-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&pgbouncer=true&connect_timeout=15&pool_timeout=20&connection_limit=5"
+   ```
+
+2. **`DIRECT_URL` (Migrations Only)**:
+   Must point directly to the compute instance (without `-pooler`), used by Prisma Migrate:
+   ```
+   DIRECT_URL="postgresql://user:password@ep-xyz.us-east-2.aws.neon.tech/neondb?sslmode=require"
+   ```
+
+3. **Read Query Retries**:
+   Transient database errors (`P1001`, `P1002`, `P1008`, `P1017` / ConnectionReset 10054, `P2024` pool timeout) on read queries are automatically retried up to 2 times with exponential backoff using `withDbRetry` in `lib/db-retry.ts`. Writes are never retried automatically. Exhausted retries return HTTP 503.
+
 ## Getting Started
 
 First, run the development server:

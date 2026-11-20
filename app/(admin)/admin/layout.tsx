@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry } from "@/lib/db-retry";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
 import { getSiteSettings } from "@/lib/data";
@@ -16,11 +17,13 @@ export default async function AdminLayout({
   if (!session?.user) {
     redirect("/login");
   }
-  const [pendingCount, unreadMessages, settings] = await Promise.all([
-    prisma.order.count({ where: { status: "PENDING" } }),
-    prisma.contactMessage.count({ where: { isRead: false } }),
-    getSiteSettings(),
-  ]);
+  const [pendingCount, unreadMessages, settings] = await withDbRetry(() =>
+    Promise.all([
+      prisma.order.count({ where: { status: "PENDING" } }),
+      prisma.contactMessage.count({ where: { isRead: false } }),
+      getSiteSettings(),
+    ])
+  );
 
   return (
     <div className="flex h-screen overflow-hidden bg-canvas" data-lenis-prevent>
