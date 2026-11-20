@@ -82,8 +82,8 @@ export async function PATCH(
       const updateData: Record<string, unknown> = { status: newStatus };
 
       if (newStatus === "CONFIRMED") {
-        // Phone confirmation must be recorded before the order can be confirmed.
-        if (existing.confirmationStatus === "NOT_CONTACTED") {
+        // Phone confirmation must be recorded as CONFIRMED before the order can be confirmed.
+        if (existing.confirmationStatus !== "CONFIRMED") {
           throw new OrderConflictError(
             "Phone confirmation must be recorded before confirming the order.",
             422

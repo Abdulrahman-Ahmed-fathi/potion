@@ -97,7 +97,7 @@ describe("CONFIRMED guard (business logic unit)", () => {
   it("rejects CONFIRMED when confirmationStatus is NOT_CONTACTED", () => {
     // Extracted logic from app/api/admin/orders/[id]/status/route.ts
     function validateConfirm(confirmationStatus) {
-      if (confirmationStatus === "NOT_CONTACTED") {
+      if (confirmationStatus !== "CONFIRMED") {
         return {
           ok: false,
           message: "Phone confirmation must be recorded before confirming the order.",
@@ -116,19 +116,29 @@ describe("CONFIRMED guard (business logic unit)", () => {
     );
   });
 
-  it("allows CONFIRMED when confirmationStatus is NO_ANSWER", () => {
+  it("rejects CONFIRMED when confirmationStatus is NO_ANSWER", () => {
     function validateConfirm(confirmationStatus) {
-      if (confirmationStatus === "NOT_CONTACTED") {
-        return { ok: false, status: 422 };
+      if (confirmationStatus !== "CONFIRMED") {
+        return {
+          ok: false,
+          message: "Phone confirmation must be recorded before confirming the order.",
+          status: 422,
+        };
       }
       return { ok: true };
     }
-    assert.equal(validateConfirm("NO_ANSWER").ok, true);
+    const result = validateConfirm("NO_ANSWER");
+    assert.equal(result.ok, false);
+    assert.equal(result.status, 422);
+    assert.ok(
+      result.message.toLowerCase().includes("phone confirmation"),
+      "error message must mention phone confirmation"
+    );
   });
 
   it("allows CONFIRMED when confirmationStatus is CONFIRMED", () => {
     function validateConfirm(confirmationStatus) {
-      if (confirmationStatus === "NOT_CONTACTED") {
+      if (confirmationStatus !== "CONFIRMED") {
         return { ok: false, status: 422 };
       }
       return { ok: true };
