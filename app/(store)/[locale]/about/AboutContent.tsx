@@ -211,6 +211,7 @@ export function AboutContent({
 
         <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-primary/[0.07] blur-[140px]" />
 
+        {/* rtl-allow: decorative background glow */}
         <div className="pointer-events-none absolute right-[45%] top-20 hidden h-64 w-64 rounded-full border border-primary/[0.06] lg:block" />
 
         <div className="relative mx-auto grid max-w-container items-center gap-12 px-4 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-28">
@@ -313,7 +314,7 @@ export function AboutContent({
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.25, duration: 0.8 }}
-            className="relative mx-auto w-full max-w-[550px] lg:ml-auto"
+            className="relative mx-auto w-full max-w-[550px] lg:ms-auto"
           >
 
             {/* Decorative Rings */}

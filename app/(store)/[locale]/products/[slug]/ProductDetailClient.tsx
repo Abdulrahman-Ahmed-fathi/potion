@@ -235,7 +235,7 @@ export function ProductDetailClient({
             </AnimatePresence>
 
             {/* Overlaid Badges */}
-            <div className="absolute top-4 left-4 flex flex-col gap-2">
+            <div className="absolute top-4 start-4 flex flex-col gap-2">
               {isBundle ? (
                 <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
                   Curated Bundle
@@ -412,7 +412,7 @@ export function ProductDetailClient({
                       </div>
 
                       {compEffectivePrice != null && (
-                        <div className="text-right shrink-0">
+                        <div className="text-end shrink-0">
                           <span className="block text-xs font-bold text-primary">
                             {formatPrice(compEffectivePrice)}
                           </span>

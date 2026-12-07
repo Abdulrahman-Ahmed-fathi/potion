@@ -143,8 +143,8 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       </div>
 
       {/* "What Happens Next?" 3-Step Visual Guide */}
-      <div className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-left">
-        <h2 className="font-sans font-bold text-base text-ink mb-6 text-center md:text-left">
+      <div className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start">
+        <h2 className="font-sans font-bold text-base text-ink mb-6 text-center md:text-start">
           What happens next?
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
@@ -205,7 +205,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       )}
 
       {receipt && !loading && (
-        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-left space-y-4">
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start space-y-4">
           <div className="flex items-center justify-between border-b border-line pb-3">
             <h3 className="font-sans font-bold text-base text-ink">Order Summary</h3>
             <span className="text-xs text-muted">Destination: {receipt.city}, {receipt.governorate}</span>
@@ -221,12 +221,12 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
                       <span className="font-medium text-ink">
                         {item.name} {item.size && `(${item.size})`}
                       </span>
-                      <span className="text-muted ml-2 text-xs">× {item.quantity}</span>
+                      <span className="text-muted ms-2 text-xs">× {item.quantity}</span>
                     </div>
                     <span className="font-semibold text-ink">{formatPrice(item.price * item.quantity)}</span>
                   </div>
                   {snapshot && (
-                    <div className="mt-1 pl-3 border-l-2 border-primary/30 text-xs text-muted space-y-0.5">
+                    <div className="mt-1 ps-3 border-l-2 border-primary/30 text-xs text-muted space-y-0.5">
                       {snapshot.map((comp, cIdx) => (
                         <div key={cIdx}>
                           ↳ {comp.quantity * item.quantity}× {comp.name} {comp.size && `(${comp.size})`}

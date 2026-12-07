@@ -4,6 +4,7 @@ import type { SiteSettings } from "@prisma/client";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BRAND_NAME } from "@/lib/brand";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { LanguageSwitcher } from "@/components/store/LanguageSwitcher";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -172,6 +173,7 @@ export function Footer({ settings }: FooterProps) {
         {/* Bottom copyright & payment note */}
         <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+          <LanguageSwitcher variant="footer" />
           <p className="flex items-center gap-1.5 text-blush/80">
             <span>Crafted with</span>
             <Heart className="h-3 w-3 text-primary fill-primary" />

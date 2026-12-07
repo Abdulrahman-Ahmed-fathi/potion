@@ -1,0 +1,86 @@
+{
+  "common": {
+    "brandName": "POTION",
+    "currency": "ج.م",
+    "languageArabic": "العربية",
+    "languageEnglish": "English",
+    "switchLanguage": "تغيير اللغة",
+    "loading": "جاري التحميل...",
+    "errorGeneric": "حدث خطأ ما، يرجى المحاولة مرة أخرى.",
+    "backToHome": "العودة للرئيسية",
+    "search": "بحث",
+    "close": "إغلاق",
+    "itemCount": "{count, plural, zero {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+    "deliveryDays": "التوصيل خلال {min} إلى {max, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}"
+  },
+  "store": {
+    "nav": {
+      "home": "الرئيسية",
+      "products": "المنتجات",
+      "brands": "الماركات",
+      "bundles": "الباقات",
+      "about": "عن POTION",
+      "trackOrder": "تتبع الطلب",
+      "wishlist": "المفضلة",
+      "cart": "السلة",
+      "searchPlaceholder": "ابحث عن العطور، العناية بالبشرة، الماركات..."
+    },
+    "home": {
+      "heroTitle": "أهلًا بكم في POTION",
+      "featuredProducts": "منتجات مختارة",
+      "bestSellers": "الأكثر مبيعًا",
+      "shopAll": "تصفح جميع المنتجات"
+    },
+    "cart": {
+      "title": "السلة",
+      "empty": "سلتك فارغة حاليًا.",
+      "subtotal": "المجموع الفرعي",
+      "checkout": "إتمام الطلب",
+      "addToCart": "أضف إلى السلة",
+      "outOfStock": "غير متوفر"
+    },
+    "checkout": {
+      "title": "إتمام الطلب",
+      "cashOnDelivery": "الدفع عند الاستلام",
+      "shipping": "الشحن",
+      "governorate": "المحافظة",
+      "placeOrder": "تأكيد الطلب",
+      "emailRequired": "البريد الإلكتروني مطلوب"
+    },
+    "footer": {
+      "cashOnDelivery": "الدفع عند الاستلام فقط في جميع محافظات مصر",
+      "madeInEgypt": "صُنع بفخر في مصر",
+      "deliveredNationwide": "توصيل لجميع المحافظات"
+    }
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "لوحة التحكم",
+      "orders": "الطلبات",
+      "products": "المنتجات",
+      "brands": "الماركات",
+      "categories": "الفئات",
+      "shipping": "الشحن",
+      "messages": "الرسائل",
+      "settings": "الإعدادات",
+      "logout": "تسجيل الخروج"
+    },
+    "orders": {
+      "title": "الطلبات",
+      "status": {
+        "PENDING": "قيد الانتظار",
+        "CONFIRMED": "تم التأكيد",
+        "PROCESSING": "قيد التجهيز",
+        "SHIPPED": "تم الشحن",
+        "DELIVERED": "تم التسليم",
+        "CANCELLED": "ملغي"
+      },
+      "amountDue": "المبلغ المستحق",
+      "phoneConfirmation": "التأكيد بالتليفون"
+    }
+  },
+  "emails": {
+    "orderConfirmedSubject": "تم استلام طلبك من POTION رقم #{orderNumber}",
+    "orderStatusSubject": "تحديث بخصوص طلبك من POTION رقم #{orderNumber}"
+  }
+}

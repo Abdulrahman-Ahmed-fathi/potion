@@ -120,7 +120,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               fetchPriority={priority ? "high" : undefined}
             />
 
-            <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
+            <div className="absolute start-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:start-3 sm:top-3">
               {isBundle ? (
                 <Badge className="bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1">
                   <Sparkles className="h-3 w-3" /> BUNDLE
@@ -148,7 +148,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             <WishlistButton
               productId={product.id}
-              className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3"
+              className="absolute end-2.5 top-2.5 sm:end-3 sm:top-3"
             />
 
             {outOfStock && (

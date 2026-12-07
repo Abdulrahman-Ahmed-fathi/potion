@@ -172,7 +172,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                   {editingId === cat.id ? (
                     <>
                       <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary font-medium hover:underline disabled:opacity-50">Save</button>
-                      <button type="button" onClick={() => setEditingId(null)} className="text-muted hover:underline ml-2">Cancel</button>
+                      <button type="button" onClick={() => setEditingId(null)} className="text-muted hover:underline ms-2">Cancel</button>
                     </>
                   ) : (
                     <>
@@ -190,7 +190,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                       <button
                         type="button"
                         onClick={() => deleteCategory(cat.id)}
-                        className="text-red-600 hover:underline ml-3"
+                        className="text-red-600 hover:underline ms-3"
                       >
                         Delete
                       </button>

@@ -132,6 +132,7 @@ export function PotionLineSection({
           {/* Decorative Background */}
           <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-primary/10" />
           <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-primary/10" />
+          {/* rtl-allow: decorative background glow */}
           <div className="pointer-events-none absolute -bottom-28 left-[30%] h-72 w-72 rounded-full bg-primary/[0.04] blur-3xl" />
 
           <div className="relative grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
@@ -170,7 +171,7 @@ export function PotionLineSection({
                 >
                   <span>Explore House Collection</span>
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
 
                 <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
@@ -227,7 +228,7 @@ export function PotionLineSection({
                             </p>
                           </div>
 
-                          <Check className="ml-auto h-4 w-4 shrink-0 text-blush/80" />
+                          <Check className="ms-auto h-4 w-4 shrink-0 text-blush/80" />
 
                         </div>
 
@@ -336,7 +337,7 @@ export function PotionLineSection({
             >
               <span>View All Products</span>
 
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
             </Link>
 
             <span className="h-px flex-1 bg-primary/30" />

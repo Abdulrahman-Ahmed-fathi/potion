@@ -51,6 +51,7 @@ export default async function BundlesPage() {
           {/* Decorative Background */}
           <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border border-white/10" />
+          {/* rtl-allow: decorative background glow */}
           <div className="pointer-events-none absolute -bottom-32 left-[35%] h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
 
           <div className="relative grid grid-cols-1 items-center gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14">
@@ -273,7 +274,7 @@ export default async function BundlesPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/5" />
 
                       {/* Badges */}
-                      <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+                      <div className="absolute start-4 top-4 flex flex-wrap items-center gap-2">
 
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
                           <Sparkles className="h-3 w-3" />
@@ -290,7 +291,7 @@ export default async function BundlesPage() {
 
                       {/* Product Count Indicator */}
                       {bundle.bundleItems && bundle.bundleItems.length > 0 && (
-                        <div className="absolute bottom-4 right-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                        <div className="absolute bottom-4 end-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
                           {bundle.bundleItems.length} Included Products
                         </div>
                       )}

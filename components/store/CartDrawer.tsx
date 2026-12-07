@@ -52,7 +52,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-canvas shadow-luxury"
+            className="fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-canvas shadow-luxury"
             role="dialog"
             aria-label="Shopping cart"
           >
@@ -166,7 +166,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               Included in this bundle:
                             </p>
                             {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between pl-2 border-l-2 border-line text-[11px]">
+                              <div key={cIdx} className="flex justify-between ps-2 border-l-2 border-line text-[11px]">
                                 <span className="text-black/80">
                                   {c.quantity * item.quantity}× {c.productName}
                                   {c.variantSize ? ` (${c.variantSize})` : ""}

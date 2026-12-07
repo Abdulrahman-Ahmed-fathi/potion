@@ -371,7 +371,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                 <TableHead className="text-ink">Type</TableHead>
                 <TableHead className="text-ink">Products</TableHead>
                 <TableHead className="text-ink">Status</TableHead>
-                <TableHead className="text-right text-ink">Actions</TableHead>
+                <TableHead className="text-end text-ink">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -543,7 +543,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                       </div>
                     </TableCell>
 
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"

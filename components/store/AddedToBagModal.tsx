@@ -52,6 +52,7 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 32 }}
+            // rtl-allow: physical horizontal centering 
             className="fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white p-6 shadow-luxury sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl"
             role="dialog"
             aria-label="Added to bag"

@@ -57,8 +57,9 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-blush/40 via-canvas to-blush/60 px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative luxury blur elements */}
+      {/* rtl-allow: decorative background glow */}
       <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
+      <div className="absolute bottom-1/4 end-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
       <div className="relative w-full max-w-md">
         {/* Logo/Header */}
@@ -78,7 +79,7 @@ export default function LoginPage() {
                 Email Address
               </Label>
               <div className="relative rounded-xl shadow-xs">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
                   <Mail className="h-4.5 w-4.5 text-muted" />
                 </div>
                 <Input
@@ -86,7 +87,7 @@ export default function LoginPage() {
                   type="email"
                   placeholder="admin@store.com"
                   {...register("email")}
-                  className="pl-10 pr-4 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
+                  className="ps-10 pe-4 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />
               </div>
               {errors.email && (
@@ -102,7 +103,7 @@ export default function LoginPage() {
                 </Label>
               </div>
               <div className="relative rounded-xl shadow-xs">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
                   <Lock className="h-4.5 w-4.5 text-muted" />
                 </div>
                 <Input
@@ -110,12 +111,12 @@ export default function LoginPage() {
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   {...register("password")}
-                  className="pl-10 pr-10 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
+                  className="ps-10 pe-10 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted hover:text-ink transition-colors"
+                  className="absolute inset-y-0 end-0 flex items-center pe-3 text-muted hover:text-ink transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4.5 w-4.5" />
@@ -137,7 +138,7 @@ export default function LoginPage() {
             >
               {loading ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" />
                   Authenticating...
                 </>
               ) : (

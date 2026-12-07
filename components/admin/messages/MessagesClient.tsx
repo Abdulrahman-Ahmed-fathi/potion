@@ -104,9 +104,9 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
                     onClick={() => updateRead(message.id, !message.isRead)}
                   >
                     {message.isRead ? (
-                      <Mail className="mr-2 h-4 w-4" />
+                      <Mail className="me-2 h-4 w-4" />
                     ) : (
-                      <MailOpen className="mr-2 h-4 w-4" />
+                      <MailOpen className="me-2 h-4 w-4" />
                     )}
                     {message.isRead ? "Mark Unread" : "Mark Read"}
                   </Button>

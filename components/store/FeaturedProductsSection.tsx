@@ -26,7 +26,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
     <section className="section-padding bg-blush/40 overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-start">
             <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Featured</p>
             <h2 className="mt-3 font-sans text-3xl text-primary md:text-5xl">Our Finest Selections</h2>
           </div>

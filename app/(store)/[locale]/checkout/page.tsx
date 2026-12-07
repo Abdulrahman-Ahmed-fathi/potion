@@ -570,7 +570,7 @@ export default function CheckoutPage() {
               </h2>
 
               {/* Items List */}
-              <div className="max-h-72 overflow-y-auto divide-y divide-line/60 space-y-2 pr-1">
+              <div className="max-h-72 overflow-y-auto divide-y divide-line/60 space-y-2 pe-1">
                 {items.map((item, idx) => (
                   <div key={idx} className="flex items-center justify-between py-2 text-xs">
                     <div className="flex items-center gap-2.5">

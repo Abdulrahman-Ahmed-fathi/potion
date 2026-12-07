@@ -99,7 +99,7 @@ export function MultiImageUpload({
 
               {/* Cover badge */}
               {isCover && (
-                <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
+                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
                   <Star className="h-3 w-3 fill-brown" /> Cover Photo
                 </span>
               )}

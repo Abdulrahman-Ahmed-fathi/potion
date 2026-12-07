@@ -19,7 +19,7 @@ export function FragranceNotes({ notes }: FragranceNotesProps) {
         {layers.map((layer, i) => (
           <div
             key={layer.label}
-            className="border-l-2 border-brown pl-4"
+            className="border-l-2 border-brown ps-4"
             style={{ marginLeft: `${i * 12}px` }}
           >
             <p className="text-xs uppercase tracking-wider text-black/50">{layer.label}</p>

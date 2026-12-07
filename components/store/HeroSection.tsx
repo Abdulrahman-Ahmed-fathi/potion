@@ -111,7 +111,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                 <Link href={primaryLink}>
                   <span>{primaryText}</span>
 
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="ms-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
               </Button>
 
@@ -145,7 +145,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                 : { opacity: 1, scale: 1, x: 0 }
             }
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-[540px] lg:ml-auto"
+            className="relative mx-auto w-full max-w-[540px] lg:ms-auto"
           >
 
             {/* Decorative Rings */}

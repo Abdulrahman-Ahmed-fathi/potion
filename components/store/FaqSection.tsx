@@ -112,7 +112,7 @@ export function FaqSection() {
 
                   {/* Active Side Accent */}
                   <div
-                    className={`absolute inset-y-0 left-0 w-1 bg-burgundy transition-opacity duration-300 ${
+                    className={`absolute inset-y-0 start-0 w-1 bg-burgundy transition-opacity duration-300 ${
                       isOpen ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -124,7 +124,7 @@ export function FaqSection() {
                     onClick={() => toggle(idx)}
                     aria-expanded={isOpen}
                     aria-controls={answerId}
-                    className="flex w-full items-center gap-4 p-4 text-left transition-colors sm:gap-5 sm:p-5 lg:p-6"
+                    className="flex w-full items-center gap-4 p-4 text-start transition-colors sm:gap-5 sm:p-5 lg:p-6"
                   >
 
                     {/* Question Number */}
@@ -175,7 +175,7 @@ export function FaqSection() {
                       <div className="mx-4 border-t border-line/70 sm:mx-6" />
 
                       <div
-                        className={`px-4 pb-5 pt-4 pl-[68px] transition-opacity duration-300 sm:px-6 sm:pb-6 sm:pl-[76px] ${
+                        className={`px-4 pb-5 pt-4 ps-[68px] transition-opacity duration-300 sm:px-6 sm:pb-6 sm:ps-[76px] ${
                           isOpen ? "opacity-100" : "opacity-0"
                         }`}
                       >

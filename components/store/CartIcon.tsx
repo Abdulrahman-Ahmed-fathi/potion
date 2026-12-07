@@ -32,7 +32,7 @@ export function CartIcon({ onClick }: CartIconProps) {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              className="absolute top-1 right-1 flex h-4.5 w-4.5 min-w-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white px-1 shadow-sm"
+              className="absolute top-1 end-1 flex h-4.5 w-4.5 min-w-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white px-1 shadow-sm"
             >
               {count}
             </motion.span>

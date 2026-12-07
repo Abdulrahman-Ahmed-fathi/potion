@@ -298,7 +298,7 @@ export function StoreMap({ locations, initialLocationId }: StoreMapProps) {
                     if (el) cardRefsMap.current.set(loc.id, el);
                   }}
                   onClick={() => handleSelectLocation(loc)}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 ${
+                  className={`w-full text-start p-4 rounded-2xl border transition-all duration-300 ${
                     isSelected
                       ? "border-amber-500 bg-white shadow-md ring-1 ring-amber-500/20"
                       : "border-transparent bg-stone-100/50 hover:bg-stone-100"

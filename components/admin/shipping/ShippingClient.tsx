@@ -172,7 +172,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                 <p className="truncate text-sm font-medium text-ink">
                   {d.governorate}
                   {isDirty(d) && (
-                    <span className="ml-2 text-[10px] font-semibold uppercase text-primary">
+                    <span className="ms-2 text-[10px] font-semibold uppercase text-primary">
                       edited
                     </span>
                   )}
@@ -189,7 +189,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                 <Input
                   aria-label={`Shipping price for ${d.governorate}`}
                   inputMode="decimal"
-                  className={`w-24 text-right border-line bg-canvas text-ink ${bad ? "border-red-400" : ""}`}
+                  className={`w-24 text-end border-line bg-canvas text-ink ${bad ? "border-red-400" : ""}`}
                   placeholder="—"
                   value={d.fee}
                   onChange={(e) =>
@@ -215,7 +215,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
         )}
       </ul>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur md:start-16 lg:start-64">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <p className="text-sm text-muted">
             {invalid.length > 0

@@ -137,7 +137,7 @@ export function ImageUpload({
               size="sm"
               onClick={() => onChange("")}
             >
-              <X className="mr-1 h-4 w-4" /> Remove
+              <X className="me-1 h-4 w-4" /> Remove
             </Button>
           </div>
         </div>

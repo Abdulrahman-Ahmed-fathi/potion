@@ -97,7 +97,7 @@ export function AdminSidebar({
         )}
       >
         {active && (
-          <span className="absolute left-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
+          <span className="absolute start-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
         )}
         <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-white" : "text-white/70")} />
         <span className="hidden lg:inline">{item.label}</span>

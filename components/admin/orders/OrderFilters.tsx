@@ -150,13 +150,13 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           {/* Search box */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+            <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
             <Input
               type="search"
               placeholder="Search by order #, customer, phone..."
               defaultValue={currentQ}
               onChange={handleSearchChange}
-              className="pl-10 h-10 rounded-xl border-line bg-surface focus:border-primary"
+              className="ps-10 h-10 rounded-xl border-line bg-surface focus:border-primary"
             />
           </div>
 
@@ -196,7 +196,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
               onClick={resetFilters}
               className="h-10 text-muted hover:text-primary rounded-xl"
             >
-              <RotateCcw className="h-4 w-4 mr-1.5" />
+              <RotateCcw className="h-4 w-4 me-1.5" />
               Reset
             </Button>
           )}
@@ -214,7 +214,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
             className="h-10 rounded-xl border-line hover:border-primary hover:bg-blush/30"
           >
             <a href={exportUrl} download>
-              <Download className="h-4 w-4 mr-2 text-primary" />
+              <Download className="h-4 w-4 me-2 text-primary" />
               Export CSV
             </a>
           </Button>

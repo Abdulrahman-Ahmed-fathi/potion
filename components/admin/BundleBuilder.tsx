@@ -217,7 +217,7 @@ export function BundleBuilder({
           <button
             type="button"
             onClick={() => handleSideChange("own")}
-            className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
+            className={`flex items-center gap-3 p-4 rounded-xl border text-start transition-all ${
               side === "own"
                 ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
                 : "border-line bg-white/60 hover:bg-white"
@@ -239,7 +239,7 @@ export function BundleBuilder({
           <button
             type="button"
             onClick={() => handleSideChange("partner")}
-            className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
+            className={`flex items-center gap-3 p-4 rounded-xl border text-start transition-all ${
               side === "partner"
                 ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
                 : "border-line bg-white/60 hover:bg-white"
@@ -367,7 +367,7 @@ export function BundleBuilder({
                   <div className="space-y-0.5">
                     <p className="text-sm font-semibold text-black">
                       {line.name || item?.productName}
-                      <span className="ml-2 text-xs text-black/50 font-normal">
+                      <span className="ms-2 text-xs text-black/50 font-normal">
                         ({line.size || item?.variantSize})
                       </span>
                     </p>
@@ -377,7 +377,7 @@ export function BundleBuilder({
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="text-xs font-bold text-primary">
                         Effective: {line.effectiveUnitPrice} EGP each
                       </p>
@@ -431,9 +431,9 @@ export function BundleBuilder({
                 placeholder="e.g. 799"
                 value={bundlePrice || ""}
                 onChange={(e) => onBundlePriceChange(parseFloat(e.target.value) || 0)}
-                className="text-lg font-bold pr-12"
+                className="text-lg font-bold pe-12"
               />
-              <span className="absolute right-3 top-2.5 text-xs font-semibold text-black/50">
+              <span className="absolute end-3 top-2.5 text-xs font-semibold text-black/50">
                 EGP
               </span>
             </div>

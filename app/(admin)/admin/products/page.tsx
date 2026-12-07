@@ -353,7 +353,7 @@ export default function AdminProductsPage() {
       <div className="rounded-2xl border border-line bg-white p-4 shadow-luxury-sm space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
           <div className="relative md:col-span-2">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-black/40" />
+            <Search className="absolute start-3 top-2.5 h-4 w-4 text-black/40" />
             <Input
               placeholder="Search by name, description or brand…"
               value={search}
@@ -361,7 +361,7 @@ export default function AdminProductsPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9 h-9 text-xs"
+              className="ps-9 h-9 text-xs"
             />
           </div>
 
@@ -530,7 +530,7 @@ export default function AdminProductsPage() {
                 <TableHead>Price & Stock (Quick Edit)</TableHead>
                 <TableHead className="text-center">Active</TableHead>
                 <TableHead className="text-center">Featured</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="text-end">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -650,7 +650,7 @@ export default function AdminProductsPage() {
                             type="number"
                             value={quickPrice}
                             onChange={(e) => setQuickPrice(e.target.value)}
-                            className="w-16 h-7 text-xs text-right"
+                            className="w-16 h-7 text-xs text-end"
                             title="Price"
                           />
                           <span className="text-[10px] text-black/50">EGP</span>
@@ -733,7 +733,7 @@ export default function AdminProductsPage() {
                       />
                     </TableCell>
 
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"

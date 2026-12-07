@@ -71,6 +71,7 @@ export default async function BrandsPage() {
 
           <div
             aria-hidden="true"
+            // rtl-allow: decorative background glow 
             className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-blush/60 blur-3xl"
           />
 
@@ -182,6 +183,7 @@ export default async function BrandsPage() {
 
             <div
               aria-hidden="true"
+              // rtl-allow: decorative background glow 
               className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-white/[0.04] blur-3xl"
             />
 
@@ -282,7 +284,7 @@ export default async function BrandsPage() {
                 </div>
 
                 {/* Floating Product Count */}
-                <div className="absolute bottom-5 right-5 z-20 rounded-xl border border-white/15 bg-black/15 px-4 py-3 text-white backdrop-blur-md sm:bottom-10 sm:right-10">
+                <div className="absolute bottom-5 end-5 z-20 rounded-xl border border-white/15 bg-black/15 px-4 py-3 text-white backdrop-blur-md sm:bottom-10 sm:end-10">
 
                   <span className="block font-serif text-xl font-bold">
                     {ownBrand._count.products}
@@ -396,7 +398,7 @@ export default async function BrandsPage() {
             {/* Small Decorative Accent */}
             <div
               aria-hidden="true"
-              className="absolute bottom-4 right-4 h-2 w-2 rounded-full bg-primary/40"
+              className="absolute bottom-4 end-4 h-2 w-2 rounded-full bg-primary/40"
             />
 
           </div>

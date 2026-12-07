@@ -20,6 +20,7 @@ import { CartIcon } from "./CartIcon";
 import { CartDrawer } from "./CartDrawer";
 import { WishlistIcon } from "./WishlistIcon";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { LanguageSwitcher } from "@/components/store/LanguageSwitcher";
 import { formatPrice } from "@/lib/utils";
 import type { SiteSettings, Brand, Category } from "@prisma/client";
 
@@ -198,7 +199,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled || activeDropdown
+        className={`fixed top-0 start-0 end-0 z-40 transition-all duration-300 ${scrolled || activeDropdown
             ? "bg-surface/95 backdrop-blur-md shadow-xs border-b border-line"
             : "bg-canvas/90 backdrop-blur-sm border-b border-line/60"
           }`}
@@ -306,6 +307,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               <Search className="h-5 w-5" />
             </button>
 
+            <div className="hidden sm:flex items-center">
+              <LanguageSwitcher variant="header" />
+            </div>
             <WishlistIcon />
             <CartIcon onClick={() => setCartOpen(true)} />
 
@@ -442,7 +446,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       {/* POTION House Brand Indicator */}
                       {b.isOwn && (
                         <span
-                          className="absolute right-1 top-1 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary"
+                          className="absolute end-1 top-1 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary"
                           title="POTION House Brand"
                         />
                       )}
@@ -488,7 +492,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   className="inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white">
-                    <ArrowRight className="h-3 w-3" />
+                    <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                   </span>
 
                   <span>ALL BRANDS</span>
@@ -632,7 +636,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               className="relative w-full max-w-xl rounded-2xl border border-line bg-surface shadow-2xl overflow-hidden z-10"
             >
               <form onSubmit={handleSearchSubmit} className="flex items-center border-b border-line px-4 py-3 bg-canvas">
-                <Search className="h-5 w-5 text-muted mr-3" />
+                <Search className="h-5 w-5 text-muted me-3" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -645,7 +649,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="p-1 text-muted hover:text-ink text-xs mr-2"
+                    className="p-1 text-muted hover:text-ink text-xs me-2"
                   >
                     Clear
                   </button>
@@ -694,7 +698,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                             </p>
                             <p className="text-[10px] text-muted">{b._count.products} products</p>
                           </div>
-                          <ArrowRight className="h-3.5 w-3.5 text-muted" />
+                          <ArrowRight className="h-3.5 w-3.5 text-muted rtl:rotate-180" />
                         </Link>
                       ))}
                     </div>
@@ -730,7 +734,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                               {p.brand?.name || p.type}
                             </p>
                           </div>
-                          <div className="text-right">
+                          <div className="text-end">
                             <span className="text-xs font-bold text-primary">
                               {formatPrice(p.price)}
                             </span>
@@ -798,7 +802,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-canvas shadow-2xl lg:hidden"
+              className="fixed inset-y-0 end-0 z-50 flex w-full max-w-sm flex-col bg-canvas shadow-2xl lg:hidden"
               role="dialog"
               aria-label="Mobile Navigation"
             >
@@ -832,13 +836,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   }}
                   className="relative flex items-center"
                 >
-                  <Search className="absolute left-3.5 h-4 w-4 text-muted" />
+                  <Search className="absolute start-3.5 h-4 w-4 text-muted" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search products, brands..."
-                    className="w-full rounded-xl border border-line bg-canvas pl-10 pr-4 py-3 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-primary min-h-[44px]"
+                    className="w-full rounded-xl border border-line bg-canvas ps-10 pe-4 py-3 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-primary min-h-[44px]"
                   />
                 </form>
               </div>
@@ -923,21 +927,24 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               </nav>
 
               {/* Bottom Quick Actions */}
-              <div className="border-t border-line p-4 bg-surface flex items-center justify-between gap-3">
-                <Link
-                  href="/wishlist"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-xs font-semibold text-ink hover:bg-canvas min-h-[44px]"
-                >
-                  <Heart className="h-4 w-4 text-primary" /> Wishlist
-                </Link>
-                <Link
-                  href="/cart"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover min-h-[44px]"
-                >
-                  <ShoppingBagIcon className="h-4 w-4" /> Cart
-                </Link>
+              <div className="border-t border-line p-4 bg-surface space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-xs font-semibold text-ink hover:bg-canvas min-h-[44px]"
+                  >
+                    <Heart className="h-4 w-4 text-primary" /> Wishlist
+                  </Link>
+                  <Link
+                    href="/cart"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover min-h-[44px]"
+                  >
+                    <ShoppingBagIcon className="h-4 w-4" /> Cart
+                  </Link>
+                </div>
+                <LanguageSwitcher variant="mobile" />
               </div>
             </motion.div>
           </>

@@ -151,7 +151,7 @@ export default function OrderStatusClient() {
                       {item.name}
                       {item.size && ` (${item.size})`} × {item.quantity}
                       {snapshot && (
-                        <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
+                        <span className="ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
                           Bundle
                         </span>
                       )}
@@ -168,7 +168,7 @@ export default function OrderStatusClient() {
                     return (
                       <div className="mt-1.5 rounded-lg bg-canvas/40 p-2 text-xs text-black/70 space-y-0.5">
                         {snapshot.map((comp, cIdx) => (
-                          <div key={cIdx} className="flex justify-between pl-2 border-l border-line text-[11px]">
+                          <div key={cIdx} className="flex justify-between ps-2 border-l border-line text-[11px]">
                             <span>
                               {comp.quantity * item.quantity}× {comp.name}
                               {comp.size ? ` (${comp.size})` : ""}

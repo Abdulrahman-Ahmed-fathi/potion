@@ -83,14 +83,14 @@ export function AdminTopbar({ title, storeName = "POTION", email }: AdminTopbarP
           >
             <Bell className="h-5 w-5 text-ink/70" />
             {pendingCount > 0 && (
-              <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
+              <span className="absolute end-2 top-2 h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
             )}
           </button>
           {showNotifications && (
             <>
               {/* Overlay back-click handler */}
               <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
-              <div className="absolute right-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-line bg-surface p-2 shadow-luxury">
+              <div className="absolute end-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-line bg-surface p-2 shadow-luxury">
                 <div className="border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">
                   Recent Orders
                 </div>
@@ -111,7 +111,7 @@ export function AdminTopbar({ title, storeName = "POTION", email }: AdminTopbarP
                             {order.firstName} {order.lastName}
                           </p>
                         </div>
-                        <div className="text-right">
+                        <div className="text-end">
                           <p className="font-medium text-ink">{formatPrice(order.total)}</p>
                           <div className="mt-1">
                             <OrderStatusBadge status={order.status} />

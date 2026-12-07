@@ -121,7 +121,7 @@ export function OrdersTable({
                 <TableHead className="py-3.5 font-semibold text-ink">Items</TableHead>
                 <TableHead className="py-3.5 font-semibold text-ink">Amount to Collect</TableHead>
                 <TableHead className="py-3.5 font-semibold text-ink">Status</TableHead>
-                <TableHead className="py-3.5 text-right font-semibold text-ink">Actions</TableHead>
+                <TableHead className="py-3.5 text-end font-semibold text-ink">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -179,7 +179,7 @@ export function OrdersTable({
                         <Clock className="h-3 w-3 text-muted/70" />
                         <span>{relativeTime}</span>
                         {order.isPendingLong && (
-                          <span className="ml-1 inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">
+                          <span className="ms-1 inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">
                             &gt;30m
                           </span>
                         )}
@@ -250,7 +250,7 @@ export function OrdersTable({
                     </TableCell>
 
                     {/* Actions */}
-                    <TableCell className="py-4 text-right">
+                    <TableCell className="py-4 text-end">
                       <div className="flex items-center justify-end gap-1.5">
                         {/* Call button */}
                         <a
@@ -352,7 +352,7 @@ export function OrdersTable({
                   <span className="text-xs text-muted block">To collect:</span>
                   <span className="text-base font-bold text-ink">{formatPrice(order.amountDue)}</span>
                   {order.shippingFeeMissing && (
-                    <span className="text-[11px] text-amber-600 ml-1.5 font-medium">(Fee pending)</span>
+                    <span className="text-[11px] text-amber-600 ms-1.5 font-medium">(Fee pending)</span>
                   )}
                 </div>
 

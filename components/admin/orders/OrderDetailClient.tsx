@@ -339,7 +339,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
               onClick={() => handleCopy(order.orderNumber, "number")}
               className="rounded-xl border-line"
             >
-              {copiedNumber ? <Check className="h-4 w-4 text-green-600 mr-1.5" /> : <Copy className="h-4 w-4 mr-1.5" />}
+              {copiedNumber ? <Check className="h-4 w-4 text-green-600 me-1.5" /> : <Copy className="h-4 w-4 me-1.5" />}
               Copy #
             </Button>
 
@@ -373,7 +373,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                 disabled={actionLoading}
                 className="rounded-xl border-line text-green-700 hover:bg-green-50"
               >
-                <RotateCcw className="h-4 w-4 mr-1.5" />
+                <RotateCcw className="h-4 w-4 me-1.5" />
                 Reopen Order
               </Button>
             )}
@@ -431,7 +431,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
             <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
             <span>Order Attention Items:</span>
           </div>
-          <ul className="list-disc pl-7 space-y-1 text-xs md:text-sm">
+          <ul className="list-disc ps-7 space-y-1 text-xs md:text-sm">
             {order.shippingFeeMissing && (
               <li className="flex flex-wrap items-center gap-2">
                 <span>Delivery fee has not been recorded yet.</span>
@@ -562,7 +562,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                         </div>
                       </div>
 
-                      <div className="text-right">
+                      <div className="text-end">
                         <p className="font-bold text-ink text-sm md:text-base">
                           {formatPrice(item.price * item.quantity)}
                         </p>
@@ -571,7 +571,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
 
                     {/* Bundle Breakdown if bundle */}
                     {bundleSnapshot && (
-                      <div className="ml-17 rounded-xl bg-canvas p-3 border border-line/60 space-y-1.5 text-xs">
+                      <div className="ms-17 rounded-xl bg-canvas p-3 border border-line/60 space-y-1.5 text-xs">
                         <p className="font-semibold text-primary text-[11px] uppercase tracking-wider">
                           Bundle Components:
                         </p>
@@ -633,7 +633,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                         value={feeInput}
                         onChange={(e) => setFeeInput(e.target.value)}
                         placeholder="EGP"
-                        className="w-24 h-8 text-right rounded-lg text-xs"
+                        className="w-24 h-8 text-end rounded-lg text-xs"
                       />
                       <Button
                         size="sm"
@@ -700,7 +700,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                   disabled={actionLoading}
                   className="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold"
                 >
-                  <DollarSign className="h-4 w-4 mr-1" />
+                  <DollarSign className="h-4 w-4 me-1" />
                   Mark Payment Collected
                 </Button>
               ) : (
@@ -718,7 +718,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
               Order Event Timeline ({order.events.length})
             </h3>
 
-            <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-line">
+            <div className="relative ps-6 space-y-6 before:absolute before:start-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-line">
               {order.events.map((evt) => (
                 <div key={evt.id} className="relative group text-xs md:text-sm">
                   {/* Bullet */}
@@ -820,7 +820,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                     onClick={() => handleCopy(`${order.address}, ${order.city}, ${order.governorate}`, "address")}
                     className="h-6 px-1.5 text-xs text-muted hover:text-ink"
                   >
-                    {copiedAddress ? <Check className="h-3 w-3 text-green-600 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
+                    {copiedAddress ? <Check className="h-3 w-3 text-green-600 me-1" /> : <Copy className="h-3 w-3 me-1" />}
                     Copy
                   </Button>
                 </div>
@@ -839,7 +839,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                   >
                     <MapPin className="h-3.5 w-3.5" />
                     Open in Google Maps
-                    <ExternalLink className="h-3 w-3 ml-0.5" />
+                    <ExternalLink className="h-3 w-3 ms-0.5" />
                   </a>
                 </div>
               </div>
@@ -870,7 +870,7 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: OrderDetail 
                     disabled={actionLoading}
                     className="w-full bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold py-2.5 shadow-luxury-sm"
                   >
-                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                    <CheckCircle2 className="h-4 w-4 me-2" />
                     Confirm with Customer
                   </Button>
 

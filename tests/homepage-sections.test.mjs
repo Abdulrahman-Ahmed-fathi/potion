@@ -26,7 +26,7 @@ function readFile(rel) {
 
 // Test 3: Homepage page.tsx passes correct limits
 {
-  const src = readFile("app/(store)/page.tsx");
+  const src = readFile("app/(store)/[locale]/page.tsx");
   assert.ok(src.includes("getFeaturedProducts(10)"), "getFeaturedProducts should be called with limit 10");
   assert.ok(src.includes("getBestSellerProducts(10)"), "getBestSellerProducts should be called with limit 10");
   assert.ok(src.includes("getPotionProducts(10)"), "getPotionProducts should be called with limit 10");

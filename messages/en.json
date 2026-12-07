@@ -1,0 +1,86 @@
+{
+  "common": {
+    "brandName": "POTION",
+    "currency": "EGP",
+    "languageArabic": "العربية",
+    "languageEnglish": "English",
+    "switchLanguage": "Switch language",
+    "loading": "Loading...",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "backToHome": "Back to Home",
+    "search": "Search",
+    "close": "Close",
+    "itemCount": "{count, plural, =0 {0 items} one {1 item} other {# items}}",
+    "deliveryDays": "{min}–{max, plural, one {# day} other {# days}}"
+  },
+  "store": {
+    "nav": {
+      "home": "Home",
+      "products": "Products",
+      "brands": "Brands",
+      "bundles": "Bundles",
+      "about": "About",
+      "trackOrder": "Track Order",
+      "wishlist": "Wishlist",
+      "cart": "Cart",
+      "searchPlaceholder": "Search perfumes, skincare, brands..."
+    },
+    "home": {
+      "heroTitle": "Welcome to POTION",
+      "featuredProducts": "Featured Products",
+      "bestSellers": "Best Sellers",
+      "shopAll": "Shop All Products"
+    },
+    "cart": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty.",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout",
+      "addToCart": "Add to cart",
+      "outOfStock": "Out of stock"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "cashOnDelivery": "Cash on delivery",
+      "shipping": "Shipping",
+      "governorate": "Governorate",
+      "placeOrder": "Place Order",
+      "emailRequired": "Email is required"
+    },
+    "footer": {
+      "cashOnDelivery": "Cash on delivery only across all Egyptian governorates",
+      "madeInEgypt": "Made with pride in Egypt",
+      "deliveredNationwide": "Delivered nationwide"
+    }
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "products": "Products",
+      "brands": "Brands",
+      "categories": "Categories",
+      "shipping": "Shipping",
+      "messages": "Messages",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "orders": {
+      "title": "Orders",
+      "status": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "PROCESSING": "Processing",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled"
+      },
+      "amountDue": "Amount due",
+      "phoneConfirmation": "Phone confirmation"
+    }
+  },
+  "emails": {
+    "orderConfirmedSubject": "Your POTION order #{orderNumber} is received",
+    "orderStatusSubject": "Update on your POTION order #{orderNumber}"
+  }
+}

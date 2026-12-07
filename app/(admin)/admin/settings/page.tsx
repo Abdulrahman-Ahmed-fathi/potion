@@ -384,7 +384,7 @@ export default function AdminSettingsPage() {
                     </button>
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-black/40 mr-2">#{idx + 1}</span>
+                    <span className="text-xs font-mono text-black/40 me-2">#{idx + 1}</span>
                     <span className="text-sm font-semibold text-black">{secMeta.label}</span>
                   </div>
                 </div>
@@ -859,7 +859,7 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* Sticky Bottom Save Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:left-16 lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:start-16 lg:start-64">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-xs text-black/60">
             {isDirty ? (

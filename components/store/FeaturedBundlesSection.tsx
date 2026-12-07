@@ -343,7 +343,7 @@ export function FeaturedBundlesSection({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/5" />
 
                     {/* Badges */}
-                    <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                    <div className="absolute start-3 top-3 flex flex-wrap gap-2">
 
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
                         <Package className="h-3 w-3" />
@@ -361,7 +361,7 @@ export function FeaturedBundlesSection({
                     {/* Included Products Count */}
                     {bundle.bundleItems &&
                       bundle.bundleItems.length > 0 && (
-                        <div className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                        <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
                           {bundle.bundleItems.length} Included Products
                         </div>
                       )}

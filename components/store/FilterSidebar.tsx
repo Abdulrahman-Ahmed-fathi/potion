@@ -155,7 +155,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Brand
           </h3>
-          <div className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+          <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
             {brands.map((b) => {
               const isChecked = selectedBrands.includes(b.slug);
               return (
@@ -191,7 +191,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Category
           </h3>
-          <div className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+          <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
             {categories.map((cat) => {
               const isChecked = selectedCategories.includes(cat.slug);
               return (

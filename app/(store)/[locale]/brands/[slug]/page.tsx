@@ -106,6 +106,7 @@ export default async function BrandDetailPage({
 
           <div
             aria-hidden="true"
+            // rtl-allow: decorative background glow 
             className="pointer-events-none absolute -bottom-40 left-1/4 h-[350px] w-[350px] rounded-full bg-primary/[0.035] blur-3xl"
           />
 
@@ -207,11 +208,13 @@ export default async function BrandDetailPage({
                 {/* Decorative Accents */}
                 <div
                   aria-hidden="true"
+                  // rtl-allow: decorative background glow 
                   className="absolute left-[7%] top-[20%] h-3 w-3 rounded-full bg-primary/30"
                 />
 
                 <div
                   aria-hidden="true"
+                  // rtl-allow: decorative background glow 
                   className="absolute bottom-[18%] left-[12%] h-2 w-2 rounded-full bg-primary/20"
                 />
 

@@ -37,7 +37,7 @@ export function ProductSizeSelector({
               onSelect(variant.id);
             }}
             className={cn(
-              "relative overflow-hidden rounded-lg border text-left transition-colors",
+              "relative overflow-hidden rounded-lg border text-start transition-colors",
               size === "lg" ? "px-4 py-3" : "px-2 py-1.5",
               isSelected
                 ? "border-brown bg-primary/5"

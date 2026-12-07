@@ -39,9 +39,9 @@ test("JSON-LD: escapes < as \\u003c when product name contains </script>", () =>
 });
 
 test("JSON-LD: both store layout and product page use serializeJsonLd", () => {
-  const layoutSrc = fs.readFileSync(path.join(ROOT, "app/(store)/layout.tsx"), "utf8");
+  const layoutSrc = fs.readFileSync(path.join(ROOT, "app/(store)/[locale]/layout.tsx"), "utf8");
   const productSrc = fs.readFileSync(
-    path.join(ROOT, "app/(store)/products/[slug]/page.tsx"),
+    path.join(ROOT, "app/(store)/[locale]/products/[slug]/page.tsx"),
     "utf8"
   );
   assert.equal(layoutSrc.includes("serializeJsonLd("), true);
