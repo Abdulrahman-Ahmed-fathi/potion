@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp, retryAfterSeconds } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    if (ip) {
+      const key = `search:${ip}`;
+      if (!checkRateLimit(key, 60, 60_000)) {
+        return NextResponse.json(
+          { error: "Too many search requests. Please slow down." },
+          {
+            status: 429,
+            headers: { "Retry-After": String(retryAfterSeconds(key)) },
+          }
+        );
+      }
+    }
+
     const q = request.nextUrl.searchParams.get("q")?.trim() || "";
     if (q.length < 2) {
       return NextResponse.json({ products: [], brands: [] });

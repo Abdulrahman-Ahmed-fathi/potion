@@ -37,7 +37,7 @@ function verifyReceiptToken(token, orderNumber) {
 }
 
 test("generates a token and verifies it correctly", () => {
-  const token = generateReceiptToken("POT-20241116-001", new Date(2026, 10, 16));
+  const token = generateReceiptToken("POT-20241116-001", new Date());
   assert.equal(verifyReceiptToken(token, "POT-20241116-001"), true);
 });
 

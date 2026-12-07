@@ -4,6 +4,7 @@ import { WhatsAppButton } from "@/components/store/WhatsAppButton";
 import { getSiteSettings, getBrands, getCategories } from "@/lib/data";
 import { BRAND_NAME } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site-url";
+import { serializeJsonLd } from "@/lib/jsonld";
 
 export default async function StoreLayout({
   children,
@@ -32,7 +33,7 @@ export default async function StoreLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
       />
       <Navbar settings={settings} brands={brands} categories={categories} />
       <main className="min-h-screen pt-[68px] md:pt-[84px]">{children}</main>

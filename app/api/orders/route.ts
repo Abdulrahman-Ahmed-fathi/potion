@@ -5,13 +5,13 @@ import { createOrderSchema } from "@/lib/validations";
 import { generateOrderNumber } from "@/lib/utils";
 import { startOfCairoDay } from "@/lib/time";
 import { sendOrderEmails } from "@/lib/email";
+import { getClientIp } from "@/lib/rate-limit";
 import {
-  checkRateLimit,
-  getClientIp,
-  isRateLimited,
-  recordHit,
-  retryAfterSeconds,
-} from "@/lib/rate-limit";
+  checkDbRateLimit,
+  dbRetryAfterSeconds,
+  isDbRateLimited,
+  recordDbHit,
+} from "@/lib/rate-limit-db";
 import { syncProductStock } from "@/lib/inventory";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
@@ -74,12 +74,12 @@ export async function POST(request: NextRequest) {
     if (
       ip &&
       placedKey &&
-      (isRateLimited(placedKey, MAX_ORDERS_PER_WINDOW) ||
-        !checkRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS))
+      ((await isDbRateLimited(placedKey, MAX_ORDERS_PER_WINDOW)) ||
+        !(await checkDbRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS)))
     ) {
       const retryAfter = Math.max(
-        retryAfterSeconds(placedKey),
-        retryAfterSeconds(`order-attempt:${ip}`)
+        await dbRetryAfterSeconds(placedKey),
+        await dbRetryAfterSeconds(`order-attempt:${ip}`)
       );
       return NextResponse.json(
         {
@@ -421,7 +421,7 @@ export async function POST(request: NextRequest) {
     }
 
     // The order exists: now it counts against this client's quota.
-    if (placedKey) recordHit(placedKey, WINDOW_MS);
+    if (placedKey) await recordDbHit(placedKey, WINDOW_MS);
     // Stock changed: product pages must not keep showing the old availability.
     revalidateStock();
     revalidateAdminBadges();

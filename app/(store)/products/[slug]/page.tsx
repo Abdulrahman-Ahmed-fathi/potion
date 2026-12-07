@@ -9,6 +9,7 @@ import {
 } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import { BRAND_NAME } from "@/lib/brand";
+import { serializeJsonLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -110,7 +111,7 @@ export default async function ProductDetailPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd) }}
       />
       <ProductDetailClient
         product={product}

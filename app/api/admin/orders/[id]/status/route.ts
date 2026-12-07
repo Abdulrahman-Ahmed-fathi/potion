@@ -19,11 +19,11 @@ const statusSchema = z.object({
 });
 
 class OrderConflictError extends Error {
-  constructor(
-    message: string,
-    public status: 409 | 422
-  ) {
+  status: 409 | 422;
+
+  constructor(message: string, status: 409 | 422) {
     super(message);
+    this.status = status;
   }
 }
 

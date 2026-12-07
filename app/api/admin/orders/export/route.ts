@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { formatStoreDateTime } from "@/lib/time";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
+import { escapeCsvField } from "@/lib/csv";
 
 export const dynamic = "force-dynamic";
 
@@ -16,15 +17,6 @@ const querySchema = z.object({
   to: z.string().optional(),
   governorate: z.string().optional(),
 });
-
-function escapeCsvField(field: unknown): string {
-  if (field === null || field === undefined) return "";
-  const str = String(field);
-  if (str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r")) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
-}
 
 export async function GET(request: NextRequest) {
   const session = await auth();

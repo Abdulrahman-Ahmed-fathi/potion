@@ -23,7 +23,6 @@ import {
   getPotionProducts as loadPotionProducts,
   getBundles as loadBundles,
   getBrands as loadBrands,
-  getPartnerBrands as loadPartnerBrands,
   getBrandBySlug as loadBrandBySlug,
   getBundlesContainingProduct as loadBundlesContainingProduct,
   getProducts as loadProducts,
@@ -75,11 +74,6 @@ const cachedBundles = unstable_cache(loadBundles, ["bundles-list"], {
 });
 
 const cachedBrands = unstable_cache(loadBrands, ["brands-list"], {
-  tags: [CACHE_TAGS.catalog],
-  revalidate: SAFETY_NET_SECONDS,
-});
-
-const cachedPartnerBrands = unstable_cache(loadPartnerBrands, ["partner-brands-list"], {
   tags: [CACHE_TAGS.catalog],
   revalidate: SAFETY_NET_SECONDS,
 });
@@ -141,8 +135,11 @@ export const getBundles = (limit = 12) =>
 export const getBrands = (options?: { activeOnly?: boolean }) =>
   withBuildFallback(() => cachedBrands(options), [] as Array<Brand & { _count: { products: number } }>);
 
-export const getPartnerBrands = (limit?: number) =>
-  withBuildFallback(() => cachedPartnerBrands(limit), [] as Array<Brand & { _count: { products: number } }>);
+export const getPartnerBrands = async (limit?: number) => {
+  const brands = await getBrands({ activeOnly: true });
+  const partners = brands.filter((b) => !b.isOwn);
+  return limit ? partners.slice(0, limit) : partners;
+};
 
 export const getBrandBySlug = (slug: string) =>
   withBuildFallback(() => cachedBrandBySlug(slug), null);

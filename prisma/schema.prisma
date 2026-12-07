@@ -65,6 +65,8 @@ model Brand {
   products    Product[]
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+
+  @@index([isActive, isOwn, sortOrder])
 }
 
 model ContactMessage {
@@ -118,6 +120,8 @@ model Product {
   updatedAt       DateTime         @updatedAt
 
   @@index([isActive, createdAt])
+  @@index([isActive, isFeatured, createdAt])
+  @@index([isActive, isBestSeller, createdAt])
   @@index([brandId])
   @@index([categoryId])
   @@index([type, isActive])
@@ -275,4 +279,12 @@ model ShippingRate {
   fee         Float
   isActive    Boolean  @default(true)
   updatedAt   DateTime @updatedAt
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
+  @@index([resetAt])
 }

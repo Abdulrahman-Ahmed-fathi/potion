@@ -147,25 +147,89 @@ export async function getSiteSettings() {
   }
 }
 
-export const productInclude = {
+export const baseProductInclude = {
   category: { select: { id: true, name: true, slug: true } },
   brand: { select: { id: true, name: true, slug: true, isOwn: true, logoUrl: true } },
   variants: { orderBy: { sortOrder: "asc" as const } },
-  bundleItems: {
-    orderBy: { sortOrder: "asc" as const },
-    include: {
-      variant: {
-        include: {
-          product: {
-            include: {
-              brand: { select: { id: true, name: true, slug: true, isOwn: true } },
-            },
+};
+
+export const bundleItemsInclude = {
+  orderBy: { sortOrder: "asc" as const },
+  include: {
+    variant: {
+      include: {
+        product: {
+          include: {
+            brand: { select: { id: true, name: true, slug: true, isOwn: true } },
           },
         },
       },
     },
   },
 };
+
+export const productInclude = {
+  ...baseProductInclude,
+  bundleItems: bundleItemsInclude,
+};
+
+/**
+ * Loads bundle components for any products in the list that are of type BUNDLE
+ * and do not already have bundleItems loaded, then enriches them with bundlePricing & stock.
+ * For regular products (PERFUME, SKINCARE, etc.), no bundle queries are executed.
+ */
+export async function enrichProductsWithBundles<T extends {
+  id: string;
+  type: ProductType;
+  price: number;
+  variants: ProductVariant[];
+  bundleItems?: Array<{
+    id: string;
+    quantity: number;
+    sortOrder: number;
+    variant: ProductVariant & {
+      product: Product & {
+        brand: { id: string; name: string; slug: string; isOwn: boolean } | null;
+      };
+    };
+  }>;
+}>(products: T[]): Promise<ProductWithCategory[]> {
+  const bundleProductsToFetch = products.filter(
+    (p) => p.type === "BUNDLE" && (!p.bundleItems || p.bundleItems.length === 0)
+  );
+
+  if (bundleProductsToFetch.length > 0) {
+    const bundleIds = bundleProductsToFetch.map((p) => p.id);
+    const bundleItems = await prisma.bundleItem.findMany({
+      where: { bundleId: { in: bundleIds } },
+      orderBy: { sortOrder: "asc" },
+      include: {
+        variant: {
+          include: {
+            product: {
+              include: {
+                brand: { select: { id: true, name: true, slug: true, isOwn: true } },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const itemsByBundleId = new Map<string, typeof bundleItems>();
+    for (const item of bundleItems) {
+      const list = itemsByBundleId.get(item.bundleId) || [];
+      list.push(item);
+      itemsByBundleId.set(item.bundleId, list);
+    }
+
+    for (const p of bundleProductsToFetch) {
+      p.bundleItems = itemsByBundleId.get(p.id) || [];
+    }
+  }
+
+  return products.map(enrichProductWithBundleData) as unknown as ProductWithCategory[];
+}
 
 /**
  * Decorates a product with computed bundle pricing and stock if it is a BUNDLE.
@@ -220,11 +284,11 @@ export async function getFeaturedProducts(limit = 6) {
   try {
     const products = await prisma.product.findMany({
       where: { isActive: true, isFeatured: true },
-      include: productInclude,
+      include: baseProductInclude,
       take: limit,
       orderBy: { createdAt: "desc" },
     });
-    return products.map(enrichProductWithBundleData);
+    return await enrichProductsWithBundles(products);
   } catch (error) {
     return handleDbError("featured products", error, [] as ProductWithCategory[]);
   }
@@ -234,11 +298,11 @@ export async function getBestSellerProducts(limit = 8) {
   try {
     const products = await prisma.product.findMany({
       where: { isActive: true, isBestSeller: true },
-      include: productInclude,
+      include: baseProductInclude,
       take: limit,
       orderBy: { createdAt: "desc" },
     });
-    return products.map(enrichProductWithBundleData);
+    return await enrichProductsWithBundles(products);
   } catch (error) {
     return handleDbError("best seller products", error, [] as ProductWithCategory[]);
   }
@@ -252,7 +316,7 @@ export async function getPotionProducts(limit = 8) {
         brand: { isOwn: true },
         type: { not: "BUNDLE" },
       },
-      include: productInclude,
+      include: baseProductInclude,
       take: limit,
       orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
     });
@@ -298,19 +362,9 @@ export async function getBrands(options?: { activeOnly?: boolean }) {
 
 export async function getPartnerBrands(limit?: number) {
   try {
-    return await prisma.brand.findMany({
-      where: {
-        isActive: true,
-        isOwn: false,
-      },
-      include: {
-        _count: {
-          select: { products: { where: { isActive: true } } },
-        },
-      },
-      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-      ...(limit ? { take: limit } : {}),
-    });
+    const brands = await getBrands({ activeOnly: true });
+    const partners = brands.filter((b) => !b.isOwn);
+    return limit ? partners.slice(0, limit) : partners;
   } catch (error) {
     return handleDbError("partner brands", error, [] as Array<Brand & { _count: { products: number } }>);
   }
@@ -332,7 +386,7 @@ export async function getBrandBySlug(rawSlug: string) {
       include: {
         products: {
           where: { isActive: true },
-          include: productInclude,
+          include: baseProductInclude,
           orderBy: { createdAt: "desc" },
         },
         _count: {
@@ -341,9 +395,10 @@ export async function getBrandBySlug(rawSlug: string) {
       },
     });
     if (!brand) return null;
+    const enrichedProducts = await enrichProductsWithBundles(brand.products);
     return {
       ...brand,
-      products: brand.products.map(enrichProductWithBundleData),
+      products: enrichedProducts,
     };
   } catch (error) {
     return handleDbError(`brand "${slug}"`, error, null);
@@ -433,12 +488,12 @@ export async function getProducts(filters?: {
   try {
     const products = await prisma.product.findMany({
       where,
-      include: productInclude,
+      include: baseProductInclude,
       orderBy,
       ...(filters?.take ? { take: filters.take } : {}),
     });
 
-    const enriched = products.map(enrichProductWithBundleData);
+    const enriched = await enrichProductsWithBundles(products);
     if (filters?.inStockOnly) {
       return enriched.filter((p) => {
         if (p.type === "BUNDLE") return (p.bundleStock || 0) > 0;
@@ -457,10 +512,11 @@ export async function getProductBySlug(rawSlug: string) {
   try {
     const product = await prisma.product.findUnique({
       where: { slug },
-      include: productInclude,
+      include: baseProductInclude,
     });
     if (!product) return null;
-    return enrichProductWithBundleData(product);
+    const [enriched] = await enrichProductsWithBundles([product]);
+    return enriched || null;
   } catch (error) {
     return handleDbError(`product "${slug}"`, error, null);
   }
