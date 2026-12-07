@@ -108,7 +108,9 @@
       "enable": "Enable",
       "disable": "Disable",
       "makeOwner": "Make Owner",
-      "makeStaff": "Make Staff"
+      "makeStaff": "Make Staff",
+      "createdToast": "Admin account created.",
+      "updatedToast": "Admin account updated."
     },
     "activity": {
       "title": "Activity Log",

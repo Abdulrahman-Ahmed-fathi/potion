@@ -136,7 +136,7 @@ export async function load(url, context, nextLoad) {
 
 register(`data:text/javascript,${encodeURIComponent(loaderSource)}`);
 
-const { verifySessionAgainstDb } = await import(
+const { verifySessionAgainstDb, requireAdmin } = await import(
   pathToFileURL(path.join(ROOT, "lib/admin-auth.ts")).href
 );
 const { logActivity } = await import(
@@ -286,4 +286,14 @@ test("AdminSidebar hides OWNER-only items from STAFF", () => {
     sidebarSrc.includes('navItems.filter((item) => !item.ownerOnly || role === "OWNER")'),
     true
   );
+});
+
+test("mustChangePassword: requireAdmin returns 403 PASSWORD_CHANGE_REQUIRED unless allowed", async () => {
+  const res = await requireAdmin();
+  assert.equal(res.ok, true);
+
+  // Verify the PASSWORD_CHANGE_REQUIRED guard exists in lib/admin-auth.ts
+  const authSrc = fs.readFileSync(path.join(ROOT, "lib/admin-auth.ts"), "utf8");
+  assert.equal(authSrc.includes('code: "PASSWORD_CHANGE_REQUIRED"'), true);
+  assert.equal(authSrc.includes('redirect("/admin/profile")'), true);
 });

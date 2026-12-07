@@ -4,6 +4,15 @@ import { z } from "zod";
 import { requireAdmin, invalidateAdminUserCache } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activity-log";
+import {
+  dbRetryAfterSeconds,
+  isDbRateLimited,
+  recordDbHit,
+  resetDbRateLimit,
+} from "@/lib/rate-limit-db";
+
+const PW_GUESS_MAX = 5;
+const PW_GUESS_WINDOW_MS = 15 * 60 * 1000;
 
 const profilePatchSchema = z.discriminatedUnion("action", [
   z.object({
@@ -18,7 +27,7 @@ const profilePatchSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function GET() {
-  const guard = await requireAdmin();
+  const guard = await requireAdmin({ allowMustChangePassword: true });
   if (!guard.ok) return guard.response;
 
   return NextResponse.json({
@@ -32,7 +41,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: NextRequest) {
-  const guard = await requireAdmin();
+  const guard = await requireAdmin({ allowMustChangePassword: true });
   if (!guard.ok) return guard.response;
   const adminUser = guard.user;
 
@@ -71,6 +80,15 @@ export async function PATCH(request: NextRequest) {
       return res;
     }
 
+    const rateKey = `profile-pw:${adminUser.id}`;
+    if (await isDbRateLimited(rateKey, PW_GUESS_MAX)) {
+      const retryAfter = await dbRetryAfterSeconds(rateKey);
+      return NextResponse.json(
+        { error: "Too many incorrect password attempts. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(retryAfter) } }
+      );
+    }
+
     const dbUser = await prisma.adminUser.findUnique({
       where: { id: adminUser.id },
       select: { id: true, password: true },
@@ -81,8 +99,11 @@ export async function PATCH(request: NextRequest) {
 
     const valid = await bcrypt.compare(parsed.data.currentPassword, dbUser.password);
     if (!valid) {
+      await recordDbHit(rateKey, PW_GUESS_WINDOW_MS);
       return NextResponse.json({ error: "Current password is incorrect" }, { status: 400 });
     }
+
+    await resetDbRateLimit(rateKey);
 
     const passwordHash = await bcrypt.hash(parsed.data.newPassword, 12);
     const updated = await prisma.adminUser.update({

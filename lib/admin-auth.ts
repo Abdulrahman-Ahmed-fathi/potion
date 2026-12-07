@@ -78,11 +78,18 @@ export type AdminAuthResult =
   | { ok: true; user: VerifiedAdminUser }
   | { ok: false; response: NextResponse };
 
+export interface RequireAdminOptions {
+  allowMustChangePassword?: boolean;
+}
+
 /**
  * Verifies the session and checks the database (30s cache) that the user
  * is active and their tokenVersion still matches. Returns 401 if not.
+ * Returns 403 PASSWORD_CHANGE_REQUIRED if mustChangePassword is true and not allowed.
  */
-export async function requireAdmin(): Promise<AdminAuthResult> {
+export async function requireAdmin(
+  options: RequireAdminOptions = {}
+): Promise<AdminAuthResult> {
   const session = await auth();
   const user = await verifySessionAgainstDb(
     session as { user?: { id?: string; tokenVersion?: number } } | null
@@ -93,6 +100,15 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
       response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
     };
   }
+  if (user.mustChangePassword && !options.allowMustChangePassword) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Password change required", code: "PASSWORD_CHANGE_REQUIRED" },
+        { status: 403 }
+      ),
+    };
+  }
   return { ok: true, user };
 }
 
@@ -100,8 +116,11 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
  * Verifies the admin session AND enforces the required role (e.g. "OWNER").
  * Returns 401 if unauthenticated/disabled/stale token, or 403 if wrong role.
  */
-export async function requireRole(role: AdminRole): Promise<AdminAuthResult> {
-  const result = await requireAdmin();
+export async function requireRole(
+  role: AdminRole,
+  options: RequireAdminOptions = {}
+): Promise<AdminAuthResult> {
+  const result = await requireAdmin(options);
   if (!result.ok) return result;
   if (result.user.role !== role) {
     return {
@@ -113,13 +132,18 @@ export async function requireRole(role: AdminRole): Promise<AdminAuthResult> {
 }
 
 /** Server Component page guard: redirects to /login if unauthenticated/disabled/stale. */
-export async function requireAdminPage(): Promise<VerifiedAdminUser> {
+export async function requireAdminPage(
+  options: RequireAdminOptions = {}
+): Promise<VerifiedAdminUser> {
   const session = await auth();
   const user = await verifySessionAgainstDb(
     session as { user?: { id?: string; tokenVersion?: number } } | null
   );
   if (!user) {
     redirect("/login");
+  }
+  if (user.mustChangePassword && !options.allowMustChangePassword) {
+    redirect("/admin/profile");
   }
   return user;
 }

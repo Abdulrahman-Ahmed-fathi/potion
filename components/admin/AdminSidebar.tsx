@@ -22,30 +22,33 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
 
 interface NavItem {
   href: string;
-  label: string;
+  labelKey: string;
   icon: typeof LayoutDashboard;
   ownerOnly?: boolean;
 }
 
 const navItems: NavItem[] = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/brands", label: "Brands", icon: Sparkles },
-  { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/shipping", label: "Shipping", icon: Truck, ownerOnly: true },
-  { href: "/admin/messages", label: "Get in Touch", icon: MessageSquare },
-  { href: "/admin/settings", label: "Settings", icon: Settings, ownerOnly: true },
-  { href: "/admin/users", label: "Admin Users", icon: Users, ownerOnly: true },
-  { href: "/admin/activity", label: "Activity Log", icon: Activity, ownerOnly: true },
-  { href: "/admin/profile", label: "Profile", icon: UserCircle },
+  { href: "/admin", labelKey: "admin.nav.dashboard", icon: LayoutDashboard },
+  { href: "/admin/orders", labelKey: "admin.nav.orders", icon: ShoppingBag },
+  { href: "/admin/products", labelKey: "admin.nav.products", icon: Package },
+  { href: "/admin/brands", labelKey: "admin.nav.brands", icon: Sparkles },
+  { href: "/admin/categories", labelKey: "admin.nav.categories", icon: Tag },
+  { href: "/admin/shipping", labelKey: "admin.nav.shipping", icon: Truck, ownerOnly: true },
+  { href: "/admin/messages", labelKey: "admin.nav.messages", icon: MessageSquare },
+  { href: "/admin/settings", labelKey: "admin.nav.settings", icon: Settings, ownerOnly: true },
+  { href: "/admin/users", labelKey: "admin.nav.users", icon: Users, ownerOnly: true },
+  { href: "/admin/activity", labelKey: "admin.nav.activity", icon: Activity, ownerOnly: true },
+  { href: "/admin/profile", labelKey: "admin.nav.profile", icon: UserCircle },
 ];
 
 interface AdminSidebarProps {
   role?: "OWNER" | "STAFF";
+  uiLocale?: AppLocale;
   pendingCount?: number;
   unreadMessages?: number;
   logoUrl?: string | null;
@@ -57,6 +60,7 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({
   role = "OWNER",
+  uiLocale = "en",
   pendingCount: initialPending = 0,
   unreadMessages: initialUnread = 0,
   logoUrl,
@@ -65,6 +69,7 @@ export function AdminSidebar({
   logoHeight,
   storeName,
 }: AdminSidebarProps) {
+  const t = getAdminTranslator(uiLocale);
   const pathname = usePathname();
   const router = useRouter();
   const [pendingCount, setPendingCount] = useState(initialPending);
@@ -113,7 +118,7 @@ export function AdminSidebar({
           <span className="absolute start-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
         )}
         <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-white" : "text-white/70")} />
-        <span className="hidden lg:inline">{item.label}</span>
+        <span className="hidden lg:inline">{t(item.labelKey)}</span>
         {item.href === "/admin/orders" && pendingCount > 0 && (
           <span className="ms-auto rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white lg:inline">
             {pendingCount}
@@ -204,7 +209,7 @@ export function AdminSidebar({
                     )}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
-                    {item.label}
+                    {t(item.labelKey)}
                   </Link>
                 );
               })}
@@ -228,7 +233,7 @@ export function AdminSidebar({
               )}
             >
               <Icon className="h-5 w-5 mb-1" />
-              {item.label}
+              {t(item.labelKey)}
               {item.href === "/admin/orders" && pendingCount > 0 && (
                 <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                   {pendingCount > 9 ? "9+" : pendingCount}

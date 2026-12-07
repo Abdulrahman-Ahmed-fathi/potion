@@ -6,7 +6,7 @@ import { isAppLocale, type AppLocale } from "@/i18n/routing";
 export const dynamic = "force-dynamic";
 
 export default async function AdminProfilePage() {
-  const user = await requireAdminPage();
+  const user = await requireAdminPage({ allowMustChangePassword: true });
   const cookieLocale = cookies().get("ADMIN_LOCALE")?.value;
   const uiLocale: AppLocale = isAppLocale(cookieLocale)
     ? cookieLocale

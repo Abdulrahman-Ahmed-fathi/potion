@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
@@ -25,6 +26,7 @@ interface AdminOrdersPageProps {
 export default async function AdminOrdersPage({
   searchParams,
 }: AdminOrdersPageProps) {
+  await requireAdminPage();
   const page = Math.max(1, Number(searchParams.page) || 1);
   const limit = Math.min(100, Math.max(1, Number(searchParams.limit) || 20));
   const searchTerm = (searchParams.q || searchParams.search || "").trim();

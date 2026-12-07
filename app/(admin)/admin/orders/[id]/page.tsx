@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/admin-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
@@ -16,6 +17,7 @@ interface AdminOrderDetailPageProps {
 export default async function AdminOrderDetailPage({
   params,
 }: AdminOrderDetailPageProps) {
+  await requireAdminPage();
   const order = await withDbRetry(() =>
     prisma.order.findUnique({
       where: { id: params.id },

@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { MessagesClient } from "@/components/admin/messages/MessagesClient";
@@ -5,6 +6,7 @@ import { MessagesClient } from "@/components/admin/messages/MessagesClient";
 export const dynamic = "force-dynamic";
 
 export default async function AdminMessagesPage() {
+  await requireAdminPage();
   const messages = await withDbRetry(() =>
     prisma.contactMessage.findMany({
       orderBy: { createdAt: "desc" },

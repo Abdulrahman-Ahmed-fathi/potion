@@ -43,8 +43,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = loginSchema.safeParse(credentials);
         if (!parsed.success) return fail();
 
-        const user = await prisma.adminUser.findUnique({
-          where: { email: parsed.data.email },
+        const normalizedEmail = parsed.data.email.trim().toLowerCase();
+        const user = await prisma.adminUser.findFirst({
+          where: { email: { equals: normalizedEmail, mode: "insensitive" } },
         });
 
         if (!user || !user.isActive) return fail();

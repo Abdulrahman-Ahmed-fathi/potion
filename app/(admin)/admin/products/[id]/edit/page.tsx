@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/admin-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ProductForm } from "@/components/admin/ProductForm";
@@ -8,6 +9,7 @@ export default async function EditProductPage({
 }: {
   params: { id: string };
 }) {
+  await requireAdminPage();
   const product = await prisma.product.findUnique({
     where: { id: params.id },
     include: {

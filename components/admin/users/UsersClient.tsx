@@ -52,7 +52,7 @@ export function UsersClient({ currentUserId, initialUsers, uiLocale }: UsersClie
       setUsers((prev) => [...prev, data.user]);
       setTempPassword(data.temporaryPassword);
       setEmail("");
-      toast.success(`${data.user.email} created`);
+      toast.success(t("admin.users.createdToast"));
     } finally {
       setCreating(false);
     }
@@ -72,7 +72,7 @@ export function UsersClient({ currentUserId, initialUsers, uiLocale }: UsersClie
         return;
       }
       setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, ...data } : u)));
-      toast.success("Updated");
+      toast.success(t("admin.users.updatedToast"));
     } finally {
       setBusyId(null);
     }

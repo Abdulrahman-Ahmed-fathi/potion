@@ -10,6 +10,14 @@ const patchUserSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
+class MutationRuleError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
@@ -28,52 +36,58 @@ export async function PATCH(
       );
     }
 
-    const target = await prisma.adminUser.findUnique({
-      where: { id: params.id },
-      select: { id: true, email: true, role: true, isActive: true },
-    });
-    if (!target) {
-      return NextResponse.json({ error: "Admin user not found" }, { status: 404 });
-    }
+    const updated = await prisma.$transaction(async (tx) => {
+      // Lock active OWNER rows so concurrent requests cannot race past the last-owner check
+      const lockedOwners = await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT id FROM "AdminUser"
+        WHERE "role" = 'OWNER'::"AdminRole" AND "isActive" = true
+        FOR UPDATE
+      `;
 
-    const activeOwnerCount = await prisma.adminUser.count({
-      where: { role: "OWNER", isActive: true },
+      const target = await tx.adminUser.findUnique({
+        where: { id: params.id },
+        select: { id: true, email: true, role: true, isActive: true },
+      });
+      if (!target) {
+        throw new MutationRuleError("Admin user not found", 404);
+      }
+
+      const ruleError = validateAdminUserMutation({
+        actorId: adminUser.id,
+        targetUser: target,
+        nextIsActive: parsed.data.isActive,
+        nextRole: parsed.data.role,
+        activeOwnerCount: lockedOwners.length,
+      });
+      if (ruleError) {
+        throw new MutationRuleError(ruleError, 400);
+      }
+
+      const shouldBumpToken =
+        parsed.data.isActive === false ||
+        (parsed.data.role !== undefined && parsed.data.role !== target.role);
+
+      return tx.adminUser.update({
+        where: { id: target.id },
+        data: {
+          ...(parsed.data.role !== undefined ? { role: parsed.data.role } : {}),
+          ...(parsed.data.isActive !== undefined ? { isActive: parsed.data.isActive } : {}),
+          ...(shouldBumpToken ? { tokenVersion: { increment: 1 } } : {}),
+        },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+          isActive: true,
+          locale: true,
+          mustChangePassword: true,
+          createdAt: true,
+          lastLoginAt: true,
+        },
+      });
     });
 
-    const ruleError = validateAdminUserMutation({
-      actorId: adminUser.id,
-      targetUser: target,
-      nextIsActive: parsed.data.isActive,
-      nextRole: parsed.data.role,
-      activeOwnerCount,
-    });
-    if (ruleError) {
-      return NextResponse.json({ error: ruleError }, { status: 400 });
-    }
-
-    const shouldBumpToken =
-      parsed.data.isActive === false ||
-      (parsed.data.role !== undefined && parsed.data.role !== target.role);
-
-    const updated = await prisma.adminUser.update({
-      where: { id: target.id },
-      data: {
-        ...(parsed.data.role !== undefined ? { role: parsed.data.role } : {}),
-        ...(parsed.data.isActive !== undefined ? { isActive: parsed.data.isActive } : {}),
-        ...(shouldBumpToken ? { tokenVersion: { increment: 1 } } : {}),
-      },
-      select: {
-        id: true,
-        email: true,
-        role: true,
-        isActive: true,
-        locale: true,
-        mustChangePassword: true,
-        createdAt: true,
-        lastLoginAt: true,
-      },
-    });
-    invalidateAdminUserCache(target.id);
+    invalidateAdminUserCache(updated.id);
 
     await logActivity({
       actorId: adminUser.id,
@@ -87,6 +101,9 @@ export async function PATCH(
 
     return NextResponse.json(updated);
   } catch (error) {
+    if (error instanceof MutationRuleError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error("Failed to update admin user:", error);
     return NextResponse.json({ error: "Failed to update admin user" }, { status: 500 });
   }

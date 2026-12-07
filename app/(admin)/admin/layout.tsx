@@ -1,8 +1,10 @@
+import { cookies } from "next/headers";
 import { requireAdminPage } from "@/lib/admin-auth";
 import { getCachedAdminBadges } from "@/lib/admin-badges";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
 import { getSiteSettings } from "@/lib/data";
+import { isAppLocale, type AppLocale } from "@/i18n/routing";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +13,13 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const adminUser = await requireAdminPage();
+  const adminUser = await requireAdminPage({ allowMustChangePassword: true });
+  const cookieLocale = cookies().get("ADMIN_LOCALE")?.value;
+  const uiLocale: AppLocale = isAppLocale(cookieLocale)
+    ? cookieLocale
+    : isAppLocale(adminUser.locale)
+      ? adminUser.locale
+      : "en";
   const [{ pendingCount, unreadMessages }, settings] = await Promise.all([
     getCachedAdminBadges(),
     getSiteSettings(),
@@ -21,6 +29,7 @@ export default async function AdminLayout({
     <div className="flex h-screen overflow-hidden bg-canvas" data-lenis-prevent>
       <AdminSidebar
         role={adminUser.role}
+        uiLocale={uiLocale}
         pendingCount={pendingCount}
         unreadMessages={unreadMessages}
         logoUrl={settings.logoUrl}

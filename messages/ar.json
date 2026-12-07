@@ -108,7 +108,9 @@
       "enable": "تفعيل",
       "disable": "تعطيل",
       "makeOwner": "ترقية لمالك",
-      "makeStaff": "تحويل لموظف"
+      "makeStaff": "تحويل لموظف",
+      "createdToast": "تم إنشاء حساب المشرف.",
+      "updatedToast": "تم تحديث حساب المشرف."
     },
     "activity": {
       "title": "سجل النشاط",

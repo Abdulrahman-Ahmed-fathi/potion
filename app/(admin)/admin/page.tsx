@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/admin-auth";
 import { Suspense } from "react";
 import {
   DashboardContent,
@@ -6,7 +7,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  await requireAdminPage();
   return (
     <Suspense fallback={<DashboardSkeleton />}>
       <DashboardContent />
