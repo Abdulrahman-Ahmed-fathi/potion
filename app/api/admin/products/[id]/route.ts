@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
-import { auth } from "@/lib/auth";
+import { requireAdmin, requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { productPatchSchema } from "@/lib/validations";
 import { syncProductStock } from "@/lib/inventory";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 import {
   calculateBundleStock,
   validateBundleRules,
@@ -18,10 +19,8 @@ export async function GET(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
 
   try {
     const product = await prisma.product.findUnique({
@@ -47,10 +46,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -283,6 +281,14 @@ export async function PATCH(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: product.type === "BUNDLE" ? "BUNDLE_UPDATED" : "PRODUCT_UPDATED",
+      entityType: product.type === "BUNDLE" ? "Bundle" : "Product",
+      entityId: product.id,
+      summary: `Updated ${product.type === "BUNDLE" ? "bundle" : "product"} ${product.name}`,
+    });
 
     return NextResponse.json(enrichProductWithBundleData(product));
   } catch (error) {
@@ -302,10 +308,9 @@ export async function DELETE(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const orderCount = await prisma.orderItem.count({
@@ -318,11 +323,27 @@ export async function DELETE(
         data: { isActive: false },
       });
       revalidateCatalog();
+      await logActivity({
+        actorId: adminUser.id,
+        actorEmail: adminUser.email,
+        action: "PRODUCT_ARCHIVED",
+        entityType: "Product",
+        entityId: params.id,
+        summary: `Archived product ${params.id} (has order history)`,
+      });
       return NextResponse.json({ softDeleted: true });
     }
 
     await prisma.product.delete({ where: { id: params.id } });
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "PRODUCT_DELETED",
+      entityType: "Product",
+      entityId: params.id,
+      summary: `Deleted product ${params.id}`,
+    });
     return NextResponse.json({ deleted: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });

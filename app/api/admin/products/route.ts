@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { productSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 import {
   calculateBundleStock,
   validateBundleRules,
@@ -16,10 +17,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const timing = createServerTiming();
-  const session = await timing.time("auth", () => auth());
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
     const { searchParams } = request.nextUrl;
@@ -134,10 +133,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -276,6 +274,14 @@ export async function POST(request: NextRequest) {
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: product.type === "BUNDLE" ? "BUNDLE_CREATED" : "PRODUCT_CREATED",
+      entityType: product.type === "BUNDLE" ? "Bundle" : "Product",
+      entityId: product.id,
+      summary: `Created ${product.type === "BUNDLE" ? "bundle" : "product"} ${product.name}`,
+    });
 
     return NextResponse.json(enrichProductWithBundleData(product), { status: 201 });
   } catch (error) {

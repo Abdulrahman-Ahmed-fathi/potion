@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import { syncProductStock } from "@/lib/inventory";
@@ -31,10 +31,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     let body: unknown;
@@ -121,7 +120,7 @@ export async function PATCH(
           orderId: params.id,
           type: "STATUS_CHANGE",
           message: `Status changed from ${existing.status} to ${newStatus}`,
-          actorEmail: session.user?.email || null,
+          actorEmail: adminUser.email || null,
         },
       });
 
@@ -131,7 +130,7 @@ export async function PATCH(
             orderId: params.id,
             type: "PAYMENT",
             message: `Payment collected on delivery (${amountToCollect.toFixed(2)} EGP)`,
-            actorEmail: session.user?.email || null,
+            actorEmail: adminUser.email || null,
           },
         });
       }

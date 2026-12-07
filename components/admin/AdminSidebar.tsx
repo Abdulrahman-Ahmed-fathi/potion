@@ -13,6 +13,9 @@ import {
   Truck,
   MessageSquare,
   Settings,
+  Users,
+  Activity,
+  UserCircle,
   LogOut,
   MoreHorizontal,
   X,
@@ -20,28 +23,29 @@ import {
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
-const navItems = [
+interface NavItem {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  ownerOnly?: boolean;
+}
+
+const navItems: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/brands", label: "Brands", icon: Sparkles },
   { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/shipping", label: "Shipping", icon: Truck },
+  { href: "/admin/shipping", label: "Shipping", icon: Truck, ownerOnly: true },
   { href: "/admin/messages", label: "Get in Touch", icon: MessageSquare },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/settings", label: "Settings", icon: Settings, ownerOnly: true },
+  { href: "/admin/users", label: "Admin Users", icon: Users, ownerOnly: true },
+  { href: "/admin/activity", label: "Activity Log", icon: Activity, ownerOnly: true },
+  { href: "/admin/profile", label: "Profile", icon: UserCircle },
 ];
 
-// Bottom bar keeps the highest-traffic sections directly reachable (plus the
-// two that carry live notification badges), everything else lives behind
-// "More" so icons stay large enough to tap reliably on small screens.
-const mobileItems = navItems.filter((i) =>
-  ["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
-);
-const moreItems = navItems.filter(
-  (i) => !["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
-);
-
 interface AdminSidebarProps {
+  role?: "OWNER" | "STAFF";
   pendingCount?: number;
   unreadMessages?: number;
   logoUrl?: string | null;
@@ -52,6 +56,7 @@ interface AdminSidebarProps {
 }
 
 export function AdminSidebar({
+  role = "OWNER",
   pendingCount: initialPending = 0,
   unreadMessages: initialUnread = 0,
   logoUrl,
@@ -65,6 +70,14 @@ export function AdminSidebar({
   const [pendingCount, setPendingCount] = useState(initialPending);
   const [unreadMessages, setUnreadMessages] = useState(initialUnread);
   const [moreOpen, setMoreOpen] = useState(false);
+
+  const visibleItems = navItems.filter((item) => !item.ownerOnly || role === "OWNER");
+  const mobileItems = visibleItems.filter((i) =>
+    ["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
+  );
+  const moreItems = visibleItems.filter(
+    (i) => !["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
+  );
 
   useEffect(() => {
     setPendingCount(initialPending);
@@ -136,7 +149,7 @@ export function AdminSidebar({
           </Link>
         </div>
         <nav className="flex-1 space-y-1 py-6">
-          {navItems.map((item) => (
+          {visibleItems.map((item) => (
             <NavLink key={item.href} item={item} />
           ))}
         </nav>

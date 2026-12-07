@@ -44,6 +44,9 @@ export async function resolve(specifier, context, nextResolve) {
   if (specifier === "next/cache") {
     return { shortCircuit: true, url: "mock:next-cache" };
   }
+  if (specifier === "next/navigation") {
+    return { shortCircuit: true, url: "mock:next-navigation" };
+  }
   if (specifier === "react") {
     return { shortCircuit: true, url: "mock:react" };
   }
@@ -95,6 +98,13 @@ export async function load(url, context, nextLoad) {
       source: "export function revalidateTag() {} export function revalidatePath() {} export function unstable_cache(fn) { return fn; }",
     };
   }
+  if (url === "mock:next-navigation") {
+    return {
+      shortCircuit: true,
+      format: "module",
+      source: "export function redirect(url) { throw new Error('REDIRECT:' + url); }",
+    };
+  }
   if (url === "mock:react") {
     return {
       shortCircuit: true,
@@ -124,6 +134,7 @@ function findRouteFiles(dir) {
 const HTTP_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"];
 
 const EXPECTED_ADMIN_ROUTES = [
+  "app/api/admin/activity/route.ts",
   "app/api/admin/brands/[id]/route.ts",
   "app/api/admin/brands/reorder/route.ts",
   "app/api/admin/brands/route.ts",
@@ -145,10 +156,13 @@ const EXPECTED_ADMIN_ROUTES = [
   "app/api/admin/products/[id]/route.ts",
   "app/api/admin/products/bulk/route.ts",
   "app/api/admin/products/route.ts",
+  "app/api/admin/profile/route.ts",
   "app/api/admin/settings/route.ts",
   "app/api/admin/shipping/route.ts",
   "app/api/admin/stats/route.ts",
   "app/api/admin/uploads/route.ts",
+  "app/api/admin/users/[id]/route.ts",
+  "app/api/admin/users/route.ts",
 ];
 
 test("every app/api/admin/** route returns 401 when called without a session", async (t) => {

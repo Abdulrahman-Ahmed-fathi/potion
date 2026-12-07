@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { syncProductStock } from "@/lib/inventory";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 const quickEditSchema = z.object({
   variantId: z.string(),
@@ -15,10 +16,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -57,6 +57,15 @@ export async function PATCH(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "PRODUCT_QUICK_EDITED",
+      entityType: "Product",
+      entityId: params.id,
+      summary: `Quick-edited price/stock on product ${params.id}`,
+      meta: { variantId: parsed.data.variantId, price, stock },
+    });
 
     return NextResponse.json({ success: true, price, stock });
   } catch (error) {

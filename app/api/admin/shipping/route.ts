@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { shippingRatesSchema, EGYPTIAN_GOVERNORATES } from "@/lib/validations";
 import { revalidateShipping } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 import { roundMoney } from "@/lib/shipping";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
   try {
     const rows = await withDbRetry(() => prisma.shippingRate.findMany());
     const byGov = new Map(rows.map((r) => [r.governorate, r]));
@@ -36,8 +37,9 @@ export async function GET() {
 
 // Saves the whole table in one atomic step.
 export async function PUT(request: NextRequest) {
-  const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   let body: unknown;
   try {
@@ -73,6 +75,14 @@ export async function PUT(request: NextRequest) {
     );
     await prisma.$transaction(ops);
     revalidateShipping();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "SHIPPING_UPDATED",
+      entityType: "ShippingRate",
+      summary: `Updated ${parsed.data.rates.length} shipping rate(s)`,
+      meta: { count: parsed.data.rates.length },
+    });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to save shipping rates:", error);

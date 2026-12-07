@@ -38,11 +38,37 @@ enum ConfirmationStatus {
   CONFIRMED
 }
 
+enum AdminRole {
+  OWNER
+  STAFF
+}
+
 model AdminUser {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  password           String
+  role               AdminRole @default(OWNER)
+  isActive           Boolean   @default(true)
+  locale             String    @default("ar")
+  tokenVersion       Int       @default(0)
+  mustChangePassword Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  lastLoginAt        DateTime?
+}
+
+model AdminActivity {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  meta       String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
 }
 
 model Category {

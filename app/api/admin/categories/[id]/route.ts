@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin, requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { categoryPatchSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 import { Prisma } from "@prisma/client";
 
 export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -30,6 +30,14 @@ export async function PATCH(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "CATEGORY_UPDATED",
+      entityType: "Category",
+      entityId: category.id,
+      summary: `Updated category ${category.name}`,
+    });
 
     return NextResponse.json(category);
   } catch (error) {
@@ -53,10 +61,9 @@ export async function DELETE(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const count = await prisma.product.count({ where: { categoryId: params.id } });
@@ -70,6 +77,14 @@ export async function DELETE(
     await prisma.category.delete({ where: { id: params.id } });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "CATEGORY_DELETED",
+      entityType: "Category",
+      entityId: params.id,
+      summary: `Deleted category ${params.id}`,
+    });
 
     return NextResponse.json({ deleted: true });
   } catch {

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 const bulkSchema = z.object({
   productIds: z.array(z.string()).min(1),
@@ -10,13 +11,21 @@ const bulkSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
+    if (
+      body &&
+      typeof body === "object" &&
+      (body as Record<string, unknown>).action === "delete" &&
+      adminUser.role !== "OWNER"
+    ) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const parsed = bulkSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -34,6 +43,14 @@ export async function POST(request: NextRequest) {
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "PRODUCT_BULK_UPDATED",
+      entityType: "Product",
+      summary: `Bulk ${action}d ${result.count} product(s)`,
+      meta: { action, count: result.count, productIds },
+    });
 
     return NextResponse.json({ success: true, count: result.count, isActive });
   } catch (error) {
@@ -41,4 +58,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Failed to perform bulk action" }, { status: 500 });
   }
 }
-

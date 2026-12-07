@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { sendOrderEmails } from "@/lib/email";
@@ -11,10 +11,9 @@ export async function POST(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   // Rate limit: at most 3 resends per minute per order
   if (!checkRateLimit(`resend-email:${params.id}`, 3, 60000)) {
@@ -53,8 +52,8 @@ export async function POST(
           orderId: params.id,
           type: "EMAIL",
           message: `Confirmation email manually resent: ${emailStatus}`,
-          meta: JSON.stringify({ emailStatus, resentBy: session.user?.email }),
-          actorEmail: session.user?.email || null,
+          meta: JSON.stringify({ emailStatus, resentBy: adminUser.email }),
+          actorEmail: adminUser.email || null,
         },
       }),
       prisma.order.update({

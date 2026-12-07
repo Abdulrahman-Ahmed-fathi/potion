@@ -10,11 +10,8 @@ import {
   recordDbHit,
   resetDbRateLimit,
 } from "@/lib/rate-limit-db";
+import { logActivity } from "@/lib/activity-log";
 
-// Brute-force protection for admin sign-in. It lives here (not in middleware)
-// because only here do we know whether the attempt FAILED: successful logins
-// don't count, and a locked-out client gets a specific error code the login
-// page can show instead of a generic "invalid password".
 const LOGIN_MAX_FAILURES = 5;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
@@ -32,8 +29,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, request) {
-        // No proxy header -> can't tell clients apart, so don't throttle (a
-        // shared bucket would lock everybody out).
         const ip = request ? getClientIp(request) : null;
         const limitKey = ip ? `login:${ip}` : null;
 
@@ -52,7 +47,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           where: { email: parsed.data.email },
         });
 
-        if (!user) return fail();
+        if (!user || !user.isActive) return fail();
 
         const valid = await bcrypt.compare(
           parsed.data.password,
@@ -61,7 +56,31 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!valid) return fail();
 
         if (limitKey) await resetDbRateLimit(limitKey);
-        return { id: user.id, email: user.email };
+
+        await prisma.adminUser
+          .update({
+            where: { id: user.id },
+            data: { lastLoginAt: new Date() },
+          })
+          .catch(() => {});
+
+        await logActivity({
+          actorId: user.id,
+          actorEmail: user.email,
+          action: "LOGIN",
+          entityType: "AdminUser",
+          entityId: user.id,
+          summary: "Signed in to dashboard",
+        });
+
+        return {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          locale: user.locale,
+          tokenVersion: user.tokenVersion,
+          mustChangePassword: user.mustChangePassword,
+        };
       },
     }),
   ],

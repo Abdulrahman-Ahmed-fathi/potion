@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { settingsSchema } from "@/lib/validations";
 import { parseJsonArray } from "@/lib/utils";
 import { revalidateSettings } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 import type { SiteSettings } from "@prisma/client";
 
@@ -22,10 +23,8 @@ function formatSettingsResponse(settings: SiteSettings) {
 }
 
 export async function GET() {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
 
   try {
     // Atomic get-or-create (no "unique constraint on id" race on first run).
@@ -46,10 +45,9 @@ export async function GET() {
 }
 
 export async function PUT(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -90,6 +88,14 @@ export async function PUT(request: NextRequest) {
     });
 
     revalidateSettings();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "SETTINGS_UPDATED",
+      entityType: "SiteSettings",
+      entityId: "singleton",
+      summary: "Updated site settings",
+    });
 
     return NextResponse.json(formatSettingsResponse(settings));
   } catch {

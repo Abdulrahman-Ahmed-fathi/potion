@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
@@ -23,10 +23,8 @@ const querySchema = z.object({
 
 export async function GET(request: NextRequest) {
   const timing = createServerTiming();
-  const session = await timing.time("auth", () => auth());
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
     const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());

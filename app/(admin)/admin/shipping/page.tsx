@@ -1,3 +1,4 @@
+import { requireRolePage } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { EGYPTIAN_GOVERNORATES } from "@/lib/validations";
@@ -6,6 +7,7 @@ import { ShippingClient, type RateRow } from "@/components/admin/shipping/Shippi
 export const dynamic = "force-dynamic";
 
 export default async function AdminShippingPage() {
+  await requireRolePage("OWNER");
   const rows = await withDbRetry(() => prisma.shippingRate.findMany());
   const byGov = new Map(rows.map((r) => [r.governorate, r]));
 

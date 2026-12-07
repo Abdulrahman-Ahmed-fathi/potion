@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -15,10 +15,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   let body: unknown;
   try {
@@ -70,7 +69,7 @@ export async function PATCH(
             fee !== null
               ? `Delivery fee updated to ${fee.toFixed(2)} EGP`
               : "Delivery fee cleared (pending)",
-          actorEmail: session.user?.email || null,
+          actorEmail: adminUser.email || null,
         },
       });
 

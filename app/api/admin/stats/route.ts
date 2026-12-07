@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { lastStoreDateKeys, storeDateKey } from "@/lib/time";
@@ -9,10 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const timing = createServerTiming();
-  const session = await timing.time("auth", () => auth());
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
     // 31 days back so the oldest Egypt-day bucket is always fully covered.

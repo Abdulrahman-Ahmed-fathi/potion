@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { BRAND_SLUG } from "@/lib/brand";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { cloudinary, isCloudinaryConfigured } from "@/lib/cloudinary";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/upload-limits";
 
@@ -9,10 +9,8 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/g
 
 
 export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
 
   if (!isCloudinaryConfigured) {
     return NextResponse.json(

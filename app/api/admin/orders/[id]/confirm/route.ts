@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -8,10 +8,9 @@ export async function POST(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const order = await prisma.order.findUnique({
@@ -41,7 +40,7 @@ export async function POST(
           orderId: params.id,
           type: "CONFIRMATION",
           message: "Order confirmed with customer",
-          actorEmail: session.user?.email || null,
+          actorEmail: adminUser.email || null,
         },
       });
 
@@ -51,7 +50,7 @@ export async function POST(
             orderId: params.id,
             type: "STATUS_CHANGE",
             message: "Status changed from PENDING to CONFIRMED",
-            actorEmail: session.user?.email || null,
+            actorEmail: adminUser.email || null,
           },
         });
       }

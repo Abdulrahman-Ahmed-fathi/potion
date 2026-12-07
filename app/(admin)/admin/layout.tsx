@@ -1,9 +1,8 @@
-import { auth } from "@/lib/auth";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getCachedAdminBadges } from "@/lib/admin-badges";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
 import { getSiteSettings } from "@/lib/data";
-import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +11,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth();
-  if (!session?.user) {
-    redirect("/login");
-  }
+  const adminUser = await requireAdminPage();
   const [{ pendingCount, unreadMessages }, settings] = await Promise.all([
     getCachedAdminBadges(),
     getSiteSettings(),
@@ -24,6 +20,7 @@ export default async function AdminLayout({
   return (
     <div className="flex h-screen overflow-hidden bg-canvas" data-lenis-prevent>
       <AdminSidebar
+        role={adminUser.role}
         pendingCount={pendingCount}
         unreadMessages={unreadMessages}
         logoUrl={settings.logoUrl}
@@ -33,7 +30,7 @@ export default async function AdminLayout({
         storeName={settings.storeName || undefined}
       />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden pb-16 md:pb-0">
-        <AdminTopbar email={session?.user?.email} storeName={settings.storeName || undefined} />
+        <AdminTopbar email={adminUser.email} storeName={settings.storeName || undefined} />
         <main className="flex-1 overflow-y-auto overscroll-contain p-6" data-lenis-prevent>
           {children}
         </main>

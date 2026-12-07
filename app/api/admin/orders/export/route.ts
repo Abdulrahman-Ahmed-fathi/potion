@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { formatStoreDateTime } from "@/lib/time";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
 import { escapeCsvField } from "@/lib/csv";
+import { logActivity } from "@/lib/activity-log";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,9 @@ const querySchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
@@ -143,6 +143,14 @@ export async function GET(request: NextRequest) {
     const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
 
     const dateStr = new Date().toISOString().slice(0, 10);
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "ORDERS_EXPORTED",
+      entityType: "Order",
+      summary: `Exported ${orders.length} order(s) to CSV`,
+      meta: { count: orders.length },
+    });
     return new NextResponse(csvContent, {
       status: 200,
       headers: {

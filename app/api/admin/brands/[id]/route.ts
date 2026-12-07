@@ -1,17 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin, requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { brandPatchSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
 
   try {
     const brand = await prisma.brand.findUnique({
@@ -39,10 +38,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -101,6 +99,14 @@ export async function PATCH(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "BRAND_UPDATED",
+      entityType: "Brand",
+      entityId: brand.id,
+      summary: `Updated brand ${brand.name}`,
+    });
 
     return NextResponse.json(brand);
   } catch (error) {
@@ -113,10 +119,9 @@ export async function DELETE(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireRole("OWNER");
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const productCount = await prisma.product.count({
@@ -139,6 +144,14 @@ export async function DELETE(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "BRAND_DELETED",
+      entityType: "Brand",
+      entityId: params.id,
+      summary: `Deleted brand ${params.id}`,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

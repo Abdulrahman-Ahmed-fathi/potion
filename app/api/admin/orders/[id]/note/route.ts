@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 
@@ -13,10 +13,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json().catch(() => ({}));
@@ -38,7 +37,7 @@ export async function POST(
           orderId: params.id,
           type: "NOTE",
           message: note,
-          actorEmail: session.user?.email || null,
+          actorEmail: adminUser.email || null,
         },
       });
     });
