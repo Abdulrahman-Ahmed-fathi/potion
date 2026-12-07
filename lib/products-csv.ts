@@ -451,14 +451,23 @@ export function previewProductsCsvImport(
     }
 
     const imageUrl = get("imageUrl") || existing?.imageUrl || "";
-    if (!imageUrl) {
+    let isValidHttpsUrl = false;
+    if (imageUrl) {
+      try {
+        const parsedUrl = new URL(imageUrl);
+        isValidHttpsUrl = parsedUrl.protocol === "https:";
+      } catch {
+        isValidHttpsUrl = false;
+      }
+    }
+    if (!isValidHttpsUrl) {
       previewRows.push({
         rowNumber,
         productSlug,
         variantSize,
         productName,
         status: "invalid",
-        reason: "Missing imageUrl for new product",
+        reason: "imageUrl must be a valid https:// URL",
       });
       continue;
     }
@@ -475,7 +484,7 @@ export function previewProductsCsvImport(
       price,
       comparePrice,
       lowStockThreshold,
-      isActive: parseBool(get("isActive"), existing?.isActive ?? false),
+      isActive: existing ? parseBool(get("isActive"), existing.isActive) : false,
       isFeatured: parseBool(get("isFeatured"), existing?.isFeatured ?? false),
       isBestSeller: parseBool(get("isBestSeller"), existing?.isBestSeller ?? false),
       isNew: parseBool(get("isNew"), existing?.isNew ?? false),

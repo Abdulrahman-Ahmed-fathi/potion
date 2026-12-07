@@ -2,6 +2,8 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ProductDetailClient } from "./ProductDetailClient";
 import { getDefaultVariant, getProductDisplayPrice } from "@/lib/products";
+import { isBundleWithinWindow } from "@/lib/bundle";
+import { Link } from "@/i18n/routing";
 import {
   getProductBySlug,
   getProducts,
@@ -59,6 +61,28 @@ export default async function ProductDetailPage({ params }: Props) {
     getSiteSettings(),
   ]);
   if (!product || !product.isActive) notFound();
+
+  if (product.type === "BUNDLE" && !isBundleWithinWindow(product)) {
+    return (
+      <div className="container mx-auto max-w-2xl px-4 py-20 text-center space-y-4">
+        <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+          Unavailable
+        </span>
+        <h1 className="font-serif text-3xl font-bold text-ink">{product.name}</h1>
+        <p className="text-sm text-muted">
+          This bundle is currently unavailable.
+        </p>
+        <div className="pt-2">
+          <Link
+            href="/bundles"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
+          >
+            Browse Available Bundles
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const [related, bundlesContaining] = await Promise.all([
     product.categoryId

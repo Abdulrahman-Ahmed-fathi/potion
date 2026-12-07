@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { activeBundleWindowWhere } from "@/lib/products";
 import { checkRateLimit, getClientIp, retryAfterSeconds } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +30,7 @@ export async function GET(request: NextRequest) {
       prisma.product.findMany({
         where: {
           isActive: true,
+          AND: [activeBundleWindowWhere()],
           OR: [
             { name: { contains: q, mode: "insensitive" } },
             { description: { contains: q, mode: "insensitive" } },
@@ -62,7 +64,7 @@ export async function GET(request: NextRequest) {
           logoUrl: true,
           isOwn: true,
           _count: {
-            select: { products: { where: { isActive: true } } },
+            select: { products: { where: { isActive: true, AND: [activeBundleWindowWhere()] } } },
           },
         },
         take: 3,

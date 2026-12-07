@@ -91,13 +91,41 @@ test("bundle schedule window: enforces startsAt and endsAt in pure helper, store
 
   const productsLib = fs.readFileSync(path.join(ROOT, "lib/products.ts"), "utf8");
   assert.ok(productsLib.includes("activeBundleWindowWhere()"));
-  assert.ok(productsLib.includes("!isBundleWithinWindow(product)"));
+
+  const searchApi = fs.readFileSync(path.join(ROOT, "app/api/search/route.ts"), "utf8");
+  assert.ok(searchApi.includes("activeBundleWindowWhere()"));
+
+  const sitemapSrc = fs.readFileSync(path.join(ROOT, "app/sitemap.ts"), "utf8");
+  assert.ok(sitemapSrc.includes("activeBundleWindowWhere()"));
+
+  const slugApi = fs.readFileSync(path.join(ROOT, "app/api/products/[slug]/route.ts"), "utf8");
+  assert.ok(slugApi.includes("isBundleWithinWindow(product)"));
+
+  const productPage = fs.readFileSync(
+    path.join(ROOT, "app/(store)/[locale]/products/[slug]/page.tsx"),
+    "utf8"
+  );
+  assert.ok(productPage.includes("!isBundleWithinWindow(product)"));
+  assert.ok(productPage.includes("This bundle is currently unavailable."));
 
   const cartValidate = fs.readFileSync(path.join(ROOT, "app/api/cart/validate/route.ts"), "utf8");
   assert.ok(cartValidate.includes("!isBundleWithinWindow(product)"));
 
   const orderCreate = fs.readFileSync(path.join(ROOT, "app/api/orders/route.ts"), "utf8");
   assert.ok(orderCreate.includes("!isBundleWithinWindow(product)"));
+});
+
+test("bundle UI: BundleBuilder shows EGP & % saving and ProductsTableClient shows price-change warning", () => {
+  const builderSrc = fs.readFileSync(path.join(ROOT, "components/admin/BundleBuilder.tsx"), "utf8");
+  assert.ok(builderSrc.includes("pricing.savingsAmount"));
+  assert.ok(builderSrc.includes("pricing.savingsPercent"));
+
+  const tableSrc = fs.readFileSync(
+    path.join(ROOT, "components/admin/products/ProductsTableClient.tsx"),
+    "utf8"
+  );
+  assert.ok(tableSrc.includes("bundlePricing?.needsReview"));
+  assert.ok(tableSrc.includes("Component price changed"));
 });
 
 test("bundle out-of-stock components: identifies exact component names", () => {
@@ -155,11 +183,21 @@ test("low-stock threshold filter: includes <= threshold, excludes bundles, sorts
       type: "SKINCARE",
       stock: 6,
       lowStockThreshold: 2,
-      isActive: false,
+      isActive: true,
       variants: [
         { id: "v4a", size: "30ml", stock: 5 },
         { id: "v4b", size: "50ml", stock: 1 },
       ],
+    },
+    {
+      id: "5",
+      name: "Draft Low Ignored",
+      slug: "draft-low",
+      type: "PERFUME",
+      stock: 1,
+      lowStockThreshold: 3,
+      isActive: false,
+      variants: [{ id: "v5", size: "50ml", stock: 1 }],
     },
   ]);
 
@@ -217,11 +255,14 @@ test("CSV export neutralizes formula injection and CSV dry-run enforces rules", 
   ];
 
   const importCsv = [
-    "productSlug,productName,type,brandSlug,categorySlug,price,variantSize,variantPrice,variantStock,imageUrl,description",
-    "oud-elixir,Oud Elixir,PERFUME,potion,perfumes,1200,50ml,1200,8,https://example.com/1.jpg,Rich oud",
-    "new-scent,New Scent,PERFUME,potion,perfumes,900,100ml,900,4,https://example.com/2.jpg,Fresh scent",
-    "bundle-pack,Bundle Pack,BUNDLE,potion,perfumes,1500,Bundle,1500,2,https://example.com/3.jpg,Should reject",
-    "bad-brand,Bad Brand,PERFUME,unknown-brand,perfumes,500,50ml,500,1,https://example.com/4.jpg,Unknown brand",
+    "productSlug,productName,type,brandSlug,categorySlug,price,variantSize,variantPrice,variantStock,isActive,imageUrl,description",
+    "oud-elixir,Oud Elixir,PERFUME,potion,perfumes,1200,50ml,1200,8,true,https://example.com/1.jpg,Rich oud",
+    "new-scent,New Scent,PERFUME,potion,perfumes,900,100ml,900,4,true,https://example.com/2.jpg,Fresh scent",
+    "bundle-pack,Bundle Pack,BUNDLE,potion,perfumes,1500,Bundle,1500,2,true,https://example.com/3.jpg,Should reject",
+    "bad-brand,Bad Brand,PERFUME,unknown-brand,perfumes,500,50ml,500,1,true,https://example.com/4.jpg,Unknown brand",
+    "http-img,Http Img,PERFUME,potion,perfumes,500,50ml,500,1,true,http://example.com/5.jpg,Non-https rejected",
+    "neg-stock,Neg Stock,PERFUME,potion,perfumes,500,50ml,500,-2,true,https://example.com/6.jpg,Negative stock",
+    "neg-price,Neg Price,PERFUME,potion,perfumes,-100,50ml,-100,1,true,https://example.com/7.jpg,Negative price",
   ].join("\n");
 
   const preview = previewProductsCsvImport(
@@ -231,8 +272,18 @@ test("CSV export neutralizes formula injection and CSV dry-run enforces rules", 
     new Set(["perfumes"])
   );
   assert.equal(preview.error, undefined);
-  assert.deepEqual(preview.summary, { new: 1, changed: 1, unchanged: 0, invalid: 2 });
+  assert.deepEqual(preview.summary, { new: 1, changed: 1, unchanged: 0, invalid: 5 });
+  assert.equal(preview.rows[1].parsed?.isActive, false, "New imported products must default to Draft (isActive=false)");
   assert.equal(preview.rows[2].reason, "Bundles are not imported via CSV");
+  assert.equal(preview.rows[4].reason, "imageUrl must be a valid https:// URL");
+  assert.equal(preview.rows[5].reason, "variantStock must be a non-negative integer");
+  assert.equal(preview.rows[6].reason, "Price and variantPrice must be positive numbers");
+
+  const importRouteSrc = fs.readFileSync(path.join(ROOT, "app/api/admin/products/import/route.ts"), "utf8");
+  assert.ok(
+    importRouteSrc.includes("previewProductsCsvImport("),
+    "Commit route must re-parse and re-validate CSV server-side"
+  );
 
   // Enforce max 500 rows
   const tooManyRows = [

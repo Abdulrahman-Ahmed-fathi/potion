@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { activeBundleWindowWhere } from "@/lib/products";
 import { absoluteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -9,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const [fetchedProducts, fetchedBrands] = await Promise.all([
       prisma.product.findMany({
-        where: { isActive: true },
+        where: { isActive: true, AND: [activeBundleWindowWhere()] },
         select: { slug: true, updatedAt: true },
         orderBy: { updatedAt: "desc" },
       }),

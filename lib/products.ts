@@ -5,7 +5,6 @@ import {
   calculateBundlePricing,
   calculateBundleStock,
   getBundleOutOfStockComponents,
-  isBundleWithinWindow,
   type BundleOutOfStockComponent,
   type BundlePricingResult,
 } from "@/lib/bundle";
@@ -540,9 +539,6 @@ export async function getProductBySlug(rawSlug: string) {
       include: baseProductInclude,
     });
     if (!product) return null;
-    if (product.type === "BUNDLE" && !isBundleWithinWindow(product)) {
-      return null;
-    }
     const [enriched] = await enrichProductsWithBundles([product]);
     return enriched || null;
   } catch (error) {

@@ -39,7 +39,8 @@ export interface LowStockProductItem {
 }
 
 /**
- * Filters products that are at or under their `lowStockThreshold`.
+ * Filters active (published) products where any size variant is at or under
+ * `lowStockThreshold` (or total stock <= threshold when no variants exist).
  * Excludes bundles (bundle stock is derived from component variants).
  */
 export function filterLowStockProducts(
@@ -56,10 +57,13 @@ export function filterLowStockProducts(
 ): LowStockProductItem[] {
   const result: LowStockProductItem[] = [];
   for (const p of products) {
+    if (!p.isActive) continue;
     if (p.type === "BUNDLE") continue;
     const threshold = Number.isFinite(p.lowStockThreshold) ? p.lowStockThreshold : 3;
     const lowVariants = p.variants.filter((v) => v.stock <= threshold);
-    if (p.stock <= threshold || lowVariants.length > 0) {
+    const hasLowStock =
+      p.variants.length > 0 ? lowVariants.length > 0 : p.stock <= threshold;
+    if (hasLowStock) {
       result.push({
         id: p.id,
         name: p.name,
