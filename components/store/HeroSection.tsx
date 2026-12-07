@@ -1,7 +1,7 @@
 
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";

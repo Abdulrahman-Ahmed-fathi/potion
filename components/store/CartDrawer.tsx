@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Minus, Plus, Trash2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";

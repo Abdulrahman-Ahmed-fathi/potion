@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ProductDetailClient } from "./ProductDetailClient";
 import { getDefaultVariant, getProductDisplayPrice } from "@/lib/products";
@@ -15,7 +16,7 @@ import type { Metadata } from "next";
 export const revalidate = 60;
 
 interface Props {
-  params: { slug: string };
+  params: { locale: string; slug: string };
 }
 
 export async function generateStaticParams() {
@@ -52,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: Props) {
+  setRequestLocale(params.locale);
   const [product, settings] = await Promise.all([
     getProductBySlug(params.slug),
     getSiteSettings(),

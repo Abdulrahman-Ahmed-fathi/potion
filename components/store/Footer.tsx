@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Banknote, ShieldCheck, Heart } from "lucide-react";
 import type { SiteSettings } from "@prisma/client";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";

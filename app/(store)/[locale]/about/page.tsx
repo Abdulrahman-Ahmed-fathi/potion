@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { getSiteSettings } from "@/lib/data";
 import { parseJsonArray } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
@@ -27,7 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AboutPage() {
+export default async function AboutPage({ params }: { params: { locale: string } }) {
+  setRequestLocale(params.locale);
   const settings = await getSiteSettings();
 
   return (

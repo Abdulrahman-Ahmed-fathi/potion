@@ -17,6 +17,7 @@ import {
 } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { BRAND_NAME } from "@/lib/brand";
 
 export const revalidate = 120;
@@ -57,7 +58,8 @@ const DEFAULT_SECTIONS = [
   "faq",
 ];
 
-export default async function HomePage() {
+export default async function HomePage({ params }: { params: { locale: string } }) {
+  setRequestLocale(params.locale);
   const [settings, featured, bestSellers, potionProducts, allBundles, partnerBrands] =
     await Promise.all([
       getSiteSettings(),

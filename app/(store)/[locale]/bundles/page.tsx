@@ -1,5 +1,6 @@
 
-import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/routing";
 import { getBundles } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { SafeImage } from "@/components/store/SafeImage";
@@ -31,7 +32,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BundlesPage() {
+export default async function BundlesPage({ params }: { params: { locale: string } }) {
+  setRequestLocale(params.locale);
   const bundles = await getBundles(50);
 
   return (

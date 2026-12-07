@@ -1,5 +1,6 @@
 
-import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { getBrandBySlug, getBrands } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
@@ -18,7 +19,7 @@ import type { Metadata } from "next";
 export const revalidate = 60;
 
 interface BrandPageProps {
-  params: { slug: string };
+  params: { locale: string; slug: string };
 }
 
 export async function generateStaticParams() {
@@ -66,6 +67,7 @@ export async function generateMetadata({
 export default async function BrandDetailPage({
   params,
 }: BrandPageProps) {
+  setRequestLocale(params.locale);
   const brand = await getBrandBySlug(params.slug);
 
   if (!brand || !brand.isActive) {

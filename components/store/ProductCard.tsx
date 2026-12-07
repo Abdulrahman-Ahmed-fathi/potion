@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import toast from "react-hot-toast";
 import { Crown, Sparkles, ShoppingBag } from "lucide-react";

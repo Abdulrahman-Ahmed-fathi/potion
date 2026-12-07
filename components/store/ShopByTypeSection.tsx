@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
 
 interface TypeTile {

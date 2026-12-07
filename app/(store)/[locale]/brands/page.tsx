@@ -1,5 +1,6 @@
 
-import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/routing";
 import { getBrands } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { SafeImage } from "@/components/store/SafeImage";
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BrandsPage() {
+export default async function BrandsPage({ params }: { params: { locale: string } }) {
+  setRequestLocale(params.locale);
   const brands = await getBrands({ activeOnly: true });
 
   const ownBrand = brands.find((b) => b.isOwn) || {

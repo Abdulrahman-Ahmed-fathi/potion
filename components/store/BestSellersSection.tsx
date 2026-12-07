@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
