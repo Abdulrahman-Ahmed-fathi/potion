@@ -188,9 +188,9 @@ test("no status email is sent twice for one transition (atomic CAS + statusChang
     statusRouteSrc.includes("where: { id: params.id, status: existing.status }"),
     "status route must use atomic CAS on existing.status"
   );
-  assert.ok(
-    statusRouteSrc.includes("statusChanged\n      ? await dispatchStatusEmailAfterCommit(") ||
-      statusRouteSrc.includes("statusChanged ?"),
+  assert.match(
+    statusRouteSrc,
+    /statusChanged\s*\?\s*await dispatchStatusEmailAfterCommit\(/,
     "status route must only dispatch email when statusChanged is true"
   );
 
@@ -202,9 +202,9 @@ test("no status email is sent twice for one transition (atomic CAS + statusChang
     confirmRouteSrc.includes("where: { id: params.id, status: order.status }"),
     "confirm route must use atomic CAS on order.status"
   );
-  assert.ok(
-    confirmRouteSrc.includes("statusTransitioned\n      ? await dispatchStatusEmailAfterCommit(") ||
-      confirmRouteSrc.includes("statusTransitioned ?"),
+  assert.match(
+    confirmRouteSrc,
+    /statusTransitioned\s*\?\s*await dispatchStatusEmailAfterCommit\(/,
     "confirm route must only dispatch email when PENDING -> CONFIRMED actually transitioned"
   );
 });

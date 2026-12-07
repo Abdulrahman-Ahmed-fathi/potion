@@ -3,7 +3,8 @@ import { Prisma } from "@prisma/client";
 import { requireAdmin, requireRole } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { productPatchSchema } from "@/lib/validations";
-import { syncProductStock } from "@/lib/inventory";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
+import { suggestAvailableSlug } from "@/lib/products-helpers";
 import { revalidateCatalog } from "@/lib/revalidate";
 import { logActivity } from "@/lib/activity-log";
 import {
@@ -66,7 +67,8 @@ export async function PATCH(
         where: { slug: data.slug, NOT: { id: params.id } },
       });
       if (existing) {
-        return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
+        const suggestedSlug = await suggestAvailableSlug(prisma, data.slug, params.id);
+        return NextResponse.json({ error: "This slug is already in use.", suggestedSlug }, { status: 409 });
       }
     }
 
@@ -176,6 +178,19 @@ export async function PATCH(
 
         const toDelete = existing.filter((e) => !used.has(e.id));
         if (toDelete.length > 0) {
+          if (productType !== "BUNDLE") {
+            for (const delV of toDelete) {
+              if (delV.stock > 0) {
+                await recordStockEvent(tx, {
+                  productId: params.id,
+                  variantId: null,
+                  delta: -delV.stock,
+                  reason: "MANUAL_EDIT",
+                  actorEmail: adminUser.email || null,
+                });
+              }
+            }
+          }
           await tx.productVariant.deleteMany({
             where: { id: { in: toDelete.map((v) => v.id) } },
           });
@@ -196,7 +211,7 @@ export async function PATCH(
               : v.stock;
 
           if (!match) {
-            await tx.productVariant.create({
+            const createdVariant = await tx.productVariant.create({
               data: {
                 productId: params.id,
                 size: v.size,
@@ -206,6 +221,15 @@ export async function PATCH(
                 sortOrder: i,
               },
             });
+            if (productType !== "BUNDLE" && variantStock > 0) {
+              await recordStockEvent(tx, {
+                productId: params.id,
+                variantId: createdVariant.id,
+                delta: variantStock,
+                reason: "MANUAL_EDIT",
+                actorEmail: adminUser.email || null,
+              });
+            }
             continue;
           }
 
@@ -228,11 +252,25 @@ export async function PATCH(
                 : { stock: v.stock }),
             },
           });
+          let finalStock = updated.stock;
           if (updated.stock < 0) {
             await tx.productVariant.update({
               where: { id: match.id },
               data: { stock: 0 },
             });
+            finalStock = 0;
+          }
+          if (productType !== "BUNDLE") {
+            const actualDelta = finalStock - match.stock;
+            if (actualDelta !== 0) {
+              await recordStockEvent(tx, {
+                productId: params.id,
+                variantId: match.id,
+                delta: actualDelta,
+                reason: "MANUAL_EDIT",
+                actorEmail: adminUser.email || null,
+              });
+            }
           }
         }
       }
@@ -247,6 +285,21 @@ export async function PATCH(
           ...(data.brandId !== undefined && { brandId: data.brandId || null }),
           ...(data.comparePrice !== undefined && { comparePrice: data.comparePrice }),
           ...(data.imageUrl !== undefined && { imageUrl: data.imageUrl }),
+          ...(data.imageAlt !== undefined && {
+            imageAlt: data.imageAlt?.trim() || data.name || existingProduct.name,
+          }),
+          ...(data.imageAltAr !== undefined && {
+            imageAltAr: data.imageAltAr?.trim() || null,
+          }),
+          ...(data.lowStockThreshold !== undefined && {
+            lowStockThreshold: data.lowStockThreshold,
+          }),
+          ...(data.startsAt !== undefined && {
+            startsAt: data.startsAt ? new Date(data.startsAt) : null,
+          }),
+          ...(data.endsAt !== undefined && {
+            endsAt: data.endsAt ? new Date(data.endsAt) : null,
+          }),
           ...(data.images !== undefined && { images: JSON.stringify(data.images) }),
           ...(data.gender !== undefined && { gender: data.gender }),
           ...(data.categoryId !== undefined && { categoryId: data.categoryId || null }),

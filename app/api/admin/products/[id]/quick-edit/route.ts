@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { syncProductStock } from "@/lib/inventory";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { revalidateCatalog } from "@/lib/revalidate";
 import { logActivity } from "@/lib/activity-log";
 
@@ -41,10 +41,21 @@ export async function PATCH(
     }
 
     await prisma.$transaction(async (tx) => {
+      const delta = stock - variant.stock;
       await tx.productVariant.update({
         where: { id: variantId },
         data: { price, stock },
       });
+
+      if (delta !== 0) {
+        await recordStockEvent(tx, {
+          productId: params.id,
+          variantId,
+          delta,
+          reason: "MANUAL_EDIT",
+          actorEmail: adminUser.email || null,
+        });
+      }
 
       if (variant.isDefault) {
         await tx.product.update({

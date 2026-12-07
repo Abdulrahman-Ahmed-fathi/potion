@@ -4,8 +4,25 @@ import type { Brand, Product, ProductType, ProductVariant, SiteSettings } from "
 import {
   calculateBundlePricing,
   calculateBundleStock,
+  getBundleOutOfStockComponents,
+  isBundleWithinWindow,
+  type BundleOutOfStockComponent,
   type BundlePricingResult,
 } from "@/lib/bundle";
+
+export function activeBundleWindowWhere(now: Date = new Date()) {
+  return {
+    OR: [
+      { type: { not: "BUNDLE" as const } },
+      {
+        AND: [
+          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
+          { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
+        ],
+      },
+    ],
+  };
+}
 
 export type ProductWithCategory = Product & {
   category: { id: string; name: string; slug: string } | null;
@@ -23,6 +40,7 @@ export type ProductWithCategory = Product & {
   }>;
   bundlePricing?: BundlePricingResult;
   bundleStock?: number;
+  outOfStockComponents?: BundleOutOfStockComponent[];
 };
 
 export function getDefaultVariant<T extends { isDefault: boolean }>(
@@ -248,7 +266,11 @@ export function enrichProductWithBundleData<T extends {
       };
     };
   }>;
-}>(product: T): T & { bundlePricing?: BundlePricingResult; bundleStock?: number } {
+}>(product: T): T & {
+  bundlePricing?: BundlePricingResult;
+  bundleStock?: number;
+  outOfStockComponents?: BundleOutOfStockComponent[];
+} {
   if (product.type !== "BUNDLE" || !product.bundleItems || product.bundleItems.length === 0) {
     return product;
   }
@@ -272,18 +294,20 @@ export function enrichProductWithBundleData<T extends {
   }));
 
   const stock = calculateBundleStock(componentsForStock);
+  const outOfStockComponents = getBundleOutOfStockComponents(product.bundleItems);
 
   return {
     ...product,
     bundlePricing: pricing,
     bundleStock: stock,
+    outOfStockComponents,
   };
 }
 
 export async function getFeaturedProducts(limit = 6) {
   try {
     const products = await prisma.product.findMany({
-      where: { isActive: true, isFeatured: true },
+      where: { isActive: true, isFeatured: true, AND: [activeBundleWindowWhere()] },
       include: baseProductInclude,
       take: limit,
       orderBy: { createdAt: "desc" },
@@ -297,7 +321,7 @@ export async function getFeaturedProducts(limit = 6) {
 export async function getBestSellerProducts(limit = 8) {
   try {
     const products = await prisma.product.findMany({
-      where: { isActive: true, isBestSeller: true },
+      where: { isActive: true, isBestSeller: true, AND: [activeBundleWindowWhere()] },
       include: baseProductInclude,
       take: limit,
       orderBy: { createdAt: "desc" },
@@ -332,6 +356,7 @@ export async function getBundles(limit = 12) {
       where: {
         isActive: true,
         type: "BUNDLE",
+        AND: [activeBundleWindowWhere()],
       },
       include: productInclude,
       take: limit,
@@ -385,12 +410,12 @@ export async function getBrandBySlug(rawSlug: string) {
       where: { slug },
       include: {
         products: {
-          where: { isActive: true },
+          where: { isActive: true, AND: [activeBundleWindowWhere()] },
           include: baseProductInclude,
           orderBy: { createdAt: "desc" },
         },
         _count: {
-          select: { products: { where: { isActive: true } } },
+          select: { products: { where: { isActive: true, AND: [activeBundleWindowWhere()] } } },
         },
       },
     });
@@ -419,7 +444,7 @@ export async function getProducts(filters?: {
   inStockOnly?: boolean;
   take?: number;
 }) {
-  const where: Record<string, unknown> = { isActive: true };
+  const where: Record<string, unknown> = { isActive: true, AND: [activeBundleWindowWhere()] };
 
   if (filters?.ids && filters.ids.length > 0) {
     where.id = { in: filters.ids };
@@ -515,6 +540,9 @@ export async function getProductBySlug(rawSlug: string) {
       include: baseProductInclude,
     });
     if (!product) return null;
+    if (product.type === "BUNDLE" && !isBundleWithinWindow(product)) {
+      return null;
+    }
     const [enriched] = await enrichProductsWithBundles([product]);
     return enriched || null;
   } catch (error) {
@@ -531,6 +559,7 @@ export async function getBundlesContainingProduct(productId: string) {
       where: {
         isActive: true,
         type: "BUNDLE",
+        AND: [activeBundleWindowWhere()],
         bundleItems: {
           some: {
             variant: {

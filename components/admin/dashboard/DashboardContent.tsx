@@ -16,6 +16,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { DashboardCharts } from "./DashboardCharts";
+import { LowStockCard } from "./LowStockCard";
+import { filterLowStockProducts } from "@/lib/products-helpers";
 import type { OrderStatus } from "@/lib/validations";
 
 export function DashboardSkeleton() {
@@ -43,7 +45,7 @@ export async function DashboardContent() {
   const thirtyDaysAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
 
   // Single Promise.all with at most 4 queries
-  const [orderStatsRaw, dailyCountsRaw, recentOrders, countSummaryRaw] =
+  const [orderStatsRaw, dailyCountsRaw, recentOrders, countSummaryRaw, lowStockCandidates] =
     await withDbRetry(() =>
       Promise.all([
         // Query 1: Group by status for totals, pending, delivered revenue, and status breakdown
@@ -82,8 +84,27 @@ export async function DashboardContent() {
             (SELECT COUNT(*)::int FROM "Product" WHERE "isActive" = true) AS "activeProducts",
             (SELECT COUNT(*)::int FROM "ContactMessage" WHERE "isRead" = false) AS "unreadMessages"
         `,
+        // Query 5: Low-stock product candidates
+        prisma.product.findMany({
+          where: { type: { not: "BUNDLE" } },
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            type: true,
+            stock: true,
+            lowStockThreshold: true,
+            isActive: true,
+            variants: {
+              select: { id: true, size: true, stock: true },
+              orderBy: { sortOrder: "asc" },
+            },
+          },
+        }),
       ])
     );
+
+  const lowStockItems = filterLowStockProducts(lowStockCandidates);
 
   // Process Query 1 results
   let totalOrders = 0;
@@ -163,6 +184,8 @@ export async function DashboardContent() {
         ordersPerDay={ordersPerDay}
         ordersByStatus={ordersByStatus}
       />
+
+      <LowStockCard items={lowStockItems} />
 
       <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-luxury-sm">
         <div className="border-b border-line px-6 py-4 bg-surface">

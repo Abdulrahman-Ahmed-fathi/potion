@@ -261,3 +261,72 @@ export function parseBundleSnapshot(
   }
 }
 
+/**
+ * Checks whether a bundle (or scheduled product) is currently within its optional
+ * [startsAt, endsAt] availability window (inclusive).
+ */
+export function isBundleWithinWindow(
+  bundle: {
+    startsAt?: Date | string | null;
+    endsAt?: Date | string | null;
+  },
+  now: Date = new Date()
+): boolean {
+  const nowMs = now.getTime();
+  if (bundle.startsAt) {
+    const startMs = new Date(bundle.startsAt).getTime();
+    if (!Number.isNaN(startMs) && nowMs < startMs) {
+      return false;
+    }
+  }
+  if (bundle.endsAt) {
+    const endMs = new Date(bundle.endsAt).getTime();
+    if (!Number.isNaN(endMs) && nowMs > endMs) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export interface BundleOutOfStockComponent {
+  productName: string;
+  variantSize?: string;
+  available: number;
+  required: number;
+  inactive?: boolean;
+}
+
+/**
+ * Returns the list of bundle components that are inactive or have insufficient stock.
+ */
+export function getBundleOutOfStockComponents(
+  bundleItems: Array<{
+    quantity: number;
+    variant: {
+      size?: string;
+      stock: number;
+      product: {
+        name: string;
+        isActive: boolean;
+      };
+    };
+  }>
+): BundleOutOfStockComponent[] {
+  const out: BundleOutOfStockComponent[] = [];
+  for (const item of bundleItems) {
+    const required = Math.max(1, item.quantity || 1);
+    const available = Math.max(0, item.variant.stock ?? 0);
+    const inactive = !item.variant.product.isActive;
+    if (inactive || available < required) {
+      out.push({
+        productName: item.variant.product.name,
+        variantSize: item.variant.size,
+        available,
+        required,
+        inactive,
+      });
+    }
+  }
+  return out;
+}
+

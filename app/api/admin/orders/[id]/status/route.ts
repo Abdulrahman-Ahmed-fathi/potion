@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
-import { syncProductStock } from "@/lib/inventory";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import { isValidTransition, type OrderStatus } from "@/lib/order-transitions";
 import { courierNameSchema, trackingNumberSchema } from "@/lib/orders-helpers";
@@ -185,7 +185,17 @@ export async function PATCH(
                   where: { id: comp.variantId },
                   select: { productId: true },
                 });
-                if (variant?.productId) productIds.add(variant.productId);
+                if (variant?.productId) {
+                  productIds.add(variant.productId);
+                  await recordStockEvent(tx, {
+                    productId: variant.productId,
+                    variantId: comp.variantId,
+                    delta: isCancelling ? compQty : -compQty,
+                    reason: isCancelling ? "ORDER_CANCEL" : "ORDER_REOPEN",
+                    orderId: params.id,
+                    actorEmail: adminUser.email || null,
+                  });
+                }
               }
               continue;
             }
@@ -199,6 +209,14 @@ export async function PATCH(
               where: { id: item.variantId },
               data: { stock: { increment: item.quantity } },
             });
+            await recordStockEvent(tx, {
+              productId: item.productId,
+              variantId: item.variantId,
+              delta: item.quantity,
+              reason: "ORDER_CANCEL",
+              orderId: params.id,
+              actorEmail: adminUser.email || null,
+            });
           } else {
             const reserved = await tx.productVariant.updateMany({
               where: { id: item.variantId, stock: { gte: item.quantity } },
@@ -211,6 +229,14 @@ export async function PATCH(
                 409
               );
             }
+            await recordStockEvent(tx, {
+              productId: item.productId,
+              variantId: item.variantId,
+              delta: -item.quantity,
+              reason: "ORDER_REOPEN",
+              orderId: params.id,
+              actorEmail: adminUser.email || null,
+            });
           }
         }
 

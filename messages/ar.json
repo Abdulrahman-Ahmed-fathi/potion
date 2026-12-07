@@ -158,6 +158,20 @@
     "settings": {
       "sendStatusEmails": "إرسال رسائل تحديث الحالة للعملاء",
       "enableDeliverySheet": "تفعيل ورقة التوصيل"
+    },
+    "products": {
+      "title": "المنتجات",
+      "draftHidden": "مسودة (مخفي)",
+      "published": "منشور",
+      "publish": "نشر",
+      "lowStockAlerts": "تنبيهات انخفاض المخزون",
+      "stockHistory": "سجل حركة المخزون",
+      "unsavedChanges": "لديك تغييرات غير محفوظة. هل أنت متأكد من مغادرة الصفحة؟",
+      "exportCsv": "تصدير CSV",
+      "importCsv": "استيراد CSV",
+      "dryRunPreview": "معاينة الاستيراد",
+      "slugConflict": "هذا الرابط مستخدم بالفعل.",
+      "bundleSchedule": "فترة توفر الباقة"
     }
   },
   "emails": {

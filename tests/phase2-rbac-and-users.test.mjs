@@ -255,6 +255,8 @@ test("STAFF receives 403 on all OWNER-only routes", async () => {
     ["app/api/admin/categories/[id]/route.ts", "DELETE"],
     ["app/api/admin/messages/route.ts", "DELETE"],
     ["app/api/admin/products/bulk/route.ts", "POST", { productIds: ["p1"], action: "delete" }],
+    ["app/api/admin/products/export/route.ts", "GET"],
+    ["app/api/admin/products/import/route.ts", "POST", { mode: "preview", csv: "productSlug,productName" }],
   ];
 
   for (const [rel, method, bodyObj] of ownerOnlyCalls) {

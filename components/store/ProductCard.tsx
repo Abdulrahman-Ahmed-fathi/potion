@@ -152,8 +152,10 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             />
 
             {outOfStock && (
-              <div className="absolute inset-x-0 bottom-0 bg-black/70 py-1.5 text-center text-[11px] uppercase tracking-widest text-white">
-                Out of Stock
+              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white">
+                {isBundle && product.outOfStockComponents && product.outOfStockComponents.length > 0
+                  ? `Unavailable (${product.outOfStockComponents.map((c) => c.productName).join(", ")} out of stock)`
+                  : "Out of Stock"}
               </div>
             )}
 

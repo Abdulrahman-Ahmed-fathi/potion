@@ -1,0 +1,561 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import toast from "react-hot-toast";
+import {
+  Package,
+  Search,
+  Copy,
+  Trash2,
+  Edit2,
+  Check,
+  AlertTriangle,
+  CheckSquare,
+  Square,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { formatPrice } from "@/lib/utils";
+import type {
+  AdminProductBrand,
+  AdminProductCategory,
+  AdminProductRow,
+} from "./types";
+
+const ALL = "__all__";
+
+interface ProductsTableClientProps {
+  products: AdminProductRow[];
+  brands: AdminProductBrand[];
+  categories: AdminProductCategory[];
+  total: number;
+  page: number;
+  totalPages: number;
+  isOwner: boolean;
+}
+
+export function ProductsTableClient({
+  products,
+  brands,
+  categories,
+  total,
+  page,
+  totalPages,
+  isOwner,
+}: ProductsTableClientProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
+
+  const [searchInput, setSearchInput] = useState(searchParams.get("search") || "");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [quickEditingVariantId, setQuickEditingVariantId] = useState<string | null>(null);
+  const [quickPrice, setQuickPrice] = useState("");
+  const [quickStock, setQuickStock] = useState("");
+  const [savingQuickEdit, setSavingQuickEdit] = useState(false);
+
+  const selectedType = searchParams.get("type") || ALL;
+  const selectedBrand = searchParams.get("brandId") || ALL;
+  const selectedCategory = searchParams.get("categoryId") || ALL;
+  const selectedStatus = searchParams.get("status") || ALL;
+
+  const updateParams = (updates: Record<string, string | null>) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([k, v]) => {
+      if (!v || v === ALL) params.delete(k);
+      else params.set(k, v);
+    });
+    if (!("page" in updates)) params.delete("page");
+    startTransition(() => {
+      router.push(`${pathname}?${params.toString()}`);
+    });
+  };
+
+  const toggleSelect = (id: string) => {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setSelectedIds(next);
+  };
+
+  const toggleSelectAll = () => {
+    if (selectedIds.size === products.length && products.length > 0) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(products.map((p) => p.id)));
+    }
+  };
+
+  const handleBulkAction = async (action: "activate" | "deactivate" | "delete") => {
+    if (selectedIds.size === 0) return;
+    if (action === "delete" && !confirm(`Delete ${selectedIds.size} selected product(s)?`)) {
+      return;
+    }
+    const res = await fetch("/api/admin/products/bulk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, productIds: Array.from(selectedIds) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Bulk action failed");
+      return;
+    }
+    toast.success(`Bulk ${action} complete`);
+    setSelectedIds(new Set());
+    router.refresh();
+  };
+
+  const handleToggleActive = async (product: AdminProductRow, nextActive: boolean) => {
+    const res = await fetch(`/api/admin/products/${product.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isActive: nextActive }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Failed to update status");
+      return;
+    }
+    toast.success(nextActive ? `Published "${product.name}"` : `Moved "${product.name}" to Draft (hidden)`);
+    router.refresh();
+  };
+
+  const handleDuplicate = async (product: AdminProductRow) => {
+    const res = await fetch(`/api/admin/products/${product.id}/duplicate`, {
+      method: "POST",
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Duplicate failed");
+      return;
+    }
+    toast.success(`Duplicated "${product.name}"`);
+    router.refresh();
+  };
+
+  const handleDelete = async (product: AdminProductRow) => {
+    if (!confirm(`Delete "${product.name}"?`)) return;
+    const res = await fetch(`/api/admin/products/${product.id}`, {
+      method: "DELETE",
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Delete failed");
+      return;
+    }
+    toast.success(`Deleted "${product.name}"`);
+    router.refresh();
+  };
+
+  const startQuickEdit = (v: { id: string; price: number; stock: number }) => {
+    setQuickEditingVariantId(v.id);
+    setQuickPrice(String(v.price));
+    setQuickStock(String(v.stock));
+  };
+
+  const saveQuickEdit = async (productId: string, variantId: string) => {
+    const price = Number(quickPrice);
+    const stock = Number(quickStock);
+    if (!Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0) {
+      toast.error("Enter a valid positive price and non-negative integer stock.");
+      return;
+    }
+    setSavingQuickEdit(true);
+    const res = await fetch(`/api/admin/products/${productId}/quick-edit`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ variantId, price, stock }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setSavingQuickEdit(false);
+    if (!res.ok) {
+      toast.error(data.error || "Quick edit failed");
+      return;
+    }
+    toast.success("Variant updated");
+    setQuickEditingVariantId(null);
+    router.refresh();
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-black/10 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            updateParams({ search: searchInput.trim() || null });
+          }}
+          className="relative"
+        >
+          <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-black/40" />
+          <Input
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search products..."
+            className="ps-9"
+          />
+        </form>
+
+        <Select value={selectedType} onValueChange={(v) => updateParams({ type: v })}>
+          <SelectTrigger><SelectValue placeholder="All Types" /></SelectTrigger>
+          <SelectContent className="bg-white">
+            <SelectItem value={ALL}>All Types</SelectItem>
+            <SelectItem value="PERFUME">Perfumes</SelectItem>
+            <SelectItem value="SKINCARE">Skincare</SelectItem>
+            <SelectItem value="BODY_CARE">Body Care</SelectItem>
+            <SelectItem value="GIFT_SET">Gift Sets</SelectItem>
+            <SelectItem value="BUNDLE">Bundles</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select value={selectedBrand} onValueChange={(v) => updateParams({ brandId: v })}>
+          <SelectTrigger><SelectValue placeholder="All Brands" /></SelectTrigger>
+          <SelectContent className="bg-white">
+            <SelectItem value={ALL}>All Brands</SelectItem>
+            {brands.map((b) => (
+              <SelectItem key={b.id} value={b.id}>
+                {b.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select value={selectedCategory} onValueChange={(v) => updateParams({ categoryId: v })}>
+          <SelectTrigger><SelectValue placeholder="All Categories" /></SelectTrigger>
+          <SelectContent className="bg-white">
+            <SelectItem value={ALL}>All Categories</SelectItem>
+            {categories.map((c) => (
+              <SelectItem key={c.id} value={c.id}>
+                {c.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select value={selectedStatus} onValueChange={(v) => updateParams({ status: v })}>
+          <SelectTrigger><SelectValue placeholder="All Statuses" /></SelectTrigger>
+          <SelectContent className="bg-white">
+            <SelectItem value={ALL}>All Statuses</SelectItem>
+            <SelectItem value="active">Published</SelectItem>
+            <SelectItem value="draft">Draft (hidden)</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {selectedIds.size > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2.5 text-xs">
+          <span className="font-semibold text-primary">
+            {selectedIds.size} selected
+          </span>
+          <div className="flex items-center gap-2">
+            <Button size="sm" variant="outline" onClick={() => handleBulkAction("activate")}>
+              Publish Selected
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkAction("deactivate")}>
+              Move to Draft
+            </Button>
+            {isOwner && (
+              <Button size="sm" variant="destructive" onClick={() => handleBulkAction("delete")}>
+                Delete Selected
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="overflow-hidden rounded-xl border border-black/10 bg-white">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">
+                <button type="button" onClick={toggleSelectAll} aria-label="Select all">
+                  {selectedIds.size === products.length && products.length > 0 ? (
+                    <CheckSquare className="h-4 w-4 text-primary" />
+                  ) : (
+                    <Square className="h-4 w-4 text-black/40" />
+                  )}
+                </button>
+              </TableHead>
+              <TableHead>Product</TableHead>
+              <TableHead>Type / Brand</TableHead>
+              <TableHead>Price &amp; Stock</TableHead>
+              <TableHead>Visibility</TableHead>
+              <TableHead className="text-end">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {products.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={6} className="py-12 text-center text-sm text-black/50">
+                  <Package className="mx-auto mb-2 h-8 w-8 text-black/25" />
+                  No products match the current filters.
+                </TableCell>
+              </TableRow>
+            ) : (
+              products.map((product) => {
+                const defaultVariant =
+                  product.variants.find((v) => v.isDefault) || product.variants[0];
+                const isBundle = product.type === "BUNDLE";
+                const effectiveStock = isBundle
+                  ? product.bundleStock ?? product.stock
+                  : product.stock;
+                const isLowStock = !isBundle && effectiveStock <= product.lowStockThreshold;
+
+                return (
+                  <TableRow key={product.id} className={isPending ? "opacity-60" : undefined}>
+                    <TableCell>
+                      <button
+                        type="button"
+                        onClick={() => toggleSelect(product.id)}
+                        aria-label={`Select ${product.name}`}
+                      >
+                        {selectedIds.has(product.id) ? (
+                          <CheckSquare className="h-4 w-4 text-primary" />
+                        ) : (
+                          <Square className="h-4 w-4 text-black/40" />
+                        )}
+                      </button>
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-black/10 bg-black/[0.03]">
+                          <Image
+                            src={product.imageUrl}
+                            alt={product.name}
+                            fill
+                            className="object-cover"
+                            sizes="48px"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <Link
+                            href={`/admin/products/${product.id}/edit`}
+                            className="block truncate font-semibold text-ink hover:text-primary hover:underline"
+                          >
+                            {product.name}
+                          </Link>
+                          <p className="truncate font-mono text-[11px] text-black/50">
+                            /{product.slug}
+                          </p>
+                          {isBundle && product.bundlePricing?.needsReview && (
+                            <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                              <AlertTriangle className="h-3 w-3" />
+                              Component price changed — review bundle price
+                            </p>
+                          )}
+                          {isBundle &&
+                            product.outOfStockComponents &&
+                            product.outOfStockComponents.length > 0 && (
+                              <p className="mt-1 text-[11px] font-medium text-red-600">
+                                Unavailable — out of stock:{" "}
+                                {product.outOfStockComponents
+                                  .map((c) =>
+                                    c.variantSize
+                                      ? `${c.productName} (${c.variantSize})`
+                                      : c.productName
+                                  )
+                                  .join(", ")}
+                              </p>
+                            )}
+                        </div>
+                      </div>
+                    </TableCell>
+
+                    <TableCell className="text-xs">
+                      <span className="inline-block rounded bg-black/5 px-2 py-0.5 font-medium">
+                        {product.type}
+                      </span>
+                      {product.brand && (
+                        <p className="mt-1 text-black/60">{product.brand.name}</p>
+                      )}
+                    </TableCell>
+
+                    <TableCell className="text-xs">
+                      {defaultVariant && quickEditingVariantId === defaultVariant.id ? (
+                        <div className="flex items-center gap-1.5">
+                          <Input
+                            type="number"
+                            value={quickPrice}
+                            onChange={(e) => setQuickPrice(e.target.value)}
+                            className="h-7 w-20 text-xs"
+                          />
+                          {!isBundle && (
+                            <Input
+                              type="number"
+                              value={quickStock}
+                              onChange={(e) => setQuickStock(e.target.value)}
+                              className="h-7 w-16 text-xs"
+                            />
+                          )}
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-7 w-7 text-emerald-700"
+                            disabled={savingQuickEdit}
+                            onClick={() => saveQuickEdit(product.id, defaultVariant.id)}
+                          >
+                            <Check className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-7 w-7"
+                            onClick={() => setQuickEditingVariantId(null)}
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-semibold text-ink">
+                              {formatPrice(product.price)}
+                            </span>
+                            {defaultVariant && !isBundle && (
+                              <button
+                                type="button"
+                                onClick={() => startQuickEdit(defaultVariant)}
+                                className="text-black/40 hover:text-primary"
+                                title="Quick edit price & stock"
+                              >
+                                <Edit2 className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
+                          {isBundle && product.bundlePricing && (
+                            <p className="text-[11px] text-emerald-700">
+                              Save {formatPrice(product.bundlePricing.savingsAmount)} (
+                              {product.bundlePricing.savingsPercent}%)
+                            </p>
+                          )}
+                          <p
+                            className={
+                              isLowStock
+                                ? "font-semibold text-amber-700"
+                                : "text-black/60"
+                            }
+                          >
+                            Stock: {effectiveStock}
+                            {isLowStock ? ` (≤ ${product.lowStockThreshold})` : ""}
+                          </p>
+                        </div>
+                      )}
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={product.isActive}
+                          onCheckedChange={(checked) => handleToggleActive(product, checked)}
+                        />
+                        {product.isActive ? (
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                            Published
+                          </span>
+                        ) : (
+                          <div className="flex items-center gap-1.5">
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                              Draft (hidden)
+                            </span>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-6 px-2 text-[11px]"
+                              onClick={() => handleToggleActive(product, true)}
+                            >
+                              Publish
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    </TableCell>
+
+                    <TableCell className="text-end">
+                      <div className="flex items-center justify-end gap-1">
+                        <Link
+                          href={`/admin/products/${product.id}/edit`}
+                          className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
+                          title="Edit"
+                        >
+                          <Edit2 className="h-4 w-4" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => handleDuplicate(product)}
+                          className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
+                          title="Duplicate"
+                        >
+                          <Copy className="h-4 w-4" />
+                        </button>
+                        {isOwner && (
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(product)}
+                            className="rounded-md p-1.5 text-black/60 hover:bg-red-50 hover:text-red-600"
+                            title="Delete"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between text-xs text-black/60">
+          <span>
+            Showing page {page} of {totalPages} ({total} total)
+          </span>
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page <= 1}
+              onClick={() => updateParams({ page: String(page - 1) })}
+            >
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page >= totalPages}
+              onClick={() => updateParams({ page: String(page + 1) })}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

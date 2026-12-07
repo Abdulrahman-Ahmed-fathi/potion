@@ -158,6 +158,20 @@
     "settings": {
       "sendStatusEmails": "Send status emails to customers",
       "enableDeliverySheet": "Enable delivery sheet"
+    },
+    "products": {
+      "title": "Products",
+      "draftHidden": "Draft (hidden)",
+      "published": "Published",
+      "publish": "Publish",
+      "lowStockAlerts": "Low Stock Alerts",
+      "stockHistory": "Stock History",
+      "unsavedChanges": "You have unsaved changes. Are you sure you want to leave this page?",
+      "exportCsv": "Export CSV",
+      "importCsv": "Import CSV",
+      "dryRunPreview": "Dry-Run Preview",
+      "slugConflict": "This slug is already in use.",
+      "bundleSchedule": "Bundle Availability Schedule"
     }
   },
   "emails": {

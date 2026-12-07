@@ -115,6 +115,11 @@ const productShape = {
   description: z.string().min(10, "Description is required"),
   comparePrice: optionalPositivePrice,
   imageUrl: imagePathSchema,
+  imageAlt: z.string().max(180).optional().nullable(),
+  imageAltAr: z.string().max(180).optional().nullable(),
+  lowStockThreshold: z.coerce.number().int().min(0).max(10000).optional(),
+  startsAt: z.string().datetime({ offset: true }).optional().nullable().or(z.literal("")),
+  endsAt: z.string().datetime({ offset: true }).optional().nullable().or(z.literal("")),
   type: productTypeSchema.optional(),
   brandId: z.string().optional().nullable(),
   gender: z.enum(["Unisex", "Men", "Women"]).optional().nullable(),
@@ -145,7 +150,7 @@ const productCoreSchema = z.object({
   isFeatured: z.boolean().default(false),
   isBestSeller: z.boolean().default(false),
   isNew: z.boolean().default(false),
-  isActive: z.boolean().default(true),
+  isActive: z.boolean().default(false),
 });
 
 /**

@@ -155,6 +155,8 @@ const EXPECTED_ADMIN_ROUTES = [
   "app/api/admin/products/[id]/quick-edit/route.ts",
   "app/api/admin/products/[id]/route.ts",
   "app/api/admin/products/bulk/route.ts",
+  "app/api/admin/products/export/route.ts",
+  "app/api/admin/products/import/route.ts",
   "app/api/admin/products/route.ts",
   "app/api/admin/profile/route.ts",
   "app/api/admin/settings/route.ts",

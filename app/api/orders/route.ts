@@ -12,12 +12,17 @@ import {
   isDbRateLimited,
   recordDbHit,
 } from "@/lib/rate-limit-db";
-import { syncProductStock } from "@/lib/inventory";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
 import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
-import { calculateBundleStock, calculateBundlePricing, formatBundleSnapshot } from "@/lib/bundle";
+import {
+  calculateBundleStock,
+  calculateBundlePricing,
+  formatBundleSnapshot,
+  isBundleWithinWindow,
+} from "@/lib/bundle";
 import { generateReceiptToken } from "@/lib/receipt-token";
 
 // Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
@@ -163,6 +168,17 @@ export async function POST(request: NextRequest) {
           available: 0,
         });
       } else if (product.type === "BUNDLE") {
+        if (!isBundleWithinWindow(product)) {
+          unavailable.push({
+            variantId: item.variantId,
+            productId: product.id,
+            name: product.name,
+            reason: "not_found",
+            available: 0,
+          });
+          continue;
+        }
+
         if (!product.bundleItems || product.bundleItems.length < 2) {
           unavailable.push({
             variantId: item.variantId,
@@ -305,6 +321,7 @@ export async function POST(request: NextRequest) {
         // Atomic conditional decrement: succeeds only while enough stock is
         // left, so two customers racing for the last unit cannot both win.
         const productsToSync = new Set<string>(productIds);
+        const reservedEvents: Array<{ productId: string; variantId: string; delta: number }> = [];
 
         for (const item of orderLines) {
           const product = products.find((p) => p.id === item.productId)!;
@@ -317,6 +334,11 @@ export async function POST(request: NextRequest) {
               });
               if (result.count !== 1) throw new StockConflictError(bi.variantId);
               productsToSync.add(bi.variant.productId);
+              reservedEvents.push({
+                productId: bi.variant.productId,
+                variantId: bi.variantId,
+                delta: -decrementQty,
+              });
             }
           } else {
             const result = await tx.productVariant.updateMany({
@@ -324,6 +346,11 @@ export async function POST(request: NextRequest) {
               data: { stock: { decrement: item.quantity } },
             });
             if (result.count !== 1) throw new StockConflictError(item.variantId);
+            reservedEvents.push({
+              productId: product.id,
+              variantId: item.variantId,
+              delta: -item.quantity,
+            });
           }
         }
 
@@ -360,6 +387,16 @@ export async function POST(request: NextRequest) {
             message: "Order placed — status: PENDING",
           },
         });
+
+        for (const ev of reservedEvents) {
+          await recordStockEvent(tx, {
+            productId: ev.productId,
+            variantId: ev.variantId,
+            delta: ev.delta,
+            reason: "ORDER_RESERVE",
+            orderId: created.id,
+          });
+        }
 
         return created;
         // Interactive transactions default to 5 s, which a remote database
