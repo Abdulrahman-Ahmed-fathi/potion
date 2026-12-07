@@ -5,6 +5,7 @@ import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
+import { buildPhoneSearchVariants } from "@/lib/orders-helpers";
 import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
@@ -48,13 +49,17 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Search filter (order number, first/last name, phone)
+    // Search filter (order number, first/last name, normalized Egyptian phone)
     if (searchTerm) {
+      const phoneVariants = buildPhoneSearchVariants(searchTerm);
       where.OR = [
         { orderNumber: { contains: searchTerm, mode: "insensitive" } },
         { firstName: { contains: searchTerm, mode: "insensitive" } },
         { lastName: { contains: searchTerm, mode: "insensitive" } },
         { phone: { contains: searchTerm, mode: "insensitive" } },
+        ...phoneVariants.map((variant) => ({
+          phone: { contains: variant, mode: "insensitive" as const },
+        })),
       ];
     }
 

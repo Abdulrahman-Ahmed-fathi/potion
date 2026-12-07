@@ -5,6 +5,9 @@ import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import { syncProductStock } from "@/lib/inventory";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import { isValidTransition, type OrderStatus } from "@/lib/order-transitions";
+import { courierNameSchema, shouldSendStatusEmail, trackingNumberSchema } from "@/lib/orders-helpers";
+import { sendOrderStatusEmail } from "@/lib/email";
+import { getSiteSettings } from "@/lib/data";
 import { z } from "zod";
 
 const statusSchema = z.object({
@@ -16,6 +19,8 @@ const statusSchema = z.object({
     "DELIVERED",
     "CANCELLED",
   ]),
+  courierName: courierNameSchema,
+  trackingNumber: trackingNumberSchema,
 });
 
 class OrderConflictError extends Error {
@@ -47,6 +52,9 @@ export async function PATCH(
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
     const newStatus = parsed.data.status as OrderStatus;
+    const courierName = parsed.data.courierName || null;
+    const trackingNumber = parsed.data.trackingNumber || null;
+    let statusChanged = false;
 
     const order = await prisma.$transaction(async (tx) => {
       const existing = await tx.order.findUnique({
@@ -57,6 +65,7 @@ export async function PATCH(
 
       // Nothing to do
       if (existing.status === newStatus) return existing;
+      statusChanged = true;
 
       // Enforce status transition table
       const fromStatus = existing.status as OrderStatus;
@@ -79,6 +88,12 @@ export async function PATCH(
 
       // Prepare updates
       const updateData: Record<string, unknown> = { status: newStatus };
+
+      if (newStatus === "SHIPPED") {
+        updateData.shippedAt = existing.shippedAt ?? new Date();
+        if (courierName !== null) updateData.courierName = courierName;
+        if (trackingNumber !== null) updateData.trackingNumber = trackingNumber;
+      }
 
       if (newStatus === "CONFIRMED") {
         // Phone confirmation must be recorded as CONFIRMED before the order can be confirmed.
@@ -214,7 +229,43 @@ export async function PATCH(
 
     revalidateStock();
     revalidateAdminBadges();
-    return NextResponse.json(order);
+
+    let updatedOrder = order;
+    if (statusChanged) {
+      try {
+        const settings = await getSiteSettings();
+        if (shouldSendStatusEmail(newStatus, settings.sendStatusEmails ?? true)) {
+          let emailStatus: "sent" | "logged" | "failed" = "failed";
+          try {
+            const res = await sendOrderStatusEmail(order, newStatus, settings.storeName);
+            emailStatus = res.status;
+          } catch (emailErr) {
+            console.error("[Email] Status email threw unexpectedly:", emailErr);
+            emailStatus = "failed";
+          }
+          await prisma.$transaction([
+            prisma.orderEvent.create({
+              data: {
+                orderId: order.id,
+                type: "EMAIL",
+                message: `Status update email (${newStatus}): ${emailStatus}`,
+                meta: JSON.stringify({ status: newStatus, emailStatus }),
+                actorEmail: adminUser.email || null,
+              },
+            }),
+            prisma.order.update({
+              where: { id: order.id },
+              data: { lastEmailStatus: emailStatus },
+            }),
+          ]);
+          updatedOrder = { ...order, lastEmailStatus: emailStatus };
+        }
+      } catch (postCommitErr) {
+        console.error("[Order Status] Post-commit email logging failed:", postCommitErr);
+      }
+    }
+
+    return NextResponse.json(updatedOrder);
   } catch (error) {
     if (error instanceof OrderConflictError) {
       return NextResponse.json({ error: error.message }, { status: error.status });

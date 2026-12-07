@@ -37,6 +37,9 @@ interface ReceiptData {
   subtotal: number;
   discount: number;
   deliveryFee: number | null;
+  courierName: string | null;
+  trackingNumber: string | null;
+  shippedAt: string | null;
   amountDue: number;
   governorate: string;
   city: string;
@@ -210,6 +213,18 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <h3 className="font-sans font-bold text-base text-ink">Order Summary</h3>
             <span className="text-xs text-muted">Destination: {receipt.city}, {receipt.governorate}</span>
           </div>
+
+          {(receipt.courierName || receipt.trackingNumber || receipt.shippedAt) && (
+            <div className="rounded-xl border border-line bg-canvas/60 p-3 text-xs space-y-1">
+              <p className="font-semibold text-primary">Courier &amp; Tracking</p>
+              {receipt.courierName && <p>Courier: {receipt.courierName}</p>}
+              {receipt.trackingNumber && (
+                <p className="font-mono" dir="ltr">
+                  Tracking: {receipt.trackingNumber}
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="divide-y divide-line/60">
             {receipt.items.map((item, idx) => {

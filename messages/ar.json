@@ -47,6 +47,11 @@
       "placeOrder": "تأكيد الطلب",
       "emailRequired": "البريد الإلكتروني مطلوب"
     },
+    "orderStatus": {
+      "courier": "شركة الشحن",
+      "trackingNumber": "رقم التتبع",
+      "shippedAt": "تاريخ الشحن"
+    },
     "footer": {
       "cashOnDelivery": "الدفع عند الاستلام فقط في جميع محافظات مصر",
       "madeInEgypt": "صُنع بفخر في مصر",
@@ -142,7 +147,17 @@
         "CANCELLED": "ملغي"
       },
       "amountDue": "المبلغ المستحق",
-      "phoneConfirmation": "التأكيد بالتليفون"
+      "phoneConfirmation": "التأكيد بالتليفون",
+      "courierName": "شركة الشحن",
+      "trackingNumber": "رقم التتبع",
+      "deliverySheet": "ورقة التوصيل",
+      "oldAmountDue": "المبلغ المستحق السابق",
+      "newAmountDue": "المبلغ المستحق الجديد",
+      "difference": "الفرق"
+    },
+    "settings": {
+      "sendStatusEmails": "إرسال رسائل تحديث الحالة للعملاء",
+      "enableDeliverySheet": "تفعيل ورقة التوصيل"
     }
   },
   "emails": {

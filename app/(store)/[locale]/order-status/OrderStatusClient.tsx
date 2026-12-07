@@ -20,6 +20,9 @@ interface OrderLookupResult {
   status: OrderStatus;
   total: number;
   shippingFee: number | null;
+  courierName: string | null;
+  trackingNumber: string | null;
+  shippedAt: string | null;
   createdAt: string;
   items: {
     name: string;
@@ -61,6 +64,9 @@ export default function OrderStatusClient() {
         status: data.status,
         total: data.total ?? data.subtotal,
         shippingFee: data.deliveryFee ?? data.shippingFee,
+        courierName: data.courierName ?? null,
+        trackingNumber: data.trackingNumber ?? null,
+        shippedAt: data.shippedAt ?? null,
         createdAt: data.createdAt,
         items: data.items || [],
       });
@@ -138,6 +144,26 @@ export default function OrderStatusClient() {
             {new Date(order.createdAt).toLocaleDateString()}
           </p>
           <OrderTimeline status={order.status} />
+          {(order.courierName || order.trackingNumber || order.shippedAt) && (
+            <div className="mt-6 rounded-xl border border-line bg-canvas/60 p-4 text-xs space-y-1">
+              <p className="font-semibold text-primary">Courier &amp; Tracking</p>
+              {order.courierName && (
+                <p className="text-ink">
+                  <span className="text-muted">Courier:</span> {order.courierName}
+                </p>
+              )}
+              {order.trackingNumber && (
+                <p className="text-ink font-mono" dir="ltr">
+                  <span className="text-muted font-sans">Tracking Number:</span> {order.trackingNumber}
+                </p>
+              )}
+              {order.shippedAt && (
+                <p className="text-muted">
+                  Shipped: {new Date(order.shippedAt).toLocaleString()}
+                </p>
+              )}
+            </div>
+          )}
           <ul className="mt-8 space-y-3 border-t border-line pt-6 text-sm">
             {order.items.map((item, i) => {
               const snapshot = item.bundleItemsSnapshot

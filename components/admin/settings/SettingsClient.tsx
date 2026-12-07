@@ -56,6 +56,8 @@ interface SettingsForm {
   logoHeight: number | null;
   faviconUrl: string;
   showWhatsAppButton: boolean;
+  sendStatusEmails: boolean;
+  enableDeliverySheet: boolean;
 
   // Homepage content control
   heroPrimaryCtaText: string;
@@ -152,6 +154,8 @@ export default function AdminSettingsPage() {
     logoHeight: 372,
     faviconUrl: "",
     showWhatsAppButton: true,
+    sendStatusEmails: true,
+    enableDeliverySheet: false,
     heroPrimaryCtaText: "Shop Products",
     heroPrimaryCtaLink: "/products",
     heroSecondaryCtaText: "View Bundles",
@@ -206,6 +210,8 @@ export default function AdminSettingsPage() {
           logoHeight: settingsData.logoHeight || 372,
           faviconUrl: settingsData.faviconUrl || "",
           showWhatsAppButton: settingsData.showWhatsAppButton ?? true,
+          sendStatusEmails: settingsData.sendStatusEmails ?? true,
+          enableDeliverySheet: settingsData.enableDeliverySheet ?? false,
           aboutHeroImageUrl: settingsData.aboutHeroImageUrl || "",
           aboutGalleryImages: Array.isArray(settingsData.aboutGalleryImages)
             ? settingsData.aboutGalleryImages
@@ -855,6 +861,35 @@ export default function AdminSettingsPage() {
               className="mt-1"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Orders & Emails */}
+      <section className="rounded-xl border border-line bg-white p-6 space-y-4">
+        <h2 className="font-sans text-lg font-bold text-ink">Orders &amp; Emails</h2>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <Label>Send status emails to customers</Label>
+            <p className="text-xs text-muted">
+              Automatically email customers on Confirmed, Shipped, Delivered, and Cancelled.
+            </p>
+          </div>
+          <Switch
+            checked={form.sendStatusEmails}
+            onCheckedChange={(checked) => update("sendStatusEmails", checked)}
+          />
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+          <div>
+            <Label>Enable delivery sheet</Label>
+            <p className="text-xs text-muted">
+              Show a printable A5 delivery sheet (/admin/orders/[id]/slip) on order detail pages.
+            </p>
+          </div>
+          <Switch
+            checked={form.enableDeliverySheet}
+            onCheckedChange={(checked) => update("enableDeliverySheet", checked)}
+          />
         </div>
       </section>
 

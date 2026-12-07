@@ -2,6 +2,7 @@ import { requireAdminPage } from "@/lib/admin-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
+import { getSiteSettings } from "@/lib/data";
 import {
   OrderDetailClient,
   type OrderDetail,
@@ -40,8 +41,8 @@ export default async function AdminOrderDetailPage({
     notFound();
   }
 
-  // Load customer history count & suggested shipping rate in parallel
-  const [previousOrdersCount, shippingRate] = await withDbRetry(() =>
+  // Load customer history count, suggested shipping rate, and site settings in parallel
+  const [previousOrdersCount, shippingRate, settings] = await withDbRetry(() =>
     Promise.all([
       prisma.order.count({
         where: { phone: order.phone, id: { not: order.id } },
@@ -49,6 +50,7 @@ export default async function AdminOrderDetailPage({
       prisma.shippingRate.findUnique({
         where: { governorate: order.governorate },
       }),
+      getSiteSettings(),
     ])
   );
 
@@ -68,6 +70,9 @@ export default async function AdminOrderDetailPage({
     confirmedAt: order.confirmedAt ? order.confirmedAt.toISOString() : null,
     adminNote: order.adminNote,
     lastEmailStatus: order.lastEmailStatus,
+    courierName: order.courierName,
+    trackingNumber: order.trackingNumber,
+    shippedAt: order.shippedAt ? order.shippedAt.toISOString() : null,
     firstName: order.firstName,
     lastName: order.lastName,
     email: order.email,
@@ -104,5 +109,10 @@ export default async function AdminOrderDetailPage({
     })),
   };
 
-  return <OrderDetailClient initialOrder={orderDetail} />;
+  return (
+    <OrderDetailClient
+      initialOrder={orderDetail}
+      enableDeliverySheet={settings.enableDeliverySheet ?? false}
+    />
+  );
 }

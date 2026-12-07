@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { sendOrderEmails } from "@/lib/email";
+import { sendOrderEmails, sendOrderStatusEmail } from "@/lib/email";
+import { STATUS_EMAIL_TRIGGERS } from "@/lib/orders-helpers";
 import { getSiteSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   const guard = await requireAdmin();
@@ -37,10 +38,25 @@ export async function POST(
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
+    const body = await request.json().catch(() => ({}));
+    const requestedType =
+      body && typeof body === "object" && "type" in body
+        ? (body as { type?: string }).type
+        : undefined;
+    const useStatusEmail =
+      requestedType === "status" ||
+      (requestedType !== "confirmation" && STATUS_EMAIL_TRIGGERS.has(order.status));
+
     const settings = await getSiteSettings();
-    let emailStatus = "sent";
+    let emailStatus: "sent" | "logged" | "failed" = "sent";
     try {
-      await sendOrderEmails(order, settings.storeName);
+      if (useStatusEmail) {
+        const res = await sendOrderStatusEmail(order, order.status, settings.storeName);
+        emailStatus = res.status;
+      } else {
+        const res = await sendOrderEmails(order, settings.storeName);
+        emailStatus = res.customerSent ? "sent" : "logged";
+      }
     } catch (e) {
       console.error("[Email] Resend failed:", e);
       emailStatus = "failed";
@@ -51,8 +67,14 @@ export async function POST(
         data: {
           orderId: params.id,
           type: "EMAIL",
-          message: `Confirmation email manually resent: ${emailStatus}`,
-          meta: JSON.stringify({ emailStatus, resentBy: adminUser.email }),
+          message: useStatusEmail
+            ? `Status email (${order.status}) manually resent: ${emailStatus}`
+            : `Confirmation email manually resent: ${emailStatus}`,
+          meta: JSON.stringify({
+            emailStatus,
+            type: useStatusEmail ? "status" : "confirmation",
+            resentBy: adminUser.email,
+          }),
           actorEmail: adminUser.email || null,
         },
       }),

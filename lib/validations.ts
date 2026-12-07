@@ -217,6 +217,8 @@ export const settingsSchema = z.object({
   brandStoryText: z.string().default(""),
   aboutHeroImageUrl: z.string().default(""),
   aboutGalleryImages: z.array(z.string()).max(6).default([]),
+  sendStatusEmails: z.boolean().default(true),
+  enableDeliverySheet: z.boolean().default(false),
   showAboutGallerySection: z.boolean().default(true),
   showMapSection: z.boolean().default(true),
   showWhatsAppButton: z.boolean().default(true),

@@ -4,6 +4,7 @@ import { BRAND_NAME } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateReceiptToken } from "@/lib/receipt-token";
 import { buildCustomerOrderReceivedEmail } from "./customer-order-received";
+import { buildCustomerStatusUpdateEmail } from "./customer-status-update";
 import { buildOwnerNewOrderEmail } from "./owner-new-order";
 import { singleLine, escapeHtml } from "./escape";
 import { brandColors, emailLayout } from "./layout";
@@ -118,6 +119,48 @@ export async function sendOrderEmails(
   }
 
   return { customerSent, adminSent };
+}
+
+export async function sendOrderStatusEmail(
+  order: Order,
+  status: string,
+  storeName = BRAND_NAME
+): Promise<{ status: "sent" | "logged" | "failed" }> {
+  if (!order.email) {
+    return { status: "failed" };
+  }
+
+  const transporter = createTransporter();
+  const siteUrl = getSiteUrl();
+  const storeContactEmail = process.env.STORE_EMAIL || process.env.ADMIN_EMAIL;
+  const email = buildCustomerStatusUpdateEmail({
+    order,
+    status,
+    siteUrl,
+    storeName,
+  });
+
+  if (!transporter) {
+    console.log(
+      `[Customer Status Email] To: ${order.email} | Status: ${status} | Subject: ${email.subject}`
+    );
+    return { status: "logged" };
+  }
+
+  try {
+    await transporter.sendMail({
+      from: fromAddress(storeName),
+      to: order.email,
+      replyTo: storeContactEmail,
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
+    });
+    return { status: "sent" };
+  } catch (err) {
+    console.error(`[Email] Failed status update (${status}) for order ${order.orderNumber}:`, err);
+    return { status: "failed" };
+  }
 }
 
 export async function sendContactEmail(data: {

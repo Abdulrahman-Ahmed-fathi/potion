@@ -1,4 +1,5 @@
 import { requireAdminPage } from "@/lib/admin-auth";
+import { buildPhoneSearchVariants } from "@/lib/orders-helpers";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
@@ -33,14 +34,18 @@ export default async function AdminOrdersPage({
   const gov = searchParams.governorate?.trim();
   const sort = searchParams.sort || "createdAt_desc";
 
-  // Search by orderNumber, customer name, phone
+  // Search by orderNumber, customer name, normalized Egyptian phone
   const searchFilter: Prisma.OrderWhereInput = {};
   if (searchTerm) {
+    const phoneVariants = buildPhoneSearchVariants(searchTerm);
     searchFilter.OR = [
       { orderNumber: { contains: searchTerm, mode: "insensitive" } },
       { firstName: { contains: searchTerm, mode: "insensitive" } },
       { lastName: { contains: searchTerm, mode: "insensitive" } },
       { phone: { contains: searchTerm, mode: "insensitive" } },
+      ...phoneVariants.map((variant) => ({
+        phone: { contains: variant, mode: "insensitive" as const },
+      })),
     ];
   }
 

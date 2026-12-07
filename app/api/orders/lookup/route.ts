@@ -34,6 +34,9 @@ export async function GET(request: NextRequest) {
         status: true,
         total: true,
         shippingFee: true,
+        courierName: true,
+        trackingNumber: true,
+        shippedAt: true,
         createdAt: true,
         items: {
           select: { name: true, size: true, quantity: true, price: true, bundleItemsSnapshot: true },

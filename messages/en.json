@@ -47,6 +47,11 @@
       "placeOrder": "Place Order",
       "emailRequired": "Email is required"
     },
+    "orderStatus": {
+      "courier": "Courier",
+      "trackingNumber": "Tracking Number",
+      "shippedAt": "Shipped At"
+    },
     "footer": {
       "cashOnDelivery": "Cash on delivery only across all Egyptian governorates",
       "madeInEgypt": "Made with pride in Egypt",
@@ -142,7 +147,17 @@
         "CANCELLED": "Cancelled"
       },
       "amountDue": "Amount due",
-      "phoneConfirmation": "Phone confirmation"
+      "phoneConfirmation": "Phone confirmation",
+      "courierName": "Courier Name",
+      "trackingNumber": "Tracking Number",
+      "deliverySheet": "Delivery Sheet",
+      "oldAmountDue": "Old amount due",
+      "newAmountDue": "New amount due",
+      "difference": "Difference"
+    },
+    "settings": {
+      "sendStatusEmails": "Send status emails to customers",
+      "enableDeliverySheet": "Enable delivery sheet"
     }
   },
   "emails": {
