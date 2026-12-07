@@ -19,6 +19,7 @@ export default async function AdminMessagesPage() {
     email: m.email,
     message: m.message,
     isRead: m.isRead,
+    status: m.status,
     createdAt: m.createdAt.toISOString(),
   }));
 

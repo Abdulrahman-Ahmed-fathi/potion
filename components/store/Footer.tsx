@@ -135,6 +135,29 @@ export function Footer({ settings }: FooterProps) {
               {settings.address && <li>Location: {settings.address}</li>}
             </ul>
 
+            <ul className="mt-4 space-y-1.5 text-xs text-white/75">
+              <li>
+                <Link href="/policies/shipping" className="hover:text-blush transition-colors">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/returns" className="hover:text-blush transition-colors">
+                  Returns &amp; Exchanges
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/privacy" className="hover:text-blush transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/terms" className="hover:text-blush transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+
             <div className="mt-4 flex flex-wrap gap-3 text-xs">
               {settings.instagram && (
                 <a

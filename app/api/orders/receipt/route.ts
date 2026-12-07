@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyReceiptToken } from "@/lib/receipt-token";
+import { formatDeliveryRange } from "@/lib/shipping-types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -89,6 +90,14 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const shippingRate = await prisma.shippingRate.findUnique({
+      where: { governorate: order.governorate },
+      select: { minDays: true, maxDays: true, isActive: true },
+    });
+    const deliveryEstimate = shippingRate?.isActive
+      ? formatDeliveryRange(shippingRate.minDays, shippingRate.maxDays)
+      : null;
+
     const amountDue =
       order.total + (order.shippingFee ?? 0) - (order.discount ?? 0);
 
@@ -101,6 +110,7 @@ export async function GET(request: NextRequest) {
         subtotal: order.subtotal,
         discount: order.discount,
         deliveryFee: order.shippingFee,
+        deliveryEstimate,
         courierName: order.courierName,
         trackingNumber: order.trackingNumber,
         shippedAt: order.shippedAt,

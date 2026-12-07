@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
         name: data.name.trim(),
         slug: data.slug.trim().toLowerCase(),
         logoUrl: data.logoUrl || null,
+        coverImageUrl: data.coverImageUrl || null,
         description: data.description || null,
         isOwn: data.isOwn ?? false,
         isActive: data.isActive ?? true,

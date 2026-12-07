@@ -32,6 +32,7 @@ export interface CustomerEmailOptions {
   storeName?: string;
   storePhone?: string;
   storeWhatsApp?: string;
+  deliveryEstimate?: string | null;
 }
 
 export function buildCustomerOrderReceivedEmail({
@@ -41,6 +42,7 @@ export function buildCustomerOrderReceivedEmail({
   storeName = "POTION",
   storePhone,
   storeWhatsApp,
+  deliveryEstimate,
 }: CustomerEmailOptions): { subject: string; html: string; text: string } {
   const customerName = `${order.firstName} ${order.lastName || ""}`.trim();
   const fee = order.shippingFee ?? 0;
@@ -89,7 +91,7 @@ export function buildCustomerOrderReceivedEmail({
 
   const feeDisplay =
     order.shippingFee !== null && order.shippingFee !== undefined
-      ? `${order.shippingFee.toFixed(2)} EGP`
+      ? `${order.shippingFee.toFixed(2)} EGP${deliveryEstimate ? ` (${escapeHtml(deliveryEstimate)})` : ""}`
       : "To be confirmed on the phone";
 
   const contentHtml = `

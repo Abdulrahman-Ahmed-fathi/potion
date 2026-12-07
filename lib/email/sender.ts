@@ -46,10 +46,11 @@ function createTransporter() {
 
 export async function sendOrderEmails(
   order: OrderWithItems,
-  storeName = BRAND_NAME
+  storeName = BRAND_NAME,
+  options?: { ownerNotificationEmail?: string | null; deliveryEstimate?: string | null }
 ): Promise<{ customerSent: boolean; adminSent: boolean }> {
   const transporter = createTransporter();
-  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminEmail = options?.ownerNotificationEmail?.trim() || process.env.ADMIN_EMAIL;
   const storeContactEmail = process.env.STORE_EMAIL || adminEmail;
   const siteUrl = getSiteUrl();
 
@@ -65,6 +66,7 @@ export async function sendOrderEmails(
     receiptToken,
     siteUrl,
     storeName,
+    deliveryEstimate: options?.deliveryEstimate ?? null,
   });
 
   const ownerEmail = buildOwnerNewOrderEmail({

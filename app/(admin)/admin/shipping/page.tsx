@@ -16,6 +16,8 @@ export default async function AdminShippingPage() {
     return {
       governorate,
       fee: r ? r.fee : null,
+      minDays: r ? r.minDays : null,
+      maxDays: r ? r.maxDays : null,
       isActive: r ? r.isActive : false,
     };
   });

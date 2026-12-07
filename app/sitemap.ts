@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { activeBundleWindowWhere } from "@/lib/products";
+import { POLICY_SLUGS } from "@/lib/policies";
 import { absoluteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -49,5 +50,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...brandRoutes, ...productRoutes];
+  const policyRoutes: MetadataRoute.Sitemap = POLICY_SLUGS.map((slug) => ({
+    url: absoluteUrl(`/policies/${slug}`),
+    changeFrequency: "monthly",
+    priority: 0.4,
+    alternates: {
+      languages: {
+        ar: absoluteUrl(`/policies/${slug}`),
+        en: absoluteUrl(`/en/policies/${slug}`),
+      },
+    },
+  }));
+
+  return [...staticRoutes, ...policyRoutes, ...brandRoutes, ...productRoutes];
 }

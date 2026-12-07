@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -11,26 +12,44 @@ import { fetchJson, fetchList } from "@/lib/api-client";
 export interface RateRow {
   governorate: string;
   fee: number | null;
+  minDays?: number | null;
+  maxDays?: number | null;
   isActive: boolean;
 }
 
 export interface Draft {
   governorate: string;
   fee: string; // "" = no rate
+  minDays: string;
+  maxDays: string;
   isActive: boolean;
 }
 
 function toDraft(r: RateRow): Draft {
-  return { governorate: r.governorate, fee: r.fee === null ? "" : String(r.fee), isActive: r.isActive };
+  return {
+    governorate: r.governorate,
+    fee: r.fee === null ? "" : String(r.fee),
+    minDays: r.minDays !== null && r.minDays !== undefined ? String(r.minDays) : "",
+    maxDays: r.maxDays !== null && r.maxDays !== undefined ? String(r.maxDays) : "",
+    isActive: r.isActive,
+  };
 }
 
-/** "" → null (no rate); invalid → undefined. */
+/** "" -> null (no rate); invalid -> undefined. */
 function parseFee(value: string): number | null | undefined {
   const v = value.trim();
   if (v === "") return null;
   const n = Number(v);
   if (!Number.isFinite(n) || n < 0 || n > 100000) return undefined;
   return Math.round(n * 100) / 100;
+}
+
+function parseDays(value: string): number | null | undefined {
+  const v = value.trim();
+  if (v === "") return null;
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 1 || n > 60) return undefined;
+  return n;
 }
 
 interface ShippingClientProps {
@@ -42,6 +61,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
   const initialDrafts = useMemo(() => initialRates.map(toDraft), [initialRates]);
   const [saved, setSaved] = useState<Draft[]>(initialDrafts);
   const [drafts, setDrafts] = useState<Draft[]>(initialDrafts);
+  const [selectedGovs, setSelectedGovs] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
   const [bulk, setBulk] = useState("");
   const [query, setQuery] = useState("");
@@ -62,7 +82,13 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
 
   const isDirty = (d: Draft) => {
     const s = saved.find((x) => x.governorate === d.governorate);
-    return !s || s.fee.trim() !== d.fee.trim() || s.isActive !== d.isActive;
+    return (
+      !s ||
+      s.fee.trim() !== d.fee.trim() ||
+      s.minDays.trim() !== d.minDays.trim() ||
+      s.maxDays.trim() !== d.maxDays.trim() ||
+      s.isActive !== d.isActive
+    );
   };
 
   const dirtyCount = useMemo(
@@ -70,24 +96,51 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [drafts, saved]
   );
-  const invalid = drafts.filter((d) => parseFee(d.fee) === undefined);
+
+  const invalid = drafts.filter((d) => {
+    if (parseFee(d.fee) === undefined) return true;
+    const min = parseDays(d.minDays);
+    const max = parseDays(d.maxDays);
+    if (min === undefined || max === undefined) return true;
+    if (min !== null && max !== null && min > max) return true;
+    return false;
+  });
+
+  const activeWithoutPrice = drafts.filter((d) => d.isActive && parseFee(d.fee) === null);
   const configured = drafts.filter((d) => parseFee(d.fee) !== null && d.isActive).length;
 
-  const applyBulk = (onlyEmpty: boolean) => {
+  const applyBulk = (mode: "empty" | "all" | "selected") => {
     const fee = parseFee(bulk);
     if (fee === undefined || fee === null) {
       toast.error("Enter a valid price first");
       return;
     }
+    if (mode === "selected" && selectedGovs.size === 0) {
+      toast.error("Select at least one governorate first");
+      return;
+    }
     setDrafts((prev) =>
-      prev.map((d) =>
-        onlyEmpty && d.fee.trim() !== "" ? d : { ...d, fee: String(fee), isActive: true }
-      )
+      prev.map((d) => {
+        if (mode === "empty" && d.fee.trim() !== "") return d;
+        if (mode === "selected" && !selectedGovs.has(d.governorate)) return d;
+        return { ...d, fee: String(fee), isActive: true };
+      })
     );
+  };
+
+  const toggleSelect = (gov: string) => {
+    const next = new Set(selectedGovs);
+    if (next.has(gov)) next.delete(gov);
+    else next.add(gov);
+    setSelectedGovs(next);
   };
 
   const save = async () => {
     if (saving || invalid.length > 0) return;
+    if (activeWithoutPrice.length > 0) {
+      toast.error("Please enter a price for every active governorate or switch it off.");
+      return;
+    }
     setSaving(true);
     try {
       await fetchJson(
@@ -98,7 +151,15 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
           body: JSON.stringify({
             rates: drafts.map((d) => {
               const fee = parseFee(d.fee) as number | null;
-              return { governorate: d.governorate, fee, isActive: fee === null ? false : d.isActive };
+              const minDays = parseDays(d.minDays) ?? null;
+              const maxDays = parseDays(d.maxDays) ?? null;
+              return {
+                governorate: d.governorate,
+                fee,
+                minDays,
+                maxDays,
+                isActive: fee === null ? false : d.isActive,
+              };
             }),
           }),
         },
@@ -118,20 +179,32 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
   );
 
   return (
-    <div className="mx-auto max-w-3xl pb-28">
+    <div className="mx-auto max-w-4xl pb-28">
       <div className="mb-6">
-        <h1 className="font-sans text-2xl font-bold text-ink">Shipping prices</h1>
+        <h1 className="font-sans text-2xl font-bold text-ink">Shipping prices &amp; delivery windows</h1>
         <p className="mt-1 text-sm text-muted">
-          Set the delivery fee for each governorate. Customers see it when they pick their
-          governorate at checkout and it is added to what they pay on delivery. A governorate
-          that is switched off or left empty shows “fee confirmed after you order”.
+          Set the delivery fee and optional estimated delivery days (min–max) for each governorate.
         </p>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4 shadow-luxury-sm">
+      {activeWithoutPrice.length > 0 && (
+        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+          <div>
+            <p className="font-semibold">
+              {activeWithoutPrice.length} active governorate{activeWithoutPrice.length > 1 ? "s have" : " has"} no price configured:
+            </p>
+            <p className="mt-0.5">
+              {activeWithoutPrice.map((d) => d.governorate).join(", ")}. Enter a price or turn them off before saving.
+            </p>
+          </div>
+        </div>
+      )}
+
+      <div className="mb-4 flex flex-wrap items-end gap-2.5 rounded-xl border border-line bg-surface p-4 shadow-luxury-sm">
         <div className="min-w-[140px] flex-1">
           <label htmlFor="bulk" className="mb-1 block text-xs font-medium text-muted">
-            Same price for many governorates
+            Apply same price to governorates (EGP)
           </label>
           <Input
             id="bulk"
@@ -142,15 +215,18 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
             className="border-line bg-canvas text-ink"
           />
         </div>
-        <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk(true)}>
+        <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("selected")}>
+          Apply to selected ({selectedGovs.size})
+        </Button>
+        <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("empty")}>
           Fill empty ones
         </Button>
-        <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk(false)}>
+        <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("all")}>
           Apply to all
         </Button>
       </div>
 
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <Input
           className="max-w-xs border-line bg-surface text-ink"
           placeholder="Search governorate"
@@ -164,11 +240,21 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
 
       <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-luxury-sm">
         {visible.map((d) => {
-          const bad = parseFee(d.fee) === undefined;
+          const badFee = parseFee(d.fee) === undefined;
+          const min = parseDays(d.minDays);
+          const max = parseDays(d.maxDays);
+          const badDays = min === undefined || max === undefined || (min !== null && max !== null && min > max);
           const empty = d.fee.trim() === "";
           return (
-            <li key={d.governorate} className="flex items-center gap-3 px-4 py-3">
-              <div className="min-w-0 flex-1">
+            <li key={d.governorate} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <input
+                type="checkbox"
+                checked={selectedGovs.has(d.governorate)}
+                onChange={() => toggleSelect(d.governorate)}
+                aria-label={`Select ${d.governorate}`}
+                className="h-4 w-4 rounded border-line accent-primary"
+              />
+              <div className="min-w-[140px] flex-1">
                 <p className="truncate text-sm font-medium text-ink">
                   {d.governorate}
                   {isDirty(d) && (
@@ -178,18 +264,40 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                   )}
                 </p>
                 <p className="text-xs text-muted">
-                  {empty
-                    ? "No price — fee confirmed after order"
-                    : d.isActive
-                      ? "Shown to customers"
-                      : "Hidden — fee confirmed after order"}
+                  {empty && d.isActive
+                    ? "Active with no price — enter a price"
+                    : empty
+                      ? "No price — unavailable at checkout"
+                      : d.isActive
+                        ? "Shown to customers"
+                        : "Hidden"}
                 </p>
+              </div>
+              <div className="flex items-center gap-1">
+                <Input
+                  aria-label={`Min days for ${d.governorate}`}
+                  inputMode="numeric"
+                  className={`w-14 text-center border-line bg-canvas text-ink ${badDays ? "border-red-400" : ""}`}
+                  placeholder="Min"
+                  value={d.minDays}
+                  onChange={(e) => update(d.governorate, { minDays: e.target.value })}
+                />
+                <span className="text-xs text-muted">–</span>
+                <Input
+                  aria-label={`Max days for ${d.governorate}`}
+                  inputMode="numeric"
+                  className={`w-14 text-center border-line bg-canvas text-ink ${badDays ? "border-red-400" : ""}`}
+                  placeholder="Max"
+                  value={d.maxDays}
+                  onChange={(e) => update(d.governorate, { maxDays: e.target.value })}
+                />
+                <span className="text-xs text-muted me-2">days</span>
               </div>
               <div className="flex items-center gap-1">
                 <Input
                   aria-label={`Shipping price for ${d.governorate}`}
                   inputMode="decimal"
-                  className={`w-24 text-end border-line bg-canvas text-ink ${bad ? "border-red-400" : ""}`}
+                  className={`w-24 text-end border-line bg-canvas text-ink ${badFee ? "border-red-400" : ""}`}
                   placeholder="—"
                   value={d.fee}
                   onChange={(e) =>
@@ -203,8 +311,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
               </div>
               <Switch
                 aria-label={`Enable shipping price for ${d.governorate}`}
-                checked={d.isActive && !empty}
-                disabled={empty}
+                checked={d.isActive}
                 onCheckedChange={(v) => update(d.governorate, { isActive: v })}
               />
             </li>
@@ -216,13 +323,15 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
       </ul>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur md:start-16 lg:start-64">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-sm text-muted">
             {invalid.length > 0
-              ? `Fix ${invalid.length} invalid price${invalid.length > 1 ? "s" : ""}`
-              : dirtyCount > 0
-                ? `${dirtyCount} unsaved change${dirtyCount > 1 ? "s" : ""}`
-                : "All changes saved"}
+              ? `Fix ${invalid.length} invalid row${invalid.length > 1 ? "s" : ""}`
+              : activeWithoutPrice.length > 0
+                ? `${activeWithoutPrice.length} active governorate missing price`
+                : dirtyCount > 0
+                  ? `${dirtyCount} unsaved change${dirtyCount > 1 ? "s" : ""}`
+                  : "All changes saved"}
           </p>
           <div className="flex gap-2">
             <Button
@@ -237,7 +346,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
             <Button
               type="button"
               className="bg-primary text-white hover:bg-primary-hover"
-              disabled={dirtyCount === 0 || invalid.length > 0 || saving}
+              disabled={dirtyCount === 0 || invalid.length > 0 || activeWithoutPrice.length > 0 || saving}
               onClick={save}
             >
               {saving ? "Saving…" : "Save prices"}

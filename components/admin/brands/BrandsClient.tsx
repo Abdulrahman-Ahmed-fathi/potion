@@ -30,12 +30,14 @@ import {
 } from "@/components/ui/table";
 import { slugOrFallback } from "@/lib/utils";
 import { fetchJson, fetchList } from "@/lib/api-client";
+import { MoveAndDeleteDialog } from "@/components/admin/MoveAndDeleteDialog";
 
 export interface BrandItem {
   id: string;
   name: string;
   slug: string;
   logoUrl: string | null;
+  coverImageUrl?: string | null;
   description: string | null;
   isOwn: boolean;
   isActive: boolean;
@@ -57,6 +59,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
+  const [coverImageUrl, setCoverImageUrl] = useState("");
   const [description, setDescription] = useState("");
   const [isOwn, setIsOwn] = useState(false);
   const [isActive, setIsActive] = useState(true);
@@ -66,6 +69,8 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
   const [editName, setEditName] = useState("");
   const [editSlug, setEditSlug] = useState("");
   const [editLogoUrl, setEditLogoUrl] = useState("");
+  const [editCoverImageUrl, setEditCoverImageUrl] = useState("");
+  const [moveDeleteTarget, setMoveDeleteTarget] = useState<{ id: string; name: string; productCount: number } | null>(null);
   const [editDescription, setEditDescription] = useState("");
   const [editIsOwn, setEditIsOwn] = useState(false);
   const [editIsActive, setEditIsActive] = useState(true);
@@ -99,6 +104,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             name: name.trim(),
             slug: slug.trim() || slugOrFallback(name, "brand"),
             logoUrl: logoUrl.trim() || null,
+            coverImageUrl: coverImageUrl.trim() || null,
             description: description.trim() || null,
             isOwn,
             isActive,
@@ -111,6 +117,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
       setName("");
       setSlug("");
       setLogoUrl("");
+      setCoverImageUrl("");
       setDescription("");
       setIsOwn(false);
       setIsActive(true);
@@ -128,6 +135,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
     setEditName(brand.name);
     setEditSlug(brand.slug);
     setEditLogoUrl(brand.logoUrl || "");
+    setEditCoverImageUrl(brand.coverImageUrl || "");
     setEditDescription(brand.description || "");
     setEditIsOwn(brand.isOwn);
     setEditIsActive(brand.isActive);
@@ -149,6 +157,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             name: editName.trim(),
             slug: editSlug.trim() || slugOrFallback(editName, "brand"),
             logoUrl: editLogoUrl.trim() || null,
+            coverImageUrl: editCoverImageUrl.trim() || null,
             description: editDescription.trim() || null,
             isOwn: editIsOwn,
             isActive: editIsActive,
@@ -189,31 +198,42 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
   const deleteBrand = async (brand: BrandItem) => {
     const productCount = brand._count?.products || 0;
-    if (productCount > 0) {
-      const confirmDeactivate = confirm(
-        `"${brand.name}" has ${productCount} assigned product(s) and cannot be deleted directly.\n\nWould you like to deactivate this brand instead?`
-      );
-      if (confirmDeactivate) {
-        await toggleActive(brand);
-      }
+    if (!confirm(`Delete brand "${brand.name}"?`)) {
       return;
     }
 
-    if (!confirm(`Are you sure you want to permanently delete brand "${brand.name}"?`)) {
+    const res = await fetch(`/api/admin/brands/${brand.id}`, { method: "DELETE" });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 409 && data.requiresMove) {
+      setMoveDeleteTarget({
+        id: brand.id,
+        name: brand.name,
+        productCount: data.productCount ?? productCount,
+      });
       return;
     }
-
-    try {
-      await fetchJson(
-        `/api/admin/brands/${brand.id}`,
-        { method: "DELETE" },
-        "Failed to delete brand"
-      );
-      toast.success("Brand deleted");
-      reload();
-    } catch (err) {
-      toast.error((err as Error).message);
+    if (!res.ok) {
+      toast.error(data.error || "Failed to delete brand");
+      return;
     }
+    toast.success("Brand deleted");
+    reload();
+  };
+
+  const confirmMoveDelete = async (targetId: string) => {
+    if (!moveDeleteTarget) return;
+    const res = await fetch(
+      `/api/admin/brands/${moveDeleteTarget.id}?moveToId=${encodeURIComponent(targetId)}`,
+      { method: "DELETE" }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Failed to move products and delete brand");
+      return;
+    }
+    toast.success(`Moved ${data.movedProducts ?? 0} product(s) and deleted brand`);
+    setMoveDeleteTarget(null);
+    reload();
   };
 
   const moveOrder = async (index: number, direction: "up" | "down") => {
@@ -304,6 +324,14 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                 value={logoUrl}
                 onChange={setLogoUrl}
                 aspectClass="h-20 w-20"
+              />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <ImageUpload
+                label="Brand Cover Image (Hero Banner)"
+                value={coverImageUrl}
+                onChange={setCoverImageUrl}
+                aspectClass="h-24 w-48"
               />
             </div>
 
@@ -576,6 +604,45 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           </Table>
         )}
       </div>
+
+      {/* Storefront Dropdown Preview */}
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-luxury-sm space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-bold text-ink">Storefront Brands Dropdown Preview</h2>
+          <span className="text-xs text-muted">Active brands in display order</span>
+        </div>
+        <div className="max-w-xs rounded-xl border border-line bg-white p-2 shadow-sm space-y-1">
+          {brands.filter((b) => b.isActive).length === 0 ? (
+            <p className="px-3 py-2 text-xs text-muted">No active brands.</p>
+          ) : (
+            brands
+              .filter((b) => b.isActive)
+              .map((b) => (
+                <div
+                  key={b.id}
+                  className="flex items-center justify-between rounded-lg px-3 py-1.5 text-xs text-ink hover:bg-blush/20"
+                >
+                  <span className="font-medium">{b.name}</span>
+                  <span className="text-[10px] text-muted">
+                    {b.isOwn ? "POTION" : "Partner"}
+                  </span>
+                </div>
+              ))
+          )}
+        </div>
+      </div>
+
+      <MoveAndDeleteDialog
+        open={Boolean(moveDeleteTarget)}
+        entityLabel="Brand"
+        sourceName={moveDeleteTarget?.name || ""}
+        productCount={moveDeleteTarget?.productCount || 0}
+        targets={brands
+          .filter((b) => b.id !== moveDeleteTarget?.id)
+          .map((b) => ({ id: b.id, name: b.name }))}
+        onClose={() => setMoveDeleteTarget(null)}
+        onConfirmMoveDelete={confirmMoveDelete}
+      />
     </div>
   );
 }

@@ -43,6 +43,12 @@ enum AdminRole {
   STAFF
 }
 
+enum MessageStatus {
+  NEW
+  REPLIED
+  ARCHIVED
+}
+
 model AdminUser {
   id                 String    @id @default(cuid())
   email              String    @unique
@@ -83,8 +89,9 @@ model Brand {
   id          String    @id @default(cuid())
   name        String    @unique
   slug        String    @unique
-  logoUrl     String?
-  description String?
+  logoUrl       String?
+  coverImageUrl String?
+  description   String?
   isOwn       Boolean   @default(false)
   isActive    Boolean   @default(true)
   sortOrder   Int       @default(0)
@@ -96,14 +103,16 @@ model Brand {
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
+  id        String        @id @default(cuid())
   name      String
   email     String
   message   String
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
+  isRead    Boolean       @default(false)
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
 
   @@index([isRead, createdAt])
+  @@index([status, createdAt])
 }
 
 model Product {
@@ -322,6 +331,7 @@ model SiteSettings {
   mapLocations            String   @default("[]")
   sendStatusEmails        Boolean  @default(true)
   enableDeliverySheet     Boolean  @default(false)
+  ownerNotificationEmail  String   @default("")
 
   updatedAt DateTime @updatedAt
 }
@@ -332,8 +342,19 @@ model SiteSettings {
 model ShippingRate {
   governorate String   @id
   fee         Float
+  minDays     Int?
+  maxDays     Int?
   isActive    Boolean  @default(true)
   updatedAt   DateTime @updatedAt
+}
+
+model PolicyPage {
+  slug      String   @id
+  titleEn   String
+  titleAr   String
+  bodyEn    String
+  bodyAr    String
+  updatedAt DateTime @updatedAt
 }
 
 model RateLimit {

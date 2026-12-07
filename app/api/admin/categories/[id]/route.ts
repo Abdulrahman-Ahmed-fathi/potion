@@ -58,7 +58,7 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   const guard = await requireRole("OWNER");
@@ -66,15 +66,50 @@ export async function DELETE(
   const adminUser = guard.user;
 
   try {
+    let moveToId = request.nextUrl.searchParams.get("moveToId")?.trim() || "";
+    if (!moveToId) {
+      const body = await request.json().catch(() => null);
+      if (body && typeof body.moveToId === "string") {
+        moveToId = body.moveToId.trim();
+      }
+    }
+
     const count = await prisma.product.count({ where: { categoryId: params.id } });
-    if (count > 0) {
+    if (count > 0 && !moveToId) {
       return NextResponse.json(
-        { error: "Cannot delete category with products" },
+        {
+          error: `Cannot delete category that still has ${count} product${
+            count > 1 ? "s" : ""
+          }. Move its products to another category first.`,
+          productCount: count,
+          requiresMove: true,
+        },
         { status: 409 }
       );
     }
 
-    await prisma.category.delete({ where: { id: params.id } });
+    if (moveToId) {
+      if (moveToId === params.id) {
+        return NextResponse.json(
+          { error: "Cannot move products to the category being deleted." },
+          { status: 400 }
+        );
+      }
+      const targetCategory = await prisma.category.findUnique({ where: { id: moveToId } });
+      if (!targetCategory) {
+        return NextResponse.json({ error: "Target category not found." }, { status: 404 });
+      }
+    }
+
+    await prisma.$transaction(async (tx) => {
+      if (count > 0 && moveToId) {
+        await tx.product.updateMany({
+          where: { categoryId: params.id },
+          data: { categoryId: moveToId },
+        });
+      }
+      await tx.category.delete({ where: { id: params.id } });
+    });
 
     revalidateCatalog();
     await logActivity({
@@ -83,10 +118,12 @@ export async function DELETE(
       action: "CATEGORY_DELETED",
       entityType: "Category",
       entityId: params.id,
-      summary: `Deleted category ${params.id}`,
+      summary: moveToId
+        ? `Moved ${count} product(s) to category ${moveToId} and deleted category ${params.id}`
+        : `Deleted category ${params.id}`,
     });
 
-    return NextResponse.json({ deleted: true });
+    return NextResponse.json({ deleted: true, movedProducts: moveToId ? count : 0 });
   } catch {
     return NextResponse.json({ error: "Failed to delete category" }, { status: 500 });
   }

@@ -22,6 +22,8 @@ export async function GET() {
         return {
           governorate,
           fee: r ? r.fee : null,
+          minDays: r ? r.minDays : null,
+          maxDays: r ? r.maxDays : null,
           isActive: r ? r.isActive : false,
         };
       })
@@ -69,8 +71,19 @@ export async function PUT(request: NextRequest) {
         ? prisma.shippingRate.deleteMany({ where: { governorate: r.governorate } })
         : prisma.shippingRate.upsert({
             where: { governorate: r.governorate },
-            update: { fee: roundMoney(r.fee), isActive: r.isActive },
-            create: { governorate: r.governorate, fee: roundMoney(r.fee), isActive: r.isActive },
+            update: {
+              fee: roundMoney(r.fee),
+              minDays: r.minDays ?? null,
+              maxDays: r.maxDays ?? null,
+              isActive: r.isActive,
+            },
+            create: {
+              governorate: r.governorate,
+              fee: roundMoney(r.fee),
+              minDays: r.minDays ?? null,
+              maxDays: r.maxDays ?? null,
+              isActive: r.isActive,
+            },
           })
     );
     await prisma.$transaction(ops);

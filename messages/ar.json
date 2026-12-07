@@ -157,7 +157,24 @@
     },
     "settings": {
       "sendStatusEmails": "إرسال رسائل تحديث الحالة للعملاء",
-      "enableDeliverySheet": "تفعيل ورقة التوصيل"
+      "enableDeliverySheet": "تفعيل ورقة التوصيل",
+      "ownerNotificationEmail": "بريد إشعارات المالك",
+      "previewStore": "معاينة المتجر",
+      "refreshed": "تم حفظ الإعدادات وتحديث واجهة المتجر."
+    },
+    "policies": {
+      "shipping": "سياسة الشحن",
+      "returns": "سياسة الاسترجاع والاستبدال",
+      "privacy": "سياسة الخصوصية",
+      "terms": "الشروط والأحكام"
+    },
+    "messages": {
+      "new": "جديد",
+      "replied": "تم الرد",
+      "archived": "مؤرشف",
+      "replyEmail": "رد بالبريد",
+      "replyWhatsApp": "واتساب",
+      "archive": "أرشفة"
     },
     "products": {
       "title": "المنتجات",

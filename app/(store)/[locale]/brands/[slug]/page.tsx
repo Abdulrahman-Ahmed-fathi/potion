@@ -94,6 +94,17 @@ export default async function BrandDetailPage({
       <section className="mx-auto max-w-container px-4 pb-12 pt-7 lg:px-8 lg:pb-16 lg:pt-10">
 
         <div className="relative isolate overflow-hidden rounded-[28px] border border-line/70 bg-[#F8F1EE]">
+          {brand.coverImageUrl && (
+            <div className="relative h-48 w-full overflow-hidden sm:h-64">
+              <SafeImage
+                src={brand.coverImageUrl}
+                alt={brand.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 1200px"
+              />
+            </div>
+          )}
 
           {/* Decorative Background */}
           <div

@@ -17,6 +17,7 @@ export const brandSchema = z.object({
   name: z.string().min(2, "Name is required"),
   slug: z.string().min(2, "Slug is required"),
   logoUrl: z.string().optional().nullable().default(""),
+  coverImageUrl: z.string().optional().nullable().default(""),
   description: z.string().optional().nullable().default(""),
   isOwn: z.boolean().default(false),
   isActive: z.boolean().default(true),
@@ -224,6 +225,7 @@ export const settingsSchema = z.object({
   aboutGalleryImages: z.array(z.string()).max(6).default([]),
   sendStatusEmails: z.boolean().default(true),
   enableDeliverySheet: z.boolean().default(false),
+  ownerNotificationEmail: z.string().email().or(z.literal("")).default(""),
   showAboutGallerySection: z.boolean().default(true),
   showMapSection: z.boolean().default(true),
   showWhatsAppButton: z.boolean().default(true),
@@ -320,13 +322,39 @@ export type SettingsFormData = z.infer<typeof settingsSchema>;
 export const shippingRatesSchema = z.object({
   rates: z
     .array(
-      z.object({
-        governorate: z.enum(EGYPTIAN_GOVERNORATES as unknown as [string, ...string[]]),
-        // null = no rate configured (row removed; fee confirmed manually per order)
-        fee: z.number().finite().min(0).max(100000).nullable(),
-        isActive: z.boolean(),
-      })
+      z
+        .object({
+          governorate: z.enum(EGYPTIAN_GOVERNORATES as unknown as [string, ...string[]]),
+          // null = no rate configured (row removed; fee confirmed manually per order)
+          fee: z.number().finite().min(0).max(100000).nullable(),
+          minDays: z.number().int().min(1).max(60).nullable().optional(),
+          maxDays: z.number().int().min(1).max(60).nullable().optional(),
+          isActive: z.boolean(),
+        })
+        .superRefine((rate, ctx) => {
+          if (
+            rate.minDays !== null &&
+            rate.minDays !== undefined &&
+            rate.maxDays !== null &&
+            rate.maxDays !== undefined &&
+            rate.minDays > rate.maxDays
+          ) {
+            ctx.addIssue({
+              code: "custom",
+              message: `Min days (${rate.minDays}) cannot exceed max days (${rate.maxDays}) for ${rate.governorate}`,
+              path: ["minDays"],
+            });
+          }
+        })
     )
     .min(1)
     .max(EGYPTIAN_GOVERNORATES.length),
+});
+
+export const policyPageUpdateSchema = z.object({
+  slug: z.enum(["shipping", "returns", "privacy", "terms"]),
+  titleEn: z.string().min(2, "English title is required").max(160),
+  titleAr: z.string().min(2, "Arabic title is required").max(160),
+  bodyEn: z.string().min(10, "English body is required").max(20000),
+  bodyAr: z.string().min(10, "Arabic body is required").max(20000),
 });

@@ -16,6 +16,7 @@ import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
+import { formatDeliveryRange } from "@/lib/shipping-types";
 import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import {
   calculateBundleStock,
@@ -470,8 +471,23 @@ export async function POST(request: NextRequest) {
     // customer waits for it.
     let emailStatus = "not_sent";
     try {
-      const settings = await getSiteSettings();
-      await withTimeout(sendOrderEmails(order, settings.storeName), EMAIL_WAIT_MS);
+      const [settings, rateRow] = await Promise.all([
+        getSiteSettings(),
+        prisma.shippingRate.findUnique({
+          where: { governorate: order.governorate },
+          select: { minDays: true, maxDays: true, isActive: true },
+        }),
+      ]);
+      const deliveryEstimate = rateRow?.isActive
+        ? formatDeliveryRange(rateRow.minDays, rateRow.maxDays)
+        : null;
+      await withTimeout(
+        sendOrderEmails(order, settings.storeName, {
+          ownerNotificationEmail: settings.ownerNotificationEmail,
+          deliveryEstimate,
+        }),
+        EMAIL_WAIT_MS
+      );
       emailStatus = "sent";
     } catch (error) {
       console.error(`[Email] Order ${order.orderNumber} emails not confirmed sent:`, error);

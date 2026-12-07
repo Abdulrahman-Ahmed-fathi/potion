@@ -157,7 +157,24 @@
     },
     "settings": {
       "sendStatusEmails": "Send status emails to customers",
-      "enableDeliverySheet": "Enable delivery sheet"
+      "enableDeliverySheet": "Enable delivery sheet",
+      "ownerNotificationEmail": "Owner notification email",
+      "previewStore": "Preview Store",
+      "refreshed": "Settings saved — public storefront cache refreshed."
+    },
+    "policies": {
+      "shipping": "Shipping Policy",
+      "returns": "Returns & Exchanges",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions"
+    },
+    "messages": {
+      "new": "NEW",
+      "replied": "REPLIED",
+      "archived": "ARCHIVED",
+      "replyEmail": "Reply Email",
+      "replyWhatsApp": "WhatsApp",
+      "archive": "Archive"
     },
     "products": {
       "title": "Products",

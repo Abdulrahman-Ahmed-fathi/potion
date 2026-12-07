@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import { slugOrFallback } from "@/lib/utils";
 import { fetchJson, fetchList } from "@/lib/api-client";
+import { MoveAndDeleteDialog } from "@/components/admin/MoveAndDeleteDialog";
 
 export interface CategoryItem {
   id: string;
@@ -39,6 +40,11 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
   const [editName, setEditName] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
   const [saving, setSaving] = useState(false);
+  const [moveDeleteTarget, setMoveDeleteTarget] = useState<{
+    id: string;
+    name: string;
+    productCount: number;
+  } | null>(null);
 
   const reload = () => {
     fetchList<CategoryItem>("/api/admin/categories", "Failed to load categories")
@@ -99,15 +105,40 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
     }
   };
 
-  const deleteCategory = async (id: string) => {
-    if (!confirm("Delete this category?")) return;
-    try {
-      await fetchJson(`/api/admin/categories/${id}`, { method: "DELETE" }, "Failed to delete");
-      toast.success("Category deleted");
-      reload();
-    } catch (err) {
-      toast.error((err as Error).message);
+  const deleteCategory = async (cat: CategoryItem) => {
+    if (!confirm(`Delete "${cat.name}"?`)) return;
+    const res = await fetch(`/api/admin/categories/${cat.id}`, { method: "DELETE" });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 409 && data.requiresMove) {
+      setMoveDeleteTarget({
+        id: cat.id,
+        name: cat.name,
+        productCount: data.productCount ?? cat._count.products,
+      });
+      return;
     }
+    if (!res.ok) {
+      toast.error(data.error || "Failed to delete");
+      return;
+    }
+    toast.success("Category deleted");
+    reload();
+  };
+
+  const confirmMoveDelete = async (targetId: string) => {
+    if (!moveDeleteTarget) return;
+    const res = await fetch(
+      `/api/admin/categories/${moveDeleteTarget.id}?moveToId=${encodeURIComponent(targetId)}`,
+      { method: "DELETE" }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast.error(data.error || "Failed to move & delete");
+      return;
+    }
+    toast.success(`Moved ${data.movedProducts ?? 0} product(s) and deleted category`);
+    setMoveDeleteTarget(null);
+    reload();
   };
 
   return (
@@ -189,7 +220,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => deleteCategory(cat.id)}
+                        onClick={() => deleteCategory(cat)}
                         className="text-red-600 hover:underline ms-3"
                       >
                         Delete
@@ -202,6 +233,18 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
           </TableBody>
         </Table>
       </div>
+
+      <MoveAndDeleteDialog
+        open={Boolean(moveDeleteTarget)}
+        entityLabel="Category"
+        sourceName={moveDeleteTarget?.name || ""}
+        productCount={moveDeleteTarget?.productCount || 0}
+        targets={categories
+          .filter((c) => c.id !== moveDeleteTarget?.id)
+          .map((c) => ({ id: c.id, name: c.name }))}
+        onClose={() => setMoveDeleteTarget(null)}
+        onConfirmMoveDelete={confirmMoveDelete}
+      />
     </div>
   );
 }

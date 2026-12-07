@@ -23,6 +23,9 @@ import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { fetchJson, fetchList } from "@/lib/api-client";
+import { SettingsEmailsTab } from "@/components/admin/settings/SettingsEmailsTab";
+import { SettingsPoliciesTab } from "@/components/admin/settings/SettingsPoliciesTab";
+import { ExternalLink, CheckCircle2 } from "lucide-react";
 
 interface TrustItem {
   title: string;
@@ -58,6 +61,7 @@ interface SettingsForm {
   showWhatsAppButton: boolean;
   sendStatusEmails: boolean;
   enableDeliverySheet: boolean;
+  ownerNotificationEmail: string;
 
   // Homepage content control
   heroPrimaryCtaText: string;
@@ -130,6 +134,8 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isDirty, setIsDirty] = useState(false);
+  const [activeTab, setActiveTab] = useState<"brand" | "contact" | "homepage" | "emails" | "policies">("brand");
+  const [savedBanner, setSavedBanner] = useState(false);
 
   // Available options for featured pickers
   const [bundles, setBundles] = useState<BundleOption[]>([]);
@@ -156,6 +162,7 @@ export default function AdminSettingsPage() {
     showWhatsAppButton: true,
     sendStatusEmails: true,
     enableDeliverySheet: false,
+    ownerNotificationEmail: "",
     heroPrimaryCtaText: "Shop Products",
     heroPrimaryCtaLink: "/products",
     heroSecondaryCtaText: "View Bundles",
@@ -212,6 +219,7 @@ export default function AdminSettingsPage() {
           showWhatsAppButton: settingsData.showWhatsAppButton ?? true,
           sendStatusEmails: settingsData.sendStatusEmails ?? true,
           enableDeliverySheet: settingsData.enableDeliverySheet ?? false,
+          ownerNotificationEmail: settingsData.ownerNotificationEmail || "",
           aboutHeroImageUrl: settingsData.aboutHeroImageUrl || "",
           aboutGalleryImages: Array.isArray(settingsData.aboutGalleryImages)
             ? settingsData.aboutGalleryImages
@@ -313,6 +321,7 @@ export default function AdminSettingsPage() {
       );
       toast.success("Settings saved successfully");
       setIsDirty(false);
+      setSavedBanner(true);
     } catch (err: unknown) {
       toast.error((err as Error).message || "Failed to save settings");
     } finally {
@@ -337,13 +346,56 @@ export default function AdminSettingsPage() {
 
   return (
     <div className="max-w-4xl space-y-8 pb-28">
-      <div>
-        <h1 className="text-2xl font-sans font-bold text-black">Store Settings & Homepage Control</h1>
-        <p className="text-xs text-black/60 mt-0.5">
-          Control brand identity, homepage layout, hero banners, curated collections, and store policy.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-sans font-bold text-black">Store Settings &amp; Homepage Control</h1>
+          <p className="text-xs text-black/60 mt-0.5">
+            Control brand identity, homepage layout, hero banners, curated collections, and store policy.
+          </p>
+        </div>
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-blush/20"
+        >
+          Preview Store <ExternalLink className="h-3.5 w-3.5" />
+        </a>
       </div>
 
+      {savedBanner && (
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          Settings saved — public storefront cache refreshed.
+        </div>
+      )}
+
+      <div className="flex flex-wrap gap-2 border-b border-line pb-3">
+        {(
+          [
+            { id: "brand", label: "Brand" },
+            { id: "contact", label: "Contact" },
+            { id: "homepage", label: "Homepage" },
+            { id: "emails", label: "Emails" },
+            { id: "policies", label: "Policies" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`rounded-xl px-4 py-2 text-xs font-semibold border transition-colors ${
+              activeTab === tab.id
+                ? "bg-primary text-white border-primary"
+                : "bg-white text-ink/75 border-line hover:bg-blush/20"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={activeTab === "homepage" ? "space-y-8" : "hidden"}>
       {/* 1. HOMEPAGE SECTION ORDER & VISIBILITY */}
       <section className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-luxury">
         <div className="border-b border-line pb-3">
@@ -695,6 +747,8 @@ export default function AdminSettingsPage() {
       </section>
 
       {/* 6. BRAND IDENTITY & LOGOS */}
+      </div>
+      <div className={activeTab === "brand" ? "space-y-8" : "hidden"}>
       <section className="space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-sm">
         <div className="border-b border-line pb-3">
           <h2 className="text-base font-bold text-ink flex items-center gap-2">
@@ -817,6 +871,8 @@ export default function AdminSettingsPage() {
         </div>
       </section>
 
+      </div>
+      <div className={activeTab === "contact" ? "space-y-8" : "hidden"}>
       {/* 7. GENERAL IDENTITY & CONTACT */}
       <section className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-luxury">
         <h2 className="text-base font-bold text-black font-sans font-bold">Store Identity & Contact</h2>
@@ -864,34 +920,20 @@ export default function AdminSettingsPage() {
         </div>
       </section>
 
-      {/* Orders & Emails */}
-      <section className="rounded-xl border border-line bg-white p-6 space-y-4">
-        <h2 className="font-sans text-lg font-bold text-ink">Orders &amp; Emails</h2>
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <Label>Send status emails to customers</Label>
-            <p className="text-xs text-muted">
-              Automatically email customers on Confirmed, Shipped, Delivered, and Cancelled.
-            </p>
-          </div>
-          <Switch
-            checked={form.sendStatusEmails}
-            onCheckedChange={(checked) => update("sendStatusEmails", checked)}
-          />
-        </div>
-        <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
-          <div>
-            <Label>Enable delivery sheet</Label>
-            <p className="text-xs text-muted">
-              Show a printable A5 delivery sheet (/admin/orders/[id]/slip) on order detail pages.
-            </p>
-          </div>
-          <Switch
-            checked={form.enableDeliverySheet}
-            onCheckedChange={(checked) => update("enableDeliverySheet", checked)}
-          />
-        </div>
-      </section>
+      </div>
+      <div className={activeTab === "emails" ? "space-y-8" : "hidden"}>
+        <SettingsEmailsTab
+          ownerNotificationEmail={form.ownerNotificationEmail}
+          sendStatusEmails={form.sendStatusEmails}
+          enableDeliverySheet={form.enableDeliverySheet}
+          onChangeOwnerEmail={(v) => update("ownerNotificationEmail", v)}
+          onChangeSendStatusEmails={(v) => update("sendStatusEmails", v)}
+          onChangeEnableDeliverySheet={(v) => update("enableDeliverySheet", v)}
+        />
+      </div>
+      <div className={activeTab === "policies" ? "space-y-8" : "hidden"}>
+        <SettingsPoliciesTab />
+      </div>
 
       {/* Sticky Bottom Save Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:start-16 lg:start-64">

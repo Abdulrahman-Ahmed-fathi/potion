@@ -37,6 +37,7 @@ interface ReceiptData {
   subtotal: number;
   discount: number;
   deliveryFee: number | null;
+  deliveryEstimate?: string | null;
   courierName: string | null;
   trackingNumber: string | null;
   shippedAt: string | null;
@@ -271,6 +272,12 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
                 {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : "Confirmed on call"}
               </span>
             </div>
+            {receipt.deliveryEstimate && (
+              <div className="flex justify-between text-xs text-primary font-medium">
+                <span>Estimated Delivery:</span>
+                <span>{receipt.deliveryEstimate}</span>
+              </div>
+            )}
             <div className="flex justify-between text-sm font-bold text-ink pt-2 border-t border-line/60">
               <span>Total to Pay on Delivery:</span>
               <span className="text-primary text-base">{formatPrice(receipt.amountDue)}</span>

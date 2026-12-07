@@ -151,6 +151,7 @@ const EXPECTED_ADMIN_ROUTES = [
   "app/api/admin/orders/[id]/status/route.ts",
   "app/api/admin/orders/export/route.ts",
   "app/api/admin/orders/route.ts",
+  "app/api/admin/policies/route.ts",
   "app/api/admin/products/[id]/duplicate/route.ts",
   "app/api/admin/products/[id]/quick-edit/route.ts",
   "app/api/admin/products/[id]/route.ts",

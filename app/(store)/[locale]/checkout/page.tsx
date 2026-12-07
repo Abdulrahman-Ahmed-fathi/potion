@@ -20,7 +20,7 @@ import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
-import type { PublicShippingRate } from "@/lib/shipping-types";
+import { formatDeliveryRange, type PublicShippingRate } from "@/lib/shipping-types";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -150,9 +150,16 @@ export default function CheckoutPage() {
     toast.success("Saved details cleared.");
   };
 
-  const selectedGovRate = formData.governorate
-    ? rates.find((r) => r.governorate === formData.governorate)?.fee ?? null
+  const selectedRateRow = formData.governorate
+    ? rates.find((r) => r.governorate === formData.governorate) ?? null
     : null;
+  const selectedGovRate = selectedRateRow?.fee ?? null;
+  const deliveryEstimate = formatDeliveryRange(
+    selectedRateRow?.minDays,
+    selectedRateRow?.maxDays
+  );
+  const isGovernorateUnavailable =
+    Boolean(formData.governorate) && rates.length > 0 && !selectedRateRow;
 
   const total = Math.round((subtotal + (selectedGovRate ?? 0)) * 100) / 100;
 
@@ -470,6 +477,12 @@ export default function CheckoutPage() {
                 {selectedGovRate !== null && (
                   <p className="mt-1 text-xs font-medium text-primary">
                     ✓ Delivery fee for {formData.governorate}: {formatPrice(selectedGovRate)}
+                    {deliveryEstimate ? ` · ${deliveryEstimate}` : ""}
+                  </p>
+                )}
+                {isGovernorateUnavailable && (
+                  <p className="mt-1 text-xs font-medium text-amber-700">
+                    Delivery is currently unavailable for {formData.governorate}.
                   </p>
                 )}
                 {errors.governorate && (
