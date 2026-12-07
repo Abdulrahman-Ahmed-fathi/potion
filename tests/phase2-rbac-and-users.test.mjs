@@ -297,3 +297,24 @@ test("mustChangePassword: requireAdmin returns 403 PASSWORD_CHANGE_REQUIRED unle
   assert.equal(authSrc.includes('code: "PASSWORD_CHANGE_REQUIRED"'), true);
   assert.equal(authSrc.includes('redirect("/admin/profile")'), true);
 });
+
+test("last-owner lock, password-guess limit, and lowercase email lookup are implemented", () => {
+  const userPatchSrc = fs.readFileSync(
+    path.join(ROOT, "app/api/admin/users/[id]/route.ts"),
+    "utf8"
+  );
+  assert.equal(userPatchSrc.includes("prisma.$transaction"), true);
+  assert.equal(userPatchSrc.includes("FOR UPDATE"), true);
+
+  const profileRouteSrc = fs.readFileSync(
+    path.join(ROOT, "app/api/admin/profile/route.ts"),
+    "utf8"
+  );
+  assert.equal(profileRouteSrc.includes("profile-pw:"), true);
+  assert.equal(profileRouteSrc.includes("isDbRateLimited(rateKey, PW_GUESS_MAX)"), true);
+  assert.equal(profileRouteSrc.includes("status: 429"), true);
+
+  const authTsSrc = fs.readFileSync(path.join(ROOT, "lib/auth.ts"), "utf8");
+  assert.equal(authTsSrc.includes("parsed.data.email.trim().toLowerCase()"), true);
+  assert.equal(authTsSrc.includes('mode: "insensitive"'), true);
+});
