@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { revalidateAdminBadges } from "@/lib/revalidate";
+import { dispatchStatusEmailAfterCommit } from "@/lib/email/status-dispatch";
 
 export const dynamic = "force-dynamic";
 
@@ -22,18 +24,22 @@ export async function POST(
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
-    const updated = await prisma.$transaction(async (tx) => {
-      // If currently PENDING, also advance status to CONFIRMED
+    const { updated, statusTransitioned } = await prisma.$transaction(async (tx) => {
+      // If currently PENDING, atomically advance status to CONFIRMED
       const nextStatus = order.status === "PENDING" ? "CONFIRMED" : order.status;
 
-      const res = await tx.order.update({
-        where: { id: params.id },
+      const changed = await tx.order.updateMany({
+        where: { id: params.id, status: order.status },
         data: {
           confirmationStatus: "CONFIRMED",
           confirmedAt: new Date(),
           status: nextStatus,
         },
       });
+
+      if (changed.count !== 1) {
+        return { updated: null, statusTransitioned: false };
+      }
 
       await tx.orderEvent.create({
         data: {
@@ -44,7 +50,8 @@ export async function POST(
         },
       });
 
-      if (nextStatus === "CONFIRMED" && order.status === "PENDING") {
+      const transitioned = nextStatus === "CONFIRMED" && order.status === "PENDING";
+      if (transitioned) {
         await tx.orderEvent.create({
           data: {
             orderId: params.id,
@@ -55,10 +62,24 @@ export async function POST(
         });
       }
 
-      return res;
+      const fresh = await tx.order.findUniqueOrThrow({ where: { id: params.id } });
+      return { updated: fresh, statusTransitioned: transitioned };
     });
 
-    return NextResponse.json(updated);
+    if (!updated) {
+      return NextResponse.json(
+        { error: "Order was modified by another request. Please refresh." },
+        { status: 409 }
+      );
+    }
+
+    revalidateAdminBadges();
+
+    const finalOrder = statusTransitioned
+      ? await dispatchStatusEmailAfterCommit(updated, "CONFIRMED", adminUser.email)
+      : updated;
+
+    return NextResponse.json(finalOrder);
   } catch (error) {
     console.error("Order confirmation failed:", error);
     return NextResponse.json({ error: "Failed to confirm order" }, { status: 500 });

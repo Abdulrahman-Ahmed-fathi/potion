@@ -5,9 +5,8 @@ import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
 import { syncProductStock } from "@/lib/inventory";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import { isValidTransition, type OrderStatus } from "@/lib/order-transitions";
-import { courierNameSchema, shouldSendStatusEmail, trackingNumberSchema } from "@/lib/orders-helpers";
-import { sendOrderStatusEmail } from "@/lib/email";
-import { getSiteSettings } from "@/lib/data";
+import { courierNameSchema, trackingNumberSchema } from "@/lib/orders-helpers";
+import { dispatchStatusEmailAfterCommit } from "@/lib/email/status-dispatch";
 import { z } from "zod";
 
 const statusSchema = z.object({
@@ -230,40 +229,9 @@ export async function PATCH(
     revalidateStock();
     revalidateAdminBadges();
 
-    let updatedOrder = order;
-    if (statusChanged) {
-      try {
-        const settings = await getSiteSettings();
-        if (shouldSendStatusEmail(newStatus, settings.sendStatusEmails ?? true)) {
-          let emailStatus: "sent" | "logged" | "failed" = "failed";
-          try {
-            const res = await sendOrderStatusEmail(order, newStatus, settings.storeName);
-            emailStatus = res.status;
-          } catch (emailErr) {
-            console.error("[Email] Status email threw unexpectedly:", emailErr);
-            emailStatus = "failed";
-          }
-          await prisma.$transaction([
-            prisma.orderEvent.create({
-              data: {
-                orderId: order.id,
-                type: "EMAIL",
-                message: `Status update email (${newStatus}): ${emailStatus}`,
-                meta: JSON.stringify({ status: newStatus, emailStatus }),
-                actorEmail: adminUser.email || null,
-              },
-            }),
-            prisma.order.update({
-              where: { id: order.id },
-              data: { lastEmailStatus: emailStatus },
-            }),
-          ]);
-          updatedOrder = { ...order, lastEmailStatus: emailStatus };
-        }
-      } catch (postCommitErr) {
-        console.error("[Order Status] Post-commit email logging failed:", postCommitErr);
-      }
-    }
+    const updatedOrder = statusChanged
+      ? await dispatchStatusEmailAfterCommit(order, newStatus, adminUser.email)
+      : order;
 
     return NextResponse.json(updatedOrder);
   } catch (error) {

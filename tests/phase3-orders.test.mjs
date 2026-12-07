@@ -64,9 +64,15 @@ test("status email: failure never rolls back status change (runs post-commit)", 
     "utf8"
   );
   const txEndIdx = statusRouteSrc.indexOf("}, { maxWait: 10000, timeout: 30000 });");
-  const emailIdx = statusRouteSrc.indexOf("sendOrderStatusEmail(");
+  const emailIdx = statusRouteSrc.indexOf("dispatchStatusEmailAfterCommit(");
   assert.ok(txEndIdx > 0 && emailIdx > txEndIdx, "Email must be sent AFTER $transaction commits");
-  assert.equal(statusRouteSrc.includes("emailStatus = \"failed\""), true);
+
+  const dispatchSrc = fs.readFileSync(
+    path.join(ROOT, "lib/email/status-dispatch.ts"),
+    "utf8"
+  );
+  assert.equal(dispatchSrc.includes("sendOrderStatusEmail("), true);
+  assert.equal(dispatchSrc.includes("emailStatus = \"failed\""), true);
 });
 
 test("courier fields: trim, enforce max length, and reject HTML", () => {
@@ -131,4 +137,74 @@ test("shipped status email: includes courier details and escapes HTML", () => {
   assert.equal(email.html.includes("Bosta &lt;Express&gt;"), true);
   assert.equal(email.html.includes("TRK-12345"), true);
   assert.equal(email.text.includes("TRK-12345"), true);
+});
+
+test("orders list rows include call link, WhatsApp link, waiting time, and oldest-first sort", () => {
+  const tableSrc = fs.readFileSync(
+    path.join(ROOT, "components/admin/orders/OrdersTable.tsx"),
+    "utf8"
+  );
+  assert.ok(tableSrc.includes("href={`tel:${order.phone}`}"), "OrdersTable must include tel: call link");
+  assert.ok(tableSrc.includes("buildWhatsAppOrderLink("), "OrdersTable must include WhatsApp link");
+  assert.ok(tableSrc.includes("formatRelativeTime(order.createdAt)"), "OrdersTable must show waiting time");
+  assert.ok(tableSrc.includes("order.isPendingLong"), "OrdersTable must highlight long-waiting orders");
+
+  const filtersSrc = fs.readFileSync(
+    path.join(ROOT, "components/admin/orders/OrderFilters.tsx"),
+    "utf8"
+  );
+  assert.ok(filtersSrc.includes('value="createdAt_asc"'), "OrderFilters must include oldest-first sort option");
+
+  const pageSrc = fs.readFileSync(
+    path.join(ROOT, "app/(admin)/admin/orders/page.tsx"),
+    "utf8"
+  );
+  assert.ok(pageSrc.includes('if (sort === "createdAt_asc") orderBy = { createdAt: "asc" }'));
+
+  const apiSrc = fs.readFileSync(
+    path.join(ROOT, "app/api/admin/orders/route.ts"),
+    "utf8"
+  );
+  assert.ok(apiSrc.includes('"createdAt_asc"'));
+  assert.ok(apiSrc.includes('if (sort === "createdAt_asc") orderBy = { createdAt: "asc" }'));
+});
+
+test("nodemailer sets 8s connection, greeting, and socket timeouts", () => {
+  const senderSrc = fs.readFileSync(
+    path.join(ROOT, "lib/email/sender.ts"),
+    "utf8"
+  );
+  assert.ok(senderSrc.includes("connectionTimeout: 8000"));
+  assert.ok(senderSrc.includes("greetingTimeout: 8000"));
+  assert.ok(senderSrc.includes("socketTimeout: 8000"));
+});
+
+test("no status email is sent twice for one transition (atomic CAS + statusChanged guard)", () => {
+  const statusRouteSrc = fs.readFileSync(
+    path.join(ROOT, "app/api/admin/orders/[id]/status/route.ts"),
+    "utf8"
+  );
+  assert.ok(
+    statusRouteSrc.includes("where: { id: params.id, status: existing.status }"),
+    "status route must use atomic CAS on existing.status"
+  );
+  assert.ok(
+    statusRouteSrc.includes("statusChanged\n      ? await dispatchStatusEmailAfterCommit(") ||
+      statusRouteSrc.includes("statusChanged ?"),
+    "status route must only dispatch email when statusChanged is true"
+  );
+
+  const confirmRouteSrc = fs.readFileSync(
+    path.join(ROOT, "app/api/admin/orders/[id]/confirm/route.ts"),
+    "utf8"
+  );
+  assert.ok(
+    confirmRouteSrc.includes("where: { id: params.id, status: order.status }"),
+    "confirm route must use atomic CAS on order.status"
+  );
+  assert.ok(
+    confirmRouteSrc.includes("statusTransitioned\n      ? await dispatchStatusEmailAfterCommit(") ||
+      confirmRouteSrc.includes("statusTransitioned ?"),
+    "confirm route must only dispatch email when PENDING -> CONFIRMED actually transitioned"
+  );
 });
