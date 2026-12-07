@@ -19,29 +19,33 @@ const globalForPrisma = globalThis as unknown as {
 
 const isDev = process.env.NODE_ENV === "development";
 
-function warnIfMissingPoolParams(): void {
+function assertPoolParams(): void {
   const raw = process.env.DATABASE_URL;
   if (!raw) return;
+  let url: URL;
   try {
-    const url = new URL(raw);
-    const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
-    if (isLocal) return;
-    const missing: string[] = [];
-    if (url.searchParams.get("pgbouncer") !== "true") missing.push("pgbouncer=true");
-    if (!url.searchParams.has("connection_limit")) missing.push("connection_limit");
-    if (missing.length > 0) {
-      console.warn(
-        `[Prisma] DATABASE_URL is missing required pooler parameter(s): ${missing.join(", ")}. ` +
-          "Set them explicitly in DATABASE_URL (e.g. ?pgbouncer=true&connection_limit=1 for serverless)."
-      );
-    }
+    url = new URL(raw);
   } catch {
-    // Ignore malformed URL during build/CI with placeholders
+    return;
+  }
+  const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (isLocal) return;
+  const missing: string[] = [];
+  if (url.searchParams.get("pgbouncer") !== "true") missing.push("pgbouncer=true");
+  if (!url.searchParams.has("connection_limit")) missing.push("connection_limit");
+  if (missing.length > 0) {
+    const msg =
+      `[Prisma] DATABASE_URL is missing required pooler parameter(s): ${missing.join(", ")}. ` +
+      "Set them explicitly in DATABASE_URL (e.g. ?pgbouncer=true&connection_limit=1 for serverless).";
+    if (process.env.NODE_ENV === "production") {
+      throw new Error(msg);
+    }
+    console.warn(msg);
   }
 }
 
 function createClient(): PrismaClient {
-  warnIfMissingPoolParams();
+  assertPoolParams();
 
   const client = new PrismaClient({
     log: isDev

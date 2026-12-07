@@ -123,11 +123,47 @@ function findRouteFiles(dir) {
 
 const HTTP_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"];
 
-test("every app/api/admin/** route returns 401 when called without a session", async () => {
-  const routeFiles = findRouteFiles(ADMIN_API_DIR);
-  assert.ok(routeFiles.length > 0, "Expected at least one admin route");
+const EXPECTED_ADMIN_ROUTES = [
+  "app/api/admin/brands/[id]/route.ts",
+  "app/api/admin/brands/reorder/route.ts",
+  "app/api/admin/brands/route.ts",
+  "app/api/admin/categories/[id]/route.ts",
+  "app/api/admin/categories/route.ts",
+  "app/api/admin/messages/route.ts",
+  "app/api/admin/orders/[id]/confirm/route.ts",
+  "app/api/admin/orders/[id]/contact-log/route.ts",
+  "app/api/admin/orders/[id]/note/route.ts",
+  "app/api/admin/orders/[id]/payment/route.ts",
+  "app/api/admin/orders/[id]/resend-email/route.ts",
+  "app/api/admin/orders/[id]/route.ts",
+  "app/api/admin/orders/[id]/shipping/route.ts",
+  "app/api/admin/orders/[id]/status/route.ts",
+  "app/api/admin/orders/export/route.ts",
+  "app/api/admin/orders/route.ts",
+  "app/api/admin/products/[id]/duplicate/route.ts",
+  "app/api/admin/products/[id]/quick-edit/route.ts",
+  "app/api/admin/products/[id]/route.ts",
+  "app/api/admin/products/bulk/route.ts",
+  "app/api/admin/products/route.ts",
+  "app/api/admin/settings/route.ts",
+  "app/api/admin/shipping/route.ts",
+  "app/api/admin/stats/route.ts",
+  "app/api/admin/uploads/route.ts",
+];
 
-  let checkedHandlers = 0;
+test("every app/api/admin/** route returns 401 when called without a session", async (t) => {
+  const routeFiles = findRouteFiles(ADMIN_API_DIR);
+  const discoveredRel = routeFiles
+    .map((f) => path.relative(ROOT, f).replace(/\\/g, "/"))
+    .sort();
+
+  assert.deepEqual(
+    discoveredRel,
+    [...EXPECTED_ADMIN_ROUTES].sort(),
+    "Discovered admin route files must match EXPECTED_ADMIN_ROUTES"
+  );
+
+  const covered = [];
 
   for (const file of routeFiles) {
     const relPath = path.relative(ROOT, file).replace(/\\/g, "/");
@@ -154,9 +190,10 @@ test("every app/api/admin/** route returns 401 when called without a session", a
         401,
         `Expected 401 for ${method} ${relPath} without session, got ${res.status}`
       );
-      checkedHandlers++;
+      covered.push(`${method} ${relPath}`);
     }
   }
 
-  assert.ok(checkedHandlers >= 25, `Expected >= 25 admin handlers, checked ${checkedHandlers}`);
+  t.diagnostic(`Covered ${routeFiles.length} route files, ${covered.length} handlers:\n${covered.map((c) => `  - ${c}`).join("\n")}`);
+  assert.equal(routeFiles.length, EXPECTED_ADMIN_ROUTES.length);
 });

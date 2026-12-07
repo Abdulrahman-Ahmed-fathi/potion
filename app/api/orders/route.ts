@@ -74,8 +74,10 @@ export async function POST(request: NextRequest) {
     if (
       ip &&
       placedKey &&
-      ((await isDbRateLimited(placedKey, MAX_ORDERS_PER_WINDOW)) ||
-        !(await checkDbRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS)))
+      ((await isDbRateLimited(placedKey, MAX_ORDERS_PER_WINDOW, { failOpen: true })) ||
+        !(await checkDbRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS, {
+          failOpen: true,
+        })))
     ) {
       const retryAfter = Math.max(
         await dbRetryAfterSeconds(placedKey),
@@ -421,7 +423,7 @@ export async function POST(request: NextRequest) {
     }
 
     // The order exists: now it counts against this client's quota.
-    if (placedKey) await recordDbHit(placedKey, WINDOW_MS);
+    if (placedKey) await recordDbHit(placedKey, WINDOW_MS, { failOpen: true });
     // Stock changed: product pages must not keep showing the old availability.
     revalidateStock();
     revalidateAdminBadges();

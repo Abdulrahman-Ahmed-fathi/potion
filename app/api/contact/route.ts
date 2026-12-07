@@ -21,8 +21,8 @@ export async function POST(request: NextRequest) {
     if (
       ip &&
       sentKey &&
-      ((await isDbRateLimited(sentKey, 5)) ||
-        !(await checkDbRateLimit(`contact-attempt:${ip}`, 30, WINDOW_MS)))
+      ((await isDbRateLimited(sentKey, 5, { failOpen: true })) ||
+        !(await checkDbRateLimit(`contact-attempt:${ip}`, 30, WINDOW_MS, { failOpen: true })))
     ) {
       const retryAfter = await dbRetryAfterSeconds(sentKey);
       return NextResponse.json(
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     });
     revalidateAdminBadges();
 
-    if (sentKey) await recordDbHit(sentKey, WINDOW_MS);
+    if (sentKey) await recordDbHit(sentKey, WINDOW_MS, { failOpen: true });
 
     await sendContactEmail(parsed.data);
 
