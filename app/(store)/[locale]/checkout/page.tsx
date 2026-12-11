@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
+import { useLocale } from "next-intl";
+import { getGovernorateLabel } from "@/lib/i18n-content";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
 import { formatDeliveryRange, type PublicShippingRate } from "@/lib/shipping-types";
@@ -66,6 +68,7 @@ function newIdempotencyKey(): string {
 }
 
 export default function CheckoutPage() {
+  const locale = useLocale();
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
   const hydrated = useHydrated();
@@ -202,6 +205,7 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          locale: locale === "ar" ? "ar" : "en",
           expectedShippingFee: selectedGovRate,
           idempotencyKey: idempotencyKey.current,
           items: items.map((i) => ({
@@ -468,7 +472,7 @@ export default function CheckoutPage() {
                       const rate = rates.find((r) => r.governorate === gov);
                       return (
                         <SelectItem key={gov} value={gov}>
-                          {gov} {rate ? `(${formatPrice(rate.fee)})` : ""}
+                          {getGovernorateLabel(gov, locale)} {rate ? `(${formatPrice(rate.fee)})` : ""}
                         </SelectItem>
                       );
                     })}
@@ -476,13 +480,13 @@ export default function CheckoutPage() {
                 </Select>
                 {selectedGovRate !== null && (
                   <p className="mt-1 text-xs font-medium text-primary">
-                    ✓ Delivery fee for {formData.governorate}: {formatPrice(selectedGovRate)}
+                    ✓ Delivery fee for {getGovernorateLabel(formData.governorate, locale)}: {formatPrice(selectedGovRate)}
                     {deliveryEstimate ? ` · ${deliveryEstimate}` : ""}
                   </p>
                 )}
                 {isGovernorateUnavailable && (
                   <p className="mt-1 text-xs font-medium text-amber-700">
-                    Delivery is currently unavailable for {formData.governorate}.
+                    Delivery is currently unavailable for {getGovernorateLabel(formData.governorate, locale)}.
                   </p>
                 )}
                 {errors.governorate && (

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
@@ -77,14 +79,25 @@ export function ProductDetailClient({
   const savingsPercent = bundlePricing?.savingsPercent ?? 0;
   const regularTotal = bundlePricing?.regularTotal ?? (pricing.comparePrice || pricing.price);
 
+  const locale = useLocale();
+  const displayName = localized(product, "name", locale);
+  const displayDescription = localized(product, "description", locale);
+  const displayAlt = localized(product, "imageAlt", locale) || displayName;
+  const displayBrand = localized(product.brand, "name", locale);
+  const displayCategory = localized(product.category, "name", locale);
+  const displayFragranceFamily = localized(product, "fragranceFamily", locale);
+  const displaySkinType = localized(product, "skinType", locale);
+  const displayKeyIngredients = localized(product, "keyIngredients", locale);
+  const displayHowToUse = localized(product, "howToUse", locale);
+
   const effectiveStock = isBundle ? bundleStock : (selectedVariant?.stock ?? 0);
 
   const notes = parseFragranceNotes(
-    product.notes ||
+    localized(product, "notes", locale) ||
       JSON.stringify({
-        top: product.topNotes ? [product.topNotes] : [],
-        heart: product.heartNotes ? [product.heartNotes] : [],
-        base: product.baseNotes ? [product.baseNotes] : [],
+        top: localized(product, "topNotes", locale) ? [localized(product, "topNotes", locale)] : [],
+        heart: localized(product, "heartNotes", locale) ? [localized(product, "heartNotes", locale)] : [],
+        base: localized(product, "baseNotes", locale) ? [localized(product, "baseNotes", locale)] : [],
       })
   );
 
@@ -97,7 +110,7 @@ export function ProductDetailClient({
     addRecentlyViewed({
       id: product.id,
       slug: product.slug,
-      name: product.name,
+      name: displayName,
       price: isBundle ? product.price : pricing.price,
       imageUrl: product.imageUrl,
     });
@@ -137,7 +150,7 @@ export function ProductDetailClient({
         productId: product.id,
         variantId: bundleVariant.id,
         size: bundleVariant.size || "Bundle Set",
-        name: product.name,
+        name: displayName,
         price: bundlePricing ? bundlePricing.bundlePrice : product.price,
         imageUrl: product.imageUrl,
         slug: product.slug,
@@ -148,7 +161,7 @@ export function ProductDetailClient({
         savingsAmount: bundlePricing?.savingsAmount,
         savingsPercent: bundlePricing?.savingsPercent,
         components: product.bundleItems?.map((bi, idx) => ({
-          productName: bi.variant.product.name,
+          productName: localized(bi.variant.product, "name", locale),
           variantSize: bi.variant.size,
           quantity: bi.quantity,
           regularPrice: bi.variant.price,
@@ -170,7 +183,7 @@ export function ProductDetailClient({
       productId: product.id,
       variantId: selectedVariant.id,
       size: selectedVariant.size,
-      name: product.name,
+      name: displayName,
       price: catalogPricing.price,
       imageUrl: product.imageUrl,
       slug: product.slug,
@@ -183,7 +196,7 @@ export function ProductDetailClient({
   const shareWhatsApp = () => {
     const url = window.location.href;
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${product.name} - ${url}`)}`,
+      `https://wa.me/?text=${encodeURIComponent(`${displayName} - ${url}`)}`,
       "_blank"
     );
   };
@@ -203,9 +216,9 @@ export function ProductDetailClient({
               ? { label: "Bundles", href: "/bundles" }
               : { label: "Products", href: "/products" },
             ...(product.brand
-              ? [{ label: product.brand.name, href: `/brands/${product.brand.slug}` }]
+              ? [{ label: displayBrand, href: `/brands/${product.brand.slug}` }]
               : []),
-            { label: product.name },
+            { label: displayName },
           ]}
         />
       </div>
@@ -225,7 +238,7 @@ export function ProductDetailClient({
               >
                 <SafeImage
                   src={images[activeImage] || product.imageUrl}
-                  alt={product.name}
+                  alt={displayAlt}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -275,7 +288,7 @@ export function ProductDetailClient({
                 >
                   <SafeImage
                     src={img}
-                    alt={`${product.name} ${i + 1}`}
+                    alt={`${displayAlt} ${i + 1}`}
                     fill
                     className="object-cover"
                     sizes="64px"
@@ -295,7 +308,7 @@ export function ProductDetailClient({
                 href={`/brands/${product.brand.slug}`}
                 className="text-xs font-bold uppercase tracking-widest text-primary hover:text-primary transition-colors"
               >
-                {product.brand.name}
+                {displayBrand}
               </Link>
             )}
             {product.type && (
@@ -319,14 +332,14 @@ export function ProductDetailClient({
             {product.category && (
               <>
                 <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500">{product.category.name}</span>
+                <span className="text-xs text-stone-500">{displayCategory}</span>
               </>
             )}
           </div>
 
           {/* Title */}
           <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight">
-            {product.name}
+            {displayName}
           </h1>
 
           {/* Subtitle / Gender / Volume */}
@@ -367,9 +380,9 @@ export function ProductDetailClient({
           </div>
 
           {/* Short Description */}
-          {product.description && (
+          {displayDescription && (
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-stone-700">
-              {product.description}
+              {displayDescription}
             </p>
           )}
 
@@ -395,7 +408,7 @@ export function ProductDetailClient({
                         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-blush/50 border border-line/60">
                           <SafeImage
                             src={item.variant.product.imageUrl}
-                            alt={item.variant.product.name}
+                            alt={localized(item.variant.product, "name", locale)}
                             fill
                             className="object-cover"
                           />
@@ -403,7 +416,7 @@ export function ProductDetailClient({
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-primary truncate">
                             {item.quantity > 1 ? `${item.quantity}x ` : ""}
-                            {item.variant.product.name}
+                            {localized(item.variant.product, "name", locale)}
                           </p>
                           <p className="text-xs text-stone-500">
                             {item.variant.size} • Individual: {formatPrice(item.variant.price)}
@@ -635,9 +648,9 @@ export function ProductDetailClient({
           </TabsList>
 
           <TabsContent value="details" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
-            <h3 className="font-sans text-xl text-primary mb-3">About {product.name}</h3>
+            <h3 className="font-sans text-xl text-primary mb-3">About {displayName}</h3>
             <p className="text-sm text-stone-700 leading-relaxed whitespace-pre-line">
-              {product.description || "Crafted with refined precision and verified authenticity."}
+              {displayDescription || "Crafted with refined precision and verified authenticity."}
             </p>
           </TabsContent>
 
@@ -655,13 +668,13 @@ export function ProductDetailClient({
                     </span>
                   </div>
                 )}
-                {product.fragranceFamily && (
+                {displayFragranceFamily && (
                   <div className="rounded-xl bg-blush/30 p-3">
                     <span className="block text-xs uppercase tracking-wider text-stone-500">
                       Fragrance Family
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
-                      {product.fragranceFamily}
+                      {displayFragranceFamily}
                     </span>
                   </div>
                 )}
@@ -674,29 +687,29 @@ export function ProductDetailClient({
             product.type === "BODYCARE") && (
             <TabsContent value="care" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6 space-y-4">
               <h3 className="font-sans text-xl text-primary">Care Guide & Formulation</h3>
-              {product.skinType && (
+              {displaySkinType && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     Target Skin / Hair Type
                   </h4>
-                  <p className="mt-1 text-sm text-stone-700">{product.skinType}</p>
+                  <p className="mt-1 text-sm text-stone-700">{displaySkinType}</p>
                 </div>
               )}
-              {product.keyIngredients && (
+              {displayKeyIngredients && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     Key Active Ingredients
                   </h4>
-                  <p className="mt-1 text-sm text-stone-700">{product.keyIngredients}</p>
+                  <p className="mt-1 text-sm text-stone-700">{displayKeyIngredients}</p>
                 </div>
               )}
-              {product.howToUse && (
+              {displayHowToUse && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
                     How to Use
                   </h4>
                   <p className="mt-1 text-sm text-stone-700 leading-relaxed whitespace-pre-line">
-                    {product.howToUse}
+                    {displayHowToUse}
                   </p>
                 </div>
               )}

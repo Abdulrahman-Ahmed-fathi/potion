@@ -6,8 +6,10 @@ import { SafeImage } from "@/components/store/SafeImage";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight } from "lucide-react";
+import { useLocale } from "next-intl";
 import type { SiteSettings } from "@prisma/client";
 import { BRAND_NAME } from "@/lib/brand";
+import { localized } from "@/lib/i18n-content";
 
 interface HeroSectionProps {
   settings: SiteSettings;
@@ -15,16 +17,19 @@ interface HeroSectionProps {
 
 export function HeroSection({ settings }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const locale = useLocale();
 
   const hasImage = !!settings.heroImageUrl;
 
-  const primaryText = settings.heroPrimaryCtaText || "Shop Products";
+  const primaryText = localized(settings, "heroPrimaryCtaText", locale) || "Shop Products";
   const primaryLink = settings.heroPrimaryCtaLink || "/products";
 
-  const secondaryText = settings.heroSecondaryCtaText || "View Bundles";
+  const secondaryText = localized(settings, "heroSecondaryCtaText", locale) || "View Bundles";
   const secondaryLink = settings.heroSecondaryCtaLink || "/bundles";
 
-  const storeName = settings.storeName || BRAND_NAME;
+  const storeName = localized(settings, "storeName", locale) || BRAND_NAME;
+  const heroTitle = localized(settings, "heroTitle", locale) || "Luxury Perfumes, Care & Curated Bundles";
+  const heroSubtitle = localized(settings, "heroSubtitle", locale);
 
   return (
     <section className="relative isolate overflow-hidden bg-canvas pt-28 pb-14 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
@@ -67,8 +72,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
             >
-              {settings.heroTitle ||
-                "Luxury Perfumes, Care & Curated Bundles"}
+              {heroTitle}
             </motion.h1>
 
             {/* Decorative Accent */}
@@ -92,7 +96,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-7 max-w-xl font-body text-sm leading-8 text-muted sm:text-base sm:leading-9"
             >
-              {settings.heroSubtitle ||
+              {heroSubtitle ||
                 "Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery."}
             </motion.p>
 

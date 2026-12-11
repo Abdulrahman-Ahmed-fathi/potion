@@ -51,8 +51,10 @@ interface Brand {
 interface ProductFormInitialData {
   id?: string;
   name?: string;
+  nameAr?: string | null;
   slug?: string;
   description?: string;
+  descriptionAr?: string | null;
   price?: number;
   comparePrice?: number | null;
   lowStockThreshold?: number;
@@ -72,13 +74,21 @@ interface ProductFormInitialData {
   endsAt?: string | null;
   concentration?: string | null;
   fragranceFamily?: string | null;
+  fragranceFamilyAr?: string | null;
   topNotes?: string | null;
+  topNotesAr?: string | null;
   heartNotes?: string | null;
+  heartNotesAr?: string | null;
   baseNotes?: string | null;
+  baseNotesAr?: string | null;
   skinType?: string | null;
+  skinTypeAr?: string | null;
   keyIngredients?: string | null;
+  keyIngredientsAr?: string | null;
   howToUse?: string | null;
+  howToUseAr?: string | null;
   notes?: { top?: string[]; heart?: string[]; base?: string[] } | null;
+  notesAr?: string | null;
   variants?: VariantInput[];
   bundleItems?: Array<{
     variantId?: string;
@@ -161,11 +171,21 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
     base: initialData?.baseNotes || initialData?.notes?.base?.join(", ") || "",
   });
 
+  const [notesAr, setNotesAr] = useState({
+    top: initialData?.topNotesAr || "",
+    heart: initialData?.heartNotesAr || "",
+    base: initialData?.baseNotesAr || "",
+  });
+
   const [concentration, setConcentration] = useState(initialData?.concentration || "");
   const [fragranceFamily, setFragranceFamily] = useState(initialData?.fragranceFamily || "");
+  const [fragranceFamilyAr, setFragranceFamilyAr] = useState(initialData?.fragranceFamilyAr || "");
   const [skinType, setSkinType] = useState(initialData?.skinType || "");
+  const [skinTypeAr, setSkinTypeAr] = useState(initialData?.skinTypeAr || "");
   const [keyIngredients, setKeyIngredients] = useState(initialData?.keyIngredients || "");
+  const [keyIngredientsAr, setKeyIngredientsAr] = useState(initialData?.keyIngredientsAr || "");
   const [howToUse, setHowToUse] = useState(initialData?.howToUse || "");
+  const [howToUseAr, setHowToUseAr] = useState(initialData?.howToUseAr || "");
   const [gender, setGender] = useState<string>(initialData?.gender || "Unisex");
 
   const [variants, setVariants] = useState<VariantInput[]>(
@@ -211,8 +231,10 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
     resolver: zodResolver(productFormSchema) as never,
     defaultValues: {
       name: initialData?.name || "",
+      nameAr: initialData?.nameAr || "",
       slug: initialData?.slug || "",
       description: initialData?.description || "",
+      descriptionAr: initialData?.descriptionAr || "",
       comparePrice: initialData?.comparePrice,
       imageUrl: initialData?.imageUrl || "",
       images: Array.isArray(initialData?.images) ? initialData?.images : [],
@@ -351,12 +373,19 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
         gender: gender || null,
         concentration: productType === "PERFUME" ? concentration || null : null,
         fragranceFamily: productType === "PERFUME" ? fragranceFamily || null : null,
+        fragranceFamilyAr: productType === "PERFUME" ? fragranceFamilyAr || null : null,
         topNotes: productType === "PERFUME" ? notes.top || null : null,
+        topNotesAr: productType === "PERFUME" ? notesAr.top || null : null,
         heartNotes: productType === "PERFUME" ? notes.heart || null : null,
+        heartNotesAr: productType === "PERFUME" ? notesAr.heart || null : null,
         baseNotes: productType === "PERFUME" ? notes.base || null : null,
+        baseNotesAr: productType === "PERFUME" ? notesAr.base || null : null,
         skinType: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? skinType || null : null,
+        skinTypeAr: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? skinTypeAr || null : null,
         keyIngredients: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? keyIngredients || null : null,
+        keyIngredientsAr: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? keyIngredientsAr || null : null,
         howToUse: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? howToUse || null : null,
+        howToUseAr: ["SKINCARE", "HAIRCARE", "BODYCARE"].includes(productType) ? howToUseAr || null : null,
         notes:
           productType === "PERFUME"
             ? {
@@ -364,6 +393,14 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 heart: notes.heart ? notes.heart.split(",").map((s) => s.trim()).filter(Boolean) : [],
                 base: notes.base ? notes.base.split(",").map((s) => s.trim()).filter(Boolean) : [],
               }
+            : null,
+        notesAr:
+          productType === "PERFUME" && (notesAr.top || notesAr.heart || notesAr.base)
+            ? JSON.stringify({
+                top: notesAr.top ? notesAr.top.split(",").map((s) => s.trim()).filter(Boolean) : [],
+                heart: notesAr.heart ? notesAr.heart.split(",").map((s) => s.trim()).filter(Boolean) : [],
+                base: notesAr.base ? notesAr.base.split(",").map((s) => s.trim()).filter(Boolean) : [],
+              })
             : null,
         ...(finalBundleItems ? { bundleItems: finalBundleItems } : {}),
       };
@@ -449,7 +486,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-1.5">
-            <Label htmlFor="product-name">Product Name *</Label>
+            <Label htmlFor="product-name">Product Name (English) *</Label>
             <Input
               id="product-name"
               {...register("name")}
@@ -461,6 +498,20 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
               placeholder="e.g. Velvet Rose Eau de Parfum"
             />
             {errors.name && <p className="text-xs text-red-500">{errors.name.message}</p>}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="product-name-ar">اسم المنتج (العربية)</Label>
+            <Input
+              id="product-name-ar"
+              dir="rtl"
+              {...register("nameAr")}
+              onChange={(e) => {
+                register("nameAr").onChange(e);
+                markDirty();
+              }}
+              placeholder="مثال: ماء عطر فيلفيت روز"
+            />
           </div>
 
           <div className="space-y-1.5">
@@ -553,8 +604,8 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
             />
           </div>
 
-          <div className="md:col-span-2 space-y-1.5">
-            <Label htmlFor="description">Full Description *</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="description">Full Description (English) *</Label>
             <Textarea
               id="description"
               rows={4}
@@ -562,6 +613,17 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
               onChange={(e) => { register("description").onChange(e); markDirty(); }}
             />
             {errors.description && <p className="text-xs text-red-500">{errors.description.message}</p>}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="description-ar">الوصف الكامل (العربية)</Label>
+            <Textarea
+              id="description-ar"
+              dir="rtl"
+              rows={4}
+              {...register("descriptionAr")}
+              onChange={(e) => { register("descriptionAr").onChange(e); markDirty(); }}
+            />
           </div>
         </div>
 
@@ -635,18 +697,28 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
         productType={productType}
         concentration={concentration}
         fragranceFamily={fragranceFamily}
+        fragranceFamilyAr={fragranceFamilyAr}
         gender={gender}
         notes={notes}
+        notesAr={notesAr}
         skinType={skinType}
+        skinTypeAr={skinTypeAr}
         keyIngredients={keyIngredients}
+        keyIngredientsAr={keyIngredientsAr}
         howToUse={howToUse}
+        howToUseAr={howToUseAr}
         onConcentrationChange={(v) => { setConcentration(v); markDirty(); }}
         onFragranceFamilyChange={(v) => { setFragranceFamily(v); markDirty(); }}
+        onFragranceFamilyArChange={(v) => { setFragranceFamilyAr(v); markDirty(); }}
         onGenderChange={(v) => { setGender(v); setValue("gender", v as ProductFormData["gender"]); markDirty(); }}
         onNotesChange={(n) => { setNotes(n); markDirty(); }}
+        onNotesArChange={(n) => { setNotesAr(n); markDirty(); }}
         onSkinTypeChange={(v) => { setSkinType(v); markDirty(); }}
+        onSkinTypeArChange={(v) => { setSkinTypeAr(v); markDirty(); }}
         onKeyIngredientsChange={(v) => { setKeyIngredients(v); markDirty(); }}
+        onKeyIngredientsArChange={(v) => { setKeyIngredientsAr(v); markDirty(); }}
         onHowToUseChange={(v) => { setHowToUse(v); markDirty(); }}
+        onHowToUseArChange={(v) => { setHowToUseAr(v); markDirty(); }}
       />
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:start-16 lg:start-64">

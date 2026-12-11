@@ -86,10 +86,12 @@ export async function PATCH(
       where: { id: params.id },
       data: {
         ...(data.name !== undefined && { name: data.name.trim() }),
+        ...(data.nameAr !== undefined && { nameAr: data.nameAr?.trim() || null }),
         ...(data.slug !== undefined && { slug: data.slug.trim().toLowerCase() }),
         ...(data.logoUrl !== undefined && { logoUrl: data.logoUrl || null }),
         ...(data.coverImageUrl !== undefined && { coverImageUrl: data.coverImageUrl || null }),
         ...(data.description !== undefined && { description: data.description || null }),
+        ...(data.descriptionAr !== undefined && { descriptionAr: data.descriptionAr?.trim() || null }),
         ...(data.isOwn !== undefined && { isOwn: data.isOwn }),
         ...(data.isActive !== undefined && { isActive: data.isActive }),
         ...(data.sortOrder !== undefined && { sortOrder: data.sortOrder }),

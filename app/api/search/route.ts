@@ -33,20 +33,24 @@ export async function GET(request: NextRequest) {
           AND: [activeBundleWindowWhere()],
           OR: [
             { name: { contains: q, mode: "insensitive" } },
+            { nameAr: { contains: q, mode: "insensitive" } },
             { description: { contains: q, mode: "insensitive" } },
+            { descriptionAr: { contains: q, mode: "insensitive" } },
             { brand: { name: { contains: q, mode: "insensitive" } } },
+            { brand: { nameAr: { contains: q, mode: "insensitive" } } },
           ],
         },
         select: {
           id: true,
           name: true,
+          nameAr: true,
           slug: true,
           price: true,
           comparePrice: true,
           imageUrl: true,
           type: true,
           brand: {
-            select: { name: true, slug: true, isOwn: true },
+            select: { name: true, nameAr: true, slug: true, isOwn: true },
           },
         },
         take: 6,
@@ -55,7 +59,10 @@ export async function GET(request: NextRequest) {
       prisma.brand.findMany({
         where: {
           isActive: true,
-          name: { contains: q, mode: "insensitive" },
+          OR: [
+            { name: { contains: q, mode: "insensitive" } },
+            { nameAr: { contains: q, mode: "insensitive" } },
+          ],
         },
         select: {
           id: true,

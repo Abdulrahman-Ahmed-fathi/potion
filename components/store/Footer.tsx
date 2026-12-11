@@ -1,8 +1,10 @@
+import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { Banknote, ShieldCheck, Heart } from "lucide-react";
 import type { SiteSettings } from "@prisma/client";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BRAND_NAME } from "@/lib/brand";
+import { localized } from "@/lib/i18n-content";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSwitcher } from "@/components/store/LanguageSwitcher";
 
@@ -18,9 +20,11 @@ const POLICY_FOOTER_LINKS = [
   { slug: "terms", label: "Terms & Conditions" },
 ] as const;
 
-export function Footer({ settings, publishedPolicySlugs = [] }: FooterProps) {
+export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProps) {
+  const locale = await getLocale();
   const whatsappUrl = buildWhatsAppUrl(settings.whatsapp);
-  const storeName = settings.storeName?.trim() || BRAND_NAME;
+  const storeName = localized(settings, "storeName", locale) || BRAND_NAME;
+  const address = localized(settings, "address", locale);
 
   return (
     <footer className="bg-burgundy text-white overflow-hidden border-t border-line/20">
@@ -140,7 +144,7 @@ export function Footer({ settings, publishedPolicySlugs = [] }: FooterProps) {
             <ul className="space-y-2 text-xs text-white/80">
               {settings.phone && <li>Phone: {settings.phone}</li>}
               {settings.email && <li>Email: {settings.email}</li>}
-              {settings.address && <li>Location: {settings.address}</li>}
+              {address && <li>Location: {address}</li>}
             </ul>
 
             {publishedPolicySlugs.length > 0 && (

@@ -5,6 +5,7 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
+import { getLocale } from "next-intl/server";
 import type { SiteSettings } from "@prisma/client";
 
 interface TrustItem {
@@ -46,20 +47,32 @@ interface TrustStripSectionProps {
   settings?: SiteSettings;
 }
 
-export function TrustStripSection({
+export async function TrustStripSection({
   settings,
 }: TrustStripSectionProps) {
+  const locale = await getLocale();
   let items: TrustItem[] = DEFAULT_PROMISES;
 
-  if (settings?.trustStripItems) {
+  const rawTrust =
+    locale === "ar" && settings?.trustStripItemsAr
+      ? settings.trustStripItemsAr
+      : settings?.trustStripItems;
+
+  if (rawTrust) {
     try {
       const parsed =
-        typeof settings.trustStripItems === "string"
-          ? JSON.parse(settings.trustStripItems)
-          : settings.trustStripItems;
+        typeof rawTrust === "string"
+          ? JSON.parse(rawTrust)
+          : rawTrust;
 
       if (Array.isArray(parsed) && parsed.length > 0) {
         items = parsed;
+      } else if (locale === "ar" && settings?.trustStripItems) {
+        const enParsed =
+          typeof settings.trustStripItems === "string"
+            ? JSON.parse(settings.trustStripItems)
+            : settings.trustStripItems;
+        if (Array.isArray(enParsed) && enParsed.length > 0) items = enParsed;
       }
     } catch {
       // Fallback to default promises

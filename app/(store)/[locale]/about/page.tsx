@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getSiteSettings } from "@/lib/data";
 import { parseJsonArray } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
+import { localized } from "@/lib/i18n-content";
 import { AboutContent } from "./AboutContent";
 import type { Metadata } from "next";
 
@@ -31,19 +32,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage({ params }: { params: { locale: string } }) {
   setRequestLocale(params.locale);
   const settings = await getSiteSettings();
+  const locale = params.locale;
 
   return (
     <Suspense fallback={null}>
       <AboutContent
-        aboutText={settings.aboutText}
-        storeName={settings.storeName}
+        aboutText={localized(settings, "aboutText", locale)}
+        storeName={localized(settings, "storeName", locale)}
         heroImageUrl={settings.aboutHeroImageUrl || settings.heroImageUrl || null}
         galleryImages={parseJsonArray(settings.aboutGalleryImages)}
         showGallerySection={settings.showAboutGallerySection}
         instagramUrl={settings.instagram}
         phone={settings.phone}
         email={settings.email}
-        address={settings.address}
+        address={localized(settings, "address", locale)}
         facebookUrl={settings.facebook}
         whatsapp={settings.whatsapp}
         showMapSection={settings.showMapSection}

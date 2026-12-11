@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { localized } from "@/lib/i18n-content";
 import { notFound } from "next/navigation";
 import { ProductDetailClient } from "./ProductDetailClient";
 import { getDefaultVariant, getProductDisplayPrice } from "@/lib/products";
@@ -68,7 +69,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
           Unavailable
         </span>
-        <h1 className="font-serif text-3xl font-bold text-ink">{product.name}</h1>
+        <h1 className="font-serif text-3xl font-bold text-ink">{localized(product, "name", params.locale)}</h1>
         <p className="text-sm text-muted">
           This bundle is currently unavailable.
         </p>

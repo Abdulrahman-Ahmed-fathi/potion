@@ -22,6 +22,7 @@ import { MoveAndDeleteDialog } from "@/components/admin/MoveAndDeleteDialog";
 export interface CategoryItem {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   imageUrl: string;
   _count: { products: number };
@@ -35,9 +36,11 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
   const router = useRouter();
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [name, setName] = useState("");
+  const [nameAr, setNameAr] = useState("");
   const [newImageUrl, setNewImageUrl] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
+  const [editNameAr, setEditNameAr] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
   const [saving, setSaving] = useState(false);
   const [moveDeleteTarget, setMoveDeleteTarget] = useState<{
@@ -65,6 +68,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: name.trim(),
+            nameAr: nameAr.trim() || null,
             slug: slugOrFallback(name, "category"),
             imageUrl: newImageUrl,
           }),
@@ -73,6 +77,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
       );
       toast.success("Category created");
       setName("");
+      setNameAr("");
       setNewImageUrl("");
       reload();
     } catch (err) {
@@ -91,7 +96,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: editName.trim(), imageUrl: editImageUrl }),
+          body: JSON.stringify({ name: editName.trim(), nameAr: editNameAr.trim() || null, imageUrl: editImageUrl }),
         },
         "Failed to update category"
       );
@@ -145,16 +150,29 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
     <div className="space-y-6">
       <form onSubmit={addCategory} className="space-y-4 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm">
         <h2 className="font-sans text-base font-semibold text-primary">New Category</h2>
-        <div>
-          <Label htmlFor="catName" className="text-ink text-xs font-medium">Name</Label>
-          <Input
-            id="catName"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Category name"
-            required
-            className="mt-1 border-line bg-canvas text-ink"
-          />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Label htmlFor="catName" className="text-ink text-xs font-medium">Name (English) *</Label>
+            <Input
+              id="catName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Category name"
+              required
+              className="mt-1 border-line bg-canvas text-ink"
+            />
+          </div>
+          <div>
+            <Label htmlFor="catNameAr" className="text-ink text-xs font-medium">الاسم (العربية)</Label>
+            <Input
+              id="catNameAr"
+              dir="rtl"
+              value={nameAr}
+              onChange={(e) => setNameAr(e.target.value)}
+              placeholder="اسم التصنيف"
+              className="mt-1 border-line bg-canvas text-ink"
+            />
+          </div>
         </div>
         <ImageUpload label="Category Image" value={newImageUrl} onChange={setNewImageUrl} aspectClass="aspect-[4/3] w-40" />
         <Button type="submit" disabled={saving} className="w-full sm:w-auto bg-primary text-white hover:bg-primary-hover">
@@ -178,9 +196,15 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
               <TableRow key={cat.id} className="border-line hover:bg-canvas/50">
                 <TableCell className="text-ink font-medium">
                   {editingId === cat.id ? (
-                    <Input value={editName} onChange={(e) => setEditName(e.target.value)} className="border-line bg-canvas text-ink" />
+                    <div className="space-y-1.5">
+                      <Input value={editName} onChange={(e) => setEditName(e.target.value)} className="border-line bg-canvas text-ink" placeholder="English" />
+                      <Input dir="rtl" value={editNameAr} onChange={(e) => setEditNameAr(e.target.value)} className="border-line bg-canvas text-ink" placeholder="العربية" />
+                    </div>
                   ) : (
-                    cat.name
+                    <div>
+                      <span>{cat.name}</span>
+                      {cat.nameAr && <span className="block text-xs text-muted" dir="rtl">{cat.nameAr}</span>}
+                    </div>
                   )}
                 </TableCell>
                 <TableCell className="text-muted">{cat.slug}</TableCell>
@@ -212,6 +236,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                         onClick={() => {
                           setEditingId(cat.id);
                           setEditName(cat.name);
+                          setEditNameAr(cat.nameAr || "");
                           setEditImageUrl(cat.imageUrl || "");
                         }}
                         className="text-primary hover:underline font-medium"

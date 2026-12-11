@@ -18,18 +18,28 @@ interface ProductDetailsStepProps {
   productType: ProductType;
   concentration: string;
   fragranceFamily: string;
+  fragranceFamilyAr: string;
   gender: string;
   notes: { top: string; heart: string; base: string };
+  notesAr: { top: string; heart: string; base: string };
   skinType: string;
+  skinTypeAr: string;
   keyIngredients: string;
+  keyIngredientsAr: string;
   howToUse: string;
+  howToUseAr: string;
   onConcentrationChange: (val: string) => void;
   onFragranceFamilyChange: (val: string) => void;
+  onFragranceFamilyArChange: (val: string) => void;
   onGenderChange: (val: string) => void;
   onNotesChange: (next: { top: string; heart: string; base: string }) => void;
+  onNotesArChange: (next: { top: string; heart: string; base: string }) => void;
   onSkinTypeChange: (val: string) => void;
+  onSkinTypeArChange: (val: string) => void;
   onKeyIngredientsChange: (val: string) => void;
+  onKeyIngredientsArChange: (val: string) => void;
   onHowToUseChange: (val: string) => void;
+  onHowToUseArChange: (val: string) => void;
 }
 
 export function ProductDetailsStep({
@@ -37,18 +47,28 @@ export function ProductDetailsStep({
   productType,
   concentration,
   fragranceFamily,
+  fragranceFamilyAr,
   gender,
   notes,
+  notesAr,
   skinType,
+  skinTypeAr,
   keyIngredients,
+  keyIngredientsAr,
   howToUse,
+  howToUseAr,
   onConcentrationChange,
   onFragranceFamilyChange,
+  onFragranceFamilyArChange,
   onGenderChange,
   onNotesChange,
+  onNotesArChange,
   onSkinTypeChange,
+  onSkinTypeArChange,
   onKeyIngredientsChange,
+  onKeyIngredientsArChange,
   onHowToUseChange,
+  onHowToUseArChange,
 }: ProductDetailsStepProps) {
   return (
     <div
@@ -64,28 +84,19 @@ export function ProductDetailsStep({
           Step 4: Product Specifications ({productType})
         </h2>
         <p className="text-xs text-black/60 mt-0.5">
-          Type-specific attributes displayed on the storefront product page.
+          Type-specific attributes displayed on the storefront product page (English | العربية).
         </p>
       </div>
 
       {productType === "PERFUME" && (
         <div className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
               <Label>Concentration</Label>
               <Input
                 value={concentration}
                 onChange={(e) => onConcentrationChange(e.target.value)}
                 placeholder="e.g. Eau de Parfum, Extrait"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <Label>Fragrance Family</Label>
-              <Input
-                value={fragranceFamily}
-                onChange={(e) => onFragranceFamilyChange(e.target.value)}
-                placeholder="e.g. Oriental Woody, Citrus Floral"
               />
             </div>
 
@@ -104,11 +115,31 @@ export function ProductDetailsStep({
             </div>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-1.5">
+              <Label>Fragrance Family (English)</Label>
+              <Input
+                value={fragranceFamily}
+                onChange={(e) => onFragranceFamilyChange(e.target.value)}
+                placeholder="e.g. Oriental Woody, Citrus Floral"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>العائلة العطرية (العربية)</Label>
+              <Input
+                dir="rtl"
+                value={fragranceFamilyAr}
+                onChange={(e) => onFragranceFamilyArChange(e.target.value)}
+                placeholder="مثال: خشبي شرقي، زهري حمضي"
+              />
+            </div>
+          </div>
+
           <div className="rounded-xl border border-line bg-canvas/20 p-5 space-y-4">
             <Label className="text-sm font-semibold text-black">Fragrance Pyramid Notes</Label>
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs text-black/70">Top Notes (comma-separated)</Label>
+                <Label className="text-xs text-black/70">Top Notes — English</Label>
                 <Input
                   value={notes.top}
                   onChange={(e) => onNotesChange({ ...notes, top: e.target.value })}
@@ -116,9 +147,19 @@ export function ProductDetailsStep({
                   className="mt-1"
                 />
               </div>
+              <div>
+                <Label className="text-xs text-black/70">مكونات القمة — العربية</Label>
+                <Input
+                  dir="rtl"
+                  value={notesAr.top}
+                  onChange={(e) => onNotesArChange({ ...notesAr, top: e.target.value })}
+                  placeholder="مثال: برغموت، فلفل وردي، زعفران"
+                  className="mt-1"
+                />
+              </div>
 
               <div>
-                <Label className="text-xs text-black/70">Heart Notes (comma-separated)</Label>
+                <Label className="text-xs text-black/70">Heart Notes — English</Label>
                 <Input
                   value={notes.heart}
                   onChange={(e) => onNotesChange({ ...notes, heart: e.target.value })}
@@ -126,13 +167,33 @@ export function ProductDetailsStep({
                   className="mt-1"
                 />
               </div>
+              <div>
+                <Label className="text-xs text-black/70">قلب العطر — العربية</Label>
+                <Input
+                  dir="rtl"
+                  value={notesAr.heart}
+                  onChange={(e) => onNotesArChange({ ...notesAr, heart: e.target.value })}
+                  placeholder="مثال: ورد دمشقي، عود، ياسمين"
+                  className="mt-1"
+                />
+              </div>
 
               <div>
-                <Label className="text-xs text-black/70">Base Notes (comma-separated)</Label>
+                <Label className="text-xs text-black/70">Base Notes — English</Label>
                 <Input
                   value={notes.base}
                   onChange={(e) => onNotesChange({ ...notes, base: e.target.value })}
                   placeholder="e.g. Amber, Sandalwood, Vanilla, Musk"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label className="text-xs text-black/70">قاعدة العطر — العربية</Label>
+                <Input
+                  dir="rtl"
+                  value={notesAr.base}
+                  onChange={(e) => onNotesArChange({ ...notesAr, base: e.target.value })}
+                  placeholder="مثال: عنبر، خشب الصندل، فانيليا، مسك"
                   className="mt-1"
                 />
               </div>
@@ -145,32 +206,62 @@ export function ProductDetailsStep({
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <Label>Target Skin / Hair Type</Label>
+              <Label>Target Skin / Hair Type (English)</Label>
               <Input
                 value={skinType}
                 onChange={(e) => onSkinTypeChange(e.target.value)}
-                placeholder="e.g. All skin types, Sensitive, Dry, Color-treated"
+                placeholder="e.g. All skin types, Sensitive, Dry"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>نوع البشرة / الشعر (العربية)</Label>
+              <Input
+                dir="rtl"
+                value={skinTypeAr}
+                onChange={(e) => onSkinTypeArChange(e.target.value)}
+                placeholder="مثال: جميع أنواع البشرة، الحساسة، الجافة"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label>Key Ingredients</Label>
+              <Label>Key Ingredients (English)</Label>
               <Input
                 value={keyIngredients}
                 onChange={(e) => onKeyIngredientsChange(e.target.value)}
-                placeholder="e.g. Hyaluronic Acid, Niacinamide, Argan Oil, Shea Butter"
+                placeholder="e.g. Hyaluronic Acid, Niacinamide"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>المكونات الرئيسية (العربية)</Label>
+              <Input
+                dir="rtl"
+                value={keyIngredientsAr}
+                onChange={(e) => onKeyIngredientsArChange(e.target.value)}
+                placeholder="مثال: حمض الهيالورونيك، نياسيناميد"
               />
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label>How To Use / Application Ritual</Label>
-            <Textarea
-              rows={3}
-              value={howToUse}
-              onChange={(e) => onHowToUseChange(e.target.value)}
-              placeholder="e.g. Apply morning and evening to cleansed skin with gentle upward motions…"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-1.5">
+              <Label>How To Use (English)</Label>
+              <Textarea
+                rows={3}
+                value={howToUse}
+                onChange={(e) => onHowToUseChange(e.target.value)}
+                placeholder="e.g. Apply morning and evening to cleansed skin…"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>طريقة الاستخدام (العربية)</Label>
+              <Textarea
+                dir="rtl"
+                rows={3}
+                value={howToUseAr}
+                onChange={(e) => onHowToUseArChange(e.target.value)}
+                placeholder="مثال: يُوضع صباحًا ومساءً على بشرة نظيفة..."
+              />
+            </div>
           </div>
         </div>
       )}

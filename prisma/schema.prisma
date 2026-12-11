@@ -80,24 +80,27 @@ model AdminActivity {
 model Category {
   id       String    @id @default(cuid())
   name     String    @unique
+  nameAr   String?
   slug     String    @unique
   imageUrl String    @default("")
   products Product[]
 }
 
 model Brand {
-  id          String    @id @default(cuid())
-  name        String    @unique
-  slug        String    @unique
+  id            String    @id @default(cuid())
+  name          String    @unique
+  nameAr        String?
+  slug          String    @unique
   logoUrl       String?
   coverImageUrl String?
   description   String?
-  isOwn       Boolean   @default(false)
-  isActive    Boolean   @default(true)
-  sortOrder   Int       @default(0)
-  products    Product[]
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  descriptionAr String?
+  isOwn         Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  sortOrder     Int       @default(0)
+  products      Product[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([isActive, isOwn, sortOrder])
 }
@@ -118,8 +121,10 @@ model ContactMessage {
 model Product {
   id              String           @id @default(cuid())
   name            String
+  nameAr          String?
   slug            String           @unique
   description     String
+  descriptionAr   String?
   price           Float
   comparePrice    Float?
   imageUrl        String
@@ -140,18 +145,26 @@ model Product {
   categoryId      String?
   category        Category?        @relation(fields: [categoryId], references: [id])
   // Common / fragrance details
-  notes           String?
-  volume          String?
-  gender          String?
-  concentration   String?
-  fragranceFamily String?
-  topNotes        String?
-  heartNotes      String?
-  baseNotes       String?
+  notes             String?
+  notesAr           String?
+  volume            String?
+  gender            String?
+  concentration     String?
+  fragranceFamily   String?
+  fragranceFamilyAr String?
+  topNotes          String?
+  topNotesAr        String?
+  heartNotes        String?
+  heartNotesAr      String?
+  baseNotes         String?
+  baseNotesAr       String?
   // Care products details
-  skinType        String?
-  keyIngredients  String?
-  howToUse        String?
+  skinType          String?
+  skinTypeAr        String?
+  keyIngredients    String?
+  keyIngredientsAr  String?
+  howToUse          String?
+  howToUseAr        String?
   orderItems      OrderItem[]
   variants        ProductVariant[]
   stockEvents     StockEvent[]
@@ -249,6 +262,7 @@ model Order {
   courierName            String?
   trackingNumber         String?
   shippedAt              DateTime?
+  locale                 String      @default("en")
   items       OrderItem[]
   events      OrderEvent[]
   createdAt   DateTime    @default(now())
@@ -284,6 +298,7 @@ model OrderItem {
   quantity            Int
   price               Float
   name                String
+  nameAr              String?
   bundleItemsSnapshot String?
 
   @@index([orderId])
@@ -292,18 +307,24 @@ model OrderItem {
 }
 
 model SiteSettings {
-  id           String   @id @default("singleton")
-  storeName    String   @default("POTION")
-  tagline      String   @default("")
-  phone        String   @default("")
-  email        String   @default("")
-  address      String   @default("")
-  instagram    String   @default("")
-  facebook     String   @default("")
-  whatsapp     String   @default("")
-  aboutText    String   @default("")
-  heroTitle    String   @default("Welcome to POTION")
-  heroSubtitle String   @default("")
+  id             String   @id @default("singleton")
+  storeName      String   @default("POTION")
+  storeNameAr    String?
+  tagline        String   @default("")
+  taglineAr      String?
+  phone          String   @default("")
+  email          String   @default("")
+  address        String   @default("")
+  addressAr      String?
+  instagram      String   @default("")
+  facebook       String   @default("")
+  whatsapp       String   @default("")
+  aboutText      String   @default("")
+  aboutTextAr    String?
+  heroTitle      String   @default("Welcome to POTION")
+  heroTitleAr    String?
+  heroSubtitle   String   @default("")
+  heroSubtitleAr String?
   heroImageUrl String   @default("")
   logoUrl      String   @default("")
   logoLightUrl String?
@@ -312,16 +333,21 @@ model SiteSettings {
   faviconUrl   String?
 
   heroPrimaryCtaText      String   @default("Shop Products")
+  heroPrimaryCtaTextAr    String?
   heroPrimaryCtaLink      String   @default("/products")
   heroSecondaryCtaText    String   @default("View Bundles")
+  heroSecondaryCtaTextAr  String?
   heroSecondaryCtaLink    String   @default("/bundles")
   trustStripItems         String   @default("[]")
+  trustStripItemsAr       String?
   homepageSections        String   @default("[]")
   featuredBundleIds       String   @default("[]")
   featuredCategoryIds     String   @default("[]")
   featuredBrandIds        String   @default("[]")
   brandStoryTitle         String   @default("The POTION Story")
+  brandStoryTitleAr       String?
   brandStoryText          String   @default("")
+  brandStoryTextAr        String?
 
   aboutHeroImageUrl       String   @default("")
   aboutGalleryImages      String   @default("[]")

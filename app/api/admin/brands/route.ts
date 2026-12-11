@@ -60,10 +60,12 @@ export async function POST(request: NextRequest) {
     const brand = await prisma.brand.create({
       data: {
         name: data.name.trim(),
+        nameAr: data.nameAr?.trim() || null,
         slug: data.slug.trim().toLowerCase(),
         logoUrl: data.logoUrl || null,
         coverImageUrl: data.coverImageUrl || null,
         description: data.description || null,
+        descriptionAr: data.descriptionAr?.trim() || null,
         isOwn: data.isOwn ?? false,
         isActive: data.isActive ?? true,
         sortOrder: data.sortOrder ?? 0,

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useId } from "react";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,6 +52,8 @@ interface SearchBrandResult {
 }
 
 export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) {
+  const locale = useLocale();
+  const displayStoreName = localized(settings, "storeName", locale) || settings.storeName;
   const router = useRouter();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -211,7 +215,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               logoLightUrl={settings.logoLightUrl}
               logoWidth={settings.logoWidth}
               logoHeight={settings.logoHeight}
-              storeName={settings.storeName}
+              storeName={displayStoreName}
               priority
               size="header"
             />
@@ -358,7 +362,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   <Link
                     key={b.id}
                     href={`/brands/${b.slug}`}
-                    aria-label={`Explore ${b.name} products`}
+                    aria-label={`Explore ${localized(b, "name", locale)} products`}
                     onClick={() => setActiveDropdown(null)}
                     className="group flex min-w-0 flex-col items-center text-center focus-visible:outline-none"
                   >
@@ -372,7 +376,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         {b.logoUrl ? (
                           <SafeImage
                             src={b.logoUrl}
-                            alt={b.name}
+                            alt={localized(b, "name", locale)}
                             width={180}
                             height={180}
                             className="h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-110"
@@ -454,7 +458,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
 
                     {/* Brand Name */}
                     <h3 className="mt-2 w-full truncate px-1 font-serif text-xs font-bold text-ink transition-colors duration-300 group-hover:text-primary">
-                      {b.name}
+                      {localized(b, "name", locale)}
                     </h3>
 
                   </Link>
@@ -567,7 +571,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                                   onClick={() => setActiveDropdown(null)}
                                   className="text-xs text-muted hover:text-primary transition-colors block py-0.5"
                                 >
-                                  {c.name}
+                                  {localized(c, "name", locale)}
                                 </Link>
                               </li>
                             ))}
@@ -692,7 +696,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         >
                           <div>
                             <p className="text-xs font-bold text-ink flex items-center gap-1">
-                              {b.name}
+                              {localized(b, "name", locale)}
                               {b.isOwn && <Sparkles className="h-3 w-3 text-primary" />}
                             </p>
                             <p className="text-[10px] text-muted">{b._count.products} products</p>
@@ -811,7 +815,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   logoLightUrl={settings.logoLightUrl}
                   logoWidth={settings.logoWidth}
                   logoHeight={settings.logoHeight}
-                  storeName={settings.storeName}
+                  storeName={displayStoreName}
                   size="sm"
                 />
                 <button

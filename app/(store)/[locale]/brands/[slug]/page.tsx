@@ -2,6 +2,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { localized } from "@/lib/i18n-content";
 import { getBrandBySlug, getBrands } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { ProductGrid } from "@/components/store/ProductGrid";
@@ -76,6 +77,8 @@ export default async function BrandDetailPage({
 
   const isOwnBrand = brand.isOwn;
   const productCount = brand.products.length;
+  const brandName = localized(brand, "name", params.locale);
+  const brandDescription = localized(brand, "description", params.locale);
 
   return (
     <main className="min-h-screen bg-canvas">
@@ -147,7 +150,7 @@ export default async function BrandDetailPage({
 
               {/* Brand Name */}
               <h1 className="max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] tracking-tight text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px]">
-                {brand.name}
+                {brandName}
               </h1>
 
               {/* Decorative Divider */}
@@ -158,9 +161,9 @@ export default async function BrandDetailPage({
               </div>
 
               {/* Dynamic Description */}
-              {brand.description && (
+              {brandDescription && (
                 <p className="max-w-xl text-sm leading-7 text-stone-600 sm:text-base">
-                  {brand.description}
+                  {brandDescription}
                 </p>
               )}
 

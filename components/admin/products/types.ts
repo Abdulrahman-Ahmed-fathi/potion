@@ -23,6 +23,9 @@ export interface AdminProductVariant {
 export interface AdminProductRow {
   id: string;
   name: string;
+  nameAr?: string | null;
+  description?: string;
+  descriptionAr?: string | null;
   slug: string;
   type: ProductType;
   price: number;

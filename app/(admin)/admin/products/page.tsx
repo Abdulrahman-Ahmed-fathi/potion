@@ -80,6 +80,9 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
   const products: AdminProductRow[] = enriched.map((p) => ({
     id: p.id,
     name: p.name,
+    nameAr: p.nameAr,
+    description: p.description,
+    descriptionAr: p.descriptionAr,
     slug: p.slug,
     type: p.type,
     price: p.price,

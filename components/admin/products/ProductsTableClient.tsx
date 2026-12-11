@@ -36,6 +36,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatPrice } from "@/lib/utils";
+import { getMissingTranslationLanguage } from "@/lib/i18n-content";
 import type {
   AdminProductBrand,
   AdminProductCategory,
@@ -360,6 +361,15 @@ export function ProductsTableClient({
                           <p className="truncate font-mono text-[11px] text-black/50">
                             /{product.slug}
                           </p>
+                          {(() => {
+                            const missing = getMissingTranslationLanguage(product);
+                            if (!missing) return null;
+                            return (
+                              <span className="mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                                {missing === "ar" ? "Missing AR" : "Missing EN"}
+                              </span>
+                            );
+                          })()}
                           {isBundle && product.bundlePricing?.needsReview && (
                             <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
                               <AlertTriangle className="h-3 w-3" />

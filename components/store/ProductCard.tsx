@@ -5,7 +5,9 @@ import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import toast from "react-hot-toast";
 import { Crown, Sparkles, ShoppingBag } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useCartStore } from "@/lib/cart";
+import { localized } from "@/lib/i18n-content";
 import { formatPrice, parseFragranceNotes } from "@/lib/utils";
 import {
   getDefaultVariant,
@@ -27,7 +29,12 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
+  const locale = useLocale();
   const addItem = useCartStore((s) => s.addItem);
+  const displayName = localized(product, "name", locale);
+  const displayAlt = localized(product, "imageAlt", locale) || displayName;
+  const displayBrand = localized(product.brand, "name", locale);
+  const displayCategory = localized(product.category, "name", locale);
 
   const defaultVariant = getDefaultVariant(product);
   const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
@@ -63,7 +70,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         savingsAmount: product.bundlePricing.savingsAmount,
         savingsPercent: product.bundlePricing.savingsPercent,
         components: product.bundleItems?.map((bi, idx) => ({
-          productName: bi.variant.product.name,
+          productName: localized(bi.variant.product, "name", locale),
           variantSize: bi.variant.size,
           quantity: bi.quantity,
           regularPrice: bi.variant.price,
@@ -76,7 +83,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       productId: product.id,
       variantId: variant.id,
       size: variant.size,
-      name: product.name,
+      name: displayName,
       price: variantPricing.price,
       imageUrl: product.imageUrl,
       slug: product.slug,
@@ -112,7 +119,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-blush shadow-sm transition-shadow duration-300 group-hover:shadow-luxury-sm">
             <SafeImage
               src={product.imageUrl}
-              alt={product.name}
+              alt={displayAlt}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 768px) 50vw, 25vw"
@@ -184,17 +191,17 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-black/50 truncate">
               {product.brand && (
                 <span className="font-semibold text-primary truncate">
-                  {product.brand.name}
+                  {displayBrand}
                 </span>
               )}
               {product.brand && product.category && <span>•</span>}
               {product.category && (
-                <span className="truncate">{product.category.name}</span>
+                <span className="truncate">{displayCategory}</span>
               )}
             </div>
 
             <h3 className="mt-1 font-body text-base sm:text-lg leading-snug line-clamp-2 text-black/90 group-hover:text-primary transition-colors">
-              {product.name}
+              {displayName}
             </h3>
 
             <p className="mt-1 flex items-center gap-1.5 text-xs text-black/50 truncate">

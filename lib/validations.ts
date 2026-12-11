@@ -15,10 +15,12 @@ export const productTypeSchema = z.enum(PRODUCT_TYPES);
 
 export const brandSchema = z.object({
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().optional().nullable().default(""),
   slug: z.string().min(2, "Slug is required"),
   logoUrl: z.string().optional().nullable().default(""),
   coverImageUrl: z.string().optional().nullable().default(""),
   description: z.string().optional().nullable().default(""),
+  descriptionAr: z.string().optional().nullable().default(""),
   isOwn: z.boolean().default(false),
   isActive: z.boolean().default(true),
   sortOrder: z.coerce.number().int().default(0),
@@ -112,8 +114,10 @@ const variantsSchema = z
 /** Fields shared by create and update. None of them carry a default. */
 const productShape = {
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().max(180).optional().nullable(),
   slug: z.string().min(2, "Slug is required"),
   description: z.string().min(10, "Description is required"),
+  descriptionAr: z.string().optional().nullable(),
   comparePrice: optionalPositivePrice,
   imageUrl: imagePathSchema,
   imageAlt: z.string().max(180).optional().nullable(),
@@ -127,12 +131,20 @@ const productShape = {
   categoryId: z.string().optional().nullable(),
   concentration: z.string().optional().nullable(),
   fragranceFamily: z.string().optional().nullable(),
+  fragranceFamilyAr: z.string().optional().nullable(),
   topNotes: z.string().optional().nullable(),
+  topNotesAr: z.string().optional().nullable(),
   heartNotes: z.string().optional().nullable(),
+  heartNotesAr: z.string().optional().nullable(),
   baseNotes: z.string().optional().nullable(),
+  baseNotesAr: z.string().optional().nullable(),
   skinType: z.string().optional().nullable(),
+  skinTypeAr: z.string().optional().nullable(),
   keyIngredients: z.string().optional().nullable(),
+  keyIngredientsAr: z.string().optional().nullable(),
   howToUse: z.string().optional().nullable(),
+  howToUseAr: z.string().optional().nullable(),
+  notesAr: z.string().optional().nullable(),
   bundleItems: z.array(bundleItemInputSchema).optional(),
   notes: z
     .object({
@@ -174,6 +186,7 @@ export const productPatchSchema = z
 
 export const categorySchema = z.object({
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().optional().nullable().default(""),
   slug: z.string().min(2, "Slug is required"),
   imageUrl: z.string().optional().default(""),
 });
@@ -182,6 +195,7 @@ export const categorySchema = z.object({
 export const categoryPatchSchema = z
   .object({
     name: z.string().min(2, "Name is required"),
+    nameAr: z.string().nullable(),
     slug: z.string().min(2, "Slug is required"),
     imageUrl: z.string(),
   })
@@ -189,16 +203,22 @@ export const categoryPatchSchema = z
 
 export const settingsSchema = z.object({
   storeName: z.string().min(1),
+  storeNameAr: z.string().optional().nullable().default(""),
   tagline: z.string(),
+  taglineAr: z.string().optional().nullable().default(""),
   phone: z.string(),
   email: z.string().email().or(z.literal("")),
   address: z.string(),
+  addressAr: z.string().optional().nullable().default(""),
   instagram: z.string(),
   facebook: z.string(),
   whatsapp: z.string(),
   aboutText: z.string(),
+  aboutTextAr: z.string().optional().nullable().default(""),
   heroTitle: z.string(),
+  heroTitleAr: z.string().optional().nullable().default(""),
   heroSubtitle: z.string(),
+  heroSubtitleAr: z.string().optional().nullable().default(""),
   heroImageUrl: z.string(),
   logoUrl: z.string().default(""),
   logoLightUrl: z.string().nullable().optional(),
@@ -206,8 +226,10 @@ export const settingsSchema = z.object({
   logoHeight: z.number().int().positive().nullable().optional(),
   faviconUrl: z.string().nullable().optional(),
   heroPrimaryCtaText: z.string().default("Shop Products"),
+  heroPrimaryCtaTextAr: z.string().optional().nullable().default(""),
   heroPrimaryCtaLink: z.string().default("/products"),
   heroSecondaryCtaText: z.string().default("View Bundles"),
+  heroSecondaryCtaTextAr: z.string().optional().nullable().default(""),
   heroSecondaryCtaLink: z.string().default("/bundles"),
   trustStripItems: z.array(
     z.object({
@@ -215,12 +237,20 @@ export const settingsSchema = z.object({
       description: z.string(),
     })
   ).default([]),
+  trustStripItemsAr: z.array(
+    z.object({
+      title: z.string().min(1),
+      description: z.string(),
+    })
+  ).optional().nullable().default([]),
   homepageSections: z.array(z.string()).default([]),
   featuredBundleIds: z.array(z.string()).default([]),
   featuredCategoryIds: z.array(z.string()).default([]),
   featuredBrandIds: z.array(z.string()).default([]),
   brandStoryTitle: z.string().default("The POTION Story"),
+  brandStoryTitleAr: z.string().optional().nullable().default(""),
   brandStoryText: z.string().default(""),
+  brandStoryTextAr: z.string().optional().nullable().default(""),
   aboutHeroImageUrl: z.string().default(""),
   aboutGalleryImages: z.array(z.string()).max(6).default([]),
   sendStatusEmails: z.boolean().default(true),
@@ -270,6 +300,7 @@ export const createOrderSchema = z.object({
     .regex(/^[A-Za-z0-9_-]{16,64}$/)
     .optional(),
   items: z.array(orderItemSchema).min(1),
+  locale: z.enum(["ar", "en"]).optional(),
 });
 
 export const ORDER_STATUSES = [

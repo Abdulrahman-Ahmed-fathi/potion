@@ -282,6 +282,7 @@ export async function POST(request: NextRequest) {
         quantity: item.quantity,
         price: pricing.price,
         name: product.name,
+        nameAr: product.nameAr ?? null,
         bundleItemsSnapshot,
       };
     });
@@ -371,6 +372,7 @@ export async function POST(request: NextRequest) {
             city: data.city,
             governorate: data.governorate,
             notes: data.notes,
+            locale: data.locale === "ar" ? "ar" : "en",
             idempotencyKey: data.idempotencyKey,
             subtotal,
             discount,

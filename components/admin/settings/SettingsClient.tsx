@@ -36,22 +36,29 @@ interface MapLocation {
   id: string;
   name: string;
   address: string;
+  addressAr: string;
   lat: number;
   lng: number;
 }
 
 interface SettingsForm {
   storeName: string;
+  storeNameAr: string;
   tagline: string;
+  taglineAr: string;
   phone: string;
   email: string;
   address: string;
+  addressAr: string;
   instagram: string;
   facebook: string;
   whatsapp: string;
   aboutText: string;
+  aboutTextAr: string;
   heroTitle: string;
+  heroTitleAr: string;
   heroSubtitle: string;
+  heroSubtitleAr: string;
   heroImageUrl: string;
   logoUrl: string;
   logoLightUrl: string;
@@ -65,8 +72,10 @@ interface SettingsForm {
 
   // Homepage content control
   heroPrimaryCtaText: string;
+  heroPrimaryCtaTextAr: string;
   heroPrimaryCtaLink: string;
   heroSecondaryCtaText: string;
+  heroSecondaryCtaTextAr: string;
   heroSecondaryCtaLink: string;
   trustStripItems: TrustItem[];
   homepageSections: string[];
@@ -74,7 +83,9 @@ interface SettingsForm {
   featuredCategoryIds: string[];
   featuredBrandIds: string[];
   brandStoryTitle: string;
+  brandStoryTitleAr: string;
   brandStoryText: string;
+  brandStoryTextAr: string;
 
   // About & locations
   aboutHeroImageUrl: string;
@@ -143,16 +154,22 @@ export default function AdminSettingsPage() {
 
   const [form, setForm] = useState<SettingsForm>({
     storeName: "POTION",
+    storeNameAr: "",
     tagline: "",
+    taglineAr: "",
     phone: "",
     email: "",
     address: "",
+    addressAr: "",
     instagram: "",
     facebook: "",
     whatsapp: "",
     aboutText: "",
+    aboutTextAr: "",
     heroTitle: "Welcome to POTION",
+    heroTitleAr: "",
     heroSubtitle: "",
+    heroSubtitleAr: "",
     heroImageUrl: "",
     logoUrl: "/potion-logo.png",
     logoLightUrl: "/potion-logo-light.png",
@@ -164,8 +181,10 @@ export default function AdminSettingsPage() {
     enableDeliverySheet: false,
     ownerNotificationEmail: "",
     heroPrimaryCtaText: "Shop Products",
+    heroPrimaryCtaTextAr: "",
     heroPrimaryCtaLink: "/products",
     heroSecondaryCtaText: "View Bundles",
+    heroSecondaryCtaTextAr: "",
     heroSecondaryCtaLink: "/bundles",
     trustStripItems: DEFAULT_TRUST_ITEMS,
     homepageSections: DEFAULT_SECTIONS.map((s) => s.id),
@@ -173,7 +192,9 @@ export default function AdminSettingsPage() {
     featuredCategoryIds: [],
     featuredBrandIds: [],
     brandStoryTitle: "The POTION Story",
+    brandStoryTitleAr: "",
     brandStoryText: "",
+    brandStoryTextAr: "",
     aboutHeroImageUrl: "",
     aboutGalleryImages: [],
     showAboutGallerySection: true,
@@ -235,6 +256,16 @@ export default function AdminSettingsPage() {
           heroSecondaryCtaLink: settingsData.heroSecondaryCtaLink || "/bundles",
           brandStoryTitle: settingsData.brandStoryTitle || "The POTION Story",
           brandStoryText: settingsData.brandStoryText || "",
+          brandStoryTitleAr: settingsData.brandStoryTitleAr || "",
+          brandStoryTextAr: settingsData.brandStoryTextAr || "",
+          storeNameAr: settingsData.storeNameAr || "",
+          taglineAr: settingsData.taglineAr || "",
+          addressAr: settingsData.addressAr || "",
+          aboutTextAr: settingsData.aboutTextAr || "",
+          heroTitleAr: settingsData.heroTitleAr || "",
+          heroSubtitleAr: settingsData.heroSubtitleAr || "",
+          heroPrimaryCtaTextAr: settingsData.heroPrimaryCtaTextAr || "",
+          heroSecondaryCtaTextAr: settingsData.heroSecondaryCtaTextAr || "",
           featuredBundleIds: Array.isArray(settingsData.featuredBundleIds)
             ? settingsData.featuredBundleIds
             : [],
@@ -494,7 +525,7 @@ export default function AdminSettingsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2 space-y-1.5">
-            <Label>Hero Headline</Label>
+            <Label>Hero Headline (English)</Label>
             <Input
               value={form.heroTitle}
               onChange={(e) => update("heroTitle", e.target.value)}
@@ -503,7 +534,14 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="md:col-span-2 space-y-1.5">
-            <Label>Hero Subtitle / Description</Label>
+            <Label>Hero Subtitle / Description (English)</Label>
+            <Input
+              dir="rtl"
+              value={form.heroTitleAr}
+              onChange={(e) => update("heroTitleAr", e.target.value)}
+              placeholder="العنوان الرئيسي (العربية)"
+              className="mb-2"
+            />
             <Input
               value={form.heroSubtitle}
               onChange={(e) => update("heroSubtitle", e.target.value)}
@@ -512,7 +550,14 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Primary Button Text</Label>
+            <Label>Primary Button Text (English)</Label>
+            <Input
+              dir="rtl"
+              value={form.heroSubtitleAr}
+              onChange={(e) => update("heroSubtitleAr", e.target.value)}
+              placeholder="الوصف الرئيسي (العربية)"
+              className="mb-2"
+            />
             <Input
               value={form.heroPrimaryCtaText}
               onChange={(e) => update("heroPrimaryCtaText", e.target.value)}
@@ -522,6 +567,13 @@ export default function AdminSettingsPage() {
 
           <div className="space-y-1.5">
             <Label>Primary Button Link</Label>
+            <Input
+              dir="rtl"
+              value={form.heroPrimaryCtaTextAr}
+              onChange={(e) => update("heroPrimaryCtaTextAr", e.target.value)}
+              placeholder="نص الزر الأساسي (العربية)"
+              className="mb-2"
+            />
             <Input
               value={form.heroPrimaryCtaLink}
               onChange={(e) => update("heroPrimaryCtaLink", e.target.value)}
@@ -540,6 +592,13 @@ export default function AdminSettingsPage() {
 
           <div className="space-y-1.5">
             <Label>Secondary Button Link</Label>
+            <Input
+              dir="rtl"
+              value={form.heroSecondaryCtaTextAr}
+              onChange={(e) => update("heroSecondaryCtaTextAr", e.target.value)}
+              placeholder="نص الزر الثانوي (العربية)"
+              className="mb-2"
+            />
             <Input
               value={form.heroSecondaryCtaLink}
               onChange={(e) => update("heroSecondaryCtaLink", e.target.value)}
@@ -725,7 +784,7 @@ export default function AdminSettingsPage() {
         <h2 className="text-base font-bold text-black font-sans font-bold">POTION Brand Story Section</h2>
         <div className="space-y-3">
           <div>
-            <Label>Brand Story Heading</Label>
+            <Label>Brand Story Heading (English)</Label>
             <Input
               value={form.brandStoryTitle}
               onChange={(e) => update("brandStoryTitle", e.target.value)}
@@ -734,7 +793,14 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <Label>Brand Story Prose</Label>
+            <Label>Brand Story Prose (English)</Label>
+            <Input
+              dir="rtl"
+              value={form.brandStoryTitleAr}
+              onChange={(e) => update("brandStoryTitleAr", e.target.value)}
+              placeholder="عنوان قصة العلامة (العربية)"
+              className="mb-2"
+            />
             <Textarea
               rows={4}
               value={form.brandStoryText}
@@ -878,7 +944,7 @@ export default function AdminSettingsPage() {
         <h2 className="text-base font-bold text-black font-sans font-bold">Store Identity & Contact</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label>Store Name</Label>
+            <Label>Store Name (English)</Label>
             <Input
               value={form.storeName}
               onChange={(e) => update("storeName", e.target.value)}
@@ -895,6 +961,20 @@ export default function AdminSettingsPage() {
           </div>
           <div>
             <Label>Contact Phone</Label>
+            <Input
+              dir="rtl"
+              value={form.storeNameAr}
+              onChange={(e) => update("storeNameAr", e.target.value)}
+              placeholder="اسم المتجر (العربية)"
+              className="mb-2"
+            />
+            <Input
+              dir="rtl"
+              value={form.taglineAr}
+              onChange={(e) => update("taglineAr", e.target.value)}
+              placeholder="الشعار اللفظي (العربية)"
+              className="mb-2"
+            />
             <Input
               value={form.phone}
               onChange={(e) => update("phone", e.target.value)}

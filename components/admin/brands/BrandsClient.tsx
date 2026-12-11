@@ -39,6 +39,8 @@ export interface BrandItem {
   logoUrl: string | null;
   coverImageUrl?: string | null;
   description: string | null;
+  nameAr?: string | null;
+  descriptionAr?: string | null;
   isOwn: boolean;
   isActive: boolean;
   sortOrder: number;
@@ -61,6 +63,8 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
   const [logoUrl, setLogoUrl] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState("");
   const [description, setDescription] = useState("");
+  const [nameAr, setNameAr] = useState("");
+  const [descriptionAr, setDescriptionAr] = useState("");
   const [isOwn, setIsOwn] = useState(false);
   const [isActive, setIsActive] = useState(true);
 
@@ -72,6 +76,8 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
   const [editCoverImageUrl, setEditCoverImageUrl] = useState("");
   const [moveDeleteTarget, setMoveDeleteTarget] = useState<{ id: string; name: string; productCount: number } | null>(null);
   const [editDescription, setEditDescription] = useState("");
+  const [editNameAr, setEditNameAr] = useState("");
+  const [editDescriptionAr, setEditDescriptionAr] = useState("");
   const [editIsOwn, setEditIsOwn] = useState(false);
   const [editIsActive, setEditIsActive] = useState(true);
 
@@ -102,10 +108,12 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: name.trim(),
+            nameAr: nameAr.trim() || null,
             slug: slug.trim() || slugOrFallback(name, "brand"),
             logoUrl: logoUrl.trim() || null,
             coverImageUrl: coverImageUrl.trim() || null,
             description: description.trim() || null,
+            descriptionAr: descriptionAr.trim() || null,
             isOwn,
             isActive,
             sortOrder: brands.length,
@@ -119,6 +127,8 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
       setLogoUrl("");
       setCoverImageUrl("");
       setDescription("");
+      setNameAr("");
+      setDescriptionAr("");
       setIsOwn(false);
       setIsActive(true);
       setShowAddForm(false);
@@ -137,6 +147,8 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
     setEditLogoUrl(brand.logoUrl || "");
     setEditCoverImageUrl(brand.coverImageUrl || "");
     setEditDescription(brand.description || "");
+    setEditNameAr(brand.nameAr || "");
+    setEditDescriptionAr(brand.descriptionAr || "");
     setEditIsOwn(brand.isOwn);
     setEditIsActive(brand.isActive);
   };
@@ -155,10 +167,12 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: editName.trim(),
+            nameAr: editNameAr.trim() || null,
             slug: editSlug.trim() || slugOrFallback(editName, "brand"),
             logoUrl: editLogoUrl.trim() || null,
             coverImageUrl: editCoverImageUrl.trim() || null,
             description: editDescription.trim() || null,
+            descriptionAr: editDescriptionAr.trim() || null,
             isOwn: editIsOwn,
             isActive: editIsActive,
           }),
@@ -295,7 +309,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           <h2 className="text-lg font-semibold text-ink font-sans">New Brand</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-2">
-              <Label htmlFor="brand-name" className="text-ink text-xs font-medium">Brand Name *</Label>
+              <Label htmlFor="brand-name" className="text-ink text-xs font-medium">Brand Name (English) *</Label>
               <Input
                 id="brand-name"
                 placeholder="e.g. Musal Assaf, Abraq"
@@ -336,12 +350,36 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">Description</Label>
+              <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">Description (English)</Label>
               <Input
                 id="brand-desc"
                 placeholder="Short brand story or overview"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
+                className="border-line bg-canvas text-ink"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="brand-name-ar" className="text-ink text-xs font-medium">اسم العلامة (العربية)</Label>
+              <Input
+                id="brand-name-ar"
+                dir="rtl"
+                placeholder="مثال: عساف، أبرق"
+                value={nameAr}
+                onChange={(e) => setNameAr(e.target.value)}
+                className="border-line bg-canvas text-ink"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="brand-desc-ar" className="text-ink text-xs font-medium">الوصف (العربية)</Label>
+              <Input
+                id="brand-desc-ar"
+                dir="rtl"
+                placeholder="نبذة مختصرة عن العلامة"
+                value={descriptionAr}
+                onChange={(e) => setDescriptionAr(e.target.value)}
                 className="border-line bg-canvas text-ink"
               />
             </div>
@@ -354,6 +392,30 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                 </p>
               </div>
               <Switch checked={isOwn} onCheckedChange={setIsOwn} />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="brand-name-ar" className="text-ink text-xs font-medium">اسم العلامة (العربية)</Label>
+              <Input
+                id="brand-name-ar"
+                dir="rtl"
+                placeholder="مثال: عساف، أبرق"
+                value={nameAr}
+                onChange={(e) => setNameAr(e.target.value)}
+                className="border-line bg-canvas text-ink"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="brand-desc-ar" className="text-ink text-xs font-medium">الوصف (العربية)</Label>
+              <Input
+                id="brand-desc-ar"
+                dir="rtl"
+                placeholder="نبذة مختصرة عن العلامة"
+                value={descriptionAr}
+                onChange={(e) => setDescriptionAr(e.target.value)}
+                className="border-line bg-canvas text-ink"
+              />
             </div>
 
             <div className="flex items-center justify-between rounded-xl border border-line p-4 bg-canvas/30">
@@ -437,10 +499,28 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                             />
                           </div>
                           <div className="md:col-span-2 space-y-1">
-                            <Label className="text-xs text-ink">Description</Label>
+                            <Label className="text-xs text-ink">Description (English)</Label>
                             <Input
                               value={editDescription}
                               onChange={(e) => setEditDescription(e.target.value)}
+                              className="h-9 border-line bg-canvas text-ink"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-ink">اسم العلامة (العربية)</Label>
+                            <Input
+                              dir="rtl"
+                              value={editNameAr}
+                              onChange={(e) => setEditNameAr(e.target.value)}
+                              className="h-9 border-line bg-canvas text-ink"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-ink">الوصف (العربية)</Label>
+                            <Input
+                              dir="rtl"
+                              value={editDescriptionAr}
+                              onChange={(e) => setEditDescriptionAr(e.target.value)}
                               className="h-9 border-line bg-canvas text-ink"
                             />
                           </div>
@@ -453,6 +533,24 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                             <Label htmlFor={`edit-own-${b.id}`} className="text-xs text-ink cursor-pointer">
                               POTION Own Line
                             </Label>
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-ink">اسم العلامة (العربية)</Label>
+                            <Input
+                              dir="rtl"
+                              value={editNameAr}
+                              onChange={(e) => setEditNameAr(e.target.value)}
+                              className="h-9 border-line bg-canvas text-ink"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-ink">الوصف (العربية)</Label>
+                            <Input
+                              dir="rtl"
+                              value={editDescriptionAr}
+                              onChange={(e) => setEditDescriptionAr(e.target.value)}
+                              className="h-9 border-line bg-canvas text-ink"
+                            />
                           </div>
                           <div className="flex items-center gap-3">
                             <Switch

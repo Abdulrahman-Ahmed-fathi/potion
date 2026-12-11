@@ -1,5 +1,6 @@
 
 import { setRequestLocale } from "next-intl/server";
+import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { getBrands } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
@@ -200,14 +201,14 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                 </div>
 
                 <h2 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-                  {ownBrand.name}
+                  {localized(ownBrand, "name", params.locale)}
                   <span className="mt-1 block text-2xl font-normal italic text-white/60 sm:text-3xl">
                     Signature Collection
                   </span>
                 </h2>
 
                 <p className="mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
-                  {ownBrand.description ||
+                  {localized(ownBrand, "description", params.locale) ||
                     "Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship."}
                 </p>
 
@@ -233,7 +234,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     href={`/brands/${ownBrand.slug}`}
                     className="group/button inline-flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-xs font-bold text-burgundy transition-all duration-300 hover:bg-blush hover:shadow-lg"
                   >
-                    <span>Explore {ownBrand.name}</span>
+                    <span>Explore {localized(ownBrand, "name", params.locale)}</span>
 
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy/10 transition-all duration-300 group-hover/button:bg-burgundy group-hover/button:text-white">
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5" />
@@ -266,7 +267,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     <div className="relative h-full w-full">
                       <SafeImage
                         src={ownBrand.logoUrl}
-                        alt={ownBrand.name}
+                        alt={localized(ownBrand, "name", params.locale)}
                         fill
                         className="object-contain"
                       />
@@ -369,7 +370,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
         <Link
           key={brand.id}
           href={`/brands/${brand.slug}`}
-          aria-label={`Explore ${brand.name} products`}
+          aria-label={`Explore ${localized(brand, "name", params.locale)} products`}
           className="group relative isolate grid min-h-[190px] grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[22px] border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/[0.06] sm:min-h-[220px] sm:grid-cols-[155px_minmax(0,1fr)] sm:rounded-[26px]"
         >
 
@@ -384,7 +385,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                 <div className="relative h-full w-full">
                   <SafeImage
                     src={brand.logoUrl}
-                    alt={brand.name}
+                    alt={localized(brand, "name", params.locale)}
                     fill
                     className="object-contain"
                   />
@@ -424,12 +425,12 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
               {/* Brand Name */}
               <h3 className="mt-4 line-clamp-1 font-serif text-xl font-bold leading-tight text-ink transition-colors duration-300 group-hover:text-primary sm:mt-5 sm:text-2xl lg:text-[28px]">
-                {brand.name}
+                {localized(brand, "name", params.locale)}
               </h3>
 
               {/* Brand Description */}
               <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-muted sm:text-xs sm:leading-6">
-                {brand.description ||
+                {localized(brand, "description", params.locale) ||
                   "Discover the distinctive collection and signature creations of this carefully selected brand."}
               </p>
 
