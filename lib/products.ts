@@ -24,8 +24,8 @@ export function activeBundleWindowWhere(now: Date = new Date()) {
 }
 
 export type ProductWithCategory = Product & {
-  category: { id: string; name: string; slug: string } | null;
-  brand: { id: string; name: string; slug: string; isOwn: boolean; logoUrl: string | null } | null;
+  category: { id: string; name: string; nameAr: string | null; slug: string } | null;
+  brand: { id: string; name: string; nameAr: string | null; slug: string; isOwn: boolean; logoUrl: string | null } | null;
   variants: ProductVariant[];
   bundleItems?: Array<{
     id: string;
@@ -165,8 +165,8 @@ export async function getSiteSettings() {
 }
 
 export const baseProductInclude = {
-  category: { select: { id: true, name: true, slug: true } },
-  brand: { select: { id: true, name: true, slug: true, isOwn: true, logoUrl: true } },
+  category: { select: { id: true, name: true, nameAr: true, slug: true } },
+  brand: { select: { id: true, name: true, nameAr: true, slug: true, isOwn: true, logoUrl: true } },
   variants: { orderBy: { sortOrder: "asc" as const } },
 };
 

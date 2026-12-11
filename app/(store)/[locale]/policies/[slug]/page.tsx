@@ -13,7 +13,7 @@ interface PolicyPageProps {
 
 export async function generateMetadata({ params }: PolicyPageProps): Promise<Metadata> {
   const policy = await getPolicyPageBySlug(params.slug);
-  if (!policy || !policy.isPublished) return { title: "Policy Not Found" };
+  if (!policy || !policy.isPublished) notFound();
   const isAr = params.locale === "ar";
   const title = isAr ? policy.titleAr : policy.titleEn;
   return {

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { AnimatePresence, motion } from "framer-motion";
@@ -18,6 +20,7 @@ interface AddedToBagModalProps {
 }
 
 export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBagModalProps) {
+  const locale = useLocale();
   const items = useCartStore((s) => s.items);
   const getSubtotal = useCartStore((s) => s.getSubtotal);
 
@@ -66,15 +69,15 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
 
             <div className="mt-5 flex gap-4 border-b border-line pb-5">
               <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
-                <SafeImage src={cartItem.imageUrl} alt={cartItem.name} fill className="object-cover" sizes="64px" />
+                <SafeImage src={cartItem.imageUrl} alt={localized(cartItem, "name", locale)} fill className="object-cover" sizes="64px" />
               </div>
               <div>
                 {product.category && (
                   <p className="text-xs uppercase tracking-widest text-primary">
-                    {product.category.name}
+                    {localized(product.category, "name", locale)}
                   </p>
                 )}
-                <h3 className="font-body text-lg leading-tight">{cartItem.name}</h3>
+                <h3 className="font-body text-lg leading-tight">{localized(cartItem, "name", locale)}</h3>
                 {cartItem.size && (
                   <p className="mt-0.5 text-sm text-black/50">Size: {cartItem.size}</p>
                 )}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,6 +18,7 @@ interface CartDrawerProps {
 }
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
+  const locale = useLocale();
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
 
@@ -78,7 +81,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                           <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
                             <SafeImage
                               src={item.imageUrl}
-                              alt={item.name}
+                              alt={localized(item, "name", locale)}
                               fill
                               className="object-cover"
                               sizes="64px"
@@ -87,7 +90,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                           <div className="flex-1">
                             <div className="flex items-start justify-between gap-1">
                               <div>
-                                <h3 className="font-body text-base font-semibold leading-tight">{item.name}</h3>
+                                <h3 className="font-body text-base font-semibold leading-tight">{localized(item, "name", locale)}</h3>
                                 {item.isBundle ? (
                                   <span className="mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
                                     <Sparkles className="h-2.5 w-2.5 text-primary" />

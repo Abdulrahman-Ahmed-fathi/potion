@@ -34,6 +34,7 @@ interface NavbarProps {
 interface SearchProductResult {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   price: number;
   comparePrice: number | null;
@@ -723,7 +724,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                           <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-blush">
                             <SafeImage
                               src={p.imageUrl}
-                              alt={p.name}
+                              alt={localized(p, "name", locale)}
                               fill
                               className="object-cover"
                               sizes="40px"
@@ -731,7 +732,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-semibold text-ink group-hover:text-primary truncate">
-                              {p.name}
+                              {localized(p, "name", locale)}
                             </p>
                             <p className="text-[10px] text-muted truncate">
                               {p.brand?.name || p.type}

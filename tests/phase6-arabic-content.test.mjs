@@ -38,8 +38,11 @@ const {
   GOVERNORATE_NAMES_AR,
   getGovernorateLabel,
   getMissingTranslationLanguage,
+  localizeGender,
+  localizeConcentration,
 } = await import("../lib/i18n-content.ts");
 const { EGYPTIAN_GOVERNORATES, createOrderSchema } = await import("../lib/validations.ts");
+const { useCartStore } = await import("../lib/cart.ts");
 
 test("localized() returns Arabic for ar, English for en, and falls back in both directions", () => {
   const full = { name: "Velvet Rose", nameAr: "ورد مخملي" };
@@ -118,4 +121,84 @@ test("createOrderSchema validates locale and orders route snapshots locale + nam
   const ordersRoute = fs.readFileSync(path.join(ROOT, "app/api/orders/route.ts"), "utf8");
   assert.ok(ordersRoute.includes('locale: data.locale === "ar" ? "ar" : "en"'));
   assert.ok(ordersRoute.includes("nameAr: product.nameAr ?? null"));
+});
+
+test("cart store preserves both name and nameAr so switching language updates display", () => {
+  useCartStore.getState().clearCart();
+  useCartStore.getState().addItem({
+    productId: "p-bi",
+    variantId: "v-bi",
+    size: "50ml",
+    name: "Amber Oud",
+    nameAr: "عود العنبر",
+    price: 500,
+    imageUrl: "https://example.com/a.jpg",
+    slug: "amber-oud",
+    stock: 5,
+  });
+  const stored = useCartStore.getState().items[0];
+  assert.equal(localized(stored, "name", "en"), "Amber Oud");
+  assert.equal(localized(stored, "name", "ar"), "عود العنبر");
+  useCartStore.getState().clearCart();
+});
+
+test("checkout sends active locale and wishlist/recently-viewed/quick-shop localize", () => {
+  const checkoutSrc = fs.readFileSync(
+    path.join(ROOT, "app/(store)/[locale]/checkout/page.tsx"),
+    "utf8"
+  );
+  assert.ok(checkoutSrc.includes('locale: locale === "ar" ? "ar" : "en"'));
+
+  const recentSrc = fs.readFileSync(
+    path.join(ROOT, "components/store/RecentlyViewed.tsx"),
+    "utf8"
+  );
+  assert.ok(recentSrc.includes("nameAr?: string | null"));
+
+  const quickShopSrc = fs.readFileSync(
+    path.join(ROOT, "components/store/QuickShopModal.tsx"),
+    "utf8"
+  );
+  assert.ok(quickShopSrc.includes('localized(product, "name", locale)'));
+  assert.ok(quickShopSrc.includes('localized(product.category, "name", locale)'));
+});
+
+test("catalog saves refresh both localized storefront trees and public product data is bilingual", () => {
+  const revalidateSrc = fs.readFileSync(path.join(ROOT, "lib/revalidate.ts"), "utf8");
+  assert.ok(revalidateSrc.includes('revalidatePath("/ar", "layout")'));
+  assert.ok(revalidateSrc.includes('revalidatePath("/en", "layout")'));
+
+  const productsSrc = fs.readFileSync(path.join(ROOT, "lib/products.ts"), "utf8");
+  assert.ok(productsSrc.includes('category: { select: { id: true, name: true, nameAr: true, slug: true } }'));
+  assert.ok(productsSrc.includes('brand: { select: { id: true, name: true, nameAr: true, slug: true'));
+});
+
+test("unpublished policies and missing or unpublished product slugs take the 404 path", () => {
+  const policyPage = fs.readFileSync(path.join(ROOT, "app/(store)/[locale]/policies/[slug]/page.tsx"), "utf8");
+  const productPage = fs.readFileSync(path.join(ROOT, "app/(store)/[locale]/products/[slug]/page.tsx"), "utf8");
+  const productApi = fs.readFileSync(path.join(ROOT, "app/api/products/[slug]/route.ts"), "utf8");
+  assert.ok(policyPage.includes("if (!policy || !policy.isPublished) notFound()"));
+  assert.ok(productPage.includes("if (!product || !product.isActive) notFound()"));
+  assert.ok(productApi.includes("status: 404"));
+});
+
+test("storefront field coverage is maintained and FAQ text switches language", () => {
+  const coverage = fs.readFileSync(path.join(ROOT, "docs/phase6-storefront-field-coverage.md"), "utf8");
+  for (const field of ["nameAr", "descriptionAr", "imageAltAr", "fragranceFamilyAr", "topNotesAr", "skinTypeAr", "howToUseAr"]) {
+    assert.ok(coverage.includes(field), `Coverage missing ${field}`);
+  }
+  const faqSrc = fs.readFileSync(path.join(ROOT, "components/store/FaqSection.tsx"), "utf8");
+  assert.ok(faqSrc.includes("faq.questionAr"));
+  assert.ok(faqSrc.includes("faq.answerAr"));
+});
+
+test("localizeGender and localizeConcentration return Arabic labels for ar", () => {
+  assert.equal(localizeGender("Unisex", "ar"), "للجنسين");
+  assert.equal(localizeGender("Men", "ar"), "رجالي");
+  assert.equal(localizeGender("Women", "ar"), "نسائي");
+  assert.equal(localizeGender("Unisex", "en"), "Unisex");
+
+  assert.equal(localizeConcentration("Eau de Parfum", "ar"), "أو دو بارفان");
+  assert.equal(localizeConcentration("Eau de Toilette", "ar"), "أو دو تواليت");
+  assert.equal(localizeConcentration("Eau de Parfum", "en"), "Eau de Parfum");
 });

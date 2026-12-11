@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus, Trash2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
@@ -13,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function CartPage() {
+  const locale = useLocale();
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [validated, setValidated] = useState(false);
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
@@ -77,7 +80,7 @@ export default function CartPage() {
                       <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-blush">
                         <SafeImage
                           src={item.imageUrl}
-                          alt={item.name}
+                          alt={localized(item, "name", locale)}
                           fill
                           className="object-cover"
                           sizes="96px"
@@ -90,7 +93,7 @@ export default function CartPage() {
                               href={`/products/${item.slug}`}
                               className="font-body text-xl hover:text-primary font-semibold"
                             >
-                              {item.name}
+                              {localized(item, "name", locale)}
                             </Link>
                             <button
                               onClick={() => removeItem(item.productId, item.variantId)}

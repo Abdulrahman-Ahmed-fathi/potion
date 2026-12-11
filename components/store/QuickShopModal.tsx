@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
+import { localized } from "@/lib/i18n-content";
 import { SafeImage } from "@/components/store/SafeImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -23,7 +25,11 @@ interface QuickShopModalProps {
 }
 
 export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModalProps) {
+  const locale = useLocale();
   const router = useRouter();
+  const displayName = localized(product, "name", locale);
+  const displayAlt = localized(product, "imageAlt", locale) || displayName;
+  const displayCategory = localized(product.category, "name", locale);
   const defaultVariant = getDefaultVariant(product);
   const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
 
@@ -74,16 +80,16 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
 
             <div className="mt-5 flex gap-4">
               <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-blush">
-                <SafeImage src={product.imageUrl} alt={product.name} fill className="object-cover" sizes="64px" />
+                <SafeImage src={product.imageUrl} alt={displayAlt} fill className="object-cover" sizes="64px" />
               </div>
               <div>
                 {product.category && (
                   <p className="text-xs uppercase tracking-widest text-primary">
-                    {product.category.name}
+                    {displayCategory}
                   </p>
                 )}
                 <h3 className="font-body text-lg leading-tight">
-                  {product.name}
+                  {displayName}
                   {selectedVariant && (
                     <span className="text-black/50"> ({selectedVariant.size})</span>
                   )}

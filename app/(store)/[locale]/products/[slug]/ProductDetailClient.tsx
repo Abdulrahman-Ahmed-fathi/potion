@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
-import { localized } from "@/lib/i18n-content";
+import { localized, localizeGender, localizeConcentration } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
@@ -110,7 +110,8 @@ export function ProductDetailClient({
     addRecentlyViewed({
       id: product.id,
       slug: product.slug,
-      name: displayName,
+      name: product.name,
+      nameAr: product.nameAr ?? null,
       price: isBundle ? product.price : pricing.price,
       imageUrl: product.imageUrl,
     });
@@ -150,7 +151,8 @@ export function ProductDetailClient({
         productId: product.id,
         variantId: bundleVariant.id,
         size: bundleVariant.size || "Bundle Set",
-        name: displayName,
+        name: product.name,
+        nameAr: product.nameAr ?? null,
         price: bundlePricing ? bundlePricing.bundlePrice : product.price,
         imageUrl: product.imageUrl,
         slug: product.slug,
@@ -161,7 +163,8 @@ export function ProductDetailClient({
         savingsAmount: bundlePricing?.savingsAmount,
         savingsPercent: bundlePricing?.savingsPercent,
         components: product.bundleItems?.map((bi, idx) => ({
-          productName: localized(bi.variant.product, "name", locale),
+          productName: bi.variant.product.name,
+          productNameAr: bi.variant.product.nameAr ?? null,
           variantSize: bi.variant.size,
           quantity: bi.quantity,
           regularPrice: bi.variant.price,
@@ -183,7 +186,8 @@ export function ProductDetailClient({
       productId: product.id,
       variantId: selectedVariant.id,
       size: selectedVariant.size,
-      name: displayName,
+      name: product.name,
+      nameAr: product.nameAr ?? null,
       price: catalogPricing.price,
       imageUrl: product.imageUrl,
       slug: product.slug,
@@ -345,9 +349,7 @@ export function ProductDetailClient({
           {/* Subtitle / Gender / Volume */}
           <p className="mt-1 text-sm text-stone-500">
             {product.gender && product.gender !== "All"
-              ? product.gender === "Unisex"
-                ? "Unisex Fragrance"
-                : `Designed for ${product.gender}`
+              ? localizeGender(product.gender, locale)
               : isBundle
               ? "Complete Luxury Collection"
               : "Signature Formulation"}
@@ -664,7 +666,7 @@ export function ProductDetailClient({
                       Concentration
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
-                      {product.concentration}
+                      {localizeConcentration(product.concentration, locale)}
                     </span>
                   </div>
                 )}

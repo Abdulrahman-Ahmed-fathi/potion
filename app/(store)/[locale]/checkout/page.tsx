@@ -19,7 +19,7 @@ import {
 import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { useLocale } from "next-intl";
-import { getGovernorateLabel } from "@/lib/i18n-content";
+import { getGovernorateLabel, localized } from "@/lib/i18n-content";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
 import { formatDeliveryRange, type PublicShippingRate } from "@/lib/shipping-types";
@@ -592,7 +592,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-2.5">
                       <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-line bg-canvas shrink-0">
                         {item.imageUrl ? (
-                          <Image src={item.imageUrl} alt={item.name} fill sizes="40px" className="object-cover" />
+                          <Image src={item.imageUrl} alt={localized(item, "name", locale)} fill sizes="40px" className="object-cover" />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center text-muted">
                             <Package className="h-4 w-4" />
@@ -600,7 +600,7 @@ export default function CheckoutPage() {
                         )}
                       </div>
                       <div>
-                        <p className="font-semibold text-ink truncate max-w-[150px]">{item.name}</p>
+                        <p className="font-semibold text-ink truncate max-w-[150px]">{localized(item, "name", locale)}</p>
                         <p className="text-muted">
                           {item.quantity} × {formatPrice(item.price)}
                           {item.size && ` (${item.size})`}

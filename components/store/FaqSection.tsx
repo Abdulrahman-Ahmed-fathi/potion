@@ -2,47 +2,69 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import { ChevronDown, HelpCircle, Sparkles } from "lucide-react";
 
 interface FaqItem {
   question: string;
+  questionAr: string;
   answer: string;
+  answerAr: string;
 }
 
 const FAQS: FaqItem[] = [
   {
     question: "How does Cash on Delivery (COD) work?",
+    questionAr: "كيف يعمل الدفع عند الاستلام؟",
     answer:
       "All orders on POTION are paid exclusively via Cash on Delivery. You do not enter any credit card or online payment details. Simply enter your delivery address and mobile number at checkout; you inspect your package and pay the exact order total in cash directly to the courier upon delivery.",
+    answerAr:
+      "جميع الطلبات في بوتشن تُدفع حصريًا عند الاستلام دون الحاجة لبطاقة ائتمان. أدخل عنوانك ورقم هاتفك عند إتمام الطلب، وافحص طردك وادفع الإجمالي نقدًا لمندوب التوصيل.",
   },
   {
     question: "How is the delivery fee calculated?",
+    questionAr: "كيف تُحتسب رسوم الشحن؟",
     answer:
       "Delivery fees are set transparently per Egyptian governorate and added directly to your order summary at checkout. Shipping is never hidden and never free; Cairo & Giza typically deliver within 24–48 hours, while Alexandria, Delta and Upper Egypt arrive within 2–4 business days.",
+    answerAr:
+      "تُحدد رسوم الشحن بشفافية حسب كل محافظة في مصر وتُضاف مباشرة إلى ملخص الطلب. تصل طلبات القاهرة والجيزة عادةً خلال 24-48 ساعة، والإسكندرية والدلتا والصعيد خلال 2-4 أيام عمل.",
   },
   {
     question: "Are your partner-brand perfumes 100% original?",
+    questionAr: "هل عطور العلامات الشريكة أصلية 100%؟",
     answer:
       "Yes, absolutely. POTION carries authentic, factory-sealed perfumes from esteemed original houses (including Musal Assaf, Abraq, and others). We never sell counterfeit, replica, or tester grades. Every bottle arrives with its genuine batch codes and original manufacturer packaging.",
+    answerAr:
+      "نعم بالتأكيد. توفر بوتشن عطورًا أصلية مختومة من المصنع من أرقى الدور العالمية والمحلية، ولا نبيع أي تقليد أو تستر، وتصل كل زجاجة برقم التشغيلة الأصلي.",
   },
   {
     question: "What is the POTION House Line?",
+    questionAr: "ما هو خط إنتاج بوتشن الخاص؟",
     answer:
       "POTION manufactures its own exclusive line of perfumes, advanced skincare, and hair & body elixirs right here in Egypt. We formulate with premium imported fragrance oils and skin-tested active ingredients to provide world-class luxury at honest Egyptian prices.",
+    answerAr:
+      "تصنع بوتشن خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة.",
   },
   {
     question: "How do Bundles work and what are the savings?",
+    questionAr: "كيف تعمل المجموعات (Bundles) وما نسبة التوفير؟",
     answer:
       "Bundles are curated multi-product sets (combining complementary perfumes or complete care routines). When buying a bundle, each item inside is discounted proportionally, guaranteeing that the total price is strictly lower than purchasing each item separately.",
+    answerAr:
+      "المجموعات هي باقات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا.",
   },
   {
     question: "Can I inspect my order before paying?",
+    questionAr: "هل يمكنني معاينة الطلب قبل الدفع؟",
     answer:
       "Yes. The courier will hand you the package upon arrival. If the parcel appears damaged or does not match what you ordered, you can refuse the shipment immediately without paying anything.",
+    answerAr:
+      "نعم، يمكنك معاينة الطرد عند الاستلام، وإذا ظهر أي تلف أو عدم مطابقة يمكنك رفض الشحنة فورًا دون دفع أي مبلغ.",
   },
 ];
 
 export function FaqSection() {
+  const locale = useLocale();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -144,7 +166,7 @@ export function FaqSection() {
                         isOpen ? "text-burgundy" : "text-ink"
                       }`}
                     >
-                      {faq.question}
+                      {locale === "ar" ? faq.questionAr : faq.question}
                     </span>
 
                     {/* Toggle Icon */}
@@ -180,7 +202,7 @@ export function FaqSection() {
                         }`}
                       >
                         <p className="max-w-3xl text-xs leading-7 text-muted sm:text-sm sm:leading-8">
-                          {faq.answer}
+                          {locale === "ar" ? faq.answerAr : faq.answer}
                         </p>
                       </div>
 

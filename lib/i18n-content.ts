@@ -78,3 +78,39 @@ export function getMissingTranslationLanguage(record: {
   if (!hasEn) return "en";
   return null;
 }
+
+const GENDER_AR: Record<string, string> = {
+  Unisex: "للجنسين",
+  Men: "رجالي",
+  Women: "نسائي",
+};
+
+export function localizeGender(gender: string | null | undefined, locale: string): string {
+  if (!gender) return "";
+  if (locale === "ar") {
+    return GENDER_AR[gender] ?? gender;
+  }
+  return gender;
+}
+
+const CONCENTRATION_AR: Record<string, string> = {
+  "Eau de Parfum": "أو دو بارفان",
+  "Extrait de Parfum": "خلاصة العطر (إكستريت)",
+  Extrait: "خلاصة العطر (إكستريت)",
+  "Eau de Toilette": "أو دو تواليت",
+  "Eau de Cologne": "أو دو كولونيا",
+  Parfum: "بارفان",
+  "Body Mist": "معطر جسم",
+  Oil: "زيت عطري",
+};
+
+export function localizeConcentration(
+  concentration: string | null | undefined,
+  locale: string
+): string {
+  if (!concentration) return "";
+  if (locale === "ar") {
+    return CONCENTRATION_AR[concentration] ?? concentration;
+  }
+  return concentration;
+}

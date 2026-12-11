@@ -9,6 +9,7 @@ interface RecentProduct {
   id: string;
   slug: string;
   name: string;
+  nameAr?: string | null;
   price: number;
   imageUrl: string;
 }

@@ -34,7 +34,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
-  if (!product) return { title: "Product Not Found" };
+  if (!product || !product.isActive) notFound();
   const description =
     product.description.slice(0, 160) ||
     `Shop ${product.name} online with cash on delivery across Egypt from ${BRAND_NAME}.`;
