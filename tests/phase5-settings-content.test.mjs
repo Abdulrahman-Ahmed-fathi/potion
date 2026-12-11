@@ -134,3 +134,56 @@ test("messages API & UI support NEW, REPLIED, ARCHIVED statuses and search", () 
   assert.ok(msgClient.includes("https://wa.me/"));
   assert.ok(msgClient.includes("ARCHIVED"));
 });
+
+test("markdown safety: blocks javascript:, mixed case, tab-split, data:, encoded links, images, and http:; adds rel=noopener noreferrer nofollow", () => {
+  const cases = [
+    "[x](javascript:alert(1))",
+    "[x](JaVaScRiPt:alert(1))",
+    "[x](java\tscript:alert(1))",
+    "[x](data:text/html,<script>alert(1)</script>)",
+    "[x](&#106;avascript:alert(1))",
+    "[x](%6aavascript:alert(1))",
+    "[x](http://insecure.example.com)",
+    "![img](https://example.com/pic.png)",
+    '<img src="x" onerror="alert(1)">',
+  ];
+  const html = renderSafeMarkdown(cases.join("\n"));
+  assert.ok(!html.includes("<a "), "No unsafe URL scheme may render as an <a> tag");
+  assert.ok(!html.includes("<img"), "No <img> tag may ever render");
+  assert.ok(html.includes("&lt;img"), "Raw <img tag must be HTML-escaped");
+
+  const allowed = renderSafeMarkdown(
+    [
+      "[site](https://potionstore.com)",
+      "[mail](mailto:support@potionstore.com)",
+      "[call](tel:+201001234567)",
+      "[rel](/products)",
+    ].join("\n")
+  );
+  assert.ok(allowed.includes('href="https://potionstore.com" rel="noopener noreferrer nofollow"'));
+  assert.ok(allowed.includes('href="mailto:support@potionstore.com" rel="noopener noreferrer nofollow"'));
+  assert.ok(allowed.includes('href="tel:+201001234567" rel="noopener noreferrer nofollow"'));
+  assert.ok(allowed.includes('href="/products" rel="noopener noreferrer nofollow"'));
+});
+
+test("policy isPublished: schema defaults false, public page 404s when unpublished, footer hides unpublished", () => {
+  const schema = fs.readFileSync(path.join(ROOT, "prisma/schema.prisma"), "utf8");
+  assert.ok(schema.includes("isPublished Boolean  @default(false)"));
+
+  const publicPage = fs.readFileSync(
+    path.join(ROOT, "app/(store)/[locale]/policies/[slug]/page.tsx"),
+    "utf8"
+  );
+  assert.ok(publicPage.includes("!policy.isPublished"));
+  assert.ok(publicPage.includes("notFound()"));
+
+  const footer = fs.readFileSync(path.join(ROOT, "components/store/Footer.tsx"), "utf8");
+  assert.ok(footer.includes("publishedPolicySlugs"));
+});
+
+test("ownerNotificationEmail is passed from orders route to email sender", () => {
+  const ordersRoute = fs.readFileSync(path.join(ROOT, "app/api/orders/route.ts"), "utf8");
+  assert.ok(ordersRoute.includes("ownerNotificationEmail: settings.ownerNotificationEmail"));
+  const sender = fs.readFileSync(path.join(ROOT, "lib/email/sender.ts"), "utf8");
+  assert.ok(sender.includes("options?.ownerNotificationEmail?.trim() || process.env.ADMIN_EMAIL"));
+});

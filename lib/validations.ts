@@ -357,4 +357,5 @@ export const policyPageUpdateSchema = z.object({
   titleAr: z.string().min(2, "Arabic title is required").max(160),
   bodyEn: z.string().min(10, "English body is required").max(20000),
   bodyAr: z.string().min(10, "Arabic body is required").max(20000),
+  isPublished: z.boolean().optional(),
 });

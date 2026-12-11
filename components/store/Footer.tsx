@@ -8,9 +8,17 @@ import { LanguageSwitcher } from "@/components/store/LanguageSwitcher";
 
 interface FooterProps {
   settings: SiteSettings;
+  publishedPolicySlugs?: string[];
 }
 
-export function Footer({ settings }: FooterProps) {
+const POLICY_FOOTER_LINKS = [
+  { slug: "shipping", label: "Shipping Policy" },
+  { slug: "returns", label: "Returns & Exchanges" },
+  { slug: "privacy", label: "Privacy Policy" },
+  { slug: "terms", label: "Terms & Conditions" },
+] as const;
+
+export function Footer({ settings, publishedPolicySlugs = [] }: FooterProps) {
   const whatsappUrl = buildWhatsAppUrl(settings.whatsapp);
   const storeName = settings.storeName?.trim() || BRAND_NAME;
 
@@ -135,28 +143,17 @@ export function Footer({ settings }: FooterProps) {
               {settings.address && <li>Location: {settings.address}</li>}
             </ul>
 
-            <ul className="mt-4 space-y-1.5 text-xs text-white/75">
-              <li>
-                <Link href="/policies/shipping" className="hover:text-blush transition-colors">
-                  Shipping Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/returns" className="hover:text-blush transition-colors">
-                  Returns &amp; Exchanges
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/privacy" className="hover:text-blush transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/terms" className="hover:text-blush transition-colors">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-            </ul>
+            {publishedPolicySlugs.length > 0 && (
+              <ul className="mt-4 space-y-1.5 text-xs text-white/75">
+                {POLICY_FOOTER_LINKS.filter((p) => publishedPolicySlugs.includes(p.slug)).map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/policies/${p.slug}`} className="hover:text-blush transition-colors">
+                      {p.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-4 flex flex-wrap gap-3 text-xs">
               {settings.instagram && (

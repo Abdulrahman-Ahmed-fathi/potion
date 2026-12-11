@@ -349,12 +349,13 @@ model ShippingRate {
 }
 
 model PolicyPage {
-  slug      String   @id
-  titleEn   String
-  titleAr   String
-  bodyEn    String
-  bodyAr    String
-  updatedAt DateTime @updatedAt
+  slug        String   @id
+  titleEn     String
+  titleAr     String
+  bodyEn      String
+  bodyAr      String
+  isPublished Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
 }
 
 model RateLimit {

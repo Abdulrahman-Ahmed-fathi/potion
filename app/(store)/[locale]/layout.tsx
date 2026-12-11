@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/store/WhatsAppButton";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { getSiteSettings, getBrands, getCategories } from "@/lib/data";
+import { getPublishedPolicySlugs } from "@/lib/policies";
 import { BRAND_NAME } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site-url";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -31,11 +32,12 @@ export default async function StoreLayout({
 
   setRequestLocale(locale);
 
-  const [messages, settings, brands, categories] = await Promise.all([
+  const [messages, settings, brands, categories, publishedPolicySlugs] = await Promise.all([
     getMessages(),
     getSiteSettings(),
     getBrands(),
     getCategories(),
+    getPublishedPolicySlugs(),
   ]);
 
   const organizationJsonLd = {
@@ -62,7 +64,7 @@ export default async function StoreLayout({
             />
             <Navbar settings={settings} brands={brands} categories={categories} />
             <main className="min-h-screen pt-[68px] md:pt-[84px]">{children}</main>
-            <Footer settings={settings} />
+            <Footer settings={settings} publishedPolicySlugs={publishedPolicySlugs} />
             {settings.showWhatsAppButton && <WhatsAppButton number={settings.whatsapp} />}
           </NextIntlClientProvider>
           <ToastProvider />

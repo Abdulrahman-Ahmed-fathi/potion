@@ -31,16 +31,17 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const { slug, titleEn, titleAr, bodyEn, bodyAr } = parsed.data;
+    const { slug, titleEn, titleAr, bodyEn, bodyAr, isPublished } = parsed.data;
     const saved = await prisma.policyPage.upsert({
       where: { slug },
-      update: { titleEn, titleAr, bodyEn, bodyAr },
-      create: { slug, titleEn, titleAr, bodyEn, bodyAr },
+      update: { titleEn, titleAr, bodyEn, bodyAr, isPublished: Boolean(isPublished) },
+      create: { slug, titleEn, titleAr, bodyEn, bodyAr, isPublished: Boolean(isPublished) },
     });
 
     revalidatePath(`/policies/${slug}`);
     revalidatePath(`/ar/policies/${slug}`);
     revalidatePath(`/en/policies/${slug}`);
+    revalidatePath("/", "layout");
 
     await logActivity({
       actorId: adminUser.id,
@@ -48,7 +49,7 @@ export async function PUT(request: NextRequest) {
       action: "POLICY_UPDATED",
       entityType: "PolicyPage",
       entityId: slug,
-      summary: `Updated policy page "${slug}"`,
+      summary: `Updated policy page "${slug}" (${saved.isPublished ? "published" : "draft"})`,
     });
 
     return NextResponse.json(saved);

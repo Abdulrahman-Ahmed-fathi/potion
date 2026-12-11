@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { activeBundleWindowWhere } from "@/lib/products";
-import { POLICY_SLUGS } from "@/lib/policies";
+import { getPublishedPolicySlugs, type PolicySlug } from "@/lib/policies";
 import { absoluteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let products: { slug: string; updatedAt: Date }[] = [];
   let brands: { slug: string; updatedAt: Date }[] = [];
+  let publishedPolicies: PolicySlug[] = [];
 
   try {
-    const [fetchedProducts, fetchedBrands] = await Promise.all([
+    const [fetchedProducts, fetchedBrands, fetchedPolicies] = await Promise.all([
       prisma.product.findMany({
         where: { isActive: true, AND: [activeBundleWindowWhere()] },
         select: { slug: true, updatedAt: true },
@@ -20,9 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true },
         orderBy: { updatedAt: "desc" },
       }),
+      getPublishedPolicySlugs(),
     ]);
     products = fetchedProducts;
     brands = fetchedBrands;
+    publishedPolicies = fetchedPolicies;
   } catch (error) {
     console.error("Failed to fetch dynamic records for sitemap:", error);
   }
@@ -50,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const policyRoutes: MetadataRoute.Sitemap = POLICY_SLUGS.map((slug) => ({
+  const policyRoutes: MetadataRoute.Sitemap = publishedPolicies.map((slug) => ({
     url: absoluteUrl(`/policies/${slug}`),
     changeFrequency: "monthly",
     priority: 0.4,

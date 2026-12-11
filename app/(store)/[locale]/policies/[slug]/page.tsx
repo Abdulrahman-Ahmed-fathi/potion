@@ -1,23 +1,19 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
-import { getPolicyPageBySlug, POLICY_SLUGS } from "@/lib/policies";
+import { getPolicyPageBySlug } from "@/lib/policies";
 import { renderSafeMarkdown } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site-url";
 
-export const revalidate = 120;
+export const dynamic = "force-dynamic";
 
 interface PolicyPageProps {
   params: { locale: string; slug: string };
 }
 
-export function generateStaticParams() {
-  return POLICY_SLUGS.map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: PolicyPageProps): Promise<Metadata> {
   const policy = await getPolicyPageBySlug(params.slug);
-  if (!policy) return { title: "Policy Not Found" };
+  if (!policy || !policy.isPublished) return { title: "Policy Not Found" };
   const isAr = params.locale === "ar";
   const title = isAr ? policy.titleAr : policy.titleEn;
   return {
@@ -35,7 +31,7 @@ export async function generateMetadata({ params }: PolicyPageProps): Promise<Met
 export default async function PolicyPublicPage({ params }: PolicyPageProps) {
   setRequestLocale(params.locale);
   const policy = await getPolicyPageBySlug(params.slug);
-  if (!policy) notFound();
+  if (!policy || !policy.isPublished) notFound();
 
   const isAr = params.locale === "ar";
   const title = isAr ? policy.titleAr : policy.titleEn;

@@ -9,6 +9,7 @@ export interface PolicyPageData {
   titleAr: string;
   bodyEn: string;
   bodyAr: string;
+  isPublished: boolean;
   updatedAt: string;
 }
 
@@ -62,6 +63,7 @@ export async function getPolicyPageBySlug(slug: string): Promise<PolicyPageData 
         titleAr: row.titleAr,
         bodyEn: row.bodyEn,
         bodyAr: row.bodyAr,
+        isPublished: row.isPublished,
         updatedAt: row.updatedAt.toISOString(),
       };
     }
@@ -71,8 +73,23 @@ export async function getPolicyPageBySlug(slug: string): Promise<PolicyPageData 
   return {
     slug: typedSlug,
     ...DEFAULT_POLICY_SEEDS[typedSlug],
+    isPublished: false,
     updatedAt: new Date(0).toISOString(),
   };
+}
+
+export async function getPublishedPolicySlugs(): Promise<PolicySlug[]> {
+  try {
+    const rows = await prisma.policyPage.findMany({
+      where: { isPublished: true },
+      select: { slug: true },
+    });
+    return rows
+      .map((r) => r.slug)
+      .filter((s): s is PolicySlug => (POLICY_SLUGS as readonly string[]).includes(s));
+  } catch {
+    return [];
+  }
 }
 
 export async function getAllPolicyPages(): Promise<PolicyPageData[]> {
@@ -88,11 +105,13 @@ export async function getAllPolicyPages(): Promise<PolicyPageData[]> {
             titleAr: row.titleAr,
             bodyEn: row.bodyEn,
             bodyAr: row.bodyAr,
+            isPublished: row.isPublished,
             updatedAt: row.updatedAt.toISOString(),
           }
         : {
             slug,
             ...DEFAULT_POLICY_SEEDS[slug],
+            isPublished: false,
             updatedAt: new Date(0).toISOString(),
           };
     });
@@ -100,6 +119,7 @@ export async function getAllPolicyPages(): Promise<PolicyPageData[]> {
     return POLICY_SLUGS.map((slug) => ({
       slug,
       ...DEFAULT_POLICY_SEEDS[slug],
+      isPublished: false,
       updatedAt: new Date(0).toISOString(),
     }));
   }

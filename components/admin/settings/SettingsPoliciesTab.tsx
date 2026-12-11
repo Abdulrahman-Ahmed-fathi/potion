@@ -53,6 +53,7 @@ export function SettingsPoliciesTab() {
           titleAr: current.titleAr,
           bodyEn: current.bodyEn,
           bodyAr: current.bodyAr,
+          isPublished: current.isPublished,
         }),
       });
       const json = await res.json().catch(() => ({}));
@@ -104,6 +105,12 @@ export function SettingsPoliciesTab() {
 
       {current && (
         <div className="space-y-5">
+          {!current.isPublished && (
+            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+              <strong>Draft (Unpublished):</strong> This policy page is currently hidden from the footer and returns 404 to visitors until you publish it. Seeded text is a draft for you to review first.
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span>
               Public URLs:{" "}
@@ -125,6 +132,16 @@ export function SettingsPoliciesTab() {
                 /en/policies/{current.slug} <ExternalLink className="h-3 w-3" />
               </a>
             </span>
+
+            <label className="inline-flex items-center gap-2 font-semibold text-ink cursor-pointer">
+              <input
+                type="checkbox"
+                checked={current.isPublished}
+                onChange={(e) => updateCurrent({ isPublished: e.target.checked })}
+                className="h-4 w-4 rounded border-line accent-primary"
+              />
+              Published on storefront
+            </label>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
