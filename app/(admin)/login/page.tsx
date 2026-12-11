@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BRAND_NAME } from "@/lib/brand";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -13,11 +13,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
 
 export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [locale, setLocale] = useState<AppLocale>("en");
+  const t = getAdminTranslator(locale);
+  useEffect(() => setLocale(document.documentElement.lang === "ar" ? "ar" : "en"), []);
+  const switchLocale = () => { const next = locale === "ar" ? "en" : "ar"; document.cookie = `ADMIN_LOCALE=${next}; Path=/; Max-Age=31536000; SameSite=Lax`; window.location.reload(); };
 
   const {
     register,
@@ -37,17 +43,17 @@ export default function LoginPage() {
       });
 
       if (result?.code === "too_many_attempts") {
-        toast.error("Too many failed attempts. Please try again in 15 minutes.");
+        toast.error(t("admin.login.tooMany"));
         return;
       }
       if (result?.error) {
-        toast.error("Invalid email or password");
+        toast.error(t("admin.login.invalid"));
         return;
       }
       router.push("/admin");
       router.refresh();
     } catch {
-      toast.error("Couldn't reach the server. Check your connection and try again.");
+      toast.error(t("admin.login.network"));
     } finally {
       // Always release the button — also on errors and rate limiting.
       setLoading(false);
@@ -61,12 +67,13 @@ export default function LoginPage() {
       <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
       <div className="absolute bottom-1/4 end-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
-      <div className="relative w-full max-w-md">
+      <div className="relative w-full max-w-md" dir={locale === "ar" ? "rtl" : "ltr"}>
+        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{locale === "ar" ? "English" : "???????"}</button></div>
         {/* Logo/Header */}
         <div className="mb-8 text-center flex flex-col items-center">
           <BrandLogo size="lg" asLink={false} className="mb-3" />
           <p className="font-sans text-xs uppercase tracking-widest text-muted font-semibold">
-            Secure Administrator Sign In
+            {t("admin.login.title")}
           </p>
         </div>
 
@@ -76,7 +83,7 @@ export default function LoginPage() {
             {/* Email Field */}
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-ink font-medium text-xs uppercase tracking-wider">
-                Email Address
+                {t("admin.login.email")}
               </Label>
               <div className="relative rounded-xl shadow-xs">
                 <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
@@ -91,7 +98,7 @@ export default function LoginPage() {
                 />
               </div>
               {errors.email && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.email.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">{t(`admin.login.${errors.email.type === "required" ? "emailRequired" : "emailInvalid"}`)}</p>
               )}
             </div>
 
@@ -99,7 +106,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password" className="text-ink font-medium text-xs uppercase tracking-wider">
-                  Password
+                  {t("admin.login.password")}
                 </Label>
               </div>
               <div className="relative rounded-xl shadow-xs">
@@ -126,7 +133,7 @@ export default function LoginPage() {
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.password.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">{t("admin.login.passwordRequired")}</p>
               )}
             </div>
 
@@ -139,10 +146,10 @@ export default function LoginPage() {
               {loading ? (
                 <>
                   <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                  Authenticating...
+                  {t("admin.login.authenticating")}
                 </>
               ) : (
-                "Enter Dashboard"
+                t("admin.login.submit")
               )}
             </Button>
           </form>

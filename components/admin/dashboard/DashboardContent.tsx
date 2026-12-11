@@ -19,13 +19,16 @@ import { DashboardCharts } from "./DashboardCharts";
 import { LowStockCard } from "./LowStockCard";
 import { filterLowStockProducts } from "@/lib/products-helpers";
 import type { OrderStatus } from "@/lib/validations";
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
 
-export function DashboardSkeleton() {
+export function DashboardSkeleton({ locale = "en" }: { locale?: AppLocale }) {
+  const t = getAdminTranslator(locale);
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard"
-        description="Overview of your store performance, revenue and recent orders."
+        title={t("admin.dashboard.title")}
+        description={t("admin.dashboard.description")}
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
@@ -41,7 +44,8 @@ export function DashboardSkeleton() {
   );
 }
 
-export async function DashboardContent() {
+export async function DashboardContent({ locale = "en" }: { locale?: AppLocale }) {
+  const t = getAdminTranslator(locale);
   const thirtyDaysAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
 
   // Single Promise.all with at most 4 queries
@@ -150,15 +154,15 @@ export async function DashboardContent() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard"
-        description="Overview of your store performance, revenue and recent orders."
+        title={t("admin.dashboard.title")}
+        description={t("admin.dashboard.description")}
         actions={
           <div className="flex gap-2">
             <Button asChild variant="outline" size="sm" className="rounded-xl border-line">
-              <Link href="/admin/products">Manage Products</Link>
+              <Link href="/admin/products">{t("admin.dashboard.manageProducts")}</Link>
             </Button>
             <Button asChild size="sm" className="rounded-xl bg-primary text-white hover:bg-primary-hover">
-              <Link href="/admin/orders">View Orders</Link>
+              <Link href="/admin/orders">{t("admin.dashboard.viewOrders")}</Link>
             </Button>
           </div>
         }
@@ -166,40 +170,39 @@ export async function DashboardContent() {
 
       {isEmpty && (
         <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
-          <h2 className="text-lg font-medium text-ink">Welcome to your dashboard</h2>
-          <p className="mt-2 text-muted">
-            Add products and start receiving orders to see your stats here.
-          </p>
+          <h2 className="text-lg font-medium text-ink">{t("admin.dashboard.welcome")}</h2>
+          <p className="mt-2 text-muted">{t("admin.dashboard.emptyHint")}</p>
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatsCard title="Total Orders" value={totalOrders} />
-        <StatsCard title="Pending Orders" value={pendingOrders} accent="amber" />
-        <StatsCard title="Active Products" value={totalProducts} />
-        <StatsCard title="Revenue (Delivered)" value={totalRevenue} prefix="EGP " />
+        <StatsCard title={t("admin.dashboard.totalOrders")} value={totalOrders} />
+        <StatsCard title={t("admin.dashboard.pendingOrders")} value={pendingOrders} accent="amber" />
+        <StatsCard title={t("admin.dashboard.activeProducts")} value={totalProducts} />
+        <StatsCard title={t("admin.dashboard.revenue")} value={totalRevenue} prefix="EGP " />
       </div>
 
       <DashboardCharts
         ordersPerDay={ordersPerDay}
         ordersByStatus={ordersByStatus}
+        locale={locale}
       />
 
-      <LowStockCard items={lowStockItems} />
+      <LowStockCard items={lowStockItems} locale={locale} />
 
       <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-luxury-sm">
         <div className="border-b border-line px-6 py-4 bg-surface">
-          <h2 className="font-sans text-base font-semibold tracking-wide text-primary">Recent Orders</h2>
+          <h2 className="font-sans text-base font-semibold tracking-wide text-primary">{t("admin.dashboard.recentOrders")}</h2>
         </div>
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Order #</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Total</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead>{t("admin.dashboard.orderNumber")}</TableHead>
+                <TableHead>{t("admin.dashboard.customer")}</TableHead>
+                <TableHead>{t("admin.dashboard.total")}</TableHead>
+                <TableHead>{t("admin.dashboard.status")}</TableHead>
+                <TableHead>{t("admin.dashboard.date")}</TableHead>
                 <TableHead></TableHead>
               </TableRow>
             </TableHeader>
@@ -207,7 +210,7 @@ export async function DashboardContent() {
               {recentOrders.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center text-muted">
-                    No orders yet
+                    {t("admin.dashboard.noOrdersYet")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -219,7 +222,7 @@ export async function DashboardContent() {
                     </TableCell>
                     <TableCell>{formatPrice(order.total)}</TableCell>
                     <TableCell>
-                      <OrderStatusBadge status={order.status as OrderStatus} />
+                      <OrderStatusBadge status={order.status as OrderStatus} locale={locale} />
                     </TableCell>
                     <TableCell>
                       {new Date(order.createdAt).toLocaleDateString()}
@@ -229,7 +232,7 @@ export async function DashboardContent() {
                         href={`/admin/orders/${order.id}`}
                         className="text-primary hover:underline font-medium"
                       >
-                        View
+                        {t("admin.dashboard.view")}
                       </Link>
                     </TableCell>
                   </TableRow>

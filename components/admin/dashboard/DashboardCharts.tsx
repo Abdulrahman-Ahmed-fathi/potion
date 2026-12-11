@@ -1,5 +1,8 @@
 "use client";
 
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
+
 import {
   LineChart,
   Line,
@@ -25,20 +28,24 @@ const CHART_COLORS = [
 interface DashboardChartsProps {
   ordersPerDay: Array<{ date: string; count: number }>;
   ordersByStatus: Array<{ status: string; count: number }>;
+  locale?: AppLocale;
 }
 
-export function DashboardCharts({ ordersPerDay, ordersByStatus }: DashboardChartsProps) {
+export function DashboardCharts({ ordersPerDay, ordersByStatus, locale = "en" }: DashboardChartsProps) {
+  const t = getAdminTranslator(locale);
+  const isArabic = locale === "ar";
+  const lineData = ordersPerDay;
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-luxury-sm">
         <h2 className="mb-4 font-sans text-base font-semibold tracking-wide text-primary">
-          Orders (Last 30 Days)
+          {t("admin.charts.ordersLast30")}
         </h2>
         <ResponsiveContainer width="100%" height={250}>
-          <LineChart data={ordersPerDay}>
+          <LineChart data={lineData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#E5C6CE" />
-            <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(v) => v.slice(5)} stroke="#9E828A" />
-            <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#9E828A" />
+            <XAxis reversed={isArabic} dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(v) => v.slice(5)} stroke="#9E828A" />
+            <YAxis orientation={isArabic ? "right" : "left"} allowDecimals={false} tick={{ fontSize: 11 }} stroke="#9E828A" />
             <Tooltip
               contentStyle={{
                 backgroundColor: "#FAF7F5",
@@ -60,12 +67,12 @@ export function DashboardCharts({ ordersPerDay, ordersByStatus }: DashboardChart
 
       <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-luxury-sm">
         <h2 className="mb-4 font-sans text-base font-semibold tracking-wide text-primary uppercase">
-          Orders by Status
+          {t("admin.charts.ordersByStatus")}
         </h2>
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
             <Pie
-              data={ordersByStatus}
+              data={ordersByStatus.map((entry) => ({ ...entry, status: isArabic ? t(`admin.orders.status.${entry.status}`) : entry.status }))}
               dataKey="count"
               nameKey="status"
               cx="50%"

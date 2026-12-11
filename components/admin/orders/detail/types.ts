@@ -26,6 +26,7 @@ export interface OrderDetailItem {
 
 export interface OrderDetail {
   id: string;
+  locale: "ar" | "en";
   orderNumber: string;
   status: OrderStatus;
   confirmationStatus: "NOT_CONTACTED" | "NO_ANSWER" | "CONFIRMED";

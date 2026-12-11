@@ -7,6 +7,7 @@ import { Archive, Mail, MessageCircle, Search, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export type MessageStatus = "NEW" | "REPLIED" | "ARCHIVED";
 
@@ -31,6 +32,7 @@ const STATUS_BADGE: Record<MessageStatus, string> = {
 };
 
 export function MessagesClient({ initialMessages }: MessagesClientProps) {
+  const { t, locale } = useAdminLocale();
   const router = useRouter();
   const [messages, setMessages] = useState<ContactMessageItem[]>(initialMessages);
   const [statusFilter, setStatusFilter] = useState<"ALL" | MessageStatus>("ALL");
@@ -88,9 +90,9 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-ink">Customer Messages</h2>
+        <h2 className="text-xl font-semibold text-ink">{t("admin.crud.customerMessages")}</h2>
         <p className="mt-1 text-sm text-muted">
-          Messages submitted from the contact form.
+          {locale === "ar" ? "الرسائل الواردة من نموذج التواصل." : "Messages submitted from the contact form."}
         </p>
       </div>
 
@@ -107,7 +109,7 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
                   : "bg-surface text-ink/75 border-line hover:bg-blush/20"
               }`}
             >
-              {st}
+              {st === "ALL" ? (locale === "ar" ? "الكل" : "All") : locale === "ar" ? t("admin.messages." + st.toLowerCase()) : st}
             </button>
           ))}
         </div>
@@ -117,7 +119,7 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, email, message..."
+            placeholder={locale === "ar" ? "ابحث بالاسم أو البريد أو الرسالة..." : "Search name, email, message..."}
             className="ps-9"
           />
         </div>
@@ -125,7 +127,7 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-line bg-surface p-10 text-center text-sm text-muted">
-          No messages match the current filters.
+          {locale === "ar" ? "لا توجد رسائل تطابق عوامل التصفية." : "No messages match the current filters."}
         </div>
       ) : (
         <div className="space-y-4">

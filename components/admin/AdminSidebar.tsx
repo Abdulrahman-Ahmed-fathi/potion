@@ -135,7 +135,7 @@ export function AdminSidebar({
 
   return (
     <>
-      <aside className="hidden h-full overflow-y-auto w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-r border-white/10 shadow-luxury shrink-0 z-30">
+      <aside className="hidden h-full overflow-y-auto w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-e border-white/10 shadow-luxury shrink-0 z-30">
         <div className="border-b border-white/10 px-5 py-4 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
             <div className="hidden lg:block">
@@ -163,7 +163,7 @@ export function AdminSidebar({
           className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-5 w-5 text-white/60" />
-          <span className="hidden lg:inline">Logout</span>
+          <span className="hidden lg:inline">{t("admin.nav.logout")}</span>
         </button>
       </aside>
 
@@ -177,17 +177,17 @@ export function AdminSidebar({
           <div
             className="fixed inset-x-0 bottom-[64px] z-50 rounded-t-2xl border-t border-white/15 bg-burgundy pb-[env(safe-area-inset-bottom)] shadow-luxury md:hidden"
             role="dialog"
-            aria-label="More admin sections"
+            aria-label={t("admin.sidebar.moreSections")}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <span className="text-sm font-medium uppercase tracking-wider text-white/70">
-                More
+                {t("admin.sidebar.more")}
               </span>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
                 className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
-                aria-label="Close"
+                aria-label={t("admin.common.close")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -256,7 +256,7 @@ export function AdminSidebar({
           )}
         >
           <MoreHorizontal className="h-5 w-5 mb-1" />
-          More
+          {t("admin.sidebar.more")}
         </button>
       </nav>
     </>

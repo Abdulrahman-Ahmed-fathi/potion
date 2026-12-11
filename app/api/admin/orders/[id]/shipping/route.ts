@@ -65,10 +65,10 @@ export async function PATCH(
         data: {
           orderId: params.id,
           type: "FEE_CHANGE",
-          message:
-            fee !== null
-              ? `Delivery fee updated to ${fee.toFixed(2)} EGP`
-              : "Delivery fee cleared (pending)",
+          message: fee !== null
+            ? "i18n.admin.events.deliveryFeeChanged"
+            : "i18n.admin.events.deliveryFeeCleared",
+          meta: fee !== null ? JSON.stringify({ amount: fee.toFixed(2) }) : null,
           actorEmail: adminUser.email || null,
         },
       });

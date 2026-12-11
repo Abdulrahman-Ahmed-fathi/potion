@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { History } from "lucide-react";
 import { formatStoreDateTime } from "@/lib/time";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface ProductStockEventRow {
   id: string;
@@ -12,12 +13,12 @@ export interface ProductStockEventRow {
   variantSize?: string | null;
 }
 
-const REASON_LABELS: Record<string, string> = {
-  MANUAL_EDIT: "Manual Edit",
-  ORDER_RESERVE: "Order Reserved",
-  ORDER_CANCEL: "Order Cancelled",
-  ORDER_REOPEN: "Order Reopened",
-  CSV_IMPORT: "CSV Import",
+const REASON_KEYS: Record<string, string> = {
+  MANUAL_EDIT: "admin.crud.reasonManual",
+  ORDER_RESERVE: "admin.crud.reasonReserved",
+  ORDER_CANCEL: "admin.crud.reasonCancelled",
+  ORDER_REOPEN: "admin.crud.reasonReopened",
+  CSV_IMPORT: "admin.crud.reasonCsv",
 };
 
 export function ProductStockHistoryCard({
@@ -25,29 +26,30 @@ export function ProductStockHistoryCard({
 }: {
   events: ProductStockEventRow[];
 }) {
+  const { t } = useAdminLocale();
   return (
     <div className="rounded-xl border border-black/10 bg-white p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="h-4 w-4 text-primary" />
-          <h3 className="text-sm font-bold text-ink">Stock History</h3>
+          <h3 className="text-sm font-bold text-ink">{t("admin.crud.stockEvents")}</h3>
         </div>
-        <span className="text-xs text-black/50">{events.length} recent event(s)</span>
+        <span className="text-xs text-black/50">{t("admin.crud.eventCount", { count: events.length })}</span>
       </div>
 
       {events.length === 0 ? (
         <p className="text-xs text-black/50">
-          No stock events recorded for this product yet.
+          {t("admin.crud.noEvents")}
         </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-black/10 text-start text-black/50">
-                <th className="py-2 text-start font-medium">When (Egypt)</th>
-                <th className="py-2 text-start font-medium">Variant</th>
-                <th className="py-2 text-start font-medium">Change</th>
-                <th className="py-2 text-start font-medium">Reason</th>
+                <th className="py-2 text-start font-medium">{t("admin.crud.when")}</th>
+                <th className="py-2 text-start font-medium">{t("admin.crud.variant")}</th>
+                <th className="py-2 text-start font-medium">{t("admin.crud.change")}</th>
+                <th className="py-2 text-start font-medium">{t("admin.crud.reason")}</th>
                 <th className="py-2 text-start font-medium">Actor / Order</th>
               </tr>
             </thead>
@@ -72,7 +74,7 @@ export function ProductStockHistoryCard({
                     </span>
                   </td>
                   <td className="py-2 text-ink">
-                    {REASON_LABELS[ev.reason] || ev.reason}
+                    {REASON_KEYS[ev.reason] ? t(REASON_KEYS[ev.reason]) : ev.reason}
                   </td>
                   <td className="py-2 text-black/60">
                     {ev.orderId ? (

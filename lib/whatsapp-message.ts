@@ -1,8 +1,10 @@
 import { formatPrice } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BRAND_NAME } from "@/lib/brand";
+import { getEmailCopy } from "@/lib/email/copy";
 
 export interface WhatsAppOrderInput {
+  locale?: "ar" | "en";
   orderNumber: string;
   firstName: string;
   lastName?: string;
@@ -23,35 +25,14 @@ export interface WhatsAppOrderInput {
  * Builds a friendly, polite Egyptian Arabic/English confirmation message
  * for the customer via WhatsApp.
  */
-export function buildWhatsAppMessage(
-  order: WhatsAppOrderInput,
-  storeName = BRAND_NAME
-): string {
+export function buildWhatsAppMessage(order: WhatsAppOrderInput, storeName = BRAND_NAME): string {
   const customerName = `${order.firstName}${order.lastName ? ` ${order.lastName}` : ""}`.trim();
-  const fee = order.shippingFee ?? 0;
-  const grandTotal = order.total + fee;
-
-  const itemsList = order.items
-    .map((item) => `• ${item.quantity}× ${item.name}${item.size ? ` (${item.size})` : ""}`)
-    .join("\n");
-
-  const feeText =
-    order.shippingFee !== null && order.shippingFee !== undefined
-      ? `\n🚚 مصاريف الشحن: ${formatPrice(order.shippingFee)}`
-      : "";
-
-  return `أهلاً بك يا ${customerName}، شكراً لطلبك من ${storeName}! 🌸
-
-📦 رقم الطلب: ${order.orderNumber}
-
-المنتجات:
-${itemsList}
-${feeText}
-💵 الإجمالي المطلوب عند الاستلام (الدفع عند الاستلام فقط): ${formatPrice(grandTotal)}
-
-📍 عنوان التوصيل: ${order.city}، ${order.governorate}
-
-برجاء تأكيد الطلب بالرد على هذه الرسالة حتى نتمكن من تجهيزه وشحنه لحضرتك في أقرب وقت. شكراً لك! ✨`;
+  const locale = order.locale === "en" ? "en" : "ar";
+  const copy = getEmailCopy(locale);
+  const grandTotal = order.total + (order.shippingFee ?? 0);
+  const items = order.items.map((item) => `- ${item.quantity}x ${item.name}${item.size ? ` (${item.size})` : ""}`).join("\n");
+  const shipping = order.shippingFee == null ? "" : `\n${copy.whatsappShipping}: ${formatPrice(order.shippingFee)}`;
+  return `${copy.whatsappGreeting(customerName, storeName)}\n\n${copy.whatsappOrder}: ${order.orderNumber}\n\n${copy.whatsappItems}:\n${items}${shipping}\n\n${copy.whatsappTotal}: ${formatPrice(grandTotal)}\n\n${copy.whatsappAddress}: ${order.city}\u060c ${order.governorate}\n\n${copy.whatsappConfirm}`;
 }
 
 /**

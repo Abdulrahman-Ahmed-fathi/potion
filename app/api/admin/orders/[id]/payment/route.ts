@@ -50,7 +50,8 @@ export async function POST(
         data: {
           orderId: params.id,
           type: "PAYMENT",
-          message: `Payment collected: ${collectedAmount.toFixed(2)} EGP`,
+          message: "i18n.admin.events.paymentCollected",
+          meta: JSON.stringify({ amount: collectedAmount.toFixed(2) }),
           actorEmail: adminUser.email || null,
         },
       });

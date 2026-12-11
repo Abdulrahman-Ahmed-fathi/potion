@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface OrderDetailDialogsProps {
   orderNumber: string;
@@ -50,6 +51,7 @@ export function OrderDetailDialogs({
   setTrackingNumber,
   onConfirmShip,
 }: OrderDetailDialogsProps) {
+  const { t } = useAdminLocale();
   return (
     <>
       <Dialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
@@ -57,11 +59,11 @@ export function OrderDetailDialogs({
           <DialogHeader>
             <DialogTitle className="text-red-700 flex items-center gap-2">
               <AlertTriangle className="h-5 w-5" />
-              Cancel Order #{orderNumber}
+              {t("admin.crud.cancelOrderTitle", { orderNumber })}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 py-2 text-sm text-ink">
-            <p>Are you sure you want to cancel this order?</p>
+            <p>{t("admin.crud.cancelOrderQuestion")}</p>
             <p className="text-xs text-muted">
               • All reserved inventory will be automatically restored to stock.
               <br />
@@ -70,14 +72,14 @@ export function OrderDetailDialogs({
           </div>
           <div className="flex justify-end gap-2 mt-4">
             <Button variant="ghost" onClick={() => setCancelDialogOpen(false)}>
-              Back
+              {t("admin.crud.back")}
             </Button>
             <Button
               onClick={onConfirmCancel}
               disabled={actionLoading}
               className="bg-red-600 hover:bg-red-700 text-white"
             >
-              Confirm Cancellation
+              {t("admin.crud.confirmCancellation")}
             </Button>
           </div>
         </DialogContent>
@@ -88,15 +90,15 @@ export function OrderDetailDialogs({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-ink">
               <DollarSign className="h-5 w-5 text-emerald-700" />
-              Record Cash Collected
+              {t("admin.crud.recordCash")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <p className="text-sm text-muted">
-              Confirm the cash amount collected from the courier or customer:
+              {t("admin.crud.amountCollectedPrompt")}
             </p>
             <div>
-              <label className="text-xs font-semibold text-muted mb-1 block">Amount in EGP</label>
+              <label className="text-xs font-semibold text-muted mb-1 block">{t("admin.crud.amountInEgp")}</label>
               <Input
                 type="number"
                 step="0.01"
@@ -115,7 +117,7 @@ export function OrderDetailDialogs({
               disabled={actionLoading}
               className="bg-primary text-white hover:bg-primary-hover"
             >
-              Confirm Collected
+              {t("admin.crud.confirmCollected")}
             </Button>
           </div>
         </DialogContent>
@@ -126,15 +128,15 @@ export function OrderDetailDialogs({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-ink">
               <Truck className="h-5 w-5 text-primary" />
-              Mark Order #{orderNumber} as Shipped
+              {t("admin.crud.shipOrderTitle", { orderNumber })}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <p className="text-xs text-muted">
-              Optionally enter courier and tracking details. They will appear on the tracking page and shipped email.
+              {t("admin.crud.shipPrompt")}
             </p>
             <div className="space-y-1.5">
-              <Label htmlFor="courier-name">Courier Name (optional)</Label>
+              <Label htmlFor="courier-name">{t("admin.crud.courierName")}</Label>
               <Input
                 id="courier-name"
                 value={courierName}
@@ -144,7 +146,7 @@ export function OrderDetailDialogs({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="tracking-number">Tracking Number (optional)</Label>
+              <Label htmlFor="tracking-number">{t("admin.crud.trackingNumber")}</Label>
               <Input
                 id="tracking-number"
                 value={trackingNumber}
@@ -164,7 +166,7 @@ export function OrderDetailDialogs({
               disabled={actionLoading}
               className="bg-primary text-white hover:bg-primary-hover"
             >
-              Mark as Shipped
+              {t("admin.crud.markShipped")}
             </Button>
           </div>
         </DialogContent>

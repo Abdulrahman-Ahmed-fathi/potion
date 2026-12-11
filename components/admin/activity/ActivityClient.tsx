@@ -80,15 +80,15 @@ export function ActivityClient({
           className="rounded-xl border border-line bg-canvas px-3 py-2 text-sm text-ink"
         >
           <option value="ALL">{t("admin.activity.filterEntity")}</option>
-          <option value="AdminUser">AdminUser</option>
-          <option value="Product">Product</option>
-          <option value="Bundle">Bundle</option>
-          <option value="Brand">Brand</option>
-          <option value="Category">Category</option>
-          <option value="Order">Order</option>
-          <option value="ShippingRate">ShippingRate</option>
-          <option value="SiteSettings">SiteSettings</option>
-          <option value="ContactMessage">ContactMessage</option>
+          <option value="AdminUser">{t("admin.activity.entity.AdminUser")}</option>
+          <option value="Product">{t("admin.activity.entity.Product")}</option>
+          <option value="Bundle">{t("admin.activity.entity.Bundle")}</option>
+          <option value="Brand">{t("admin.activity.entity.Brand")}</option>
+          <option value="Category">{t("admin.activity.entity.Category")}</option>
+          <option value="Order">{t("admin.activity.entity.Order")}</option>
+          <option value="ShippingRate">{t("admin.activity.entity.ShippingRate")}</option>
+          <option value="SiteSettings">{t("admin.activity.entity.SiteSettings")}</option>
+          <option value="ContactMessage">{t("admin.activity.entity.ContactMessage")}</option>
         </select>
         <div className="flex items-center gap-2">
           <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" />
@@ -144,7 +144,7 @@ export function ActivityClient({
                       {item.action}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-muted">{item.entityType}</td>
+                  <td className="px-4 py-3 text-xs text-muted">{t(`admin.activity.entity.${item.entityType}`)}</td>
                   <td className="px-4 py-3 text-sm text-ink">{item.summary}</td>
                 </tr>
               ))

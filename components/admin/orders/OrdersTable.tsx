@@ -30,8 +30,10 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/lib/order-transitions";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface EnrichedOrder {
+  locale: "ar" | "en";
   id: string;
   orderNumber: string;
   status: OrderStatus;
@@ -77,13 +79,14 @@ export function OrdersTable({
   total,
   totalPages,
 }: OrdersTableProps) {
+  const { t, locale } = useAdminLocale();
   const router = useRouter();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyOrderNumber = (orderNumber: string, id: string) => {
     navigator.clipboard.writeText(orderNumber);
     setCopiedId(id);
-    toast.success(`Copied ${orderNumber}`);
+    toast.success(t("admin.crud.copied", { orderNumber }));
     setTimeout(() => setCopiedId(null), 2000);
   };
 
@@ -91,9 +94,9 @@ export function OrdersTable({
     return (
       <div className="rounded-2xl border border-line bg-surface p-12 text-center shadow-luxury-sm">
         <Package className="mx-auto h-12 w-12 text-muted/40 mb-3" />
-        <h3 className="font-sans text-lg font-bold text-ink">No orders found</h3>
+        <h3 className="font-sans text-lg font-bold text-ink">{t("admin.crud.ordersEmpty")}</h3>
         <p className="mt-1 text-sm text-muted">
-          No orders match the current filter criteria. Try clearing your search or status tabs.
+          {t("admin.crud.ordersFilterEmpty")}
         </p>
         <Button
           onClick={() => router.push("/admin/orders")}
@@ -115,13 +118,13 @@ export function OrdersTable({
           <Table>
             <TableHeader>
               <TableRow className="border-b border-line bg-blush/20 hover:bg-blush/20">
-                <TableHead className="py-3.5 font-semibold text-ink">Order & Time</TableHead>
-                <TableHead className="py-3.5 font-semibold text-ink">Customer</TableHead>
-                <TableHead className="py-3.5 font-semibold text-ink">Destination</TableHead>
-                <TableHead className="py-3.5 font-semibold text-ink">Items</TableHead>
-                <TableHead className="py-3.5 font-semibold text-ink">Amount to Collect</TableHead>
-                <TableHead className="py-3.5 font-semibold text-ink">Status</TableHead>
-                <TableHead className="py-3.5 text-end font-semibold text-ink">Actions</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.orderTime")}</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.customer")}</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.destination")}</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.items")}</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.amountCollect")}</TableHead>
+                <TableHead className="py-3.5 font-semibold text-ink">{t("admin.crud.status")}</TableHead>
+                <TableHead className="py-3.5 text-end font-semibold text-ink">{t("admin.crud.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -130,6 +133,7 @@ export function OrdersTable({
                 const exactEgyptTime = formatStoreDateTime(order.createdAt);
                 const relativeTime = formatRelativeTime(order.createdAt);
                 const whatsappUrl = buildWhatsAppOrderLink({
+                  locale: order.locale,
                   orderNumber: order.orderNumber,
                   firstName: order.firstName,
                   lastName: order.lastName,
@@ -232,18 +236,18 @@ export function OrdersTable({
                         )}
                       </div>
                       <span className="text-[11px] text-muted">
-                        {order.shippingFeeMissing ? "Fee pending" : "Includes delivery"}
+                        {order.shippingFeeMissing ? (locale === "ar" ? "رسوم التوصيل معلّقة" : "Fee pending") : (locale === "ar" ? "تشمل التوصيل" : "Includes delivery")}
                       </span>
                     </TableCell>
 
                     {/* Status */}
                     <TableCell className="py-4">
                       <div className="space-y-1">
-                        <OrderStatusBadge status={order.status} />
+                        <OrderStatusBadge status={order.status} locale={locale} />
                         {order.confirmationStatus === "CONFIRMED" && (
                           <div className="flex items-center gap-1 text-[11px] font-medium text-green-700">
                             <CheckCircle2 className="h-3 w-3" />
-                            <span>Confirmed</span>
+                            <span>{t("admin.crud.confirmed")}</span>
                           </div>
                         )}
                       </div>
@@ -301,6 +305,7 @@ export function OrdersTable({
           const isCopied = copiedId === order.id;
           const relativeTime = formatRelativeTime(order.createdAt);
           const whatsappUrl = buildWhatsAppOrderLink({
+            locale: order.locale,
             orderNumber: order.orderNumber,
             firstName: order.firstName,
             lastName: order.lastName,
@@ -349,7 +354,7 @@ export function OrdersTable({
 
               <div className="flex items-center justify-between pt-2 border-t border-line/60">
                 <div>
-                  <span className="text-xs text-muted block">To collect:</span>
+                  <span className="text-xs text-muted block">{t("admin.crud.toCollect")}</span>
                   <span className="text-base font-bold text-ink">{formatPrice(order.amountDue)}</span>
                   {order.shippingFeeMissing && (
                     <span className="text-[11px] text-amber-600 ms-1.5 font-medium">(Fee pending)</span>
@@ -376,7 +381,7 @@ export function OrdersTable({
                     <Phone className="h-4 w-4" />
                   </a>
                   <Button asChild size="sm" variant="outline" className="h-8 rounded-xl border-line">
-                    <Link href={`/admin/orders/${order.id}`}>View</Link>
+                    <Link href={`/admin/orders/${order.id}`}>{t("admin.crud.view")}</Link>
                   </Button>
                 </div>
               </div>
@@ -389,7 +394,7 @@ export function OrdersTable({
       {totalPages > 1 && (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
           <p className="text-xs text-muted">
-            Showing {(page - 1) * limit + 1}–{Math.min(page * limit, total)} of {total} orders
+            {locale === "ar" ? `عرض ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} من ${total} طلب` : `Showing ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} of ${total} orders`}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -403,10 +408,10 @@ export function OrdersTable({
               }}
               className="rounded-xl border-line"
             >
-              Previous
+              {t("admin.crud.previous")}
             </Button>
             <span className="text-xs font-medium text-ink px-2">
-              Page {page} of {totalPages}
+              {t("admin.crud.page", { page, totalPages })}
             </span>
             <Button
               variant="outline"
@@ -419,7 +424,7 @@ export function OrdersTable({
               }}
               className="rounded-xl border-line"
             >
-              Next
+              {t("admin.crud.next")}
             </Button>
           </div>
         </div>

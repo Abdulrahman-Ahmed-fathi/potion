@@ -53,6 +53,9 @@ for (const file of [...walkTsx(path.join(ROOT, "app")), ...walkTsx(path.join(ROO
     let m;
     while ((m = jsxTextRe.exec(line)) !== null) {
       const text = m[1].trim();
+      // TypeScript generic syntax and the language's endonym are not UI sentences.
+      if (text === "Promise" && line.includes("Promise<void>")) continue;
+      if (text === "English") continue;
       // Conditional language branches are already localized at the call site.
       if (/\b(ar|locale)\s*(?:===|\?|&&)/.test(line)) continue;
       // Third-party map attribution names are proper nouns and have no translation.

@@ -4,13 +4,15 @@ import { prisma } from "@/lib/prisma";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { ProductStockHistoryCard } from "@/components/admin/products/form/ProductStockHistoryCard";
 import { parseFragranceNotes, parseJsonArray } from "@/lib/utils";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 
 export default async function EditProductPage({
   params,
 }: {
   params: { id: string };
 }) {
-  await requireAdminPage();
+  const user = await requireAdminPage();
+  const t = getAdminTranslator(user.locale);
   const [product, stockEventsRaw] = await Promise.all([
     prisma.product.findUnique({
       where: { id: params.id },
@@ -54,7 +56,7 @@ export default async function EditProductPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-sans font-bold text-black">Edit Product</h2>
+        <h2 className="text-xl font-sans font-bold text-black">{t("admin.crud.editProduct")}</h2>
         <p className="text-xs text-black/60">
           Update details, sizes, pricing, images, schedule, or bundle components.
         </p>

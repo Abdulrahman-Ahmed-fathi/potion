@@ -20,6 +20,7 @@ import { slugOrFallback } from "@/lib/utils";
 import { fetchList } from "@/lib/api-client";
 import { useUnsavedChangesWarning } from "@/lib/hooks/use-unsaved-changes";
 import { Button } from "@/components/ui/button";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -137,6 +138,7 @@ function toDatetimeLocal(iso: string | null | undefined): string {
 
 export function ProductForm({ initialData }: { initialData?: ProductFormInitialData }) {
   const router = useRouter();
+  const { t } = useAdminLocale();
   const [currentStep, setCurrentStep] = useState(1);
   const [categories, setCategories] = useState<Category[]>([]);
   const [brands, setBrands] = useState<Brand[]>([]);
@@ -554,18 +556,18 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
             <Select value={productType} onValueChange={(val: ProductType) => { setProductType(val); markDirty(); }}>
               <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="PERFUME">Perfume</SelectItem>
-                <SelectItem value="SKINCARE">Skincare</SelectItem>
-                <SelectItem value="HAIRCARE">Haircare</SelectItem>
-                <SelectItem value="BODYCARE">Body Care</SelectItem>
+                <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
+                <SelectItem value="SKINCARE">{t("admin.crud.skincare")}</SelectItem>
+                <SelectItem value="HAIRCARE">{t("admin.crud.haircare")}</SelectItem>
+                <SelectItem value="BODYCARE">{t("admin.crud.bodyCareType")}</SelectItem>
                 <SelectItem value="BUNDLE">Bundle (Special Multi-pack)</SelectItem>
-                <SelectItem value="OTHER">Other</SelectItem>
+                <SelectItem value="OTHER">{t("admin.crud.other")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-1.5">
-            <Label>Brand</Label>
+            <Label>{t("admin.crud.brandName")}</Label>
             <Select value={brandId || NONE} onValueChange={(v) => { setBrandId(v); markDirty(); }}>
               <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -580,7 +582,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           </div>
 
           <div className="space-y-1.5">
-            <Label>Category</Label>
+            <Label>{t("admin.crud.categoryName")}</Label>
             <Select value={categoryId || NONE} onValueChange={(v) => { setCategoryId(v); markDirty(); }}>
               <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -638,15 +640,15 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
               <Switch checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">Featured</p><p className="text-[11px] text-black/50">Homepage grid</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-[11px] text-black/50">{t("admin.crud.homepageGrid")}</p></div>
               <Switch checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">Best Seller</p><p className="text-[11px] text-black/50">Top seller badge</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-[11px] text-black/50">{t("admin.crud.bestSellerHelp")}</p></div>
               <Switch checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">New Arrival</p><p className="text-[11px] text-black/50">New badge</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-[11px] text-black/50">{t("admin.crud.newArrivalHelp")}</p></div>
               <Switch checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
             </div>
           </div>

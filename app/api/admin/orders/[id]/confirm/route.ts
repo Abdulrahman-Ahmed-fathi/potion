@@ -45,7 +45,7 @@ export async function POST(
         data: {
           orderId: params.id,
           type: "CONFIRMATION",
-          message: "Order confirmed with customer",
+          message: "i18n.admin.events.confirmedByPhone",
           actorEmail: adminUser.email || null,
         },
       });
@@ -56,7 +56,8 @@ export async function POST(
           data: {
             orderId: params.id,
             type: "STATUS_CHANGE",
-            message: "Status changed from PENDING to CONFIRMED",
+            message: "i18n.admin.events.statusChanged",
+            meta: JSON.stringify({ from: "PENDING", to: "CONFIRMED" }),
             actorEmail: adminUser.email || null,
           },
         });

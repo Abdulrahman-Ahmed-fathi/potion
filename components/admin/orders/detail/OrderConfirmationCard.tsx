@@ -4,6 +4,7 @@ import { Phone, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatStoreDateTime } from "@/lib/time";
 import type { OrderDetail } from "./types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface OrderConfirmationCardProps {
   order: OrderDetail;
@@ -18,11 +19,12 @@ export function OrderConfirmationCard({
   onConfirmOrder,
   onLogContact,
 }: OrderConfirmationCardProps) {
+  const { t } = useAdminLocale();
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
       <h3 className="font-sans text-base font-semibold text-primary flex items-center gap-2">
         <Phone className="h-5 w-5" />
-        Phone Confirmation
+        {t("admin.nav.phoneConfirmation")}
       </h3>
 
       <div className="space-y-3">
@@ -73,7 +75,7 @@ export function OrderConfirmationCard({
         ) : (
           <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center space-y-1">
             <CheckCircle2 className="mx-auto h-6 w-6 text-emerald-700" />
-            <p className="text-sm font-bold text-emerald-800">Confirmed by Phone</p>
+            <p className="text-sm font-bold text-emerald-800">{t("admin.crud.orderConfirmedPhone")}</p>
             {order.confirmedAt && (
               <p className="text-xs text-emerald-600">
                 On {formatStoreDateTime(order.confirmedAt)}

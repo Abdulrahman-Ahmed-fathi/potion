@@ -33,12 +33,14 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function emailLayout({ storeName = "POTION", preheader, content, phone = "01012345678", whatsapp = "01012345678" }) {
+function emailLayout({ storeName = "POTION", preheader, content, phone = "01012345678", whatsapp = "01012345678", locale = "en" }) {
+  const rtl = locale === "ar";
+  const font = rtl ? "Cairo, Tahoma, Arial, sans-serif" : "Arial, Helvetica, sans-serif";
   const safeStoreName = escapeHtml(storeName);
   const safePreheader = preheader ? escapeHtml(preheader) : "";
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${rtl ? "ar-EG" : "en"}" dir="${rtl ? "rtl" : "ltr"}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,12 +52,12 @@ function emailLayout({ storeName = "POTION", preheader, content, phone = "010123
       padding: 0 !important;
       background-color: ${brandColors.canvas} !important;
       color: ${brandColors.ink} !important;
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+      font-family: ${font} !important;
       -webkit-font-smoothing: antialiased;
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:${brandColors.canvas};color:${brandColors.ink};">
+<body dir="${rtl ? "rtl" : "ltr"}" style="margin:0;padding:0;background-color:${brandColors.canvas};color:${brandColors.ink};font-family:${font};">
   ${
     safePreheader
       ? `<div style="display:none;font-size:1px;color:${brandColors.canvas};line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">
@@ -75,7 +77,7 @@ function emailLayout({ storeName = "POTION", preheader, content, phone = "010123
             </td>
           </tr>
           <tr>
-            <td style="padding:32px 28px;background-color:${brandColors.surface};color:${brandColors.ink};font-size:14px;line-height:1.6;">
+            <td dir="${rtl ? "rtl" : "ltr"}" align="${rtl ? "right" : "left"}" style="padding:32px 28px;background-color:${brandColors.surface};color:${brandColors.ink};font-size:14px;line-height:1.8;text-align:${rtl ? "right" : "left"};font-family:${font};">
               ${content}
             </td>
           </tr>
@@ -165,9 +167,40 @@ const sample2Html = emailLayout({
   `,
 });
 
+const arabicCustomerHtml = emailLayout({
+  storeName: "POTION",
+  locale: "ar",
+  preheader: "تم استلام طلبك. سيتصل بك فريقنا لتأكيد التفاصيل.",
+  content: `
+    <h1 style="font-size:22px;color:${brandColors.burgundy};margin:0 0 14px;font-weight:700;">شكرًا لطلبك يا مريم!</h1>
+    <p style="margin:0 0 16px;font-size:14px;color:${brandColors.ink};line-height:1.8;">استلمنا طلبك رقم <bdi dir="ltr">#POT-20261116-0042</bdi>. سيتصل بك فريقنا على <bdi dir="ltr">01012345678</bdi> لتأكيد التفاصيل وموعد التوصيل.</p>
+    <h2 style="font-size:14px;color:${brandColors.burgundy};margin:0 0 10px;font-weight:700;">المنتجات المطلوبة</h2>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};">عطر Velvet Orchid (100ml)</td><td align="center" style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};">1</td><td align="left" style="padding:10px 8px;border-bottom:1px solid ${brandColors.line};"><bdi dir="ltr">1,450.00 EGP</bdi></td></tr></table>
+    <p style="margin:20px 0;"><strong>المبلغ المستحق عند الاستلام:</strong> <bdi dir="ltr">1,450.00 EGP</bdi></p>
+    <p style="text-align:center;margin:28px 0;"><a href="https://potion.eg/order-status?order=POT-20261116-0042" style="display:inline-block;background-color:${brandColors.primary};color:#FFFFFF;text-decoration:none;padding:13px 32px;border-radius:10px;font-size:14px;font-weight:600;">تتبع طلبك</a></p>
+  `,
+});
+
+const arabicOwnerHtml = emailLayout({
+  storeName: "POTION",
+  locale: "ar",
+  preheader: "طلب جديد من نوران أحمد بقيمة 2,150.00 جنيه.",
+  content: `
+    <h1 style="font-size:22px;color:${brandColors.burgundy};margin:0 0 14px;font-weight:700;">طلب جديد رقم <bdi dir="ltr">POT-20261116-0043</bdi></h1>
+    <p style="margin:0 0 16px;font-size:14px;color:${brandColors.ink};line-height:1.8;"><strong>العميل:</strong> نوران أحمد<br/><strong>الهاتف:</strong> <bdi dir="ltr">01123456789</bdi><br/><strong>البريد الإلكتروني:</strong> nouran@example.com<br/><strong>منطقة التوصيل:</strong> سموحة، الإسكندرية<br/><strong>العنوان بالتفصيل:</strong> شارع فوزي معاذ، عمارة 14</p>
+    <h2 style="font-size:14px;color:${brandColors.burgundy};margin:20px 0 10px;font-weight:700;">إجراءات مطلوبة</h2>
+    <ol style="padding-right:20px;font-size:13px;line-height:1.8;"><li>اتصل بالعميل لتأكيد الطلب.</li><li>تحقق من عنوان التوصيل.</li><li>أرسل الشحنة للدفع عند الاستلام.</li></ol>
+    <p style="text-align:center;margin:28px 0;"><a href="https://potion.eg/admin/orders/sample-order-id" style="display:inline-block;background-color:${brandColors.primary};color:#FFFFFF;text-decoration:none;padding:13px 32px;border-radius:10px;font-size:14px;font-weight:600;">افتح الطلب في لوحة التحكم</a></p>
+  `,
+});
+
 fs.writeFileSync(path.join(previewsDir, "customer-order-received.html"), sample1Html, "utf-8");
 fs.writeFileSync(path.join(previewsDir, "owner-new-order.html"), sample2Html, "utf-8");
+fs.writeFileSync(path.join(previewsDir, "customer-order-received-ar.html"), arabicCustomerHtml, "utf-8");
+fs.writeFileSync(path.join(previewsDir, "owner-new-order-ar.html"), arabicOwnerHtml, "utf-8");
 
 console.log("Email previews rendered successfully:");
 console.log("- " + path.join(previewsDir, "customer-order-received.html"));
 console.log("- " + path.join(previewsDir, "owner-new-order.html"));
+console.log("- " + path.join(previewsDir, "customer-order-received-ar.html"));
+console.log("- " + path.join(previewsDir, "owner-new-order-ar.html"));

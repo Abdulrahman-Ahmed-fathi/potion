@@ -39,6 +39,7 @@ const { DEFAULT_POLICY_SEEDS, POLICY_SLUGS } = await import("../lib/policies.ts"
 const { formatDeliveryRange } = await import("../lib/shipping-types.ts");
 const { shippingRatesSchema } = await import("../lib/validations.ts");
 const { buildCustomerOrderReceivedEmail } = await import("../lib/email/customer-order-received.ts");
+const { buildOwnerNewOrderEmail } = await import("../lib/email/owner-new-order.ts");
 
 test("policy sanitiser: escapes <script> and raw HTML, never passing executable tags", () => {
   const malicious = [
@@ -187,4 +188,34 @@ test("ownerNotificationEmail is passed from orders route to email sender", () =>
   assert.ok(ordersRoute.includes("ownerNotificationEmail: settings.ownerNotificationEmail"));
   const sender = fs.readFileSync(path.join(ROOT, "lib/email/sender.ts"), "utf8");
   assert.ok(sender.includes("options?.ownerNotificationEmail?.trim() || process.env.ADMIN_EMAIL"));
+});
+
+test("Arabic order receipt and owner email honor the order locale in HTML and plain text", () => {
+  const order = {
+    locale: "ar",
+    id: "order-1",
+    orderNumber: "POT-20261211-001",
+    firstName: "Mariam",
+    lastName: "Ali",
+    phone: "01001234567",
+    email: "mariam@example.com",
+    address: "12 Nile St",
+    city: "Maadi",
+    governorate: "Cairo",
+    subtotal: 500,
+    discount: 0,
+    total: 500,
+    shippingFee: 60,
+    items: [{ name: "Oud", quantity: 1, price: 500 }],
+  };
+  const customer = buildCustomerOrderReceivedEmail({ order, siteUrl: "https://potionstore.com" });
+  const owner = buildOwnerNewOrderEmail({ order, siteUrl: "https://potionstore.com" });
+  for (const email of [customer, owner]) {
+    assert.match(email.html, /lang="ar-EG" dir="rtl"/);
+    assert.match(email.html, /Cairo, Tahoma, Arial, sans-serif/);
+    assert.match(email.text, /رقم الطلب/);
+  }
+  assert.match(customer.subject, /تم استلام طلبك/);
+  assert.match(owner.subject, /طلب جديد/);
+  assert.match(customer.text, /الدفع عند الاستلام/);
 });

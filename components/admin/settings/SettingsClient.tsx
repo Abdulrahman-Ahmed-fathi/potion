@@ -25,6 +25,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { fetchJson, fetchList } from "@/lib/api-client";
 import { SettingsEmailsTab } from "@/components/admin/settings/SettingsEmailsTab";
 import { SettingsPoliciesTab } from "@/components/admin/settings/SettingsPoliciesTab";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import { ExternalLink, CheckCircle2 } from "lucide-react";
 
 interface TrustItem {
@@ -141,6 +142,7 @@ interface BrandOption {
 }
 
 export default function AdminSettingsPage() {
+  const { t, locale } = useAdminLocale();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -379,9 +381,9 @@ export default function AdminSettingsPage() {
     <div className="max-w-4xl space-y-8 pb-28">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-sans font-bold text-black">Store Settings &amp; Homepage Control</h1>
+          <h1 className="text-2xl font-sans font-bold text-black">{t("admin.crud.settingsTitle")}</h1>
           <p className="text-xs text-black/60 mt-0.5">
-            Control brand identity, homepage layout, hero banners, curated collections, and store policy.
+            {locale === "ar" ? "تحكم في هوية المتجر وتخطيط الصفحة الرئيسية واللافتات والمجموعات والسياسات." : "Control brand identity, homepage layout, hero banners, curated collections, and store policy."}
           </p>
         </div>
         <a
@@ -390,25 +392,25 @@ export default function AdminSettingsPage() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-blush/20"
         >
-          Preview Store <ExternalLink className="h-3.5 w-3.5" />
+          {t("admin.settings.previewStore")} <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
 
       {savedBanner && (
         <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
-          Settings saved — public storefront cache refreshed.
+          {t("admin.settings.refreshed")}
         </div>
       )}
 
       <div className="flex flex-wrap gap-2 border-b border-line pb-3">
         {(
           [
-            { id: "brand", label: "Brand" },
-            { id: "contact", label: "Contact" },
-            { id: "homepage", label: "Homepage" },
-            { id: "emails", label: "Emails" },
-            { id: "policies", label: "Policies" },
+            { id: "brand", label: locale === "ar" ? "الماركة" : "Brand" },
+            { id: "contact", label: locale === "ar" ? "التواصل" : "Contact" },
+            { id: "homepage", label: locale === "ar" ? "الصفحة الرئيسية" : "Homepage" },
+            { id: "emails", label: locale === "ar" ? "البريد الإلكتروني" : "Emails" },
+            { id: "policies", label: locale === "ar" ? "السياسات" : "Policies" },
           ] as const
         ).map((tab) => (
           <button
@@ -484,7 +486,7 @@ export default function AdminSettingsPage() {
                     onCheckedChange={() => toggleSection(secId)}
                     aria-label={`Toggle section ${secMeta.label}`}
                   />
-                  <span className="text-xs text-black/60">Visible</span>
+                  <span className="text-xs text-black/60">{t("admin.crud.visible")}</span>
                 </div>
               </div>
             );
@@ -566,7 +568,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Primary Button Link</Label>
+            <Label>{t("admin.crud.primaryButtonLink")}</Label>
             <Input
               dir="rtl"
               value={form.heroPrimaryCtaTextAr}
@@ -582,7 +584,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Secondary Button Text</Label>
+            <Label>{t("admin.crud.secondaryButtonText")}</Label>
             <Input
               value={form.heroSecondaryCtaText}
               onChange={(e) => update("heroSecondaryCtaText", e.target.value)}
@@ -591,7 +593,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Secondary Button Link</Label>
+            <Label>{t("admin.crud.secondaryButtonLink")}</Label>
             <Input
               dir="rtl"
               value={form.heroSecondaryCtaTextAr}
@@ -647,7 +649,7 @@ export default function AdminSettingsPage() {
               className="p-4 rounded-xl border border-line bg-canvas/20 grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
             >
               <div className="md:col-span-4 space-y-1">
-                <Label className="text-xs text-black/60">Title</Label>
+                <Label className="text-xs text-black/60">{t("admin.crud.titleField")}</Label>
                 <Input
                   value={item.title}
                   onChange={(e) => updateTrustItem(idx, { title: e.target.value })}
@@ -657,7 +659,7 @@ export default function AdminSettingsPage() {
               </div>
 
               <div className="md:col-span-7 space-y-1">
-                <Label className="text-xs text-black/60">Description</Label>
+                <Label className="text-xs text-black/60">{t("admin.crud.descriptionField")}</Label>
                 <Input
                   value={item.description}
                   onChange={(e) => updateTrustItem(idx, { description: e.target.value })}
@@ -781,7 +783,7 @@ export default function AdminSettingsPage() {
 
       {/* 5. BRAND STORY */}
       <section className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-luxury">
-        <h2 className="text-base font-bold text-black font-sans font-bold">POTION Brand Story Section</h2>
+        <h2 className="text-base font-bold text-black font-sans font-bold">{t("admin.crud.brandStorySection")}</h2>
         <div className="space-y-3">
           <div>
             <Label>Brand Story Heading (English)</Label>
@@ -894,7 +896,7 @@ export default function AdminSettingsPage() {
 
             {/* Burgundy background preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted block">Burgundy Footer Background</span>
+              <span className="text-[11px] font-medium text-muted block">{t("admin.crud.burgundyFooter")}</span>
               <div className="h-16 flex items-center justify-center bg-burgundy rounded-lg px-3">
                 <BrandLogo
                   variant="footer"
@@ -952,7 +954,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <Label>Tagline</Label>
+            <Label>{t("admin.crud.tagline")}</Label>
             <Input
               value={form.tagline}
               onChange={(e) => update("tagline", e.target.value)}
@@ -960,7 +962,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <Label>Contact Phone</Label>
+            <Label>{t("admin.crud.contactPhone")}</Label>
             <Input
               dir="rtl"
               value={form.storeNameAr}
@@ -982,7 +984,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <Label>Contact Email</Label>
+            <Label>{t("admin.crud.contactEmail")}</Label>
             <Input
               value={form.email}
               onChange={(e) => update("email", e.target.value)}
@@ -1020,7 +1022,7 @@ export default function AdminSettingsPage() {
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-xs text-black/60">
             {isDirty ? (
-              <span className="font-semibold text-amber-700">You have unsaved changes</span>
+              <span className="font-semibold text-amber-700">{t("admin.crud.unsavedChanges")}</span>
             ) : (
               "All settings saved and applied to storefront"
             )}

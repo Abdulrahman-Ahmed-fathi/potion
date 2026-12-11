@@ -2,6 +2,7 @@
 
 import { FileText } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import {
@@ -70,6 +71,12 @@ export function ProductDetailsStep({
   onHowToUseChange,
   onHowToUseArChange,
 }: ProductDetailsStepProps) {
+  const { t } = useAdminLocale();
+  const localizedProductType = productType === "PERFUME" ? t("admin.crud.perfumes")
+    : productType === "SKINCARE" ? t("admin.crud.skincare")
+      : productType === "HAIRCARE" ? t("admin.crud.haircare")
+        : productType === "BODYCARE" ? t("admin.crud.bodyCare")
+          : t("admin.crud.bundles");
   return (
     <div
       className={
@@ -81,10 +88,10 @@ export function ProductDetailsStep({
       <div className="border-b border-line pb-4">
         <h2 className="text-lg font-bold text-black font-sans flex items-center gap-2">
           <FileText className="h-5 w-5 text-primary" />
-          Step 4: Product Specifications ({productType})
+          {t("admin.crud.productStep", { type: localizedProductType })}
         </h2>
         <p className="text-xs text-black/60 mt-0.5">
-          Type-specific attributes displayed on the storefront product page (English | العربية).
+          {t("admin.crud.typeSpecific")}
         </p>
       </div>
 
@@ -92,7 +99,7 @@ export function ProductDetailsStep({
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <Label>Concentration</Label>
+              <Label>{t("admin.crud.concentrationInput")}</Label>
               <Input
                 value={concentration}
                 onChange={(e) => onConcentrationChange(e.target.value)}
@@ -101,15 +108,15 @@ export function ProductDetailsStep({
             </div>
 
             <div className="space-y-1.5">
-              <Label>Gender</Label>
+              <Label>{t("admin.crud.genderInput")}</Label>
               <Select value={gender} onValueChange={onGenderChange}>
                 <SelectTrigger className="bg-white">
-                  <SelectValue placeholder="Gender" />
+                  <SelectValue placeholder={t("admin.crud.genderInput")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Unisex">Unisex</SelectItem>
-                  <SelectItem value="Men">Men</SelectItem>
-                  <SelectItem value="Women">Women</SelectItem>
+                  <SelectItem value="Unisex">{t("admin.crud.unisex")}</SelectItem>
+                  <SelectItem value="Men">{t("admin.crud.men")}</SelectItem>
+                  <SelectItem value="Women">{t("admin.crud.women")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -117,7 +124,7 @@ export function ProductDetailsStep({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <Label>Fragrance Family (English)</Label>
+              <Label>{t("admin.crud.fragranceFamilyEnglish")}</Label>
               <Input
                 value={fragranceFamily}
                 onChange={(e) => onFragranceFamilyChange(e.target.value)}
@@ -136,10 +143,10 @@ export function ProductDetailsStep({
           </div>
 
           <div className="rounded-xl border border-line bg-canvas/20 p-5 space-y-4">
-            <Label className="text-sm font-semibold text-black">Fragrance Pyramid Notes</Label>
+              <Label className="text-sm font-semibold text-black">{t("admin.crud.fragrancePyramid")}</Label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs text-black/70">Top Notes — English</Label>
+                <Label className="text-xs text-black/70">{t("admin.crud.topNotesEnglish")}</Label>
                 <Input
                   value={notes.top}
                   onChange={(e) => onNotesChange({ ...notes, top: e.target.value })}
@@ -159,7 +166,7 @@ export function ProductDetailsStep({
               </div>
 
               <div>
-                <Label className="text-xs text-black/70">Heart Notes — English</Label>
+                <Label className="text-xs text-black/70">{t("admin.crud.heartNotesEnglish")}</Label>
                 <Input
                   value={notes.heart}
                   onChange={(e) => onNotesChange({ ...notes, heart: e.target.value })}
@@ -179,7 +186,7 @@ export function ProductDetailsStep({
               </div>
 
               <div>
-                <Label className="text-xs text-black/70">Base Notes — English</Label>
+                <Label className="text-xs text-black/70">{t("admin.crud.baseNotesEnglish")}</Label>
                 <Input
                   value={notes.base}
                   onChange={(e) => onNotesChange({ ...notes, base: e.target.value })}
@@ -206,7 +213,7 @@ export function ProductDetailsStep({
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <Label>Target Skin / Hair Type (English)</Label>
+              <Label>{t("admin.crud.skinHairEnglish")}</Label>
               <Input
                 value={skinType}
                 onChange={(e) => onSkinTypeChange(e.target.value)}
@@ -224,7 +231,7 @@ export function ProductDetailsStep({
             </div>
 
             <div className="space-y-1.5">
-              <Label>Key Ingredients (English)</Label>
+              <Label>{t("admin.crud.ingredientsEnglish")}</Label>
               <Input
                 value={keyIngredients}
                 onChange={(e) => onKeyIngredientsChange(e.target.value)}
@@ -244,7 +251,7 @@ export function ProductDetailsStep({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <Label>How To Use (English)</Label>
+              <Label>{t("admin.crud.howToUseEnglish")}</Label>
               <Textarea
                 rows={3}
                 value={howToUse}

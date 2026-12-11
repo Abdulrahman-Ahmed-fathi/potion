@@ -8,10 +8,10 @@ export const dynamic = "force-dynamic";
 export default async function AdminProfilePage() {
   const user = await requireAdminPage({ allowMustChangePassword: true });
   const cookieLocale = cookies().get("ADMIN_LOCALE")?.value;
-  const uiLocale: AppLocale = isAppLocale(cookieLocale)
-    ? cookieLocale
-    : isAppLocale(user.locale)
-      ? user.locale
+  const uiLocale: AppLocale = isAppLocale(user.locale)
+    ? user.locale
+    : isAppLocale(cookieLocale)
+      ? cookieLocale
       : "en";
 
   return (

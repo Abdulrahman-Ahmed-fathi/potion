@@ -17,7 +17,13 @@ export function getAdminTranslator(locale: AppLocale | string = "en") {
       }
     }
     if (typeof cur !== "string") return keyPath;
-    if (!vars) return cur;
-    return cur.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
+    const withPlural = cur.replace(/\{(\w+), plural, ((?:\w+ \{[^{}]*\}\s*)+)\}/g, (whole, name: string, choices: string) => {
+      const count = Number(vars?.[name] ?? 0);
+      const options = Object.fromEntries([...choices.matchAll(/(\w+) \{([^{}]*)\}/g)].map((match) => [match[1], match[2]]));
+      const category = new Intl.PluralRules(locale === "ar" ? "ar" : "en").select(count);
+      return String(options[category] ?? options.other ?? whole).replace(/#/g, String(count));
+    });
+    if (!vars) return withPlural;
+    return withPlural.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
   };
 }

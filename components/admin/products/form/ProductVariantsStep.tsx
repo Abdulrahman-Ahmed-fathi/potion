@@ -11,6 +11,7 @@ import {
   type AvailableProductVariant,
 } from "@/components/admin/BundleBuilder";
 import type { ProductType } from "@/lib/validations";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface VariantInput {
   id?: string;
@@ -68,6 +69,7 @@ export function ProductVariantsStep({
   onStartsAtChange,
   onEndsAtChange,
 }: ProductVariantsStepProps) {
+  const { t } = useAdminLocale();
   return (
     <div className={visible ? "space-y-6" : "hidden"}>
       {productType === "BUNDLE" ? (
@@ -86,16 +88,16 @@ export function ProductVariantsStep({
               <CalendarClock className="h-5 w-5 text-primary" />
               <div>
                 <h3 className="text-sm font-bold text-ink">
-                  Bundle Availability Schedule (Optional)
+                  {t("admin.crud.scheduleOptional")}
                 </h3>
                 <p className="text-xs text-black/60">
-                  Outside this window, the bundle is hidden from the storefront and rejected at cart/checkout.
+                {t("admin.crud.scheduleHelp")}
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="bundle-starts-at">Starts At</Label>
+                <Label htmlFor="bundle-starts-at">{t("admin.crud.startDate")}</Label>
                 <Input
                   id="bundle-starts-at"
                   type="datetime-local"
@@ -104,7 +106,7 @@ export function ProductVariantsStep({
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="bundle-ends-at">Ends At</Label>
+                <Label htmlFor="bundle-ends-at">{t("admin.crud.endDate")}</Label>
                 <Input
                   id="bundle-ends-at"
                   type="datetime-local"
@@ -121,10 +123,10 @@ export function ProductVariantsStep({
             <div>
               <h2 className="text-lg font-bold text-black font-sans flex items-center gap-2">
                 <Layers className="h-5 w-5 text-primary" />
-                Step 3: Sizes, Prices &amp; Inventory
+                {t("admin.crud.variantsStep")}
               </h2>
               <p className="text-xs text-black/60 mt-0.5">
-                Configure volume/size options with independent pricing and inventory.
+                {t("admin.crud.variantsHelp")}
               </p>
             </div>
             <Button
@@ -134,12 +136,12 @@ export function ProductVariantsStep({
               onClick={onAddVariant}
               className="gap-1.5"
             >
-              <Plus className="h-4 w-4" /> Add Size
+              <Plus className="h-4 w-4" /> {t("admin.crud.addSize")}
             </Button>
           </div>
 
           <div className="max-w-xs space-y-1.5">
-            <Label htmlFor="low-stock-threshold">Low-Stock Alert Threshold</Label>
+            <Label htmlFor="low-stock-threshold">{t("admin.crud.stockThreshold")}</Label>
             <Input
               id="low-stock-threshold"
               type="number"

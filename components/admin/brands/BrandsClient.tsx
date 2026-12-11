@@ -31,6 +31,7 @@ import {
 import { slugOrFallback } from "@/lib/utils";
 import { fetchJson, fetchList } from "@/lib/api-client";
 import { MoveAndDeleteDialog } from "@/components/admin/MoveAndDeleteDialog";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface BrandItem {
   id: string;
@@ -52,6 +53,7 @@ interface BrandsClientProps {
 }
 
 export function BrandsClient({ initialBrands }: BrandsClientProps) {
+  const { t } = useAdminLocale();
   const router = useRouter();
   const [brands, setBrands] = useState<BrandItem[]>(initialBrands);
   const [saving, setSaving] = useState(false);
@@ -306,10 +308,10 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           onSubmit={addBrand}
           className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-5"
         >
-          <h2 className="text-lg font-semibold text-ink font-sans">New Brand</h2>
+          <h2 className="text-lg font-semibold text-ink font-sans">{t("admin.crud.newBrand")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-2">
-              <Label htmlFor="brand-name" className="text-ink text-xs font-medium">Brand Name (English) *</Label>
+              <Label htmlFor="brand-name" className="text-ink text-xs font-medium">{t("admin.crud.brandNameEnglish")}</Label>
               <Input
                 id="brand-name"
                 placeholder="e.g. Musal Assaf, Abraq"
@@ -321,7 +323,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="brand-slug" className="text-ink text-xs font-medium">URL Slug *</Label>
+              <Label htmlFor="brand-slug" className="text-ink text-xs font-medium">{t("admin.crud.urlSlug")}</Label>
               <Input
                 id="brand-slug"
                 placeholder="e.g. musal-assaf"
@@ -350,7 +352,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">Description (English)</Label>
+              <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">{t("admin.crud.descriptionEnglish")}</Label>
               <Input
                 id="brand-desc"
                 placeholder="Short brand story or overview"
@@ -386,7 +388,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
             <div className="flex items-center justify-between rounded-xl border border-line p-4 bg-canvas/30">
               <div>
-                <p className="text-sm font-medium text-ink">POTION Own Line</p>
+                <p className="text-sm font-medium text-ink">{t("admin.crud.ownLine")}</p>
                 <p className="text-xs text-muted">
                   Enable if this is POTION manufactured house collection
                 </p>
@@ -420,7 +422,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
             <div className="flex items-center justify-between rounded-xl border border-line p-4 bg-canvas/30">
               <div>
-                <p className="text-sm font-medium text-ink">Active Status</p>
+                <p className="text-sm font-medium text-ink">{t("admin.crud.activeStatus")}</p>
                 <p className="text-xs text-muted">
                   Inactive brands are hidden from storefront navigation and brand grids
                 </p>
@@ -455,13 +457,13 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
           <Table>
             <TableHeader className="bg-canvas/40">
               <TableRow className="border-line">
-                <TableHead className="w-12 text-center text-ink">Order</TableHead>
-                <TableHead className="w-16 text-ink">Logo</TableHead>
-                <TableHead className="text-ink">Brand Name</TableHead>
-                <TableHead className="text-ink">Type</TableHead>
-                <TableHead className="text-ink">Products</TableHead>
-                <TableHead className="text-ink">Status</TableHead>
-                <TableHead className="text-end text-ink">Actions</TableHead>
+                <TableHead className="w-12 text-center text-ink">{t("admin.crud.order")}</TableHead>
+                <TableHead className="w-16 text-ink">{t("admin.crud.logo")}</TableHead>
+                <TableHead className="text-ink">{t("admin.crud.brandName")}</TableHead>
+                <TableHead className="text-ink">{t("admin.crud.type")}</TableHead>
+                <TableHead className="text-ink">{t("admin.crud.products")}</TableHead>
+                <TableHead className="text-ink">{t("admin.crud.status")}</TableHead>
+                <TableHead className="text-end text-ink">{t("admin.crud.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -475,7 +477,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                       <TableCell colSpan={7} className="p-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="space-y-1">
-                            <Label className="text-xs text-ink">Name</Label>
+                            <Label className="text-xs text-ink">{t("admin.crud.brandFieldName")}</Label>
                             <Input
                               value={editName}
                               onChange={(e) => setEditName(e.target.value)}
@@ -483,7 +485,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label className="text-xs text-ink">Slug</Label>
+                            <Label className="text-xs text-ink">{t("admin.crud.brandFieldSlug")}</Label>
                             <Input
                               value={editSlug}
                               onChange={(e) => setEditSlug(e.target.value)}
@@ -706,12 +708,12 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
       {/* Storefront Dropdown Preview */}
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-luxury-sm space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-ink">Storefront Brands Dropdown Preview</h2>
-          <span className="text-xs text-muted">Active brands in display order</span>
+          <h2 className="text-sm font-bold text-ink">{t("admin.crud.storefrontPreview")}</h2>
+          <span className="text-xs text-muted">{t("admin.crud.activeBrandsOrder")}</span>
         </div>
         <div className="max-w-xs rounded-xl border border-line bg-white p-2 shadow-sm space-y-1">
           {brands.filter((b) => b.isActive).length === 0 ? (
-            <p className="px-3 py-2 text-xs text-muted">No active brands.</p>
+            <p className="px-3 py-2 text-xs text-muted">{t("admin.crud.noActiveBrands")}</p>
           ) : (
             brands
               .filter((b) => b.isActive)

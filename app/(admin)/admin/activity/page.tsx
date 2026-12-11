@@ -7,9 +7,11 @@ import { isAppLocale, type AppLocale } from "@/i18n/routing";
 export const dynamic = "force-dynamic";
 
 export default async function AdminActivityPage() {
-  await requireRolePage("OWNER");
+  const currentUser = await requireRolePage("OWNER");
   const cookieLocale = cookies().get("ADMIN_LOCALE")?.value;
-  const uiLocale: AppLocale = isAppLocale(cookieLocale) ? cookieLocale : "en";
+  const uiLocale: AppLocale = isAppLocale(currentUser.locale)
+    ? currentUser.locale
+    : isAppLocale(cookieLocale) ? cookieLocale : "en";
 
   const [items, total] = await Promise.all([
     prisma.adminActivity.findMany({

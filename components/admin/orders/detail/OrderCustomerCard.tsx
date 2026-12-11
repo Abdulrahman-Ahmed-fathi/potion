@@ -4,6 +4,7 @@ import { User, Phone, MessageCircle, MapPin, Copy, Check, ExternalLink, Truck } 
 import { Button } from "@/components/ui/button";
 import { formatStoreDateTime } from "@/lib/time";
 import type { OrderDetail } from "./types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface OrderCustomerCardProps {
   order: OrderDetail;
@@ -24,23 +25,24 @@ export function OrderCustomerCard({
   onCopyAddress,
   onResendEmail,
 }: OrderCustomerCardProps) {
+  const { t } = useAdminLocale();
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
       <h3 className="font-sans text-base font-semibold text-primary flex items-center gap-2">
         <User className="h-5 w-5" />
-        Customer Details
+        {t("admin.crud.customerDetails")}
       </h3>
 
       <div className="space-y-3 text-sm">
         <div>
-          <p className="text-xs font-semibold text-muted">Customer Name</p>
+          <p className="text-xs font-semibold text-muted">{t("admin.crud.customer")}</p>
           <p className="font-bold text-ink text-base">
             {order.firstName} {order.lastName}
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-muted">Phone Number</p>
+          <p className="text-xs font-semibold text-muted">{t("admin.crud.phone")}</p>
           <div className="flex items-center justify-between gap-2 mt-0.5">
             <a
               href={`tel:${order.phone}`}
@@ -77,7 +79,7 @@ export function OrderCustomerCard({
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-muted">Email Address</p>
+          <p className="text-xs font-semibold text-muted">{t("admin.crud.email")}</p>
           <div className="flex items-center justify-between gap-2 mt-0.5">
             <a
               href={`mailto:${order.email}`}
@@ -106,7 +108,7 @@ export function OrderCustomerCard({
 
         <div className="border-t border-line/60 pt-3">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-muted">Shipping Address</p>
+            <p className="text-xs font-semibold text-muted">{t("admin.crud.shippingAddressLabel")}</p>
             <Button
               variant="ghost"
               size="sm"
@@ -165,7 +167,7 @@ export function OrderCustomerCard({
 
         {order.notes && (
           <div className="border-t border-line/60 pt-3">
-            <p className="text-xs font-semibold text-muted">Customer Order Notes</p>
+            <p className="text-xs font-semibold text-muted">{t("admin.crud.customerOrderNotes")}</p>
             <p className="text-xs text-ink bg-canvas p-2.5 rounded-lg border border-line mt-1 whitespace-pre-wrap">
               {order.notes}
             </p>

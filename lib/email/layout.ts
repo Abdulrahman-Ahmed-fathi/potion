@@ -1,4 +1,6 @@
 import { escapeHtml } from "./escape";
+import type { EmailLocale } from "./copy";
+import { getEmailCopy } from "./copy";
 
 export const brandColors = {
   primary: "#A82D49",
@@ -19,6 +21,7 @@ export interface EmailLayoutProps {
   footerText?: string;
   phone?: string;
   whatsapp?: string;
+  locale?: EmailLocale;
 }
 
 export function emailLayout({
@@ -28,12 +31,14 @@ export function emailLayout({
   footerText,
   phone,
   whatsapp,
+  locale = "en",
 }: EmailLayoutProps): string {
+  const copy = getEmailCopy(locale);
   const safeStoreName = escapeHtml(storeName);
   const safePreheader = preheader ? escapeHtml(preheader) : "";
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${locale === "ar" ? "ar-EG" : "en"}" dir="${copy.direction}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,18 +49,17 @@ export function emailLayout({
   </style>
   <![endif]-->
   <style type="text/css">
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
     body {
       margin: 0 !important;
       padding: 0 !important;
       background-color: ${brandColors.canvas} !important;
       color: ${brandColors.ink} !important;
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+      font-family: ${copy.font} !important;
       -webkit-font-smoothing: antialiased;
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:${brandColors.canvas};color:${brandColors.ink};">
+<body dir="${copy.direction}" style="margin:0;padding:0;background-color:${brandColors.canvas};color:${brandColors.ink};font-family:${copy.font};">
   ${
     safePreheader
       ? `<div style="display:none;font-size:1px;color:${brandColors.canvas};line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">
@@ -81,7 +85,7 @@ export function emailLayout({
 
           <!-- Main Content Area -->
           <tr>
-            <td style="padding:32px 28px;background-color:${brandColors.surface};color:${brandColors.ink};font-size:14px;line-height:1.6;">
+            <td dir="${copy.direction}" align="${locale === "ar" ? "right" : "left"}" style="padding:32px 28px;background-color:${brandColors.surface};color:${brandColors.ink};font-size:14px;line-height:1.8;text-align:${locale === "ar" ? "right" : "left"};font-family:${copy.font};">
               ${content}
             </td>
           </tr>
@@ -90,13 +94,13 @@ export function emailLayout({
           <tr>
             <td style="padding:24px 28px;background-color:${brandColors.blush};border-top:1px solid ${brandColors.line};text-align:center;color:${brandColors.muted};font-size:12px;line-height:1.6;">
               <p style="margin:0 0 6px;font-weight:600;color:${brandColors.burgundy};">
-                ${safeStoreName} • Cash on Delivery
+                ${safeStoreName} • ${copy.footerCod}
               </p>
-              ${phone ? `<p style="margin:2px 0;">Phone: <a href="tel:${phone}" style="color:${brandColors.primary};text-decoration:none;">${escapeHtml(phone)}</a></p>` : ""}
-              ${whatsapp ? `<p style="margin:2px 0;">WhatsApp: <a href="https://wa.me/${whatsapp.replace(/\\D/g, "")}" style="color:${brandColors.primary};text-decoration:none;">${escapeHtml(whatsapp)}</a></p>` : ""}
+              ${phone ? `<p style="margin:2px 0;">${copy.phoneLabel}: <a dir="ltr" href="tel:${phone}" style="color:${brandColors.primary};text-decoration:none;">${escapeHtml(phone)}</a></p>` : ""}
+              ${whatsapp ? `<p style="margin:2px 0;">${copy.whatsappLabel}: <a dir="ltr" href="https://wa.me/${whatsapp.replace(/\\D/g, "")}" style="color:${brandColors.primary};text-decoration:none;">${escapeHtml(whatsapp)}</a></p>` : ""}
               ${footerText ? `<p style="margin:8px 0 0;font-size:11px;color:${brandColors.muted};">${escapeHtml(footerText)}</p>` : ""}
               <p style="margin:8px 0 0;font-size:11px;color:${brandColors.muted};">
-                © ${new Date().getFullYear()} ${safeStoreName}. All rights reserved.
+                © ${new Date().getFullYear()} ${safeStoreName}. ${copy.allRights}
               </p>
             </td>
           </tr>

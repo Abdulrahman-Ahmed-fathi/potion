@@ -27,16 +27,9 @@ export async function POST(
 
     const { result, notes } = parsed.data;
 
-    const labels: Record<string, string> = {
-      ANSWERED: "Call answered",
-      NO_ANSWER: "No answer",
-      BUSY: "Line busy",
-      WRONG_NUMBER: "Wrong number",
-    };
-
-    const logMessage = notes
-      ? `${labels[result]}: ${notes}`
-      : labels[result];
+    const messageKey = notes
+      ? "i18n.admin.events.contactLoggedWithNote"
+      : "i18n.admin.events.contactLogged";
 
     const updated = await prisma.$transaction(async (tx) => {
       // If no answer or wrong number, update confirmationStatus
@@ -56,8 +49,8 @@ export async function POST(
         data: {
           orderId: params.id,
           type: "CONTACT",
-          message: logMessage,
-          meta: JSON.stringify({ result, notes: notes || null }),
+          message: messageKey,
+          meta: JSON.stringify({ result, ...(notes ? { notes } : {}) }),
           actorEmail: adminUser.email || null,
         },
       });

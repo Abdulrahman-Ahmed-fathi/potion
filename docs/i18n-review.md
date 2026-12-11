@@ -916,3 +916,2900 @@ These Arabic metadata values are used when the corresponding database fields are
 | productMetadata.type.BODYCARE | body care product | منتج عناية بالجسم |
 | productMetadata.type.BUNDLE | beauty and fragrance bundle | باقة عناية وعطور |
 | productMetadata.descriptionFallback | Discover [product name], an original [product type] from POTION, delivered across Egypt. | اكتشف [اسم المنتج]، [نوع المنتج] من POTION، مع التوصيل إلى جميع أنحاء مصر. |
+
+## Phase 8–9 admin and communication review
+
+### nav.dashboard
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.dashboard | Dashboard | لوحة التحكم |
+
+### nav.orders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.orders | Orders | الطلبات |
+
+### nav.products
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.products | Products | المنتجات |
+
+### nav.brands
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.brands | Brands | الماركات |
+
+### nav.categories
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.categories | Categories | الفئات |
+
+### nav.shipping
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.shipping | Shipping | الشحن |
+
+### nav.messages
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.messages | Messages | الرسائل |
+
+### nav.settings
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.settings | Settings | الإعدادات |
+
+### nav.users
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.users | Admin Users | حسابات الإدارة |
+
+### nav.activity
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.activity | Activity Log | سجل النشاط |
+
+### nav.profile
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.profile | Profile | الملف الشخصي |
+
+### nav.logout
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| nav.logout | Sign out | تسجيل الخروج |
+
+### profile.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.title | My Profile | الملف الشخصي |
+
+### profile.subtitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.subtitle | Manage your password, dashboard language, and session security. | إدارة كلمة المرور، ولغة لوحة التحكم، وأمان الجلسات. |
+
+### profile.mustChangeBanner
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.mustChangeBanner | You are using a temporary password. Please change your password now. | أنت تستخدم كلمة مرور مؤقتة، يرجى تغيير كلمة المرور الآن. |
+
+### profile.accountInfo
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.accountInfo | Account Information | بيانات الحساب |
+
+### profile.email
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.email | Email | البريد الإلكتروني |
+
+### profile.role
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.role | Role | الصلاحية |
+
+### profile.lastLogin
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.lastLogin | Last Login | آخر تسجيل دخول |
+
+### profile.never
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.never | Never | لم يسجل بعد |
+
+### profile.languageTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.languageTitle | Dashboard Language | لغة لوحة التحكم |
+
+### profile.languageSaved
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.languageSaved | Dashboard language updated. | تم تحديث لغة لوحة التحكم. |
+
+### profile.saveLanguage
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.saveLanguage | Save Language | حفظ اللغة |
+
+### profile.passwordTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.passwordTitle | Change Password | تغيير كلمة المرور |
+
+### profile.currentPassword
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.currentPassword | Current Password | كلمة المرور الحالية |
+
+### profile.newPassword
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.newPassword | New Password (min 10 characters) | كلمة المرور الجديدة (10 أحرف على الأقل) |
+
+### profile.confirmPassword
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.confirmPassword | Confirm New Password | تأكيد كلمة المرور الجديدة |
+
+### profile.passwordMismatch
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.passwordMismatch | Passwords do not match. | كلمتا المرور غير متطابقتين. |
+
+### profile.passwordTooShort
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.passwordTooShort | New password must be at least 10 characters. | يجب أن تتكون كلمة المرور الجديدة من 10 أحرف على الأقل. |
+
+### profile.passwordChanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.passwordChanged | Password updated. Other active sessions have been signed out. | تم تحديث كلمة المرور، وتم تسجيل خروج الجلسات الأخرى. |
+
+### profile.changePassword
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| profile.changePassword | Update Password | تحديث كلمة المرور |
+
+### users.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.title | Admin Users | حسابات الإدارة |
+
+### users.subtitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.subtitle | Manage dashboard accounts and roles (Owner only). | إدارة حسابات لوحة التحكم والصلاحيات (للمالك فقط). |
+
+### users.addUser
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.addUser | Add Admin User | إضافة مشرف |
+
+### users.email
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.email | Email | البريد الإلكتروني |
+
+### users.role
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.role | Role | الصلاحية |
+
+### users.status
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.status | Status | الحالة |
+
+### users.lastLogin
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.lastLogin | Last Login | آخر دخول |
+
+### users.actions
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.actions | Actions | الإجراءات |
+
+### users.owner
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.owner | Owner | مالك |
+
+### users.staff
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.staff | Staff | موظف |
+
+### users.active
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.active | Active | نشط |
+
+### users.disabled
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.disabled | Disabled | معطل |
+
+### users.create
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.create | Create User | إنشاء الحساب |
+
+### users.tempPasswordTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.tempPasswordTitle | Temporary Password (shown once) | كلمة المرور المؤقتة (تظهر مرة واحدة) |
+
+### users.tempPasswordHint
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.tempPasswordHint | Copy this password now. The user will be asked to change it on first login. | انسخ كلمة المرور الآن، سيُطلب من المستخدم تغييرها عند أول دخول. |
+
+### users.enable
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.enable | Enable | تفعيل |
+
+### users.disable
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.disable | Disable | تعطيل |
+
+### users.makeOwner
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.makeOwner | Make Owner | ترقية لمالك |
+
+### users.makeStaff
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.makeStaff | Make Staff | تحويل لموظف |
+
+### users.createdToast
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.createdToast | Admin account created. | تم إنشاء حساب المشرف. |
+
+### users.updatedToast
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| users.updatedToast | Admin account updated. | تم تحديث حساب المشرف. |
+
+### activity.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.title | Activity Log | سجل النشاط |
+
+### activity.subtitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.subtitle | Audit trail of admin sign-ins and changes (Owner only). | سجل تسجيلات الدخول والتعديلات الإدارية (للمالك فقط). |
+
+### activity.filterActor
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.filterActor | Filter by email | بحث بالبريد الإلكتروني |
+
+### activity.filterEntity
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.filterEntity | All types | جميع الأنواع |
+
+### activity.from
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.from | From | من |
+
+### activity.to
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.to | To | إلى |
+
+### activity.apply
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.apply | Filter | تصفية |
+
+### activity.clear
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.clear | Clear | مسح |
+
+### activity.when
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.when | When | الوقت |
+
+### activity.actor
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.actor | Actor | المسؤول |
+
+### activity.action
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.action | Action | الإجراء |
+
+### activity.target
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.target | Target | العنصر |
+
+### activity.summary
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.summary | Summary | الملخص |
+
+### activity.empty
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.empty | No activity entries match your filters. | لا توجد سجلات تطابق البحث. |
+
+### activity.prev
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.prev | Previous | السابق |
+
+### activity.next
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.next | Next | التالي |
+
+### activity.pageOf
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.pageOf | Page {page} of {totalPages} | صفحة {page} من {totalPages} |
+
+### activity.entity
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| activity.entity.AdminUser | Admin user | مدير |
+| activity.entity.Product | Product | منتج |
+| activity.entity.Bundle | Bundle | باقة |
+| activity.entity.Brand | Brand | ماركة |
+| activity.entity.Category | Category | فئة |
+| activity.entity.Order | Order | طلب |
+| activity.entity.ShippingRate | Shipping rate | سعر شحن |
+| activity.entity.SiteSettings | Site settings | إعدادات المتجر |
+| activity.entity.ContactMessage | Contact message | رسالة عميل |
+
+### orders.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.title | Orders | الطلبات |
+
+### orders.status
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.status.PENDING | Pending | قيد الانتظار |
+| orders.status.CONFIRMED | Confirmed | تم التأكيد |
+| orders.status.PROCESSING | Processing | قيد التجهيز |
+| orders.status.SHIPPED | Shipped | تم الشحن |
+| orders.status.DELIVERED | Delivered | تم التسليم |
+| orders.status.CANCELLED | Cancelled | ملغي |
+
+### orders.amountDue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.amountDue | Amount due | المبلغ المستحق |
+
+### orders.phoneConfirmation
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.phoneConfirmation | Phone confirmation | التأكيد بالتليفون |
+
+### orders.courierName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.courierName | Courier Name | شركة الشحن |
+
+### orders.trackingNumber
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.trackingNumber | Tracking Number | رقم التتبع |
+
+### orders.deliverySheet
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.deliverySheet | Delivery Sheet | ورقة التوصيل |
+
+### orders.oldAmountDue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.oldAmountDue | Old amount due | المبلغ المستحق السابق |
+
+### orders.newAmountDue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.newAmountDue | New amount due | المبلغ المستحق الجديد |
+
+### orders.difference
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| orders.difference | Difference | الفرق |
+
+### settings.sendStatusEmails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| settings.sendStatusEmails | Send status emails to customers | إرسال رسائل تحديث الحالة للعملاء |
+
+### settings.enableDeliverySheet
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| settings.enableDeliverySheet | Enable delivery sheet | تفعيل ورقة التوصيل |
+
+### settings.ownerNotificationEmail
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| settings.ownerNotificationEmail | Owner notification email | بريد إشعارات المالك |
+
+### settings.previewStore
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| settings.previewStore | Preview Store | معاينة المتجر |
+
+### settings.refreshed
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| settings.refreshed | Settings saved — public storefront cache refreshed. | تم حفظ الإعدادات وتحديث واجهة المتجر. |
+
+### policies.shipping
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| policies.shipping | Shipping Policy | سياسة الشحن |
+
+### policies.returns
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| policies.returns | Returns & Exchanges | سياسة الاسترجاع والاستبدال |
+
+### policies.privacy
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| policies.privacy | Privacy Policy | سياسة الخصوصية |
+
+### policies.terms
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| policies.terms | Terms & Conditions | الشروط والأحكام |
+
+### messages.new
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.new | NEW | جديد |
+
+### messages.replied
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.replied | REPLIED | تم الرد |
+
+### messages.archived
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.archived | ARCHIVED | مؤرشف |
+
+### messages.replyEmail
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.replyEmail | Reply Email | رد بالبريد |
+
+### messages.replyWhatsApp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.replyWhatsApp | WhatsApp | واتساب |
+
+### messages.archive
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| messages.archive | Archive | أرشفة |
+
+### products.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.title | Products | المنتجات |
+
+### products.draftHidden
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.draftHidden | Draft (hidden) | مسودة (مخفي) |
+
+### products.published
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.published | Published | منشور |
+
+### products.publish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.publish | Publish | نشر |
+
+### products.lowStockAlerts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.lowStockAlerts | Low Stock Alerts | تنبيهات انخفاض المخزون |
+
+### products.stockHistory
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.stockHistory | Stock History | سجل حركة المخزون |
+
+### products.unsavedChanges
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.unsavedChanges | You have unsaved changes. Are you sure you want to leave this page? | لديك تغييرات غير محفوظة. هل أنت متأكد من مغادرة الصفحة؟ |
+
+### products.exportCsv
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.exportCsv | Export CSV | تصدير CSV |
+
+### products.importCsv
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.importCsv | Import CSV | استيراد CSV |
+
+### products.dryRunPreview
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.dryRunPreview | Dry-Run Preview | معاينة الاستيراد |
+
+### products.slugConflict
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.slugConflict | This slug is already in use. | هذا الرابط مستخدم بالفعل. |
+
+### products.bundleSchedule
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| products.bundleSchedule | Bundle Availability Schedule | فترة توفر الباقة |
+
+### topbar.portal
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.portal | Admin Portal | بوابة الإدارة |
+
+### topbar.notifications
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.notifications | Notifications | الإشعارات |
+
+### topbar.recentOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.recentOrders | Recent Orders | أحدث الطلبات |
+
+### topbar.noRecentOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.noRecentOrders | No recent orders | لا توجد طلبات حديثة |
+
+### topbar.pendingNotice
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.pendingNotice | {count, plural, one {# pending order requires action} other {# pending orders require action}} | {count, plural, zero {لا توجد طلبات معلقة} one {طلب واحد معلق يحتاج إلى إجراء} two {طلبان معلقان يحتاجان إلى إجراء} few {# طلبات معلقة تحتاج إلى إجراء} many {# طلبًا معلقًا يحتاج إلى إجراء} other {# طلب معلق يحتاج إلى إجراء}} |
+
+### topbar.switchArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.switchArabic | Switch dashboard to Arabic | التبديل إلى لوحة التحكم باللغة العربية |
+
+### topbar.switchEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.switchEnglish | Switch dashboard to English | التبديل إلى لوحة التحكم باللغة الإنجليزية |
+
+### topbar.languageError
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| topbar.languageError | Could not change dashboard language. | تعذر تغيير لغة لوحة التحكم. |
+
+### dashboard.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.title | Dashboard | لوحة التحكم |
+
+### dashboard.description
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.description | Overview of your store performance, revenue and recent orders. | نظرة عامة على أداء المتجر والطلبات والمنتجات. |
+
+### dashboard.ordersLast30
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
+
+### dashboard.ordersByStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
+
+### dashboard.recentOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.recentOrders | Recent Orders | أحدث الطلبات |
+
+### dashboard.viewAll
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.viewAll | View all orders | عرض كل الطلبات |
+
+### dashboard.orderNumber
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.orderNumber | Order # | رقم الطلب |
+
+### dashboard.customer
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.customer | Customer | العميل |
+
+### dashboard.total
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.total | Total | الإجمالي |
+
+### dashboard.status
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.status | Status | الحالة |
+
+### dashboard.date
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.date | Date | التاريخ |
+
+### dashboard.noOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.noOrders | No recent orders. | لا توجد طلبات حتى الآن. |
+
+### dashboard.totalOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.totalOrders | Total Orders | إجمالي الطلبات |
+
+### dashboard.pendingOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.pendingOrders | Pending Orders | الطلبات قيد الانتظار |
+
+### dashboard.revenue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.revenue | Revenue | الإيرادات |
+
+### dashboard.activeProducts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.activeProducts | Active Products | المنتجات النشطة |
+
+### dashboard.lowStock
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.lowStock | Low Stock | مخزون منخفض |
+
+### dashboard.manageProducts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.manageProducts | Manage Products | إدارة المنتجات |
+
+### dashboard.viewOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.viewOrders | View Orders | عرض الطلبات |
+
+### dashboard.welcome
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.welcome | Welcome to your dashboard | مرحبًا بك في لوحة التحكم |
+
+### dashboard.emptyHint
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.emptyHint | Add products and start receiving orders to see your stats here. | ستظهر هنا ملخصات المتجر والطلبات بعد بدء استقبال الطلبات. |
+
+### dashboard.noOrdersYet
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.noOrdersYet | No orders yet | لا توجد طلبات بعد |
+
+### dashboard.view
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| dashboard.view | View | عرض |
+
+### common.cancel
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.cancel | Cancel | إلغاء |
+
+### common.save
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.save | Save | حفظ |
+
+### common.search
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.search | Search | بحث |
+
+### common.filter
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.filter | Filter | تصفية |
+
+### common.clear
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.clear | Clear | مسح |
+
+### common.loading
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.loading | Loading... | جارٍ التحميل... |
+
+### common.error
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.error | Something went wrong. | حدث خطأ. يرجى المحاولة مرة أخرى. |
+
+### common.confirm
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.confirm | Confirm | تأكيد |
+
+### common.delete
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.delete | Delete | حذف |
+
+### common.edit
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.edit | Edit | تعديل |
+
+### common.actions
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.actions | Actions | الإجراءات |
+
+### common.previous
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.previous | Previous | السابق |
+
+### common.next
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.next | Next | التالي |
+
+### common.pageOf
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.pageOf | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
+
+### common.yes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.yes | Yes | نعم |
+
+### common.no
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.no | No | لا |
+
+### common.close
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| common.close | Close | إغلاق |
+
+### sidebar.more
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| sidebar.more | More | المزيد |
+
+### sidebar.moreSections
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| sidebar.moreSections | More admin sections | أقسام إضافية |
+
+### login.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.title | Secure Administrator Sign In | تسجيل الدخول إلى لوحة التحكم |
+
+### login.email
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.email | Email Address | البريد الإلكتروني |
+
+### login.password
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.password | Password | كلمة المرور |
+
+### login.authenticating
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.authenticating | Authenticating... | جارٍ تسجيل الدخول... |
+
+### login.submit
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.submit | Enter Dashboard | تسجيل الدخول |
+
+### login.invalid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.invalid | Invalid email or password | البريد الإلكتروني أو كلمة المرور غير صحيحة. |
+
+### login.tooMany
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.tooMany | Too many failed attempts. Please try again in 15 minutes. | محاولات كثيرة. يرجى المحاولة بعد 15 دقيقة. |
+
+### login.network
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.network | Could not reach the server. Check your connection and try again. | تعذر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى. |
+
+### login.emailRequired
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.emailRequired | Email is required. | يرجى إدخال البريد الإلكتروني. |
+
+### login.emailInvalid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.emailInvalid | Enter a valid email address. | يرجى إدخال بريد إلكتروني صحيح. |
+
+### login.passwordRequired
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| login.passwordRequired | Password is required. | يرجى إدخال كلمة المرور. |
+
+### charts.ordersLast30
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| charts.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
+
+### charts.ordersByStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| charts.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
+
+### events.statusChanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.statusChanged | Status changed from {from} to {to} | تغيرت حالة الطلب من {from} إلى {to} |
+
+### events.confirmedByPhone
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.confirmedByPhone | Order confirmed with customer | تم تأكيد الطلب عبر الهاتف |
+
+### events.paymentCollected
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.paymentCollected | Payment collected: {amount} EGP | تم تسجيل تحصيل {amount} جنيه |
+
+### events.paymentCollectedDelivery
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.paymentCollectedDelivery | Payment collected on delivery: {amount} EGP | تم تسجيل تحصيل {amount} جنيه عند التسليم |
+
+### events.deliveryFeeChanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.deliveryFeeChanged | Delivery fee updated to {amount} EGP | تم تحديث رسوم الشحن إلى {amount} جنيه |
+
+### events.deliveryFeeCleared
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.deliveryFeeCleared | Delivery fee cleared (pending) | تم حذف رسوم الشحن المخصصة |
+
+### events.shippedWithCourier
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.shippedWithCourier | Shipment details saved for {courier} | تم شحن الطلب عبر {courier} |
+
+### events.contactLogged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.contactLogged | Customer contact logged: {result} | تم تسجيل محاولة التواصل: {result} |
+
+### events.contactResult
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.contactResult.ANSWERED | Call answered | تم الرد |
+| events.contactResult.NO_ANSWER | No answer | لا يوجد رد |
+| events.contactResult.BUSY | Line busy | الخط مشغول |
+| events.contactResult.WRONG_NUMBER | Wrong number | رقم غير صحيح |
+
+### events.contactLoggedWithNote
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.contactLoggedWithNote | Customer contact logged: {result}. Note: {notes} | تم تسجيل محاولة التواصل: {result}، ملاحظة: {notes} |
+
+### events.shippedDetails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| events.shippedDetails | Shipping details saved ? courier: {courier}, tracking: {trackingNumber} | تم شحن الطلب عبر {courier}، رقم التتبع: {trackingNumber} |
+
+### confirm.yes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| confirm.yes | Confirm | تأكيد |
+
+### confirm.no
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| confirm.no | Cancel | إلغاء |
+
+### crud.newBrand
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newBrand | newBrand | ماركة جديدة |
+
+### crud.brandNameEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandNameEnglish | Brand Name (English) * | اسم الماركة بالإنجليزية * |
+
+### crud.urlSlug
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.urlSlug | URL Slug * | معرّف الرابط * |
+
+### crud.descriptionEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.descriptionEnglish | Description (English) | الوصف بالإنجليزية |
+
+### crud.ownLine
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ownLine | POTION Own Line | من مجموعة POTION الخاصة |
+
+### crud.activeStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.activeStatus | Active Status | حالة النشاط |
+
+### crud.order
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.order | Order | الترتيب |
+
+### crud.logo
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.logo | Logo | الشعار |
+
+### crud.brandName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandName | Brand Name | اسم الماركة |
+
+### crud.type
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.type | Type | النوع |
+
+### crud.products
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.products | Products | المنتجات |
+
+### crud.status
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.status | Status | الحالة |
+
+### crud.actions
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.actions | Actions | الإجراءات |
+
+### crud.storefrontPreview
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.storefrontPreview | Storefront Brands Dropdown Preview | معاينة الماركات النشطة في المتجر |
+
+### crud.activeBrandsOrder
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.activeBrandsOrder | Active brands in display order | الترتيب النشط حسب العرض |
+
+### crud.noActiveBrands
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noActiveBrands | No active brands. | لا توجد ماركات نشطة. |
+
+### crud.newCategory
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newCategory | New Category | فئة جديدة |
+
+### crud.nameEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.nameEnglish | Name (English) * | الاسم بالإنجليزية * |
+
+### crud.name
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.name | Name | الاسم |
+
+### crud.slug
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.slug | Slug | معرّف الرابط |
+
+### crud.image
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.image | Image | الصورة |
+
+### crud.uploaded
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.uploaded | Uploaded | تم الرفع |
+
+### crud.none
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.none | None | لا يوجد |
+
+### crud.save
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.save | Save | حفظ |
+
+### crud.cancel
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.cancel | Cancel | إلغاء |
+
+### crud.customerMessages
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerMessages | Customer Messages | رسائل العملاء |
+
+### crud.shippingTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.shippingTitle | Shipping prices & delivery windows | إعداد أسعار الشحن حسب المحافظة |
+
+### crud.noMatch
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noMatch | No match | لا توجد نتائج |
+
+### crud.settingsTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.settingsTitle | Store Settings & Homepage Control | إعدادات محتوى المتجر والهوية |
+
+### crud.visible
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.visible | Visible | ظاهر |
+
+### crud.heroHeadline
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.heroHeadline | Hero Headline (English) | العنوان الرئيسي بالإنجليزية |
+
+### crud.heroSubtitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.heroSubtitle | Hero Subtitle / Description (English) | العنوان الفرعي بالإنجليزية |
+
+### crud.primaryButton
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.primaryButton | Primary Button Text (English) | نص الزر الرئيسي بالإنجليزية |
+
+### crud.primaryLink
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.primaryLink | Primary Button Link | رابط الزر الرئيسي |
+
+### crud.secondaryButton
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.secondaryButton | Secondary Button Text | نص الزر الثانوي |
+
+### crud.secondaryLink
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.secondaryLink | Secondary Button Link | رابط الزر الثانوي |
+
+### crud.title
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.title | Title | العنوان |
+
+### crud.description
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.description | Description | الوصف |
+
+### crud.brandStory
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandStory | POTION Brand Story Section | قصة POTION |
+
+### crud.brandStoryHeading
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandStoryHeading | Brand Story Heading (English) | عنوان القصة بالإنجليزية |
+
+### crud.brandStoryProse
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandStoryProse | Brand Story Prose (English) | نص القصة بالإنجليزية |
+
+### crud.lightSurface
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.lightSurface | Light Surface / Header | خلفية فاتحة / بيضاء |
+
+### crud.footerBackground
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.footerBackground | Burgundy Footer Background | خلفية التذييل الوردية |
+
+### crud.identity
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.identity | Store Identity & Contact | هوية العلامة التجارية |
+
+### crud.storeName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.storeName | Store Name (English) | اسم المتجر بالإنجليزية |
+
+### crud.tagline
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.tagline | Tagline | الشعار المختصر |
+
+### crud.contactPhone
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.contactPhone | Contact Phone | هاتف التواصل |
+
+### crud.contactEmail
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.contactEmail | Contact Email | بريد التواصل |
+
+### crud.whatsappNumber
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.whatsappNumber | WhatsApp Number (digits with country code) | رقم واتساب مع رمز الدولة |
+
+### crud.unsavedChanges
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.unsavedChanges | You have unsaved changes | لديك تغييرات غير محفوظة |
+
+### crud.ordersEmpty
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ordersEmpty | No orders found | لا توجد طلبات حتى الآن |
+
+### crud.ordersFilterEmpty
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ordersFilterEmpty | No orders match the current filter criteria. Try clearing your search or status tabs. | لا توجد طلبات تطابق عوامل التصفية. جرّب تعديل البحث أو عوامل التصفية. |
+
+### crud.orderTime
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.orderTime | Order & Time | وقت الطلب |
+
+### crud.destination
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.destination | Destination | وجهة الشحن |
+
+### crud.items
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.items | Items | المنتجات |
+
+### crud.amountCollect
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.amountCollect | Amount to Collect | المبلغ المستحق عند التسليم |
+
+### crud.view
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.view | View | عرض |
+
+### crud.copied
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.copied | Copied {orderNumber} | تم نسخ {orderNumber} |
+
+### crud.confirmed
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.confirmed | Confirmed | تم التأكيد |
+
+### crud.toCollect
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.toCollect | To collect: | المبلغ للتحصيل: |
+
+### crud.previous
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.previous | Previous | السابق |
+
+### crud.next
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.next | Next | التالي |
+
+### crud.page
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.page | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
+
+### crud.searchOrders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.searchOrders | Search by order #, customer, phone... | ابحث بالاسم أو الهاتف أو رقم الطلب... |
+
+### crud.allGovernorates
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.allGovernorates | All Governorates | كل المحافظات |
+
+### crud.allTypes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.allTypes | All Types | كل الأنواع |
+
+### crud.perfumes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.perfumes | Perfumes | العطور |
+
+### crud.skincare
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.skincare | Skincare | العناية بالبشرة |
+
+### crud.bodyCare
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bodyCare | Body Care | العناية بالجسم |
+
+### crud.giftSets
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.giftSets | Gift Sets | مجموعات الهدايا |
+
+### crud.bundles
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bundles | Bundles | الباقات |
+
+### crud.allBrands
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.allBrands | All Brands | كل الماركات |
+
+### crud.allCategories
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.allCategories | All Categories | كل الفئات |
+
+### crud.allStatuses
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.allStatuses | All Statuses | كل الحالات |
+
+### crud.published
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.published | Published | منشور |
+
+### crud.draftHidden
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.draftHidden | Draft (hidden) | مسودة (مخفي) |
+
+### crud.product
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.product | Product | المنتج |
+
+### crud.typeBrand
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.typeBrand | Type / Brand | النوع / الماركة |
+
+### crud.priceStock
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.priceStock | Price & Stock | السعر والمخزون |
+
+### crud.visibility
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.visibility | Visibility | الظهور |
+
+### crud.newItem
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newItem | New | جديد |
+
+### crud.changed
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.changed | Changed | تم التعديل |
+
+### crud.unchanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.unchanged | Unchanged | بلا تغيير |
+
+### crud.invalid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.invalid | Invalid | غير صالح |
+
+### crud.row
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.row | Row | صف |
+
+### crud.slugSize
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.slugSize | Slug / Size | المعرّف / الحجم |
+
+### crud.details
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.details | Details | التفاصيل |
+
+### crud.startsAt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.startsAt | Starts At | يبدأ في |
+
+### crud.endsAt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.endsAt | Ends At | ينتهي في |
+
+### crud.lowStockThreshold
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.lowStockThreshold | Low-Stock Alert Threshold | حد تنبيه المخزون المنخفض |
+
+### crud.concentration
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.concentration | Concentration | التركيز |
+
+### crud.gender
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.gender | Gender | الجنس |
+
+### crud.unisex
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.unisex | Unisex | للجنسين |
+
+### crud.men
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.men | Men | للرجال |
+
+### crud.women
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.women | Women | للنساء |
+
+### crud.fragranceFamily
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragranceFamily | Fragrance Family (English) | عائلة العطر بالإنجليزية |
+
+### crud.fragranceNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragranceNotes | Fragrance Pyramid Notes | نفحات العطر |
+
+### crud.topNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.topNotes | Top Notes ? English | النفحات العليا بالإنجليزية |
+
+### crud.heartNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.heartNotes | Heart Notes ? English | النفحات الوسطى بالإنجليزية |
+
+### crud.baseNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.baseNotes | Base Notes ? English | النفحات الأساسية بالإنجليزية |
+
+### crud.skinHair
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.skinHair | Target Skin / Hair Type (English) | نوع البشرة / الشعر بالإنجليزية |
+
+### crud.ingredients
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ingredients | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
+
+### crud.howToUse
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.howToUse | How To Use (English) | طريقة الاستخدام بالإنجليزية |
+
+### crud.recommendedImage
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.recommendedImage | Recommended image size & aspect ratio | ارفع صورًا مربعة واضحة للمنتج |
+
+### crud.coverAlt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.coverAlt | Cover Image Alt Text (English) | النص البديل للغلاف بالإنجليزية |
+
+### crud.coverAltAr
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.coverAltAr | Cover Image Alt Text (Arabic) | النص البديل للغلاف بالعربية |
+
+### crud.stockHistory
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.stockHistory | Stock History | سجل تغييرات المخزون |
+
+### crud.whenEgypt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.whenEgypt | When (Egypt) | موعد مصر (القاهرة) |
+
+### crud.variant
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.variant | Variant | المتغير |
+
+### crud.change
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.change | Change | التغيير |
+
+### crud.reason
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reason | Reason | السبب |
+
+### crud.actorOrder
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.actorOrder | Actor / Order | المستخدم / الترتيب |
+
+### crud.confirmedPhone
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.confirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
+
+### crud.attentionItems
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.attentionItems | Order Attention Items: | عناصر تحتاج إلى مراجعة: |
+
+### crud.feeMissing
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.feeMissing | Delivery fee has not been recorded yet. | لم يُضبط سعر الشحن بعد. |
+
+### crud.customerName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerName | Customer Name | اسم العميل |
+
+### crud.phoneNumber
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.phoneNumber | Phone Number | رقم الهاتف |
+
+### crud.emailAddress
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.emailAddress | Email Address | البريد الإلكتروني |
+
+### crud.shippingAddress
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.shippingAddress | Shipping Address | عنوان الشحن |
+
+### crud.customerNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerNotes | Customer Order Notes | ملاحظات العميل للطلب |
+
+### crud.courier
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.courier | Courier: | شركة الشحن: |
+
+### crud.tracking
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.tracking | Tracking: | رقم التتبع: |
+
+### crud.subtotalProducts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.subtotalProducts | Products Subtotal | إجمالي المنتجات |
+
+### crud.discount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.discount | Discount | الخصم |
+
+### crud.deliveryFee
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliveryFee | Delivery Fee | رسوم الشحن |
+
+### crud.oldAmount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.oldAmount | Old amount due: | المبلغ السابق: |
+
+### crud.newAmount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newAmount | New amount due: | المبلغ الجديد: |
+
+### crud.difference
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.difference | Difference: | الفرق: |
+
+### crud.cashDue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.cashDue | Total Cash Due on Delivery | المبلغ النقدي المستحق عند التسليم |
+
+### crud.cancelConfirm
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.cancelConfirm | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
+
+### crud.amountEGP
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.amountEGP | Amount in EGP | المبلغ بالجنيه المصري |
+
+### crud.courierOptional
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.courierOptional | Courier Name (optional) | اسم شركة الشحن (اختياري) |
+
+### crud.trackingOptional
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.trackingOptional | Tracking Number (optional) | رقم التتبع (اختياري) |
+
+### crud.filter
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.filter | Filter | تصفية |
+
+### crud.updating
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.updating | Updating... | جارٍ التحديث... |
+
+### crud.newest
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newest | Newest First | الأحدث أولًا |
+
+### crud.oldest
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.oldest | Oldest First | الأقدم أولًا |
+
+### crud.highest
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.highest | Highest Amount | الأعلى سعرًا |
+
+### crud.lowest
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.lowest | Lowest Amount | الأقل سعرًا |
+
+### crud.addNewProduct
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.addNewProduct | Add New Product | إضافة منتج جديد |
+
+### crud.editProduct
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.editProduct | Edit Product | تعديل المنتج |
+
+### crud.deliverySheet
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliverySheet | Printable A5 Delivery Sheet | نموذج تسليم قابل للطباعة بحجم A5 |
+
+### crud.deliveryNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliveryNotes | Delivery Notes | ملاحظات التوصيل |
+
+### crud.failedBrands
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.failedBrands | Failed to load brands | تعذر تحميل الماركات |
+
+### crud.bodyCareType
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bodyCareType | Body Care | العناية بالجسم |
+
+### crud.bestSeller
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bestSeller | Best Seller | الأكثر مبيعًا |
+
+### crud.bestSellerHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bestSellerHelp | Top seller badge | شارة المنتج الأكثر مبيعًا |
+
+### crud.newArrival
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newArrival | New Arrival | وصل حديثًا |
+
+### crud.newArrivalHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.newArrivalHelp | New badge | شارة منتج جديد |
+
+### crud.primaryButtonLink
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.primaryButtonLink | Primary Button Link | رابط الزر الرئيسي |
+
+### crud.secondaryButtonText
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.secondaryButtonText | Secondary Button Text | نص الزر الثانوي |
+
+### crud.secondaryButtonLink
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.secondaryButtonLink | Secondary Button Link | رابط الزر الثانوي |
+
+### crud.brandStorySection
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandStorySection | POTION Brand Story Section | قسم قصة POTION |
+
+### crud.burgundyFooter
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.burgundyFooter | Burgundy Footer Background | خلفية التذييل باللون العنابي |
+
+### crud.sendStatusEmails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.sendStatusEmails | Send status emails to customers | إرسال رسائل الحالة إلى العملاء |
+
+### crud.enableDeliverySheet
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.enableDeliverySheet | Enable delivery sheet | تفعيل نموذج التسليم |
+
+### crud.fragrancePyramid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragrancePyramid | Fragrance Pyramid Notes | نفحات العطر |
+
+### crud.recentEvents
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.recentEvents | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
+
+### crud.noStockEvents
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noStockEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
+
+### crud.reasonManual
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reasonManual | Manual Edit | تعديل يدوي |
+
+### crud.reasonReserved
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reasonReserved | Order Reserved | حجز طلب |
+
+### crud.reasonCancelled
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reasonCancelled | Order Cancelled | إلغاء طلب |
+
+### crud.reasonReopened
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reasonReopened | Order Reopened | إعادة فتح طلب |
+
+### crud.reasonCsv
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.reasonCsv | CSV Import | استيراد CSV |
+
+### crud.potionOwnLine
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.potionOwnLine | POTION Own Line | منتجات POTION الخاصة |
+
+### crud.potionOwnLineHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.potionOwnLineHelp | Bundle products manufactured by POTION | باقات من منتجات تصنعها POTION |
+
+### crud.partnerBrand
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.partnerBrand | Original Partner Brand | ماركة شريكة |
+
+### crud.partnerBrandHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.partnerBrandHelp | Bundle products from one selected partner brand | باقة من منتجات ماركة شريكة واحدة |
+
+### crud.selectPartner
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.selectPartner | Select Partner Brand * | اختر ماركة شريكة * |
+
+### crud.choosePartner
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.choosePartner | Choose a partner brand… | اختر ماركة شريكة… |
+
+### crud.addComponents
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.addComponents | Add Component Products | إضافة منتجات إلى الباقة |
+
+### crud.pickVariants
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.pickVariants | Pick variants from {brand} | اختر الأحجام من {brand} |
+
+### crud.selectedLines
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.selectedLines | {count, plural, one {# component line selected} other {# component lines selected}} | {count, plural, zero {لم تُحدد منتجات} one {منتج واحد محدد} two {منتجان محددان} few {# منتجات محددة} many {# منتجًا محددًا} other {# منتج محدد}} |
+
+### crud.selectProductSize
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.selectProductSize | Select Product & Size | اختر المنتج والحجم |
+
+### crud.chooseVariant
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.chooseVariant | Choose a product variant… | اختر حجم المنتج… |
+
+### crud.noMatchingProducts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noMatchingProducts | No matching products available for this side. | لا توجد منتجات متاحة لهذا الاختيار. |
+
+### crud.qtyBundle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.qtyBundle | Qty per Bundle | الكمية في الباقة |
+
+### crud.add
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.add | Add | إضافة |
+
+### crud.breakdown
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.breakdown | {count, plural, one {Bundle Component Breakdown (# line)} other {Bundle Component Breakdown (# lines)}} | {count, plural, zero {تفاصيل منتجات الباقة: لا توجد منتجات} one {تفاصيل منتج واحد في الباقة} two {تفاصيل منتجين في الباقة} few {تفاصيل # منتجات في الباقة} many {تفاصيل # منتجًا في الباقة} other {تفاصيل # منتج في الباقة}} |
+
+### crud.derivedStock
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.derivedStock | Derived Available Stock: | المخزون المتاح حسب المكونات: |
+
+### crud.bundleCount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.bundleCount | {count, plural, one {# bundle} other {# bundles}} | {count, plural, zero {لا توجد باقات} one {باقة واحدة} two {باقتان} few {# باقات} many {# باقة} other {# باقة}} |
+
+### crud.regularPriceLine
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.regularPriceLine | Regular: {price} EGP × {quantity} = {total} EGP | السعر الأصلي: {price} جنيه × {quantity} = {total} جنيه |
+
+### crud.effectivePrice
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.effectivePrice | Effective: {price} EGP each | سعر الوحدة: {price} جنيه |
+
+### crud.lineTotal
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.lineTotal | Line Total: {total} EGP | إجمالي المنتج: {total} جنيه |
+
+### crud.removeBundle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.removeBundle | Remove from bundle | إزالة من الباقة |
+
+### crud.singleBundlePrice
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.singleBundlePrice | Single Bundle Price (EGP) * | سعر الباقة (بالجنيه) * |
+
+### crud.examplePrice
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.examplePrice | e.g. 799 | مثال: 799 |
+
+### crud.wholeBundlePrice
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.wholeBundlePrice | One price for the whole bundle. Stored on the default variant. | سعر واحد للباقة كاملة. يُحفظ في الحجم الافتراضي. |
+
+### crud.regularComponentTotal
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.regularComponentTotal | Regular Component Total | إجمالي الأسعار الأصلية |
+
+### crud.componentTotalHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.componentTotalHelp | Sum of components bought separately | مجموع أسعار المنتجات عند شرائها منفردة |
+
+### crud.customerSavings
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerSavings | Customer Savings | وفورات العميل |
+
+### crud.savePercent
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.savePercent | Save {percent}% | وفّر {percent}٪ |
+
+### crud.lowerThanRegular
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.lowerThanRegular | Guaranteed lower than regular purchase price | السعر أقل من سعر الشراء المنفرد |
+
+### crud.productStep
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.productStep | Step 4: Product Specifications ({type}) | الخطوة 4: مواصفات المنتج ({type}) |
+
+### crud.typeSpecific
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.typeSpecific | Type-specific attributes displayed on the storefront product page (English \| Arabic). | تظهر هذه المواصفات حسب نوع المنتج في صفحة المتجر (بالإنجليزية والعربية). |
+
+### crud.concentrationInput
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.concentrationInput | Concentration | التركيز |
+
+### crud.concentrationExample
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.concentrationExample | e.g. Eau de Parfum, Extrait | مثال: ماء عطر، عطر مركز |
+
+### crud.genderInput
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.genderInput | Gender | الفئة |
+
+### crud.fragranceFamilyEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragranceFamilyEnglish | Fragrance Family (English) | عائلة العطر بالإنجليزية |
+
+### crud.fragranceFamilyArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragranceFamilyArabic | Fragrance Family (Arabic) | عائلة العطر بالعربية |
+
+### crud.fragranceFamilyExample
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.fragranceFamilyExample | e.g. Oriental Woody, Citrus Floral | مثال: خشبي شرقي، زهري حمضي |
+
+### crud.topNotesEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.topNotesEnglish | Top Notes — English | النفحات العليا بالإنجليزية |
+
+### crud.topNotesArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.topNotesArabic | Top Notes — Arabic | النفحات العليا بالعربية |
+
+### crud.heartNotesEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.heartNotesEnglish | Heart Notes — English | النفحات الوسطى بالإنجليزية |
+
+### crud.heartNotesArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.heartNotesArabic | Heart Notes — Arabic | النفحات الوسطى بالعربية |
+
+### crud.baseNotesEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.baseNotesEnglish | Base Notes — English | النفحات الأساسية بالإنجليزية |
+
+### crud.baseNotesArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.baseNotesArabic | Base Notes — Arabic | النفحات الأساسية بالعربية |
+
+### crud.skinHairEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.skinHairEnglish | Target Skin / Hair Type (English) | نوع البشرة أو الشعر بالإنجليزية |
+
+### crud.skinHairArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.skinHairArabic | Target Skin / Hair Type (Arabic) | نوع البشرة أو الشعر بالعربية |
+
+### crud.ingredientsEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ingredientsEnglish | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
+
+### crud.ingredientsArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.ingredientsArabic | Key Ingredients (Arabic) | المكونات الرئيسية بالعربية |
+
+### crud.howToUseEnglish
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.howToUseEnglish | How To Use (English) | طريقة الاستخدام بالإنجليزية |
+
+### crud.howToUseArabic
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.howToUseArabic | How To Use (Arabic) | طريقة الاستخدام بالعربية |
+
+### crud.stockEvents
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.stockEvents | Stock History | سجل تغييرات المخزون |
+
+### crud.noEvents
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
+
+### crud.eventCount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.eventCount | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
+
+### crud.when
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.when | When (Egypt) | التوقيت في مصر (القاهرة) |
+
+### crud.startDate
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.startDate | Starts At | يبدأ في |
+
+### crud.endDate
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.endDate | Ends At | ينتهي في |
+
+### crud.stockThreshold
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.stockThreshold | Low-Stock Alert Threshold | حد تنبيه انخفاض المخزون |
+
+### crud.orderConfirmedPhone
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.orderConfirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
+
+### crud.customer
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customer | Customer | العميل |
+
+### crud.phone
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.phone | Phone Number | رقم الهاتف |
+
+### crud.email
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.email | Email Address | البريد الإلكتروني |
+
+### crud.shippingAddressLabel
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.shippingAddressLabel | Shipping Address | عنوان الشحن |
+
+### crud.customerOrderNotes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerOrderNotes | Customer Order Notes | ملاحظات العميل على الطلب |
+
+### crud.cancelOrderQuestion
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.cancelOrderQuestion | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
+
+### crud.amountInEgp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.amountInEgp | Amount in EGP | المبلغ بالجنيه المصري |
+
+### crud.productsSubtotal
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.productsSubtotal | Products Subtotal | إجمالي المنتجات |
+
+### crud.deliveryFeeLabel
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliveryFeeLabel | Delivery Fee | رسوم التوصيل |
+
+### crud.totalCashDue
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.totalCashDue | Total Cash Due on Delivery | إجمالي المبلغ النقدي عند الاستلام |
+
+### crud.deliveryFeeNotRecorded
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliveryFeeNotRecorded | Delivery fee has not been recorded yet. | لم تُسجل رسوم التوصيل بعد. |
+
+### crud.customerDetails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.customerDetails | Customer Details | بيانات العميل |
+
+### crud.scheduleOptional
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.scheduleOptional | Bundle Availability Schedule (Optional) | جدول إتاحة الباقة (اختياري) |
+
+### crud.scheduleHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.scheduleHelp | Outside this window, the bundle is hidden from the storefront and rejected at cart/checkout. | خارج هذه الفترة، لن تظهر الباقة في المتجر ولن يمكن إتمام شرائها. |
+
+### crud.variantsStep
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.variantsStep | Step 3: Sizes, Prices & Inventory | الخطوة 3: الأحجام والأسعار والمخزون |
+
+### crud.variantsHelp
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.variantsHelp | Configure volume/size options with independent pricing and inventory. | أضف خيارات الحجم مع سعر ومخزون مستقل لكل خيار. |
+
+### crud.addSize
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.addSize | Add Size | إضافة حجم |
+
+### crud.cancelOrderTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.cancelOrderTitle | Cancel Order #{orderNumber} | إلغاء الطلب رقم {orderNumber} |
+
+### crud.restoreInventory
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.restoreInventory | All reserved inventory will be automatically restored to stock. | ستُعاد كل الكميات المحجوزة إلى المخزون تلقائيًا. |
+
+### crud.markCancelled
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.markCancelled | The customer order will be marked CANCELLED. | ستتغير حالة الطلب إلى ملغي. |
+
+### crud.back
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.back | Back | رجوع |
+
+### crud.confirmCancellation
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.confirmCancellation | Confirm Cancellation | تأكيد الإلغاء |
+
+### crud.recordCash
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.recordCash | Record Cash Collected | تسجيل المبلغ المحصل |
+
+### crud.amountCollectedPrompt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.amountCollectedPrompt | Confirm the cash amount collected from the courier or customer: | أكد المبلغ الذي استلمته من مندوب الشحن أو العميل: |
+
+### crud.confirmCollected
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.confirmCollected | Confirm Collected | تأكيد التحصيل |
+
+### crud.shipOrderTitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.shipOrderTitle | Mark Order #{orderNumber} as Shipped | تغيير حالة الطلب {orderNumber} إلى تم الشحن |
+
+### crud.shipPrompt
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.shipPrompt | Optionally enter courier and tracking details. They will appear on the tracking page and shipped email. | أدخل بيانات شركة الشحن ورقم التتبع اختياريًا. ستظهر في صفحة التتبع ورسالة الشحن. |
+
+### crud.markShipped
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.markShipped | Mark as Shipped | تأكيد الشحن |
+
+### crud.courierName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.courierName | Courier Name (optional) | اسم شركة الشحن (اختياري) |
+
+### crud.trackingNumber
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.trackingNumber | Tracking Number (optional) | رقم التتبع (اختياري) |
+
+### crud.phoneConfirmation
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.phoneConfirmation | Phone Confirmation | التأكيد بالتليفون |
+
+### crud.timeline
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.timeline | Order Timeline | سجل الطلب |
+
+### crud.paymentInfo
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.paymentInfo | Payment Information | بيانات الدفع |
+
+### crud.paymentStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.paymentStatus | Payment Status | حالة الدفع |
+
+### crud.paymentMethod
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.paymentMethod | Payment Method | طريقة الدفع |
+
+### crud.notes
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.notes | Notes | ملاحظات |
+
+### crud.contactLog
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.contactLog | Contact Log | سجل التواصل |
+
+### crud.saveNote
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.saveNote | Save Note | حفظ الملاحظة |
+
+### crud.addNote
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.addNote | Add an internal note... | أضف ملاحظة داخلية... |
+
+### crud.contactResult
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.contactResult | Contact Result | نتيجة التواصل |
+
+### crud.callCount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.callCount | Call attempts: {count} | عدد محاولات الاتصال: {count} |
+
+### crud.haircare
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.haircare | Haircare | العناية بالشعر |
+
+### crud.brandLoadError
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandLoadError | There was an error loading brand information. Please check your connection and try again. | حدث خطأ أثناء تحميل بيانات الماركات. تحقق من اتصالك وحاول مرة أخرى. |
+
+### crud.tryAgain
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.tryAgain | Try Again | حاول مرة أخرى |
+
+### crud.deliverySheetSubtitle
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliverySheetSubtitle | Cash on Delivery ? Delivery Sheet | الدفع عند الاستلام — نموذج التسليم |
+
+### crud.deliveryAddress
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.deliveryAddress | Delivery Address | عنوان التوصيل |
+
+### crud.itemsCount
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.itemsCount | {count, plural, one {# item} other {# items}} | {count, plural, zero {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}} |
+
+### crud.amountDueOnDelivery
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.amountDueOnDelivery | Amount Due on Delivery | المبلغ المستحق عند الاستلام |
+
+### crud.inStock
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.inStock | in stock | في المخزون |
+
+### crud.other
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.other | Other | أخرى |
+
+### crud.categoryName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.categoryName | Category | الفئة |
+
+### crud.featured
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.featured | Featured | مميز |
+
+### crud.homepageGrid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.homepageGrid | Homepage grid | شبكة الصفحة الرئيسية |
+
+### crud.csvChanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvChanged | Changed | تم التعديل |
+
+### crud.csvUnchanged
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvUnchanged | Unchanged | بلا تغيير |
+
+### crud.csvInvalid
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvInvalid | Invalid | غير صالح |
+
+### crud.csvStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvStatus | Status | الحالة |
+
+### crud.csvDetails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvDetails | Details | التفاصيل |
+
+### crud.csvRow
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.csvRow | Row | الصف |
+
+### crud.noChanges
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.noChanges | No changes | لا توجد تغييرات |
+
+### crud.brandFieldName
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandFieldName | Name | الاسم |
+
+### crud.brandFieldSlug
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.brandFieldSlug | Slug | معرّف الرابط |
+
+### crud.titleField
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.titleField | Title | العنوان |
+
+### crud.descriptionField
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.descriptionField | Description | الوصف |
+
+### crud.discountLabel
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| crud.discountLabel | Discount | الخصم |
+
+### Email and WhatsApp copy
+
+The `email.*` keys are the shared source used by customer and owner email templates and the WhatsApp message builder.
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| email.direction | ltr | rtl |
+| email.font | Arial, Helvetica, sans-serif | Cairo, Tahoma, Arial, sans-serif |
+| email.phoneLabel | Phone | الهاتف |
+| email.whatsappLabel | WhatsApp | واتساب |
+| email.feeToConfirm | To be confirmed by phone | يتم تأكيدها هاتفيًا |
+| email.bundleLabel | Bundle | باقة |
+| email.openOrder | Open Order in Admin | افتح الطلب في لوحة التحكم |
+| email.signoff | With gratitude | مع خالص التقدير |
+| email.whatsappGreeting | Hello {value1}, thank you for your order from {value2}! | أهلًا {value1}، شكرًا لطلبك من {value2}! |
+| email.whatsappOrder | Order number | رقم الطلب |
+| email.whatsappItems | Products | المنتجات |
+| email.whatsappShipping | Shipping fee | رسوم الشحن |
+| email.whatsappTotal | Amount due on delivery (Cash on Delivery) | المبلغ المستحق عند الاستلام (الدفع عند الاستلام) |
+| email.whatsappAddress | Delivery address | عنوان التوصيل |
+| email.whatsappConfirm | Please reply to confirm your order so we can prepare and ship it soon. Thank you! | يرجى تأكيد الطلب بالرد على هذه الرسالة حتى نبدأ تجهيزه وشحنه إليك. شكرًا لك! |
+| email.receivedSubject | Your {value2} order #{value1} is received | تم استلام طلبك رقم {value1} من {value2} |
+| email.ownerSubject | New order #{value1} - {value2} - {value3} EGP - {value4} | طلب جديد رقم {value1} - {value2} - {value3} جنيه - {value4} |
+| email.receivedTitle | Thank you for your order, {value1}! | شكرًا لطلبك يا {value1}! |
+| email.receivedBody | We received your order #{value1}. Our team will call you on {value2} to confirm the details and delivery time. Please keep your phone nearby. | استلمنا طلبك رقم {value1}. سيتصل بك فريقنا على {value2} لتأكيد التفاصيل وموعد التوصيل. يرجى إبقاء هاتفك قريبًا. |
+| email.items | Ordered Products | المنتجات المطلوبة |
+| email.product | Product | المنتج |
+| email.quantity | Qty | الكمية |
+| email.total | Total | الإجمالي |
+| email.subtotal | Subtotal | المجموع الفرعي |
+| email.fee | Delivery Fee | رسوم التوصيل |
+| email.amountDue | Amount Due on Delivery | المبلغ المستحق عند الاستلام |
+| email.address | Delivery Address | عنوان التوصيل |
+| email.track | Track Your Order | تتبع طلبك |
+| email.cod | Cash on Delivery | الدفع عند الاستلام |
+| email.ownerTitle | New Order | طلب جديد |
+| email.customer | Customer | العميل |
+| email.phone | Phone | الهاتف |
+| email.email | Email | البريد الإلكتروني |
+| email.area | Delivery Area | منطقة التوصيل |
+| email.fullAddress | Full Address | العنوان بالتفصيل |
+| email.note | Customer Note | ملاحظة العميل |
+| email.actionRequired | Action Required | إجراءات مطلوبة |
+| email.callToConfirm | Call the customer to confirm the order. | اتصل بالعميل لتأكيد الطلب. |
+| email.verifyAddress | Verify the delivery address. | تحقق من عنوان التوصيل. |
+| email.dispatch | Dispatch the parcel with the courier for cash on delivery. | أرسل الشحنة مع شركة التوصيل للدفع عند الاستلام. |
+| email.needsConfirmation | Needs confirmation | بانتظار التأكيد |
+| email.courier | Courier | شركة الشحن |
+| email.trackingNumber | Tracking Number | رقم التتبع |
+| email.shippedAt | Shipped At | تاريخ الشحن |
+| email.statusHeading | Order update: {value1} | تحديث الطلب: {value1} |
+| email.statusIntro | Your order status is now {value1}. | حالة طلبك الآن: {value1}. |
+| email.allRights | All rights reserved. | جميع الحقوق محفوظة. |
+| email.footerCod | Cash on Delivery | الدفع عند الاستلام |
+| email.orderNumber | Order Number | رقم الطلب |
+| email.payCod | Amount Due (Cash on Delivery) | المبلغ المستحق عند الاستلام |
+| email.paymentMethod | Payment Method | طريقة الدفع |
+| email.inspect | Please inspect your items upon delivery before paying the courier. | يرجى فحص المنتجات عند استلامها قبل الدفع لمندوب التوصيل. |
+| email.deliveryEta | Delivery estimate | موعد التوصيل المتوقع |
+| email.status.CONFIRMED | Confirmed | تم التأكيد |
+| email.status.PROCESSING | Processing | قيد التجهيز |
+| email.status.SHIPPED | Shipped | تم الشحن |
+| email.status.DELIVERED | Delivered | تم التسليم |
+| email.status.CANCELLED | Cancelled | ملغي |

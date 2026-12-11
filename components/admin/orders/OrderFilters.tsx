@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/select";
 import { EGYPTIAN_GOVERNORATES } from "@/lib/validations";
 import { cn } from "@/lib/utils";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
+import { getGovernorateLabel } from "@/lib/i18n-content";
 
 interface OrderFiltersProps {
   statusCounts: Record<string, number>;
@@ -31,6 +33,7 @@ const TABS = [
 ];
 
 export function OrderFilters({ statusCounts }: OrderFiltersProps) {
+  const { t, locale } = useAdminLocale();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -127,7 +130,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
                   : "bg-surface text-ink/80 border-line hover:bg-blush/30 hover:border-primary/40"
               )}
             >
-              <span>{tab.label}</span>
+              <span>{tab.key === "ALL" ? (locale === "ar" ? "كل الطلبات" : tab.label) : tab.key === "NEEDS_CONFIRMATION" ? (locale === "ar" ? "بانتظار التأكيد" : tab.label) : locale === "ar" ? t(`admin.orders.status.${tab.key}`) : tab.label}</span>
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 text-xs font-bold",
@@ -153,7 +156,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
             <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
             <Input
               type="search"
-              placeholder="Search by order #, customer, phone..."
+              placeholder={t("admin.crud.searchOrders")}
               defaultValue={currentQ}
               onChange={handleSearchChange}
               className="ps-10 h-10 rounded-xl border-line bg-surface focus:border-primary"
@@ -163,13 +166,13 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
           {/* Governorate select */}
           <Select value={currentGov} onValueChange={handleGovChange}>
             <SelectTrigger className="w-full sm:w-44 h-10 rounded-xl border-line bg-surface">
-              <SelectValue placeholder="All Governorates" />
+              <SelectValue placeholder={t("admin.crud.allGovernorates")} />
             </SelectTrigger>
             <SelectContent className="max-h-60 rounded-xl border-line bg-surface">
-              <SelectItem value="ALL">All Governorates</SelectItem>
+              <SelectItem value="ALL">{t("admin.crud.allGovernorates")}</SelectItem>
               {EGYPTIAN_GOVERNORATES.map((gov) => (
                 <SelectItem key={gov} value={gov}>
-                  {gov}
+                  {getGovernorateLabel(gov, locale)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -178,13 +181,13 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
           {/* Sort select */}
           <Select value={currentSort} onValueChange={handleSortChange}>
             <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl border-line bg-surface">
-              <SelectValue placeholder="Sort by" />
+              <SelectValue placeholder={locale === "ar" ? "ترتيب حسب" : "Sort by"} />
             </SelectTrigger>
             <SelectContent className="rounded-xl border-line bg-surface">
-              <SelectItem value="createdAt_desc">Newest First</SelectItem>
-              <SelectItem value="createdAt_asc">Oldest First</SelectItem>
-              <SelectItem value="total_desc">Highest Amount</SelectItem>
-              <SelectItem value="total_asc">Lowest Amount</SelectItem>
+              <SelectItem value="createdAt_desc">{t("admin.crud.newest")}</SelectItem>
+              <SelectItem value="createdAt_asc">{t("admin.crud.oldest")}</SelectItem>
+              <SelectItem value="total_desc">{t("admin.crud.highest")}</SelectItem>
+              <SelectItem value="total_asc">{t("admin.crud.lowest")}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -197,7 +200,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
               className="h-10 text-muted hover:text-primary rounded-xl"
             >
               <RotateCcw className="h-4 w-4 me-1.5" />
-              Reset
+              {locale === "ar" ? "إعادة ضبط" : "Reset"}
             </Button>
           )}
         </div>
@@ -205,7 +208,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
         {/* Export CSV link */}
         <div className="flex items-center gap-2">
           {isPending && (
-            <span className="text-xs text-muted animate-pulse">Updating...</span>
+            <span className="text-xs text-muted animate-pulse">{t("admin.crud.updating")}</span>
           )}
           <Button
             asChild
@@ -215,7 +218,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
           >
             <a href={exportUrl} download>
               <Download className="h-4 w-4 me-2 text-primary" />
-              Export CSV
+              {locale === "ar" ? "تصدير CSV" : "Export CSV"}
             </a>
           </Button>
         </div>

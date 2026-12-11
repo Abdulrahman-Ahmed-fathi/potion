@@ -42,6 +42,7 @@ import type {
   AdminProductCategory,
   AdminProductRow,
 } from "./types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 const ALL = "__all__";
 
@@ -64,6 +65,7 @@ export function ProductsTableClient({
   totalPages,
   isOwner,
 }: ProductsTableClientProps) {
+  const { t } = useAdminLocale();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -214,27 +216,27 @@ export function ProductsTableClient({
           <Input
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search products..."
+            placeholder={t("admin.crud.searchProducts")}
             className="ps-9"
           />
         </form>
 
         <Select value={selectedType} onValueChange={(v) => updateParams({ type: v })}>
-          <SelectTrigger><SelectValue placeholder="All Types" /></SelectTrigger>
+          <SelectTrigger><SelectValue placeholder={t("admin.crud.allTypes")} /></SelectTrigger>
           <SelectContent className="bg-white">
-            <SelectItem value={ALL}>All Types</SelectItem>
-            <SelectItem value="PERFUME">Perfumes</SelectItem>
-            <SelectItem value="SKINCARE">Skincare</SelectItem>
-            <SelectItem value="BODY_CARE">Body Care</SelectItem>
-            <SelectItem value="GIFT_SET">Gift Sets</SelectItem>
-            <SelectItem value="BUNDLE">Bundles</SelectItem>
+            <SelectItem value={ALL}>{t("admin.crud.allTypes")}</SelectItem>
+            <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
+            <SelectItem value="SKINCARE">{t("admin.crud.skincare")}</SelectItem>
+            <SelectItem value="BODY_CARE">{t("admin.crud.bodyCare")}</SelectItem>
+            <SelectItem value="GIFT_SET">{t("admin.crud.giftSets")}</SelectItem>
+            <SelectItem value="BUNDLE">{t("admin.crud.bundles")}</SelectItem>
           </SelectContent>
         </Select>
 
         <Select value={selectedBrand} onValueChange={(v) => updateParams({ brandId: v })}>
-          <SelectTrigger><SelectValue placeholder="All Brands" /></SelectTrigger>
+          <SelectTrigger><SelectValue placeholder={t("admin.crud.allBrands")} /></SelectTrigger>
           <SelectContent className="bg-white">
-            <SelectItem value={ALL}>All Brands</SelectItem>
+            <SelectItem value={ALL}>{t("admin.crud.allBrands")}</SelectItem>
             {brands.map((b) => (
               <SelectItem key={b.id} value={b.id}>
                 {b.name}
@@ -244,9 +246,9 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedCategory} onValueChange={(v) => updateParams({ categoryId: v })}>
-          <SelectTrigger><SelectValue placeholder="All Categories" /></SelectTrigger>
+          <SelectTrigger><SelectValue placeholder={t("admin.crud.allCategories")} /></SelectTrigger>
           <SelectContent className="bg-white">
-            <SelectItem value={ALL}>All Categories</SelectItem>
+            <SelectItem value={ALL}>{t("admin.crud.allCategories")}</SelectItem>
             {categories.map((c) => (
               <SelectItem key={c.id} value={c.id}>
                 {c.name}
@@ -256,11 +258,11 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedStatus} onValueChange={(v) => updateParams({ status: v })}>
-          <SelectTrigger><SelectValue placeholder="All Statuses" /></SelectTrigger>
+          <SelectTrigger><SelectValue placeholder={t("admin.crud.allStatuses")} /></SelectTrigger>
           <SelectContent className="bg-white">
-            <SelectItem value={ALL}>All Statuses</SelectItem>
-            <SelectItem value="active">Published</SelectItem>
-            <SelectItem value="draft">Draft (hidden)</SelectItem>
+            <SelectItem value={ALL}>{t("admin.crud.allStatuses")}</SelectItem>
+            <SelectItem value="active">{t("admin.crud.published")}</SelectItem>
+            <SelectItem value="draft">{t("admin.crud.draftHidden")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -299,11 +301,11 @@ export function ProductsTableClient({
                   )}
                 </button>
               </TableHead>
-              <TableHead>Product</TableHead>
-              <TableHead>Type / Brand</TableHead>
-              <TableHead>Price &amp; Stock</TableHead>
-              <TableHead>Visibility</TableHead>
-              <TableHead className="text-end">Actions</TableHead>
+              <TableHead>{t("admin.crud.product")}</TableHead>
+              <TableHead>{t("admin.crud.typeBrand")}</TableHead>
+              <TableHead>{t("admin.crud.priceStock")}</TableHead>
+              <TableHead>{t("admin.crud.visibility")}</TableHead>
+              <TableHead className="text-end">{t("admin.crud.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -311,7 +313,7 @@ export function ProductsTableClient({
               <TableRow>
                 <TableCell colSpan={6} className="py-12 text-center text-sm text-black/50">
                   <Package className="mx-auto mb-2 h-8 w-8 text-black/25" />
-                  No products match the current filters.
+                  {t("admin.crud.noProductsFilter")}
                 </TableCell>
               </TableRow>
             ) : (

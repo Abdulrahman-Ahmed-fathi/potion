@@ -18,6 +18,7 @@ import {
 import { slugOrFallback } from "@/lib/utils";
 import { fetchJson, fetchList } from "@/lib/api-client";
 import { MoveAndDeleteDialog } from "@/components/admin/MoveAndDeleteDialog";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface CategoryItem {
   id: string;
@@ -33,6 +34,7 @@ interface CategoriesClientProps {
 }
 
 export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
+  const { t } = useAdminLocale();
   const router = useRouter();
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [name, setName] = useState("");
@@ -149,10 +151,10 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
   return (
     <div className="space-y-6">
       <form onSubmit={addCategory} className="space-y-4 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm">
-        <h2 className="font-sans text-base font-semibold text-primary">New Category</h2>
+        <h2 className="font-sans text-base font-semibold text-primary">{t("admin.crud.newCategory")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label htmlFor="catName" className="text-ink text-xs font-medium">Name (English) *</Label>
+            <Label htmlFor="catName" className="text-ink text-xs font-medium">{t("admin.crud.nameEnglish")}</Label>
             <Input
               id="catName"
               value={name}
@@ -184,11 +186,11 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
         <Table>
           <TableHeader>
             <TableRow className="border-line hover:bg-transparent">
-              <TableHead className="text-ink">Name</TableHead>
-              <TableHead className="text-ink">Slug</TableHead>
-              <TableHead className="text-ink">Products</TableHead>
-              <TableHead className="text-ink">Image</TableHead>
-              <TableHead className="text-ink">Actions</TableHead>
+              <TableHead className="text-ink">{t("admin.crud.name")}</TableHead>
+              <TableHead className="text-ink">{t("admin.crud.slug")}</TableHead>
+              <TableHead className="text-ink">{t("admin.crud.products")}</TableHead>
+              <TableHead className="text-ink">{t("admin.crud.image")}</TableHead>
+              <TableHead className="text-ink">{t("admin.crud.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -218,16 +220,16 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                       aspectClass="aspect-[4/3] w-24"
                     />
                   ) : cat.imageUrl ? (
-                    <span className="text-xs text-muted">Uploaded</span>
+                    <span className="text-xs text-muted">{t("admin.crud.uploaded")}</span>
                   ) : (
-                    <span className="text-xs text-muted/60">None</span>
+                    <span className="text-xs text-muted/60">{t("admin.crud.none")}</span>
                   )}
                 </TableCell>
                 <TableCell className="space-x-2">
                   {editingId === cat.id ? (
                     <>
-                      <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary font-medium hover:underline disabled:opacity-50">Save</button>
-                      <button type="button" onClick={() => setEditingId(null)} className="text-muted hover:underline ms-2">Cancel</button>
+                      <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary font-medium hover:underline disabled:opacity-50">{t("admin.crud.save")}</button>
+                      <button type="button" onClick={() => setEditingId(null)} className="text-muted hover:underline ms-2">{t("admin.crud.cancel")}</button>
                     </>
                   ) : (
                     <>

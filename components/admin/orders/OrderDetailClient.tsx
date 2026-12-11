@@ -250,6 +250,7 @@ export function OrderDetailClient({
   const isWaitingTooLong =
     order.status === "PENDING" && isWaitingConfirmationTooLong(order.createdAt, 30);
   const whatsappUrl = buildWhatsAppOrderLink({
+    locale: order.locale,
     orderNumber: order.orderNumber,
     firstName: order.firstName,
     lastName: order.lastName,

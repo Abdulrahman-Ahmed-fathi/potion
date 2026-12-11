@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import type { LowStockProductItem } from "@/lib/products-helpers";
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
 
 interface LowStockCardProps {
   items: LowStockProductItem[];
+  locale?: AppLocale;
 }
 
-export function LowStockCard({ items }: LowStockCardProps) {
+export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
+  const t = getAdminTranslator(locale);
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-luxury-sm">
       <div className="flex items-center justify-between border-b border-line px-6 py-4 bg-surface">
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600" />
           <h2 className="font-sans text-base font-semibold tracking-wide text-primary">
-            Low Stock Alerts
+            {t("admin.dashboard.lowStock")}
           </h2>
         </div>
         <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
@@ -22,7 +26,7 @@ export function LowStockCard({ items }: LowStockCardProps) {
       </div>
       {items.length === 0 ? (
         <div className="px-6 py-6 text-sm text-muted">
-          All products are above their low-stock thresholds.
+          {locale === "ar" ? "مخزون جميع المنتجات أعلى من الحد المحدد للتنبيه." : "All products are above their low-stock thresholds."}
         </div>
       ) : (
         <ul className="divide-y divide-line">
@@ -37,7 +41,7 @@ export function LowStockCard({ items }: LowStockCardProps) {
                 </Link>
                 {!item.isActive && (
                   <span className="ms-2 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-muted">
-                    Draft (hidden)
+                    {t("admin.products.draftHidden")}
                   </span>
                 )}
                 {item.lowVariants.length > 0 && (
@@ -50,10 +54,10 @@ export function LowStockCard({ items }: LowStockCardProps) {
               </div>
               <div className="text-end shrink-0">
                 <span className="font-semibold text-amber-700">
-                  {item.stock} left
+                  {locale === "ar" ? `${item.stock} متبقي` : `${item.stock} left`}
                 </span>
                 <p className="text-[11px] text-muted">
-                  Threshold: {item.lowStockThreshold}
+                  {locale === "ar" ? "حد التنبيه" : "Threshold"}: {item.lowStockThreshold}
                 </p>
               </div>
             </li>

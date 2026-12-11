@@ -12,6 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface CsvPreviewRow {
   rowNumber: number;
@@ -30,6 +31,7 @@ interface PreviewResponse {
 }
 
 export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
+  const { t } = useAdminLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [csvText, setCsvText] = useState("");
@@ -153,7 +155,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
                 disabled={!csvText || loading}
                 onClick={handlePreview}
               >
-                {loading ? "Analyzing..." : "Dry-Run Preview"}
+                {loading ? t("admin.crud.loading") : t("admin.crud.csvPreview")}
               </Button>
             </div>
 
@@ -162,19 +164,19 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
                 <div className="grid grid-cols-4 gap-2 text-center text-xs">
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2">
                     <div className="font-bold text-emerald-700">{preview.summary.new}</div>
-                    <div className="text-emerald-600">New</div>
+                    <div className="text-emerald-600">{t("admin.crud.newItem")}</div>
                   </div>
                   <div className="rounded-lg border border-blue-200 bg-blue-50 p-2">
                     <div className="font-bold text-blue-700">{preview.summary.changed}</div>
-                    <div className="text-blue-600">Changed</div>
+                    <div className="text-blue-600">{t("admin.crud.csvChanged")}</div>
                   </div>
                   <div className="rounded-lg border border-black/10 bg-black/[0.02] p-2">
                     <div className="font-bold text-ink">{preview.summary.unchanged}</div>
-                    <div className="text-muted">Unchanged</div>
+                    <div className="text-muted">{t("admin.crud.csvUnchanged")}</div>
                   </div>
                   <div className="rounded-lg border border-red-200 bg-red-50 p-2">
                     <div className="font-bold text-red-700">{preview.summary.invalid}</div>
-                    <div className="text-red-600">Invalid</div>
+                    <div className="text-red-600">{t("admin.crud.csvInvalid")}</div>
                   </div>
                 </div>
 
@@ -182,10 +184,10 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
                   <table className="w-full text-xs">
                     <thead className="bg-black/[0.03] text-start">
                       <tr>
-                        <th className="p-2 text-start">Row</th>
-                        <th className="p-2 text-start">Slug / Size</th>
-                        <th className="p-2 text-start">Status</th>
-                        <th className="p-2 text-start">Details</th>
+                        <th className="p-2 text-start">{t("admin.crud.csvRow")}</th>
+                        <th className="p-2 text-start">{t("admin.crud.slugSize")}</th>
+                        <th className="p-2 text-start">{t("admin.crud.csvStatus")}</th>
+                        <th className="p-2 text-start">{t("admin.crud.csvDetails")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-black/5">
@@ -199,20 +201,20 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
                           <td className="p-2">
                             {r.status === "invalid" ? (
                               <span className="inline-flex items-center gap-1 font-semibold text-red-600">
-                                <AlertCircle className="h-3 w-3" /> Invalid
+                                <AlertCircle className="h-3 w-3" /> {t("admin.crud.csvInvalid")}
                               </span>
                             ) : r.status === "new" ? (
                               <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                                 <CheckCircle2 className="h-3 w-3" /> New
                               </span>
                             ) : r.status === "changed" ? (
-                              <span className="font-semibold text-blue-700">Changed</span>
+                              <span className="font-semibold text-blue-700">{t("admin.crud.csvChanged")}</span>
                             ) : (
-                              <span className="text-muted">Unchanged</span>
+                              <span className="text-muted">{t("admin.crud.csvUnchanged")}</span>
                             )}
                           </td>
                           <td className="p-2 text-muted">
-                            {r.reason || r.changes?.join(", ") || "No changes"}
+                            {r.reason || r.changes?.join(", ") || t("admin.crud.noChanges")}
                           </td>
                         </tr>
                       ))}

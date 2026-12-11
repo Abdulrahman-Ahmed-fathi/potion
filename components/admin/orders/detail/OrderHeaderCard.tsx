@@ -18,6 +18,7 @@ import { cn, formatPrice } from "@/lib/utils";
 import { formatStoreDateTime, formatRelativeTime } from "@/lib/time";
 import type { OrderStatus } from "@/lib/order-transitions";
 import type { OrderDetail } from "./types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 const STEPPER_STAGES: Array<{ key: OrderStatus; label: string }> = [
   { key: "PENDING", label: "Placed" },
@@ -56,6 +57,7 @@ export function OrderHeaderCard({
   onReopen,
   onSaveSuggestedFee,
 }: OrderHeaderCardProps) {
+  const { t } = useAdminLocale();
   return (
     <>
       <PageHeader
@@ -178,7 +180,7 @@ export function OrderHeaderCard({
           <ul className="list-disc ps-7 space-y-1 text-xs md:text-sm">
             {order.shippingFeeMissing && (
               <li className="flex flex-wrap items-center gap-2">
-                <span>Delivery fee has not been recorded yet.</span>
+                <span>{t("admin.crud.deliveryFeeNotRecorded")}</span>
                 {order.suggestedShippingFee !== null && (
                   <Button
                     size="sm"

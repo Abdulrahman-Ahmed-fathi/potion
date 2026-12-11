@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/utils";
 import { formatStoreDateTime } from "@/lib/time";
 import { computeShippingPreview } from "@/lib/orders-helpers";
 import type { OrderDetail } from "./types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface OrderFinancialsCardProps {
   order: OrderDetail;
@@ -31,6 +32,7 @@ export function OrderFinancialsCard({
   onSaveFee,
   onOpenPaymentDialog,
 }: OrderFinancialsCardProps) {
+  const { t } = useAdminLocale();
   const parsedInput = feeInput.trim() === "" ? null : Number(feeInput);
   const hasValidPreview =
     isEditingFee && parsedInput !== null && Number.isFinite(parsedInput) && parsedInput >= 0;
@@ -52,20 +54,20 @@ export function OrderFinancialsCard({
 
       <div className="space-y-2.5 text-sm">
         <div className="flex justify-between text-muted">
-          <span>Products Subtotal</span>
+          <span>{t("admin.crud.productsSubtotal")}</span>
           <span className="font-medium text-ink">{formatPrice(order.subtotal)}</span>
         </div>
 
         {order.discount > 0 && (
           <div className="flex justify-between text-green-700">
-            <span>Discount</span>
+            <span>{t("admin.crud.discountLabel")}</span>
             <span>-{formatPrice(order.discount)}</span>
           </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-muted">Delivery Fee</span>
+            <span className="text-muted">{t("admin.crud.deliveryFeeLabel")}</span>
             {order.shippingFeeMissing ? (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                 Unset
@@ -140,7 +142,7 @@ export function OrderFinancialsCard({
         )}
 
         <div className="flex justify-between items-baseline border-t-2 border-line pt-3 text-base md:text-lg font-bold">
-          <span className="text-ink">Total Cash Due on Delivery</span>
+          <span className="text-ink">{t("admin.crud.totalCashDue")}</span>
           <span className="text-primary text-xl font-extrabold">{formatPrice(order.amountDue)}</span>
         </div>
       </div>

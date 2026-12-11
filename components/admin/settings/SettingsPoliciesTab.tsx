@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import type { PolicyPageData, PolicySlug } from "@/lib/policies";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 const SLUG_LABELS: Record<PolicySlug, string> = {
   shipping: "Shipping Policy",
@@ -17,6 +18,7 @@ const SLUG_LABELS: Record<PolicySlug, string> = {
 };
 
 export function SettingsPoliciesTab() {
+  const { t, locale } = useAdminLocale();
   const [policies, setPolicies] = useState<PolicyPageData[]>([]);
   const [activeSlug, setActiveSlug] = useState<PolicySlug>("shipping");
   const [loading, setLoading] = useState(true);
@@ -79,10 +81,10 @@ export function SettingsPoliciesTab() {
         <div>
           <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
             <FileText className="h-5 w-5 text-primary" />
-            Policy Pages (Markdown, Sanitised)
+            {locale === "ar" ? "صفحات السياسات (Markdown، منقّح)" : "Policy Pages (Markdown, Sanitised)"}
           </h2>
           <p className="text-xs text-muted mt-0.5">
-            Raw HTML is stripped/escaped automatically. Seeded content is a draft for you to review.
+            {locale === "ar" ? "تُزال وسوم HTML تلقائيًا، والمحتوى الأولي مسودة لمراجعتها." : "Raw HTML is stripped/escaped automatically. Seeded content is a draft for you to review."}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -97,7 +99,7 @@ export function SettingsPoliciesTab() {
                   : "bg-surface text-ink/70 border-line hover:bg-blush/20"
               }`}
             >
-              {SLUG_LABELS[slug]}
+              {locale === "ar" ? t("admin.policies." + slug) : SLUG_LABELS[slug]}
             </button>
           ))}
         </div>
@@ -107,13 +109,13 @@ export function SettingsPoliciesTab() {
         <div className="space-y-5">
           {!current.isPublished && (
             <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-              <strong>Draft (Unpublished):</strong> This policy page is currently hidden from the footer and returns 404 to visitors until you publish it. Seeded text is a draft for you to review first.
+              <strong>{locale === "ar" ? "مسودة (غير منشورة):" : "Draft (Unpublished):"}</strong> {locale === "ar" ? "هذه الصفحة مخفية من التذييل وتعرض 404 للزوار حتى نشرها. يرجى مراجعة النص الأولي قبل النشر." : "This policy page is currently hidden from the footer and returns 404 to visitors until you publish it. Seeded text is a draft for you to review first."}
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span>
-              Public URLs:{" "}
+              {locale === "ar" ? "روابط الصفحة:" : "Public URLs:"}{" "}
               <a
                 href={`/policies/${current.slug}`}
                 target="_blank"
@@ -140,20 +142,20 @@ export function SettingsPoliciesTab() {
                 onChange={(e) => updateCurrent({ isPublished: e.target.checked })}
                 className="h-4 w-4 rounded border-line accent-primary"
               />
-              Published on storefront
+              {locale === "ar" ? "منشورة في المتجر" : "Published on storefront"}
             </label>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label>English Title</Label>
+              <Label>{locale === "ar" ? "العنوان بالإنجليزية" : "English Title"}</Label>
               <Input
                 value={current.titleEn}
                 onChange={(e) => updateCurrent({ titleEn: e.target.value })}
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Arabic Title</Label>
+              <Label>{locale === "ar" ? "العنوان بالعربية" : "Arabic Title"}</Label>
               <Input
                 dir="rtl"
                 value={current.titleAr}
@@ -164,7 +166,7 @@ export function SettingsPoliciesTab() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label>English Body (Markdown)</Label>
+              <Label>{locale === "ar" ? "النص بالإنجليزية (Markdown)" : "English Body (Markdown)"}</Label>
               <Textarea
                 rows={12}
                 value={current.bodyEn}
@@ -173,7 +175,7 @@ export function SettingsPoliciesTab() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Arabic Body (Markdown)</Label>
+              <Label>{locale === "ar" ? "النص بالعربية (Markdown)" : "Arabic Body (Markdown)"}</Label>
               <Textarea
                 rows={12}
                 dir="rtl"
@@ -187,7 +189,7 @@ export function SettingsPoliciesTab() {
           <div className="flex justify-end">
             <Button type="button" onClick={savePolicy} disabled={saving} className="gap-1.5">
               <Save className="h-4 w-4" />
-              {saving ? "Saving..." : `Save ${SLUG_LABELS[current.slug]}`}
+              {saving ? (locale === "ar" ? "جارٍ الحفظ..." : "Saving...") : locale === "ar" ? "حفظ السياسة" : `Save ${SLUG_LABELS[current.slug]}`}
             </Button>
           </div>
         </div>

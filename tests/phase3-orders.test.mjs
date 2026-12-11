@@ -118,9 +118,10 @@ test("delivery slip permission: blocked when enableDeliverySheet is false", () =
   assert.equal(slipSrc.includes("notFound()"), true);
 });
 
-test("shipped status email: includes courier details and escapes HTML", () => {
+test("Arabic shipped status email includes translated courier details and RTL metadata", () => {
   const email = buildCustomerStatusUpdateEmail({
     order: {
+      locale: "ar",
       orderNumber: "POT-20261207-001",
       firstName: "Nour",
       lastName: "Ali",
@@ -138,6 +139,10 @@ test("shipped status email: includes courier details and escapes HTML", () => {
   assert.equal(email.html.includes("Bosta &lt;Express&gt;"), true);
   assert.equal(email.html.includes("TRK-12345"), true);
   assert.equal(email.text.includes("TRK-12345"), true);
+  assert.equal(email.html.includes('lang="ar-EG" dir="rtl"'), true);
+  assert.equal(email.html.includes("شركة الشحن"), true);
+  assert.equal(email.text.includes("رقم التتبع"), true);
+  assert.match(email.subject, /شحن/);
 });
 
 test("orders list rows include call link, WhatsApp link, waiting time, and oldest-first sort", () => {

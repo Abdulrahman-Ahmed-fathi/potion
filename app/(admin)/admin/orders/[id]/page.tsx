@@ -59,6 +59,7 @@ export default async function AdminOrderDetailPage({
 
   const orderDetail: OrderDetail = {
     id: order.id,
+    locale: order.locale === "ar" ? "ar" : "en",
     orderNumber: order.orderNumber,
     status: order.status as OrderStatus,
     confirmationStatus: order.confirmationStatus,

@@ -133,17 +133,31 @@ export async function PATCH(
         data: {
           orderId: params.id,
           type: "STATUS_CHANGE",
-          message: `Status changed from ${existing.status} to ${newStatus}`,
+          message: "i18n.admin.events.statusChanged",
+          meta: JSON.stringify({ from: existing.status, to: newStatus }),
           actorEmail: adminUser.email || null,
         },
       });
+
+      if (newStatus === "SHIPPED" && (courierName || trackingNumber)) {
+        await tx.orderEvent.create({
+          data: {
+            orderId: params.id,
+            type: "NOTE",
+            message: "i18n.admin.events.shippedDetails",
+            meta: JSON.stringify({ courier: courierName || "—", trackingNumber: trackingNumber || "—" }),
+            actorEmail: adminUser.email || null,
+          },
+        });
+      }
 
       if (paymentWasMarked) {
         await tx.orderEvent.create({
           data: {
             orderId: params.id,
             type: "PAYMENT",
-            message: `Payment collected on delivery (${amountToCollect.toFixed(2)} EGP)`,
+            message: "i18n.admin.events.paymentCollectedDelivery",
+            meta: JSON.stringify({ amount: amountToCollect.toFixed(2) }),
             actorEmail: adminUser.email || null,
           },
         });

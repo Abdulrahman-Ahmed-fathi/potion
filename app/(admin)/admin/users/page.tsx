@@ -9,7 +9,9 @@ export const dynamic = "force-dynamic";
 export default async function AdminUsersPage() {
   const currentUser = await requireRolePage("OWNER");
   const cookieLocale = cookies().get("ADMIN_LOCALE")?.value;
-  const uiLocale: AppLocale = isAppLocale(cookieLocale) ? cookieLocale : "en";
+  const uiLocale: AppLocale = isAppLocale(currentUser.locale)
+    ? currentUser.locale
+    : isAppLocale(cookieLocale) ? cookieLocale : "en";
 
   const users = await prisma.adminUser.findMany({
     select: {

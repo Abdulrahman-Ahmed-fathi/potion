@@ -182,6 +182,7 @@ export default async function AdminOrdersPage({
 
     return {
       id: order.id,
+      locale: order.locale === "ar" ? "ar" : "en",
       orderNumber: order.orderNumber,
       status: order.status as OrderStatus,
       confirmationStatus: order.confirmationStatus as "NOT_CONTACTED" | "NO_ANSWER" | "CONFIRMED",
