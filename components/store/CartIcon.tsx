@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { useCartStore } from "@/lib/cart";
 import { ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocale } from "next-intl";
 
 interface CartIconProps {
   onClick: () => void;
 }
 
 export function CartIcon({ onClick }: CartIconProps) {
+  const ar = useLocale() === "ar";
   const [mounted, setMounted] = useState(false);
   const count = useCartStore((s) => s.getItemCount());
 
@@ -22,7 +24,7 @@ export function CartIcon({ onClick }: CartIconProps) {
       type="button"
       onClick={onClick}
       className="relative p-2.5 transition-colors text-ink/80 hover:text-primary rounded-full hover:bg-blush/50"
-      aria-label="View Shopping Cart"
+      aria-label={ar ? "عرض سلة التسوق" : "View Shopping Cart"}
     >
       <ShoppingBag className="h-5 w-5" />
       {mounted && (

@@ -4,24 +4,27 @@ import { getSiteSettings } from "@/lib/data";
 import { parseJsonArray } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
 import { localized } from "@/lib/i18n-content";
+import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import { AboutContent } from "./AboutContent";
 import type { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = "About Us";
-  const description = settings.aboutText
-    ? settings.aboutText.slice(0, 160)
-    : `Learn about ${settings.storeName} and the story behind the brand.`;
+  const ar = params.locale === "ar";
+  const title = ar ? "عن بوتشن" : "About Us";
+  const description = ar
+    ? settings.aboutTextAr?.trim().slice(0, 160) || `تعرف على ${localized(settings, "storeName", "ar") || "بوتشن"} وقصة العلامة التجارية.`
+    : settings.aboutText ? settings.aboutText.slice(0, 160) : `Learn about ${settings.storeName} and the story behind the brand.`;
   return {
     title,
     description,
-    alternates: { canonical: absoluteUrl("/about") },
+    alternates: { canonical: absoluteUrl(ar ? "/about" : "/en/about"), languages: languageAlternates("/about") },
     openGraph: {
+      locale: openGraphLocale(params.locale),
       title,
       description,
       type: "website",
-      url: absoluteUrl("/about"),
+      url: absoluteUrl(ar ? "/about" : "/en/about"),
       images: settings.aboutHeroImageUrl || settings.heroImageUrl
         ? [{ url: settings.aboutHeroImageUrl || settings.heroImageUrl }]
         : undefined,

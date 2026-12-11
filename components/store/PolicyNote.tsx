@@ -1,5 +1,6 @@
 import { PAYMENT_NOTE, SHIPPING_NOTE, SHIPPING_INCLUDED_NOTE } from "@/lib/store-policy";
 import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
 
 /**
  * Tells the customer, wherever a price is shown, that payment is cash on
@@ -14,6 +15,7 @@ export function PolicyNote({
   className?: string;
   shippingKnown?: boolean;
 }) {
+  const ar = useLocale() === "ar";
   return (
     <div
       className={cn(
@@ -22,9 +24,9 @@ export function PolicyNote({
       )}
     >
       <p>
-        <strong className="font-semibold">{PAYMENT_NOTE}</strong>
+        <strong className="font-semibold">{ar ? "الدفع نقدًا عند الاستلام فقط." : PAYMENT_NOTE}</strong>
       </p>
-      <p>{shippingKnown ? SHIPPING_INCLUDED_NOTE : SHIPPING_NOTE}</p>
+      <p>{ar ? (shippingKnown ? "تم احتساب رسوم التوصيل ضمن إجمالي طلبك." : "تُحدد رسوم التوصيل حسب المحافظة، وستظهر بوضوح قبل تأكيد الطلب.") : (shippingKnown ? SHIPPING_INCLUDED_NOTE : SHIPPING_NOTE)}</p>
     </div>
   );
 }

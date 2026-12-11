@@ -11,6 +11,7 @@ import {
 import { Link } from "@/i18n/routing";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { ProductCard } from "./ProductCard";
+import { useLocale } from "next-intl";
 import type { ProductWithCategory } from "@/lib/products";
 
 interface BestSellersSectionProps {
@@ -30,6 +31,8 @@ export function BestSellersSection({
   products,
   newArrivals = [],
 }: BestSellersSectionProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   const [activeTab, setActiveTab] = useState<"bestsellers" | "new">(
     "bestsellers"
   );
@@ -248,13 +251,13 @@ export function BestSellersSection({
           <div>
             <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              Curated Picks
+              {ar ? "اختيارات مختارة" : "Curated Picks"}
             </span>
 
             {/* Tabs */}
             <div
               role="tablist"
-              aria-label="Featured product collections"
+              aria-label={ar ? "مجموعات المنتجات المميزة" : "Featured product collections"}
               className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2"
             >
               <button
@@ -268,7 +271,7 @@ export function BestSellersSection({
                     : "border-transparent text-muted hover:text-ink"
                 }`}
               >
-                Best Sellers
+                {ar ? "الأكثر مبيعًا" : "Best Sellers"}
               </button>
 
               <button
@@ -282,12 +285,12 @@ export function BestSellersSection({
                     : "border-transparent text-muted hover:text-ink"
                 }`}
               >
-                New Arrivals
+                {ar ? "وصل حديثًا" : "New Arrivals"}
               </button>
             </div>
 
             <p className="mt-3 text-xs text-muted sm:text-sm">
-              Discover the pieces worth adding to your collection.
+              {ar ? "اكتشف المنتجات التي تستحق إضافتها إلى مجموعتك." : "Discover the pieces worth adding to your collection."}
             </p>
           </div>
 
@@ -304,8 +307,8 @@ export function BestSellersSection({
             ref={carouselRef}
             aria-label={
               activeTab === "bestsellers"
-                ? "Best Sellers products"
-                : "New Arrivals products"
+                ? (ar ? "المنتجات الأكثر مبيعًا" : "Best Sellers products")
+                : (ar ? "المنتجات الجديدة" : "New Arrivals products")
             }
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden "
             style={{
@@ -345,7 +348,7 @@ export function BestSellersSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label="Previous products"
+              aria-label={ar ? "المنتجات السابقة" : "Previous products"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-right-4" : "-left-4"
               }`}
@@ -362,7 +365,7 @@ export function BestSellersSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label="Next products"
+              aria-label={ar ? "المنتجات التالية" : "Next products"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-left-4" : "-right-4"
               }`}
@@ -393,7 +396,7 @@ export function BestSellersSection({
             href="/products"
             className="group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
           >
-            <span>View All Products</span>
+            <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>

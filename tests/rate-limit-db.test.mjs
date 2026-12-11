@@ -15,6 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = ${JSON.stringify(ROOT)};
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "server-only") return { shortCircuit: true, url: "data:text/javascript,export%20{}" };
   if (specifier === "@/lib/prisma") {
     return { shortCircuit: true, url: "mock:failing-prisma" };
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn, formatPrice } from "@/lib/utils";
-import { getVariantDisplayPrice } from "@/lib/products";
+import { getVariantDisplayPrice } from "@/lib/product-display";
 import type { ProductVariant } from "@prisma/client";
 
 interface ProductSizeSelectorProps {

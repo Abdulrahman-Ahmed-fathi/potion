@@ -22,6 +22,7 @@ const POLICY_FOOTER_LINKS = [
 
 export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProps) {
   const locale = await getLocale();
+  const ar = locale === "ar";
   const whatsappUrl = buildWhatsAppUrl(settings.whatsapp);
   const storeName = localized(settings, "storeName", locale) || BRAND_NAME;
   const address = localized(settings, "address", locale);
@@ -33,11 +34,11 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
         <div className="mx-auto max-w-container flex flex-wrap items-center justify-between gap-4 text-xs text-blush">
           <div className="flex items-center gap-2">
             <Banknote className="h-4 w-4 text-blush" />
-            <span className="font-medium">Cash on delivery only across all Egyptian governorates</span>
+            <span className="font-medium">{ar ? "الدفع عند الاستلام في جميع محافظات مصر" : "Cash on delivery only across all Egyptian governorates"}</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-blush" />
-            <span className="font-medium">100% Genuine Partner Fragrances & Artisanal Craftsmanship</span>
+            <span className="font-medium">{ar ? "عطور أصلية ١٠٠٪ وحرفية متقنة" : "100% Genuine Partner Fragrances & Artisanal Craftsmanship"}</span>
           </div>
         </div>
       </div>
@@ -57,51 +58,50 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
             />
 
             <p className="text-xs text-white/75 leading-relaxed max-w-sm">
-              {settings.tagline ||
-                "Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION."}
+              {(ar ? settings.taglineAr : settings.tagline)?.trim() || (ar ? "عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من بوتشن." : "Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION.")}
             </p>
 
             <div className="pt-2 text-xs text-blush font-medium flex items-center gap-1.5">
-              <span>Made with pride in Egypt</span>
+              <span>{ar ? "صُنع بفخر في مصر" : "Made with pride in Egypt"}</span>
               <span>•</span>
-              <span>Delivered nationwide</span>
+              <span>{ar ? "توصيل إلى جميع المحافظات" : "Delivered nationwide"}</span>
             </div>
           </div>
 
           {/* Shop by Type */}
           <div>
             <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
-              Shop Products
+              {ar ? "تسوق المنتجات" : "Shop Products"}
             </h4>
             <ul className="space-y-2.5 text-xs text-white/80">
               <li>
                 <Link href="/products?type=PERFUME" className="hover:text-blush transition-colors">
-                  Perfumes
+                  {ar ? "العطور" : "Perfumes"}
                 </Link>
               </li>
               <li>
                 <Link href="/products?type=SKINCARE" className="hover:text-blush transition-colors">
-                  Skincare
+                  {ar ? "العناية بالبشرة" : "Skincare"}
                 </Link>
               </li>
               <li>
                 <Link href="/products?type=HAIRCARE" className="hover:text-blush transition-colors">
-                  Haircare
+                  {ar ? "العناية بالشعر" : "Haircare"}
                 </Link>
               </li>
               <li>
                 <Link href="/products?type=BODYCARE" className="hover:text-blush transition-colors">
-                  Body Care
+                  {ar ? "العناية بالجسم" : "Body Care"}
                 </Link>
               </li>
               <li>
                 <Link href="/bundles" className="hover:text-blush transition-colors font-medium text-blush">
-                  Value Bundles
+                  {ar ? "باقات مميزة" : "Value Bundles"}
                 </Link>
               </li>
               <li>
                 <Link href="/products" className="hover:text-blush transition-colors">
-                  All Products
+                  {ar ? "كل المنتجات" : "All Products"}
                 </Link>
               </li>
             </ul>
@@ -110,27 +110,27 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
           {/* Brands */}
           <div>
             <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
-              Brands
+              {ar ? "العلامات التجارية" : "Brands"}
             </h4>
             <ul className="space-y-2.5 text-xs text-white/80">
               <li>
                 <Link href="/brands/potion" className="hover:text-blush transition-colors font-medium">
-                  POTION House Line
+                  {ar ? "مجموعة بوتشن" : "POTION House Line"}
                 </Link>
               </li>
               <li>
                 <Link href="/brands" className="hover:text-blush transition-colors">
-                  Partner Brands Directory
+                  {ar ? "دليل العلامات الشريكة" : "Partner Brands Directory"}
                 </Link>
               </li>
               <li>
                 <Link href="/order-status" className="hover:text-blush transition-colors">
-                  Track Your Order
+                  {ar ? "تتبع طلبك" : "Track Your Order"}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-blush transition-colors">
-                  Our Story & Craft
+                  {ar ? "قصتنا وحرفيتنا" : "Our Story & Craft"}
                 </Link>
               </li>
             </ul>
@@ -139,12 +139,12 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
           {/* Contact */}
           <div>
             <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
-              Customer Care
+              {ar ? "خدمة العملاء" : "Customer Care"}
             </h4>
             <ul className="space-y-2 text-xs text-white/80">
-              {settings.phone && <li>Phone: {settings.phone}</li>}
-              {settings.email && <li>Email: {settings.email}</li>}
-              {address && <li>Location: {address}</li>}
+              {settings.phone && <li>{ar ? "الهاتف:" : "Phone:"} <bdi dir="ltr">{settings.phone}</bdi></li>}
+              {settings.email && <li>{ar ? "البريد:" : "Email:"} <bdi dir="ltr">{settings.email}</bdi></li>}
+              {address && <li>{ar ? "العنوان:" : "Location:"} {address}</li>}
             </ul>
 
             {publishedPolicySlugs.length > 0 && (
@@ -152,7 +152,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
                 {POLICY_FOOTER_LINKS.filter((p) => publishedPolicySlugs.includes(p.slug)).map((p) => (
                   <li key={p.slug}>
                     <Link href={`/policies/${p.slug}`} className="hover:text-blush transition-colors">
-                      {p.label}
+                      {ar ? ({ shipping: "سياسة الشحن", returns: "الاسترجاع والاستبدال", privacy: "سياسة الخصوصية", terms: "الشروط والأحكام" } as const)[p.slug] : p.label}
                     </Link>
                   </li>
                 ))}
@@ -187,7 +187,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
                   rel="noopener noreferrer"
                   className="text-blush hover:underline font-medium"
                 >
-                  WhatsApp Support
+                  {ar ? "دعم واتساب" : "WhatsApp Support"}
                 </a>
               )}
             </div>
@@ -196,12 +196,12 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
 
         {/* Bottom copyright & payment note */}
         <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME}. {ar ? "جميع الحقوق محفوظة." : "All rights reserved."}</p>
           <LanguageSwitcher variant="footer" />
           <p className="flex items-center gap-1.5 text-blush/80">
-            <span>Crafted with</span>
+            <span>{ar ? "صُنع بـ" : "Crafted with"}</span>
             <Heart className="h-3 w-3 text-primary fill-primary" />
-            <span>in Egypt</span>
+            <span>{ar ? "في مصر" : "in Egypt"}</span>
           </p>
         </div>
       </div>

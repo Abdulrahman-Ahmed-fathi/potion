@@ -10,6 +10,7 @@ import { getSiteSettings, getBrands, getCategories } from "@/lib/data";
 import { getPublishedPolicySlugs } from "@/lib/policies";
 import { BRAND_NAME } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site-url";
+import { localized } from "@/lib/i18n-content";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { getDirection, isAppLocale, routing } from "@/i18n/routing";
@@ -43,11 +44,13 @@ export default async function StoreLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
-    name: settings.storeName || BRAND_NAME,
+    name: localized(settings, "storeName", locale) || BRAND_NAME,
+    inLanguage: locale === "ar" ? "ar-EG" : "en",
     url: absoluteUrl("/"),
     logo: settings.logoUrl || absoluteUrl("/potion-logo.png"),
-    description:
-      "Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide.",
+    description: locale === "ar"
+      ? "عطور فاخرة ومنتجات عناية وباقات مختارة تُصنع في مصر، مع الدفع عند الاستلام والتوصيل إلى جميع المحافظات."
+      : "Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide.",
     currenciesAccepted: "EGP",
     paymentAccepted: "Cash",
     priceRange: "$$",

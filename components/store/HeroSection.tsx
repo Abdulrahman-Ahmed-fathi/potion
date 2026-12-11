@@ -18,18 +18,22 @@ interface HeroSectionProps {
 export function HeroSection({ settings }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const locale = useLocale();
+  const ar = locale === "ar";
 
   const hasImage = !!settings.heroImageUrl;
 
-  const primaryText = localized(settings, "heroPrimaryCtaText", locale) || "Shop Products";
+  const primaryText = (ar ? settings.heroPrimaryCtaTextAr : settings.heroPrimaryCtaText)?.trim() || (ar ? "تسوق المنتجات" : "Shop Products");
   const primaryLink = settings.heroPrimaryCtaLink || "/products";
 
-  const secondaryText = localized(settings, "heroSecondaryCtaText", locale) || "View Bundles";
+  const secondaryText = (ar ? settings.heroSecondaryCtaTextAr : settings.heroSecondaryCtaText)?.trim() || (ar ? "اكتشف الباقات" : "View Bundles");
   const secondaryLink = settings.heroSecondaryCtaLink || "/bundles";
 
   const storeName = localized(settings, "storeName", locale) || BRAND_NAME;
-  const heroTitle = localized(settings, "heroTitle", locale) || "Luxury Perfumes, Care & Curated Bundles";
-  const heroSubtitle = localized(settings, "heroSubtitle", locale);
+  const heroTitle = (ar ? settings.heroTitleAr : settings.heroTitle)?.trim() || (ar ? "عطور فاخرة وعناية وباقات مختارة" : "Luxury Perfumes, Care & Curated Bundles");
+  const heroSubtitle = (ar ? settings.heroSubtitleAr : settings.heroSubtitle)?.trim() || "";
+  const defaultSubtitle = ar
+    ? "اكتشف منتجات الجمال المصرية المصنوعة بحرفية والعطور العالمية الأصلية من أرقى العلامات. مجموعات بقيمة استثنائية وتوصيل إلى باب منزلك مع الدفع عند الاستلام."
+    : "Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery.";
 
   return (
     <section className="relative isolate overflow-hidden bg-canvas pt-28 pb-14 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
@@ -61,7 +65,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <Sparkles className="h-3.5 w-3.5 text-primary" />
 
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]">
-                {storeName} Egyptian House &amp; Original Brands
+                {ar ? `${storeName} — عطور مصرية وعلامات عالمية أصلية` : `${storeName} Egyptian House & Original Brands`}
               </span>
             </motion.div>
 
@@ -85,7 +89,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <span className="h-[2px] w-12 bg-burgundy" />
 
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                The Art of Beauty &amp; Fragrance
+                {ar ? "فن الجمال والعطور" : "The Art of Beauty & Fragrance"}
               </span>
             </motion.div>
 
@@ -96,8 +100,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-7 max-w-xl font-body text-sm leading-8 text-muted sm:text-base sm:leading-9"
             >
-              {heroSubtitle ||
-                "Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery."}
+              {heroSubtitle || defaultSubtitle}
             </motion.p>
 
             {/* CTA Buttons */}
@@ -188,7 +191,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                         </p>
 
                         <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-                          Authentic Fragrances &amp; Egyptian Care
+                          {ar ? "عطور أصلية وعناية مصرية" : "Authentic Fragrances & Egyptian Care"}
                         </p>
                       </div>
                     </div>
@@ -205,7 +208,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             {/* Bottom Decorative Label */}
             <div className="relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]">
               <span className="h-px w-8 bg-primary/40" />
-              <span>Beauty, Crafted with Purpose</span>
+              <span>{ar ? "جمال صُنع بعناية" : "Beauty, Crafted with Purpose"}</span>
               <span className="h-px w-8 bg-primary/40" />
             </div>
 

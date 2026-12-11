@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
@@ -111,6 +112,7 @@ export function AboutContent({
   showMapSection,
   mapLocations,
 }: AboutContentProps) {
+  const ar = useLocale() === "ar";
   const whatsappUrl = buildWhatsAppUrl(whatsapp);
 
   const searchParams = useSearchParams();
@@ -255,7 +257,7 @@ export function AboutContent({
                   <span className="h-[2px] w-12 bg-burgundy" />
 
                   <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">
-                    Our Story &amp; Philosophy
+                    {ar ? "قصتنا وفلسفتنا" : "Our Story &amp; Philosophy"}
                   </span>
                 </motion.div>
 
@@ -287,11 +289,11 @@ export function AboutContent({
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className="mt-2 font-serif text-5xl font-semibold leading-tight tracking-tight text-ink sm:text-6xl lg:text-7xl"
                 >
-                  Our Story
+                  {ar ? "قصتنا" : "Our Story"}
                 </motion.h1>
 
                 <p className="mt-7 max-w-xl text-sm leading-8 text-muted sm:text-base">
-                  Our story is coming soon.
+                  {ar ? "قصتنا قريبًا." : "Our story is coming soon."}
                 </p>
 
                 <div className="mt-7 h-[2px] w-12 bg-burgundy" />
@@ -395,16 +397,15 @@ export function AboutContent({
 
               <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
                 <Sparkles className="h-3.5 w-3.5" />
-                Follow Our Journey
+                {ar ? "تابع رحلتنا" : "Follow Our Journey"}
               </span>
 
               <h2 className="mt-4 font-serif text-3xl font-semibold text-ink sm:text-4xl md:text-5xl">
-                A Glimpse Into Our World
+                {ar ? "لمحة عن عالمنا" : "A Glimpse Into Our World"}
               </h2>
 
               <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base">
-                Explore the moments, details and experiences that make{" "}
-                {storeName} special.
+                {ar ? `اكتشف اللحظات والتفاصيل والتجارب التي تميز ${storeName}.` : <>Explore the moments, details and experiences that make{" "}{storeName} special.</>}
               </p>
 
               <div className="mx-auto mt-6 h-[2px] w-12 bg-burgundy" />
@@ -418,7 +419,7 @@ export function AboutContent({
               <button
                 type="button"
                 className="about-gallery-prev absolute -left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-left-5"
-                aria-label="Previous"
+                aria-label={ar ? "السابق" : "Previous"}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -427,7 +428,7 @@ export function AboutContent({
               <button
                 type="button"
                 className="about-gallery-next absolute -right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-right-5"
-                aria-label="Next"
+                aria-label={ar ? "التالي" : "Next"}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -483,7 +484,7 @@ export function AboutContent({
                       />
                     </svg>
 
-                    Follow on Instagram
+                    {ar ? "تابعنا على إنستغرام" : "Follow on Instagram"}
 
                     <ArrowRight className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
@@ -717,15 +718,15 @@ export function AboutContent({
               <div className="mb-7">
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
-                  Send Us a Message
+                  {ar ? "أرسل لنا رسالة" : "Send Us a Message"}
                 </span>
 
                 <h3 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                  How Can We Help?
+                  {ar ? "كيف يمكننا مساعدتك؟" : "How Can We Help?"}
                 </h3>
 
                 <p className="mt-3 text-xs leading-6 text-muted">
-                  Fill in the form below and our team will get back to you.
+                  {ar ? "املأ النموذج وسيتواصل معك فريقنا." : "Fill in the form below and our team will get back to you."}
                 </p>
 
               </div>
@@ -741,13 +742,14 @@ export function AboutContent({
                     htmlFor="name"
                     className="text-[11px] font-semibold text-ink"
                   >
-                    Name *
+                    {ar ? "الاسم" : "Name"} *
                   </Label>
 
                   <Input
                     id="name"
                     {...register("name")}
-                    placeholder="Your full name"
+                    placeholder={ar ? "اسمك بالكامل" : "Your full name"}
+                    dir={ar ? "rtl" : "ltr"}
                     className="mt-2 h-12 rounded-xl border-line bg-canvas/40 px-4 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
                   />
 
@@ -764,7 +766,7 @@ export function AboutContent({
                     htmlFor="email"
                     className="text-[11px] font-semibold text-ink"
                   >
-                    Email *
+                    {ar ? "البريد الإلكتروني" : "Email"} *
                   </Label>
 
                   <Input
@@ -772,6 +774,7 @@ export function AboutContent({
                     type="email"
                     {...register("email")}
                     placeholder="you@example.com"
+                    dir="ltr"
                     className="mt-2 h-12 rounded-xl border-line bg-canvas/40 px-4 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
                   />
 
@@ -788,14 +791,15 @@ export function AboutContent({
                     htmlFor="message"
                     className="text-[11px] font-semibold text-ink"
                   >
-                    Message *
+                    {ar ? "الرسالة" : "Message"} *
                   </Label>
 
                   <Textarea
                     id="message"
                     rows={5}
                     {...register("message")}
-                    placeholder="How can we help you?"
+                    placeholder={ar ? "كيف يمكننا مساعدتك؟" : "How can we help you?"}
+                    dir={ar ? "rtl" : "ltr"}
                     className="mt-2 min-h-[140px] resize-y rounded-xl border-line bg-canvas/40 px-4 py-3 text-sm transition-colors placeholder:text-muted/60 focus-visible:border-primary focus-visible:ring-primary/15"
                   />
 
@@ -813,10 +817,10 @@ export function AboutContent({
                   className="group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
-                    "Sending..."
+                    (ar ? "جارٍ الإرسال..." : "Sending...")
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>{ar ? "إرسال الرسالة" : "Send Message"}</span>
 
                       <Send className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </>
@@ -826,7 +830,7 @@ export function AboutContent({
                 {/* Privacy Note */}
                 <div className="flex items-center justify-center gap-2 pt-1 text-[10px] text-muted">
                   <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                  Your message is handled with care.
+                  {ar ? "نتعامل مع رسالتك بكل اهتمام." : "Your message is handled with care."}
                 </div>
 
               </form>
@@ -849,11 +853,11 @@ export function AboutContent({
 
                 <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
                   <MapPin className="h-3.5 w-3.5" />
-                  Find Us
+                  {ar ? "زورونا" : "Find Us"}
                 </span>
 
                 <h3 className="mt-3 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                  Our Locations
+                  {ar ? "مواقعنا" : "Our Locations"}
                 </h3>
 
                 <p className="mt-3 text-sm text-muted">

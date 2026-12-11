@@ -19,10 +19,14 @@ import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { parseBundleSnapshot } from "@/lib/bundle";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 
 interface ReceiptItem {
   id: string;
   name: string;
+  nameAr?: string | null;
   size?: string | null;
   quantity: number;
   price: number;
@@ -51,6 +55,9 @@ interface ReceiptData {
 }
 
 export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) {
+  const locale = useLocale();
+  const ar = locale === "ar";
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order") || "";
   const token = searchParams.get("t") || "";
@@ -87,7 +94,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const whatsappMessage = `Hello, I placed order ${orderNumber}. I'd like to check on my delivery.`;
+  const whatsappMessage = ar ? `مرحبًا، لدي طلب رقم ${orderNumber} وأرغب في متابعة التوصيل.` : `Hello, I placed order ${orderNumber}. I'd like to check on my delivery.`;
   const whatsappUrl = buildWhatsAppUrl(whatsapp, whatsappMessage);
   const trackingUrl = `/order-status?order=${encodeURIComponent(orderNumber)}${token ? `&t=${encodeURIComponent(token)}` : ""}`;
 
@@ -116,20 +123,20 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
       {/* Main Heading — Order Received */}
       <h1 className="font-sans font-bold text-3xl md:text-5xl text-ink">
-        Order Received!
+        {ar ? "تم استلام طلبك!" : "Order Received!"}
       </h1>
 
       {/* Order Number with Copy Button */}
       {orderNumber && (
         <div className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-2 shadow-luxury-sm">
-          <span className="text-xs uppercase tracking-wider text-muted font-medium">Order Number:</span>
-          <span className="font-mono text-base font-bold text-primary">{orderNumber}</span>
+          <span className="text-xs uppercase tracking-wider text-muted font-medium">{t("orderNumber")}:</span>
+          <span className="font-mono text-base font-bold text-primary" dir="ltr">{orderNumber}</span>
           <button
             type="button"
             onClick={copyOrderNumber}
             className="p-1 rounded-lg hover:bg-blush/40 text-muted hover:text-primary transition-colors"
-            title="Copy order number"
-            aria-label="Copy order number"
+            title={ar ? "نسخ رقم الطلب" : "Copy order number"}
+            aria-label={ar ? "نسخ رقم الطلب" : "Copy order number"}
           >
             {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
           </button>
@@ -139,17 +146,17 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       {/* Reassuring Notification */}
       <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-4 text-ink">
         <p className="font-semibold text-sm md:text-base text-primary">
-          We will call you shortly to confirm your order and delivery details.
+          {ar ? "سنتصل بك قريبًا لتأكيد طلبك وتفاصيل التوصيل." : "We will call you shortly to confirm your order and delivery details."}
         </p>
         <p className="mt-1 text-xs text-muted">
-          Our team prepares each order with care. Please keep your phone nearby so we can reach you.
+          {ar ? "يجهز فريقنا كل طلب بعناية. يرجى إبقاء هاتفك قريبًا ليتسنى لنا التواصل معك." : "Our team prepares each order with care. Please keep your phone nearby so we can reach you."}
         </p>
       </div>
 
       {/* "What Happens Next?" 3-Step Visual Guide */}
       <div className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start">
         <h2 className="font-sans font-bold text-base text-ink mb-6 text-center md:text-start">
-          What happens next?
+          {ar ? "ماذا سيحدث بعد ذلك؟" : "What happens next?"}
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           <div className="flex items-start gap-3.5">
@@ -159,10 +166,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <PhoneCall className="h-3.5 w-3.5 text-primary" />
-                Phone Confirmation
+                {ar ? "تأكيد هاتفي" : "Phone Confirmation"}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                We call to verify your address and confirm your selected items.
+                {ar ? "نتصل بك للتحقق من عنوانك وتأكيد المنتجات التي اخترتها." : "We call to verify your address and confirm your selected items."}
               </p>
             </div>
           </div>
@@ -174,10 +181,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <Package className="h-3.5 w-3.5 text-primary" />
-                Preparation &amp; Dispatch
+                {ar ? "التجهيز والشحن" : "Preparation &amp; Dispatch"}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                Your order is packaged in our luxury boxes and handed to our trusted courier.
+                {ar ? "نجهز طلبك في عبواتنا المميزة ونسلمه إلى شركة الشحن." : "Your order is packaged in our luxury boxes and handed to our trusted courier."}
               </p>
             </div>
           </div>
@@ -189,10 +196,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <DollarSign className="h-3.5 w-3.5 text-primary" />
-                Pay on Delivery
+                {ar ? "الدفع عند الاستلام" : "Pay on Delivery"}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                Inspect your package and pay the exact amount in cash directly to the courier.
+                {ar ? "عاين طلبك وادفع المبلغ نقدًا لمندوب التوصيل عند الاستلام." : "Inspect your package and pay the exact amount in cash directly to the courier."}
               </p>
             </div>
           </div>
@@ -211,17 +218,17 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       {receipt && !loading && (
         <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start space-y-4">
           <div className="flex items-center justify-between border-b border-line pb-3">
-            <h3 className="font-sans font-bold text-base text-ink">Order Summary</h3>
-            <span className="text-xs text-muted">Destination: {receipt.city}, {receipt.governorate}</span>
+            <h3 className="font-sans font-bold text-base text-ink">{t("orderSummary")}</h3>
+            <span className="text-xs text-muted">{ar ? "الوجهة:" : "Destination:"} {receipt.city}, {ar ? ({ Cairo: "القاهرة", Giza: "الجيزة", Alexandria: "الإسكندرية" } as Record<string, string>)[receipt.governorate] || receipt.governorate : receipt.governorate}</span>
           </div>
 
           {(receipt.courierName || receipt.trackingNumber || receipt.shippedAt) && (
             <div className="rounded-xl border border-line bg-canvas/60 p-3 text-xs space-y-1">
-              <p className="font-semibold text-primary">Courier &amp; Tracking</p>
-              {receipt.courierName && <p>Courier: {receipt.courierName}</p>}
+              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier &amp; Tracking"}</p>
+              {receipt.courierName && <p>{ar ? "شركة الشحن:" : "Courier:"} {receipt.courierName}</p>}
               {receipt.trackingNumber && (
                 <p className="font-mono" dir="ltr">
-                  Tracking: {receipt.trackingNumber}
+                  {ar ? "رقم التتبع:" : "Tracking:"} {receipt.trackingNumber}
                 </p>
               )}
             </div>
@@ -235,7 +242,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
                   <div className="flex justify-between items-center">
                     <div>
                       <span className="font-medium text-ink">
-                        {item.name} {item.size && `(${item.size})`}
+                        {localized(item, "name", locale)} {item.size && `(${item.size})`}
                       </span>
                       <span className="text-muted ms-2 text-xs">× {item.quantity}</span>
                     </div>
@@ -257,29 +264,29 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
           <div className="space-y-1.5 text-xs text-muted pt-3 border-t border-line">
             <div className="flex justify-between">
-              <span>Items Total:</span>
+                <span>{t("itemsTotal")}:</span>
               <span className="font-medium text-ink">{formatPrice(receipt.subtotal)}</span>
             </div>
             {receipt.discount > 0 && (
               <div className="flex justify-between text-green-700">
-                <span>Discount:</span>
+                <span>{ar ? "الخصم:" : "Discount:"}</span>
                 <span>-{formatPrice(receipt.discount)}</span>
               </div>
             )}
             <div className="flex justify-between">
-              <span>Delivery Fee ({receipt.governorate}):</span>
+              <span>{t("deliveryFee")} ({receipt.governorate}):</span>
               <span className="font-medium text-ink">
-                {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : "Confirmed on call"}
+                {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : (ar ? "يتم التأكيد هاتفيًا" : "Confirmed on call")}
               </span>
             </div>
             {receipt.deliveryEstimate && (
               <div className="flex justify-between text-xs text-primary font-medium">
-                <span>Estimated Delivery:</span>
+                <span>{ar ? "موعد التوصيل المتوقع:" : "Estimated Delivery:"}</span>
                 <span>{receipt.deliveryEstimate}</span>
               </div>
             )}
             <div className="flex justify-between text-sm font-bold text-ink pt-2 border-t border-line/60">
-              <span>Total to Pay on Delivery:</span>
+              <span>{ar ? "الإجمالي المستحق عند الاستلام:" : "Total to Pay on Delivery:"}</span>
               <span className="text-primary text-base">{formatPrice(receipt.amountDue)}</span>
             </div>
           </div>
@@ -291,7 +298,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
         <Button asChild className="w-full sm:w-auto h-11 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold px-6 shadow-luxury-sm">
           <Link href={trackingUrl} className="flex items-center gap-2">
             <Truck className="h-4 w-4" />
-            Track My Order
+            {ar ? "تتبع طلبي" : "Track My Order"}
           </Link>
         </Button>
 
@@ -299,14 +306,14 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
           <Button asChild variant="outline" className="w-full sm:w-auto h-11 rounded-xl border-green-300 text-green-700 bg-green-50 hover:bg-green-100 font-semibold px-6">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
               <MessageCircle className="h-4 w-4" />
-              WhatsApp Shop
+              {ar ? "تواصل عبر واتساب" : "WhatsApp Shop"}
             </a>
           </Button>
         )}
 
         <Button asChild variant="ghost" className="w-full sm:w-auto h-11 rounded-xl text-muted hover:text-ink">
           <Link href="/products" className="flex items-center gap-1.5">
-            Continue Shopping
+            {t("continueShopping")}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>
@@ -314,7 +321,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
       <div className="mt-12 flex items-center justify-center gap-2 text-xs text-muted">
         <ShieldCheck className="h-4 w-4 text-green-600" />
-        <span>Cash on delivery guaranteed. Inspect before you pay.</span>
+        <span>{ar ? "الدفع عند الاستلام. عاين طلبك قبل الدفع." : "Cash on delivery guaranteed. Inspect before you pay."}</span>
       </div>
     </div>
   );

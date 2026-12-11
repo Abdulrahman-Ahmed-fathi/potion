@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Button } from "@/components/ui/button";
 import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
+import { storeCopy } from "@/lib/store-copy";
 
 const PER_PAGE = 4;
 
@@ -15,6 +17,7 @@ interface FeaturedProductsSectionProps {
 }
 
 export function FeaturedProductsSection({ products }: FeaturedProductsSectionProps) {
+  const locale = useLocale();
   const [page, setPage] = useState(0);
   const totalPages = Math.max(1, Math.ceil(products.length / PER_PAGE));
   const start = page * PER_PAGE;
@@ -27,11 +30,11 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
           <div className="text-center md:text-start">
-            <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Featured</p>
-            <h2 className="mt-3 font-sans text-3xl text-primary md:text-5xl">Our Finest Selections</h2>
+            <p className="text-xs uppercase tracking-[0.3em] text-primary/70">{storeCopy(locale, "featured")}</p>
+            <h2 className="mt-3 font-sans text-3xl text-primary md:text-5xl">{storeCopy(locale, "finestSelections")}</h2>
           </div>
           <Button variant="outline" asChild className="shrink-0">
-            <Link href="/products">View All Products</Link>
+            <Link href="/products">{storeCopy(locale, "viewAllProducts")}</Link>
           </Button>
         </div>
 
@@ -93,7 +96,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
 
         <div className="mt-12 text-center md:hidden ">
           <Button asChild>
-            <Link href="/products">View All Products</Link>
+            <Link href="/products">{storeCopy(locale, "viewAllProducts")}</Link>
           </Button>
         </div>
       </div>

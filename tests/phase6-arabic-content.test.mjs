@@ -13,6 +13,7 @@ import { pathToFileURL } from "node:url";
 const ROOT = ${JSON.stringify(ROOT)};
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "server-only") return { shortCircuit: true, url: "data:text/javascript,export%20{}" };
   let target = specifier;
   if (specifier.startsWith("@/")) {
     target = path.join(ROOT, specifier.slice(2));
@@ -42,6 +43,7 @@ const {
   localizeConcentration,
 } = await import("../lib/i18n-content.ts");
 const { EGYPTIAN_GOVERNORATES, createOrderSchema } = await import("../lib/validations.ts");
+const { normalizeOrderLocale } = await import("../lib/order-locale.ts");
 const { useCartStore } = await import("../lib/cart.ts");
 
 test("localized() returns Arabic for ar, English for en, and falls back in both directions", () => {
@@ -103,7 +105,7 @@ test("getMissingTranslationLanguage detects missing AR or EN", () => {
   );
 });
 
-test("createOrderSchema validates locale and orders route snapshots locale + nameAr", () => {
+test("an Arabic-page order keeps locale ar in persisted order data", () => {
   const baseOrder = {
     firstName: "Nour",
     lastName: "Ahmed",
@@ -114,12 +116,15 @@ test("createOrderSchema validates locale and orders route snapshots locale + nam
     governorate: "Cairo",
     items: [{ productId: "p1", variantId: "v1", quantity: 1 }],
   };
-  assert.equal(createOrderSchema.safeParse({ ...baseOrder, locale: "ar" }).success, true);
+  const arabicOrder = createOrderSchema.parse({ ...baseOrder, locale: "ar" });
+  assert.equal(arabicOrder.locale, "ar");
+  const persistedOrderData = { locale: normalizeOrderLocale(arabicOrder.locale) };
+  assert.equal(persistedOrderData.locale, "ar");
   assert.equal(createOrderSchema.safeParse({ ...baseOrder, locale: "en" }).success, true);
   assert.equal(createOrderSchema.safeParse({ ...baseOrder, locale: "fr" }).success, false);
 
   const ordersRoute = fs.readFileSync(path.join(ROOT, "app/api/orders/route.ts"), "utf8");
-  assert.ok(ordersRoute.includes('locale: data.locale === "ar" ? "ar" : "en"'));
+  assert.ok(ordersRoute.includes("locale: normalizeOrderLocale(data.locale)"));
   assert.ok(ordersRoute.includes("nameAr: product.nameAr ?? null"));
 });
 
@@ -144,7 +149,7 @@ test("cart store preserves both name and nameAr so switching language updates di
 
 test("checkout sends active locale and wishlist/recently-viewed/quick-shop localize", () => {
   const checkoutSrc = fs.readFileSync(
-    path.join(ROOT, "app/(store)/[locale]/checkout/page.tsx"),
+    path.join(ROOT, "app/(store)/[locale]/checkout/CheckoutClient.tsx"),
     "utf8"
   );
   assert.ok(checkoutSrc.includes('locale: locale === "ar" ? "ar" : "en"'));
@@ -154,6 +159,19 @@ test("checkout sends active locale and wishlist/recently-viewed/quick-shop local
     "utf8"
   );
   assert.ok(recentSrc.includes("nameAr?: string | null"));
+
+  const wishlistSrc = fs.readFileSync(
+    path.join(ROOT, "app/(store)/[locale]/wishlist/WishlistClient.tsx"),
+    "utf8"
+  );
+  assert.ok(wishlistSrc.includes("/api/products?ids="));
+  assert.ok(wishlistSrc.includes("<ProductGrid products={products} />"));
+
+  const productCardSrc = fs.readFileSync(
+    path.join(ROOT, "components/store/ProductCard.tsx"),
+    "utf8"
+  );
+  assert.ok(productCardSrc.includes('localized(product, "name", locale)'));
 
   const quickShopSrc = fs.readFileSync(
     path.join(ROOT, "components/store/QuickShopModal.tsx"),

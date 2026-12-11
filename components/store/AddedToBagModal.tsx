@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useLocale } from "next-intl";
 import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,6 +22,7 @@ interface AddedToBagModalProps {
 
 export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBagModalProps) {
   const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const items = useCartStore((s) => s.items);
   const getSubtotal = useCartStore((s) => s.getSubtotal);
 
@@ -58,11 +60,11 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
             // rtl-allow: physical horizontal centering 
             className="fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white p-6 shadow-luxury sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl"
             role="dialog"
-            aria-label="Added to bag"
+            aria-label={t("addedToBag")}
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-sans font-bold text-xl">You just added to your bag</h2>
-              <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <h2 className="font-sans font-bold text-xl">{t("addedToBag")}</h2>
+              <button type="button" onClick={onClose} aria-label={t("close")} className="shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -79,20 +81,20 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
                 )}
                 <h3 className="font-body text-lg leading-tight">{localized(cartItem, "name", locale)}</h3>
                 {cartItem.size && (
-                  <p className="mt-0.5 text-sm text-black/50">Size: {cartItem.size}</p>
+                  <p className="mt-0.5 text-sm text-muted">Size: {cartItem.size}</p>
                 )}
                 <p className="mt-1 font-medium text-primary">{formatPrice(cartItem.price)}</p>
               </div>
             </div>
 
             <div className="mt-5 flex items-center justify-between">
-              <span className="font-body text-lg">Bag Subtotal</span>
+              <span className="font-body text-lg">{t("bagSubtotal")}</span>
               <span className="font-body text-lg text-primary">{formatPrice(subtotal)}</span>
             </div>
 
             <div className="mt-6 flex flex-col gap-3">
               <Button asChild size="lg">
-                <Link href="/checkout" onClick={onClose}>Go to Checkout</Link>
+                <Link href="/checkout" onClick={onClose}>{t("goToCheckout")}</Link>
               </Button>
               <Button variant="outline" size="lg" onClick={onClose}>
                 Continue Shopping

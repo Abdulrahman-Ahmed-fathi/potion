@@ -35,6 +35,9 @@ function resolveAliasFile(subpath) {
 }
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "server-only") {
+    return { shortCircuit: true, url: "mock:server-only" };
+  }
   if (specifier === "@/lib/auth") {
     return { shortCircuit: true, url: "mock:auth" };
   }
@@ -68,6 +71,9 @@ export async function resolve(specifier, context, nextResolve) {
 }
 
 export async function load(url, context, nextLoad) {
+  if (url === "mock:server-only") {
+    return { shortCircuit: true, format: "module", source: "export {};" };
+  }
   if (url === "mock:auth") {
     return {
       shortCircuit: true,

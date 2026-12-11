@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { SafeImage } from "@/components/store/SafeImage";
 import { absoluteUrl } from "@/lib/site-url";
+import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import {
   Sparkles,
   ShieldCheck,
@@ -37,25 +38,24 @@ export async function generateMetadata({
 }: BrandPageProps): Promise<Metadata> {
   const brand = await getBrandBySlug(params.slug);
 
-  if (!brand) {
-    return { title: "Brand Not Found" };
-  }
+  if (!brand || !brand.isActive) notFound();
 
-  const title = `${brand.name} Collection`;
+  const title = params.locale === "ar" ? `مجموعة ${localized(brand, "name", params.locale)}` : `${brand.name} Collection`;
 
-  const description =
-    brand.description ||
-    `Shop the full collection of original ${brand.name} products with cash on delivery across Egypt.`;
+  const description = localized(brand, "description", params.locale).slice(0, 160) ||
+    (params.locale === "ar" ? `تسوق منتجات ${localized(brand, "name", params.locale)} الأصلية مع التوصيل إلى جميع أنحاء مصر.` : `Shop the full collection of original ${brand.name} products with cash on delivery across Egypt.`);
 
-  const canonical = absoluteUrl(`/brands/${brand.slug}`);
+  const canonical = absoluteUrl(params.locale === "ar" ? `/brands/${brand.slug}` : `/en/brands/${brand.slug}`);
 
   return {
     title,
     description,
     alternates: {
       canonical,
+      languages: languageAlternates(`/brands/${brand.slug}`),
     },
     openGraph: {
+      locale: openGraphLocale(params.locale),
       title,
       description,
       type: "website",
@@ -173,7 +173,7 @@ export default async function BrandDetailPage({
                   href="#brand-products"
                   className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
                 >
-                  <span>Shop Collection</span>
+                  <span>{params.locale === "ar" ? "تسوق المجموعة" : "Shop Collection"}</span>
                   <ArrowDown className="h-4 w-4" />
                 </Link>
               </div>

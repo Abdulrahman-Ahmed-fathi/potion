@@ -16,28 +16,33 @@ import {
   getProducts,
 } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
+import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { BRAND_NAME } from "@/lib/brand";
+import { localized } from "@/lib/i18n-content";
 
 export const revalidate = 120;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const name = settings.storeName?.trim() || BRAND_NAME;
-  const title = settings.tagline ? `${name} — ${settings.tagline}` : name;
-  const description =
-    settings.tagline ||
-    `Shop ${name} online. Handcrafted Egyptian care, original international perfumes, and value bundles delivered across Egypt.`;
+  const ar = params.locale === "ar";
+  const name = localized(settings, "storeName", params.locale) || BRAND_NAME;
+  const tagline = (ar ? settings.taglineAr : settings.tagline)?.trim();
+  const title = ar ? `${tagline || "عطور فاخرة ومنتجات عناية"} | ${name}` : tagline ? `${name} — ${tagline}` : name;
+  const description = ar
+    ? tagline || "تسوق العطور الأصلية ومنتجات العناية والباقات المختارة من بوتشن، مع التوصيل إلى جميع أنحاء مصر."
+    : tagline || `Shop ${name} online. Handcrafted Egyptian care, original international perfumes, and value bundles delivered across Egypt.`;
   return {
     title: { absolute: title },
     description: description.slice(0, 160),
-    alternates: { canonical: absoluteUrl("/") },
+    alternates: { canonical: absoluteUrl(ar ? "/" : "/en"), languages: languageAlternates("/") },
     openGraph: {
+      locale: openGraphLocale(params.locale),
       title,
       description: description.slice(0, 160),
       type: "website",
-      url: absoluteUrl("/"),
+      url: absoluteUrl(ar ? "/" : "/en"),
       images: settings.heroImageUrl
         ? [{ url: settings.heroImageUrl }]
         : settings.logoUrl
@@ -121,8 +126,8 @@ export default async function HomePage({ params }: { params: { locale: string } 
               <PotionLineSection
                 key="potion_line"
                 products={potionProducts}
-                title={settings.brandStoryTitle || undefined}
-                storyText={settings.brandStoryText || undefined}
+                title={(params.locale === "ar" ? settings.brandStoryTitleAr : settings.brandStoryTitle)?.trim() || undefined}
+                storyText={(params.locale === "ar" ? settings.brandStoryTextAr : settings.brandStoryText)?.trim() || undefined}
               />
             );
           case "featuredBundles":

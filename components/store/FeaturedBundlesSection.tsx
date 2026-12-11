@@ -17,8 +17,10 @@ import {
   Package,
 } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import { localized } from "@/lib/i18n-content";
 import { SafeImage } from "@/components/store/SafeImage";
 import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
 
 interface FeaturedBundlesSectionProps {
   bundles: ProductWithCategory[];
@@ -35,6 +37,8 @@ interface DragState {
 export function FeaturedBundlesSection({
   bundles,
 }: FeaturedBundlesSectionProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [isRTL, setIsRTL] = useState(false);
@@ -265,18 +269,18 @@ export function FeaturedBundlesSection({
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              Special Value Sets
+              {ar ? "باقات توفر مميز" : "Special Value Sets"}
             </span>
 
             <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">
-              Featured Bundles
+              {ar ? "باقات مختارة" : "Featured Bundles"}
               <span className="block font-normal italic text-primary">
-                &amp; Gift Sets
+                {ar ? "ومجموعات هدايا" : "&amp; Gift Sets"}
               </span>
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
-              Thoughtfully curated collections, bringing your favorites together at exceptional value.
+              {ar ? "مجموعات مختارة بعناية تجمع منتجاتك المفضلة بقيمة مميزة." : "Thoughtfully curated collections, bringing your favorites together at exceptional value."}
             </p>
           </div>
 
@@ -285,7 +289,7 @@ export function FeaturedBundlesSection({
             href="/bundles"
             className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary"
           >
-            <span>Explore All Bundles</span>
+            <span>{ar ? "اكتشف كل الباقات" : "Explore All Bundles"}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
@@ -301,7 +305,7 @@ export function FeaturedBundlesSection({
           {/* Carousel Track */}
           <div
             ref={carouselRef}
-            aria-label="Featured bundles"
+            aria-label={ar ? "الباقات المختارة" : "Featured bundles"}
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden"
             style={{
               scrollbarWidth: "none",
@@ -334,7 +338,7 @@ export function FeaturedBundlesSection({
 
                     <SafeImage
                       src={bundle.imageUrl}
-                      alt={bundle.name}
+                      alt={localized(bundle, "name", locale)}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
@@ -347,12 +351,12 @@ export function FeaturedBundlesSection({
 
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
                         <Package className="h-3 w-3" />
-                        Bundle
+                        {ar ? "باقة" : "Bundle"}
                       </span>
 
                       {savingsAmount > 0 && (
                         <span className="rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                          Save {savingsPercent}%
+                          {ar ? "وفّر" : "Save"} {savingsPercent}%
                         </span>
                       )}
 
@@ -362,7 +366,7 @@ export function FeaturedBundlesSection({
                     {bundle.bundleItems &&
                       bundle.bundleItems.length > 0 && (
                         <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
-                          {bundle.bundleItems.length} Included Products
+                          {bundle.bundleItems.length} {ar ? "منتجات مشمولة" : "Included Products"}
                         </div>
                       )}
 
@@ -374,21 +378,22 @@ export function FeaturedBundlesSection({
                     {/* Brand */}
                     {bundle.brand && (
                       <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary">
-                        {bundle.brand.name}
+                        {localized(bundle.brand, "name", locale)}
                       </p>
                     )}
 
                     {/* Title */}
                     <h3 className="font-serif text-xl font-semibold leading-snug text-ink transition-colors duration-300 group-hover:text-primary">
                       <Link href={`/products/${bundle.slug}`}>
-                        {bundle.name}
+                        {localized(bundle, "name", locale)}
                       </Link>
                     </h3>
 
                     {/* Description */}
                     <p className="mt-2 line-clamp-2 text-xs leading-6 text-muted">
-                      {bundle.description ||
-                        "A complete luxury set curated for maximum fragrance performance and value."}
+                      {localized(bundle, "description", locale) || (ar
+                        ? "مجموعة فاخرة مختارة بعناية لتمنحك عطورًا متناسقة وقيمة أفضل."
+                        : "A complete luxury set curated for maximum fragrance performance and value.")}
                     </p>
 
                     {/* INCLUDED PRODUCTS */}
@@ -398,11 +403,11 @@ export function FeaturedBundlesSection({
 
                           <div className="mb-3 flex items-center justify-between">
                             <h4 className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
-                              Inside This Set
+                              {ar ? "محتويات المجموعة" : "Inside This Set"}
                             </h4>
 
                             <span className="text-[10px] text-muted">
-                              {bundle.bundleItems.length} Items
+                              {bundle.bundleItems.length} {ar ? "عناصر" : "Items"}
                             </span>
                           </div>
 
@@ -418,7 +423,7 @@ export function FeaturedBundlesSection({
                                   <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
 
                                   <span className="truncate text-xs font-medium text-ink/80">
-                                    {item.variant.product.name}
+                                    {localized(item.variant.product, "name", locale)}
                                   </span>
 
                                   {item.variant.size && (
@@ -430,7 +435,7 @@ export function FeaturedBundlesSection({
                                 </div>
 
                                 <span className="shrink-0 text-[10px] font-medium tabular-nums text-muted">
-                                  Qty: {item.quantity}
+                                  {ar ? "الكمية:" : "Qty:"} {item.quantity}
                                 </span>
 
                               </div>
@@ -450,7 +455,7 @@ export function FeaturedBundlesSection({
                         <div className="min-w-0">
 
                           <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
-                            Bundle Price
+                            {ar ? "سعر الباقة" : "Bundle Price"}
                           </span>
 
                           <div className="flex flex-wrap items-baseline gap-2">
@@ -468,17 +473,17 @@ export function FeaturedBundlesSection({
                           </div>
 
                           <span className="mt-1 block text-[10px] text-muted">
-                            Cash on delivery
+                            {ar ? "الدفع عند الاستلام" : "Cash on delivery"}
                           </span>
 
                         </div>
 
                         <Link
                           href={`/products/${bundle.slug}`}
-                          aria-label={`View ${bundle.name}`}
+                          aria-label={ar ? `عرض ${localized(bundle, "name", locale)}` : `View ${localized(bundle, "name", locale)}`}
                           className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5"
                         >
-                          View Set
+                          {ar ? "عرض المجموعة" : "View Set"}
 
                           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                         </Link>
@@ -504,7 +509,7 @@ export function FeaturedBundlesSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label="Previous bundles"
+              aria-label={ar ? "الباقات السابقة" : "Previous bundles"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-right-4" : "-left-4"
               }`}
@@ -521,7 +526,7 @@ export function FeaturedBundlesSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label="Next bundles"
+              aria-label={ar ? "الباقات التالية" : "Next bundles"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-left-4" : "-right-4"
               }`}
@@ -548,7 +553,7 @@ export function FeaturedBundlesSection({
             href="/bundles"
             className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
           >
-            <span>Discover All Bundles</span>
+            <span>{ar ? "اكتشف جميع الباقات" : "Discover All Bundles"}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>

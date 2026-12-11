@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
 
 interface PotionLineSectionProps {
   products: ProductWithCategory[];
@@ -26,31 +27,36 @@ export function PotionLineSection({
   title = "Crafted in Egypt with Global Standards",
   storyText,
 }: PotionLineSectionProps) {
+  const ar = useLocale() === "ar";
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
   const featuredProducts = products.slice(0, 8);
+  const displayTitle = ar && title === "Crafted in Egypt with Global Standards"
+    ? "صناعة مصرية بمعايير عالمية"
+    : title;
 
-  const defaultStory =
-    "POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils.";
+  const defaultStory = ar
+    ? "تأسست بوتشن برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية."
+    : "POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils.";
 
   const features = [
     {
       icon: MapPin,
-      title: "100% Egyptian Made",
-      description: "Formulated and bottled in Cairo, Egypt",
+      title: ar ? "صناعة مصرية ١٠٠٪" : "100% Egyptian Made",
+      description: ar ? "تركيبات وتعبئة في القاهرة، مصر" : "Formulated and bottled in Cairo, Egypt",
     },
     {
       icon: FlaskConical,
-      title: "Premium Ingredients",
-      description: "High concentration oils & gentle formulas",
+      title: ar ? "مكونات مميزة" : "Premium Ingredients",
+      description: ar ? "زيوت عالية التركيز وتركيبات لطيفة" : "High concentration oils & gentle formulas",
     },
     {
       icon: Award,
-      title: "Authentic Quality",
-      description: "Tested for performance & longevity",
+      title: ar ? "جودة موثوقة" : "Authentic Quality",
+      description: ar ? "مختبرة للأداء والثبات" : "Tested for performance & longevity",
     },
   ];
 
@@ -144,19 +150,19 @@ export function PotionLineSection({
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                  The POTION House Line
+                  {ar ? "مجموعة بوتشن" : "The POTION House Line"}
                 </span>
               </div>
 
               <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-                {title}
+                {displayTitle}
               </h2>
 
               <div className="mt-5 flex items-center gap-3">
                 <span className="h-[2px] w-10 bg-primary" />
 
                 <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-                  Made with purpose. Crafted with care.
+                  {ar ? "صُنعت بهدف وبعناية" : "Made with purpose. Crafted with care."}
                 </span>
               </div>
 
@@ -169,13 +175,13 @@ export function PotionLineSection({
                   href="/brands/potion"
                   className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md"
                 >
-                  <span>Explore House Collection</span>
+                  <span>{ar ? "اكتشف مجموعة بوتشن" : "Explore House Collection"}</span>
 
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
 
                 <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
-                  The Art of Egyptian Beauty
+                  {ar ? "فن الجمال المصري" : "The Art of Egyptian Beauty"}
                 </span>
               </div>
 
@@ -193,11 +199,11 @@ export function PotionLineSection({
                 <div className="relative z-10 mb-7 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
-                      Our Standards
+                      {ar ? "معاييرنا" : "Our Standards"}
                     </span>
 
                     <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
-                      The POTION Difference
+                      {ar ? "ما يميز بوتشن" : "The POTION Difference"}
                     </h3>
                   </div>
 
@@ -247,7 +253,7 @@ export function PotionLineSection({
               {/* Small Editorial Label */}
               <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
                 <span className="h-px w-6 bg-primary/50" />
-                Proudly Made in Egypt
+                {ar ? "صُنع بفخر في مصر" : "Proudly Made in Egypt"}
                 <span className="h-px w-6 bg-primary/50" />
               </div>
 
@@ -265,15 +271,15 @@ export function PotionLineSection({
           <div className="border-b border-line/70 pb-5">
             <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              House Products
+              {ar ? "منتجات بوتشن" : "House Products"}
             </span>
 
             <h3 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              Handcrafted by POTION
+              {ar ? "صناعة بوتشن بحرفية" : "Handcrafted by POTION"}
             </h3>
 
             <p className="mt-2 text-sm text-muted">
-              Discover the signature collection from our house line.
+              {ar ? "اكتشف المجموعة المميزة من خط بوتشن." : "Discover the signature collection from our house line."}
             </p>
           </div>
 
@@ -285,7 +291,7 @@ export function PotionLineSection({
               <button
                 type="button"
                 onClick={() => scrollCarousel("right")}
-                aria-label="Scroll products right"
+              aria-label={ar ? "تصفح المنتجات التالية" : "Scroll products right"}
                 className="absolute -right-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
               >
                 <ArrowRight className="h-5 w-5" />
@@ -297,7 +303,7 @@ export function PotionLineSection({
               <button
                 type="button"
                 onClick={() => scrollCarousel("left")}
-                aria-label="Scroll products left"
+              aria-label={ar ? "تصفح المنتجات السابقة" : "Scroll products left"}
                 className="absolute -left-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -335,7 +341,7 @@ export function PotionLineSection({
               href="/brands/potion"
               className="group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs"
             >
-              <span>View All Products</span>
+              <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
             </Link>

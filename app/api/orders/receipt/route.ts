@@ -55,6 +55,7 @@ export async function GET(request: NextRequest) {
       where: { orderNumber },
       select: {
         orderNumber: true,
+        locale: true,
         status: true,
         confirmationStatus: true,
         lastEmailStatus: true,
@@ -74,6 +75,7 @@ export async function GET(request: NextRequest) {
           select: {
             id: true,
             name: true,
+            nameAr: true,
             size: true,
             quantity: true,
             price: true,

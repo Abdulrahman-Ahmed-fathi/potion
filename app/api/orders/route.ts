@@ -25,6 +25,7 @@ import {
   isBundleWithinWindow,
 } from "@/lib/bundle";
 import { generateReceiptToken } from "@/lib/receipt-token";
+import { normalizeOrderLocale } from "@/lib/order-locale";
 
 // Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
 //  - PLACED:   orders actually created. Strict, but counts only successes, so a
@@ -372,7 +373,7 @@ export async function POST(request: NextRequest) {
             city: data.city,
             governorate: data.governorate,
             notes: data.notes,
-            locale: data.locale === "ar" ? "ar" : "en",
+            locale: normalizeOrderLocale(data.locale),
             idempotencyKey: data.idempotencyKey,
             subtotal,
             discount,

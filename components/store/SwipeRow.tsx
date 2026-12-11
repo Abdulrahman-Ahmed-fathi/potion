@@ -3,6 +3,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
 
 interface SwipeRowProps {
   children: React.ReactNode;
@@ -16,12 +17,18 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const shouldReduce = useReducedMotion();
+  const ar = useLocale() === "ar";
 
   const checkScroll = useCallback(() => {
     const el = ref.current;
     if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 8);
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    const rtl = getComputedStyle(el).direction === "rtl";
+    const viewport = el.getBoundingClientRect();
+    const first = el.firstElementChild?.firstElementChild?.getBoundingClientRect();
+    const last = el.firstElementChild?.lastElementChild?.getBoundingClientRect();
+    if (!first || !last) return;
+    setCanScrollLeft(rtl ? first.right > viewport.right + 8 : first.left < viewport.left - 8);
+    setCanScrollRight(rtl ? last.left < viewport.left - 8 : last.right > viewport.right + 8);
   }, []);
 
   useEffect(() => {
@@ -38,20 +45,27 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
     const el = ref.current;
     if (!el) return;
     const amount = el.clientWidth * 0.8;
-    el.scrollBy({ left: dir === "right" ? amount : -amount, behavior: shouldReduce ? "auto" : "smooth" });
+    const rtl = getComputedStyle(el).direction === "rtl";
+    const inlineEnd = (dir === "right" ? 1 : -1) * (rtl ? -1 : 1);
+    el.scrollBy({ left: inlineEnd * amount, behavior: shouldReduce ? "auto" : "smooth" });
   };
 
   // Drag to scroll
-  const dragRef = useRef({ dragging: false, startX: 0, scrollLeft: 0 });
+  const dragRef = useRef({ dragging: false, startX: 0, scrollLeft: 0, isRTL: false });
   const onMouseDown = (e: React.MouseEvent) => {
     if (!ref.current) return;
-    dragRef.current = { dragging: true, startX: e.pageX, scrollLeft: ref.current.scrollLeft };
+    dragRef.current = {
+      dragging: true,
+      startX: e.pageX,
+      scrollLeft: ref.current.scrollLeft,
+      isRTL: getComputedStyle(ref.current).direction === "rtl",
+    };
     ref.current.style.cursor = "grabbing";
   };
   const onMouseMove = (e: React.MouseEvent) => {
     if (!dragRef.current.dragging || !ref.current) return;
     const dx = e.pageX - dragRef.current.startX;
-    ref.current.scrollLeft = dragRef.current.scrollLeft - dx;
+    ref.current.scrollLeft = dragRef.current.scrollLeft + (dragRef.current.isRTL ? dx : -dx);
   };
   const onMouseUp = () => {
     if (!ref.current) return;
@@ -66,13 +80,13 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
         <button
           type="button"
           onClick={() => scroll("left")}
-          aria-label="Scroll left"
+          aria-label={ar ? "العناصر السابقة" : "Previous items"}
           className={cn(
-            "absolute left-0 top-1/2 z-10 -translate-y-1/2 -translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
+            "absolute start-0 top-1/2 z-10 -translate-y-1/2 ltr:-translate-x-3 rtl:translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
             canScrollLeft ? "opacity-100" : "opacity-0 pointer-events-none"
           )}
         >
-          <ChevronLeft className="h-4 w-4 text-ink" />
+          <ChevronLeft className="h-4 w-4 text-ink rtl:rotate-180" />
         </button>
       )}
 
@@ -85,7 +99,7 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
         onMouseLeave={onMouseUp}
         className={cn(
           "overflow-x-auto scrollbar-none",
-          "[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]",
+          "[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_5%,black_95%,transparent)]",
           "lg:cursor-grab"
         )}
         style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
@@ -104,13 +118,13 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
         <button
           type="button"
           onClick={() => scroll("right")}
-          aria-label="Scroll right"
+          aria-label={ar ? "العناصر التالية" : "Next items"}
           className={cn(
-            "absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
+            "absolute end-0 top-1/2 z-10 -translate-y-1/2 ltr:translate-x-3 rtl:-translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
             canScrollRight ? "opacity-100" : "opacity-0 pointer-events-none"
           )}
         >
-          <ChevronRight className="h-4 w-4 text-ink" />
+          <ChevronRight className="h-4 w-4 text-ink rtl:rotate-180" />
         </button>
       )}
     </div>

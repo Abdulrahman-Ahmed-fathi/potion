@@ -3,6 +3,8 @@ import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import type { Brand } from "@prisma/client";
 import { SafeImage } from "@/components/store/SafeImage";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 
 interface PartnerBrandsSectionProps {
   brands: Array<Brand & { _count: { products: number } }>;
@@ -11,6 +13,8 @@ interface PartnerBrandsSectionProps {
 export function PartnerBrandsSection({
   brands,
 }: PartnerBrandsSectionProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   // Keep the existing dashboard logic.
   const partnerBrands = brands.filter((brand) => !brand.isOwn);
 
@@ -23,7 +27,7 @@ export function PartnerBrandsSection({
         <div className="mx-auto max-w-container px-4 lg:px-8">
           <div className="rounded-2xl border border-dashed border-line bg-blush/20 p-8 text-center">
             <p className="text-xs text-muted">
-              Partner brands are managed dynamically through the Admin Brands section.
+              {ar ? "تُدار العلامات التجارية الشريكة من لوحة إدارة العلامات." : "Partner brands are managed dynamically through the Admin Brands section."}
             </p>
           </div>
         </div>
@@ -40,15 +44,15 @@ export function PartnerBrandsSection({
 
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
-              Discover Our Selection
+              {ar ? "اكتشف اختياراتنا" : "Discover Our Selection"}
             </span>
 
             <h2 className="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
-              Partner Brands
+              {ar ? "العلامات الشريكة" : "Partner Brands"}
             </h2>
 
             <p className="mt-2 text-sm text-muted">
-              Explore our exclusive collection of premium brands.
+              {ar ? "اكتشف مجموعتنا المختارة من العلامات المميزة." : "Explore our exclusive collection of premium brands."}
             </p>
           </div>
 
@@ -56,7 +60,7 @@ export function PartnerBrandsSection({
             href="/brands"
             className="group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary-hover"
           >
-            <span>View All Brands</span>
+            <span>{ar ? "عرض كل العلامات" : "View All Brands"}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
@@ -70,7 +74,7 @@ export function PartnerBrandsSection({
             <Link
               key={brand.id}
               href={`/brands/${brand.slug}`}
-              aria-label={`Explore ${brand.name} products`}
+              aria-label={ar ? `تسوق منتجات ${localized(brand, "name", locale)}` : `Explore ${localized(brand, "name", locale)} products`}
               className="group flex flex-col items-center text-center"
             >
 
@@ -83,7 +87,7 @@ export function PartnerBrandsSection({
                   {brand.logoUrl ? (
                     <SafeImage
                       src={brand.logoUrl}
-                      alt={brand.name}
+                      alt={localized(brand, "name", locale)}
                       width={180}
                       height={180}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -91,7 +95,7 @@ export function PartnerBrandsSection({
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-blush/40">
                       <span className="font-serif text-4xl font-bold text-primary">
-                        {brand.name.slice(0, 2).toUpperCase()}
+                        {localized(brand, "name", locale).slice(0, 2).toUpperCase()}
                       </span>
                     </div>
                   )}
@@ -159,7 +163,7 @@ export function PartnerBrandsSection({
               <div className="mt-5 w-full px-1 sm:mt-6">
 
                 <h3 className="font-serif text-lg font-bold text-ink transition-colors duration-300 group-hover:text-primary sm:text-xl lg:text-2xl">
-                  {brand.name}
+                {localized(brand, "name", locale)}
                 </h3>
 
                 {/* Product Count */}
@@ -180,7 +184,7 @@ export function PartnerBrandsSection({
             href="/brands"
             className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
           >
-            Explore All Brands
+            {ar ? "اكتشف كل العلامات التجارية" : "Explore All Brands"}
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>

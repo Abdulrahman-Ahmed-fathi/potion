@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { ProductCard } from "./ProductCard";
 import { ProductCarousel } from "./ProductCarousel";
 import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
+import { storeCopy } from "@/lib/store-copy";
 
 interface RecentProduct {
   id: string;
@@ -24,10 +26,10 @@ export function addRecentlyViewed(product: RecentProduct) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 }
 
-function RecentlyViewedSkeleton() {
+function RecentlyViewedSkeleton({ locale }: { locale: string }) {
   return (
     <section className="py-16 border-t border-line/30 mt-16">
-      <h2 className="mb-8 font-body text-2xl text-primary">Recently Viewed</h2>
+      <h2 className="mb-8 font-body text-2xl text-primary">{storeCopy(locale, "recentlyViewed")}</h2>
       <div className="flex gap-5 overflow-hidden">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="w-[68%] shrink-0 sm:w-[42%] lg:w-[260px] space-y-4">
@@ -42,6 +44,7 @@ function RecentlyViewedSkeleton() {
 }
 
 export function RecentlyViewed({ currentId }: { currentId: string }) {
+  const locale = useLocale();
   const [products, setProducts] = useState<ProductWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -74,14 +77,14 @@ export function RecentlyViewed({ currentId }: { currentId: string }) {
   }, [currentId]);
 
   if (loading) {
-    return <RecentlyViewedSkeleton />;
+    return <RecentlyViewedSkeleton locale={locale} />;
   }
 
   if (products.length === 0) return null;
 
   return (
     <section className="py-16 border-t border-line/30 mt-16">
-      <h2 className="mb-8 font-body text-2xl text-primary">Recently Viewed</h2>
+      <h2 className="mb-8 font-body text-2xl text-primary">{storeCopy(locale, "recentlyViewed")}</h2>
       <ProductCarousel>
         {products.map((p, i) => (
           <div key={p.id} className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-[260px]">

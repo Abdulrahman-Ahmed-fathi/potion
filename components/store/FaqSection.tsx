@@ -47,7 +47,7 @@ const FAQS: FaqItem[] = [
   },
   {
     question: "How do Bundles work and what are the savings?",
-    questionAr: "كيف تعمل المجموعات (Bundles) وما نسبة التوفير؟",
+    questionAr: "كيف تعمل الباقات وما نسبة التوفير؟",
     answer:
       "Bundles are curated multi-product sets (combining complementary perfumes or complete care routines). When buying a bundle, each item inside is discounted proportionally, guaranteeing that the total price is strictly lower than purchasing each item separately.",
     answerAr:
@@ -65,6 +65,7 @@ const FAQS: FaqItem[] = [
 
 export function FaqSection() {
   const locale = useLocale();
+  const ar = locale === "ar";
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -87,13 +88,13 @@ export function FaqSection() {
 
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             <HelpCircle className="h-3.5 w-3.5" />
-            Quality Promise & FAQ
+            {ar ? "ضمان الجودة والأسئلة الشائعة" : "Quality Promise & FAQ"}
           </span>
 
           <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            A Few Things
+            {ar ? "إجابات عن أمور" : "A Few Things"}
             <span className="block font-normal italic text-primary">
-              Worth Knowing
+              {ar ? "تود معرفتها" : "Worth Knowing"}
             </span>
           </h2>
 
@@ -104,8 +105,9 @@ export function FaqSection() {
           </div>
 
           <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted">
-            Everything you need to know about shopping, authenticity,
-            Egyptian delivery, and payment on delivery.
+            {ar
+              ? "كل ما تحتاج إلى معرفته عن التسوق وأصالة المنتجات والتوصيل في مصر والدفع عند الاستلام."
+              : "Everything you need to know about shopping, authenticity, Egyptian delivery, and payment on delivery."}
           </p>
 
         </div>
@@ -223,11 +225,11 @@ export function FaqSection() {
             </div>
 
             <p className="font-serif text-lg font-semibold text-ink">
-              Your experience matters to us.
+              {ar ? "تجربتك تهمنا." : "Your experience matters to us."}
             </p>
 
             <p className="text-xs text-muted">
-              POTION — Beauty, thoughtfully curated.
+              {ar ? "بوتشن — جمال مختار بعناية." : "POTION — Beauty, thoughtfully curated."}
             </p>
 
           </div>

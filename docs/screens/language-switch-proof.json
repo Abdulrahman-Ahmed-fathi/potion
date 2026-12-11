@@ -1,0 +1,27 @@
+{
+  "type": "production-browser fixture; API reads only; no database writes",
+  "cart": [
+    {
+      "locale": "en",
+      "expected": "Bilingual QA Fixture",
+      "visible": true
+    },
+    {
+      "locale": "ar",
+      "expected": "عينة اختبار ثنائية اللغة",
+      "visible": true
+    }
+  ],
+  "wishlist": [
+    {
+      "locale": "en",
+      "expected": "Bilingual QA Fixture",
+      "visible": true
+    },
+    {
+      "locale": "ar",
+      "expected": "عينة اختبار ثنائية اللغة",
+      "visible": true
+    }
+  ]
+}

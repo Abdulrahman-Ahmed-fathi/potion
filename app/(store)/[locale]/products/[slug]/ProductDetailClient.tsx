@@ -30,16 +30,13 @@ import {
   parseFragranceNotes,
   parseJsonArray,
 } from "@/lib/utils";
-import {
-  getDefaultVariant,
-  getInitialVariant,
-  getVariantDisplayPrice,
-  type ProductWithCategory,
-} from "@/lib/products";
+import { getDefaultVariant, getInitialVariant, getVariantDisplayPrice } from "@/lib/product-display";
+import type { ProductWithCategory } from "@/lib/products";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BRAND_NAME } from "@/lib/brand";
+import { storeCopy } from "@/lib/store-copy";
 
 interface ProductDetailClientProps {
   product: ProductWithCategory;
@@ -80,6 +77,7 @@ export function ProductDetailClient({
   const regularTotal = bundlePricing?.regularTotal ?? (pricing.comparePrice || pricing.price);
 
   const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const displayName = localized(product, "name", locale);
   const displayDescription = localized(product, "description", locale);
   const displayAlt = localized(product, "imageAlt", locale) || displayName;
@@ -129,21 +127,21 @@ export function ProductDetailClient({
 
   const stockStatus =
     effectiveStock <= 0
-      ? { label: "Out of Stock", color: "text-red-600 bg-red-50 border-red-200" }
+      ? { label: locale === "ar" ? "نفد المخزون" : "Out of Stock", color: "text-red-600 bg-red-50 border-red-200" }
       : effectiveStock <= 5
-      ? { label: `Only ${effectiveStock} left`, color: "text-amber-700 bg-amber-50 border-amber-200" }
-      : { label: "In Stock", color: "text-green-700 bg-green-50 border-green-200" };
+      ? { label: locale === "ar" ? `متبقي ${effectiveStock} فقط` : `Only ${effectiveStock} left`, color: "text-amber-700 bg-amber-50 border-amber-200" }
+      : { label: locale === "ar" ? "متوفر" : "In Stock", color: "text-green-700 bg-green-50 border-green-200" };
 
   const handleAddToCart = () => {
     if (effectiveStock <= 0) {
-      toast.error("This item is currently out of stock");
+      toast.error(locale === "ar" ? "هذا المنتج غير متوفر حاليًا" : "This item is currently out of stock");
       return;
     }
 
     if (isBundle) {
       const bundleVariant = defaultVariant || product.variants[0];
       if (!bundleVariant) {
-        toast.error("Unable to add bundle to cart");
+        toast.error(locale === "ar" ? "تعذر إضافة الباقة إلى السلة" : "Unable to add bundle to cart");
         return;
       }
 
@@ -172,12 +170,12 @@ export function ProductDetailClient({
             bundlePricing?.lines[idx]?.effectiveUnitPrice ?? bi.variant.price,
         })),
       });
-      toast.success("Bundle added to cart");
+      toast.success(locale === "ar" ? "أُضيفت الباقة إلى السلة" : "Bundle added to cart");
       return;
     }
 
     if (!selectedVariant || selectedVariant.stock <= 0) {
-      toast.error("Selected size is out of stock");
+      toast.error(locale === "ar" ? "الحجم المحدد غير متوفر" : "Selected size is out of stock");
       return;
     }
 
@@ -194,7 +192,7 @@ export function ProductDetailClient({
       stock: selectedVariant.stock,
       quantity,
     });
-    toast.success("Added to cart");
+    toast.success(locale === "ar" ? "أُضيف المنتج إلى السلة" : "Added to cart");
   };
 
   const shareWhatsApp = () => {
@@ -207,7 +205,7 @@ export function ProductDetailClient({
 
   const copyLink = () => {
     navigator.clipboard.writeText(window.location.href);
-    toast.success("Link copied to clipboard");
+    toast.success(locale === "ar" ? "تم نسخ الرابط" : "Link copied to clipboard");
   };
 
   return (
@@ -217,8 +215,8 @@ export function ProductDetailClient({
         <Breadcrumbs
           items={[
             isBundle
-              ? { label: "Bundles", href: "/bundles" }
-              : { label: "Products", href: "/products" },
+              ? { label: locale === "ar" ? "الباقات" : "Bundles", href: "/bundles" }
+              : { label: locale === "ar" ? "المنتجات" : "Products", href: "/products" },
             ...(product.brand
               ? [{ label: displayBrand, href: `/brands/${product.brand.slug}` }]
               : []),
@@ -255,22 +253,22 @@ export function ProductDetailClient({
             <div className="absolute top-4 start-4 flex flex-col gap-2">
               {isBundle ? (
                 <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
-                  Curated Bundle
+                  {locale === "ar" ? "باقة مختارة" : "Curated Bundle"}
                 </span>
               ) : null}
               {isBundle && savingsAmount > 0 && (
                 <span className="rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                  Save {formatPrice(savingsAmount)} ({savingsPercent}%)
+                  {locale === "ar" ? "وفّر" : "Save"} {formatPrice(savingsAmount)} ({savingsPercent}%)
                 </span>
               )}
               {!isBundle && pricing.hasSale && (
                 <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-white shadow-sm">
-                  Sale
+                  {locale === "ar" ? "تخفيض" : "Sale"}
                 </span>
               )}
               {product.isBestSeller && (
                 <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-primary shadow-sm">
-                  Bestseller
+                  {locale === "ar" ? "الأكثر مبيعًا" : "Bestseller"}
                 </span>
               )}
             </div>
@@ -320,16 +318,16 @@ export function ProductDetailClient({
                 <span className="text-stone-300">•</span>
                 <span className="text-xs font-medium uppercase tracking-wider text-stone-500">
                   {product.type === "PERFUME"
-                    ? "Perfume"
+                    ? (locale === "ar" ? "عطور" : "Perfume")
                     : product.type === "SKINCARE"
-                    ? "Skincare"
+                    ? (locale === "ar" ? "العناية بالبشرة" : "Skincare")
                     : product.type === "HAIRCARE"
-                    ? "Haircare"
+                    ? (locale === "ar" ? "العناية بالشعر" : "Haircare")
                     : product.type === "BODYCARE"
-                    ? "Body Care"
+                    ? (locale === "ar" ? "العناية بالجسم" : "Body Care")
                     : product.type === "BUNDLE"
-                    ? "Luxury Bundle"
-                    : "Product"}
+                    ? (locale === "ar" ? "باقة فاخرة" : "Luxury Bundle")
+                    : (locale === "ar" ? "منتج" : "Product")}
                 </span>
               </>
             )}
@@ -351,33 +349,33 @@ export function ProductDetailClient({
             {product.gender && product.gender !== "All"
               ? localizeGender(product.gender, locale)
               : isBundle
-              ? "Complete Luxury Collection"
-              : "Signature Formulation"}
+              ? (locale === "ar" ? "مجموعة فاخرة متكاملة" : "Complete Luxury Collection")
+              : (locale === "ar" ? "تركيبة مميزة" : "Signature Formulation")}
             {!isBundle && selectedVariant?.size && ` — ${selectedVariant.size}`}
           </p>
 
           {/* Price Header */}
-          <div className="mt-5 flex flex-wrap items-baseline gap-3 rounded-2xl border border-line/70 bg-canvas/40 p-4">
+          <div dir="ltr" className="mt-5 flex flex-wrap items-baseline gap-3 rounded-2xl border border-line/70 bg-canvas/40 p-4">
             <span className="font-sans text-3xl font-bold text-primary">
               {formatPrice(isBundle ? product.price : pricing.price)}
             </span>
             {isBundle && regularTotal > product.price && (
-              <span className="text-lg text-stone-400 line-through">
+              <span className="text-lg text-muted line-through">
                 {formatPrice(regularTotal)}
               </span>
             )}
             {!isBundle && pricing.comparePrice && (
-              <span className="text-lg text-stone-400 line-through">
+              <span className="text-lg text-muted line-through">
                 {formatPrice(pricing.comparePrice)}
               </span>
             )}
             {isBundle && savingsAmount > 0 && (
               <Badge className="bg-green-700 text-white font-medium">
-                Save {formatPrice(savingsAmount)} ({savingsPercent}%)
+                {locale === "ar" ? "وفر" : "Save"} {formatPrice(savingsAmount)} ({savingsPercent}٪)
               </Badge>
             )}
             {!isBundle && pricing.hasSale && (
-              <Badge className="bg-primary text-white">Sale</Badge>
+              <Badge className="bg-primary text-white">{t("sale")}</Badge>
             )}
           </div>
 
@@ -393,9 +391,9 @@ export function ProductDetailClient({
             <div className="mt-8 rounded-2xl border border-line/30 bg-canvas/60 p-5">
               <div className="flex items-center justify-between mb-3 border-b border-line/60 pb-2">
                 <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Package className="h-4 w-4 text-primary" /> Included in This Bundle ({product.bundleItems.length})
+                  <Package className="h-4 w-4 text-primary" /> {locale === "ar" ? "محتويات هذه الباقة" : "Included in This Bundle"} ({product.bundleItems.length})
                 </span>
-                <span className="text-[11px] text-stone-500">Proportional Discount Applied</span>
+                <span className="text-[11px] text-stone-500">{locale === "ar" ? "تم تطبيق الخصم بالتناسب" : "Proportional Discount Applied"}</span>
               </div>
 
               <div className="space-y-3">
@@ -421,7 +419,7 @@ export function ProductDetailClient({
                             {localized(item.variant.product, "name", locale)}
                           </p>
                           <p className="text-xs text-stone-500">
-                            {item.variant.size} • Individual: {formatPrice(item.variant.price)}
+                            {item.variant.size} • {locale === "ar" ? "سعر القطعة:" : "Individual:"} {formatPrice(item.variant.price)}
                           </p>
                         </div>
                       </div>
@@ -432,7 +430,7 @@ export function ProductDetailClient({
                             {formatPrice(compEffectivePrice)}
                           </span>
                           <span className="block text-[10px] text-green-700 font-medium">
-                            Bundle Price
+                            {locale === "ar" ? "سعر الباقة" : "Bundle Price"}
                           </span>
                         </div>
                       )}
@@ -444,7 +442,7 @@ export function ProductDetailClient({
               <div className="mt-4 flex items-center gap-2 rounded-lg bg-blush/30 p-2.5 text-xs text-stone-600">
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
                 <span>
-                  Every product in this bundle costs less than buying it alone.
+                  {locale === "ar" ? "سعر كل منتج في هذه الباقة أقل من شرائه منفردًا." : "Every product in this bundle costs less than buying it alone."}
                 </span>
               </div>
             </div>
@@ -455,11 +453,11 @@ export function ProductDetailClient({
             <div className="mt-8">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Select Size / Volume
+                  {t("selectSize")}
                 </span>
                 {selectedVariant && (
                   <span className="text-xs text-stone-500">
-                    Selected: <strong>{selectedVariant.size}</strong>
+                    {locale === "ar" ? "المحدد:" : "Selected:"} <strong>{selectedVariant.size}</strong>
                   </span>
                 )}
               </div>
@@ -485,15 +483,15 @@ export function ProductDetailClient({
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                  Quantity
+                  {t("quantity")}
                 </span>
-                <div className="flex items-center rounded-xl border border-line bg-canvas">
+                <div dir="ltr" className="flex items-center rounded-xl border border-line bg-canvas">
                   <button
                     type="button"
                     className="p-2 text-stone-600 hover:text-primary disabled:opacity-30"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     disabled={quantity <= 1}
-                    aria-label="Decrease quantity"
+                    aria-label={locale === "ar" ? "تقليل الكمية" : "Decrease quantity"}
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -507,7 +505,7 @@ export function ProductDetailClient({
                       setQuantity(Math.min(quantity + 1, effectiveStock, 10))
                     }
                     disabled={quantity >= effectiveStock || quantity >= 10}
-                    aria-label="Increase quantity"
+                    aria-label={locale === "ar" ? "زيادة الكمية" : "Increase quantity"}
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -527,7 +525,7 @@ export function ProductDetailClient({
               onClick={handleAddToCart}
               disabled={effectiveStock <= 0}
             >
-              {isBundle ? "Add Bundle to Cart" : "Add to Cart"} —{" "}
+              {isBundle ? (locale === "ar" ? "أضف الباقة إلى السلة" : "Add Bundle to Cart") : t("addToCart")} —{" "}
               {formatPrice((isBundle ? product.price : pricing.price) * quantity)}
             </Button>
           </div>
@@ -536,11 +534,11 @@ export function ProductDetailClient({
           <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-stone-600">
             <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-canvas/30 p-2.5">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-              <span>Cash on delivery only</span>
+              <span>{t("cashOnly")}</span>
             </div>
             <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-canvas/30 p-2.5">
               <Truck className="h-4 w-4 text-primary shrink-0" />
-              <span>2–4 days delivery in Egypt</span>
+              <span>{t("deliveryEgypt")}</span>
             </div>
           </div>
 
@@ -552,7 +550,7 @@ export function ProductDetailClient({
               onClick={copyLink}
               className="flex-1 border-line text-xs text-stone-600 hover:bg-blush/40"
             >
-              <Copy className="me-1.5 h-3.5 w-3.5" /> Copy Link
+              <Copy className="me-1.5 h-3.5 w-3.5" /> {locale === "ar" ? "نسخ الرابط" : "Copy Link"}
             </Button>
             <Button
               variant="outline"
@@ -560,7 +558,7 @@ export function ProductDetailClient({
               onClick={shareWhatsApp}
               className="flex-1 border-line text-xs text-stone-600 hover:bg-blush/40"
             >
-              <Share2 className="me-1.5 h-3.5 w-3.5" /> Share via WhatsApp
+              <Share2 className="me-1.5 h-3.5 w-3.5" /> {locale === "ar" ? "مشاركة عبر واتساب" : "Share via WhatsApp"}
             </Button>
           </div>
 
@@ -569,14 +567,14 @@ export function ProductDetailClient({
             <div className="mt-8 rounded-2xl border border-line bg-gradient-to-br from-cream via-cream to-gold/10 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Sparkles className="h-4 w-4 text-primary" /> Upgrade to a Bundle & Save
+                  <Sparkles className="h-4 w-4 text-primary" /> {locale === "ar" ? "اختر باقة ووفر" : "Upgrade to a Bundle & Save"}
                 </span>
                 <span className="text-[11px] font-medium text-green-700">
-                  Better Value
+                  {locale === "ar" ? "قيمة أفضل" : "Better Value"}
                 </span>
               </div>
               <p className="text-xs text-stone-600 mb-4">
-                This product is also part of curated value sets where each item costs less than purchasing alone:
+                {locale === "ar" ? "هذا المنتج متوفر أيضًا ضمن باقات مختارة بسعر أقل من شراء المنتجات منفردة:" : "This product is also part of curated value sets where each item costs less than purchasing alone:"}
               </p>
               <div className="space-y-2.5">
                 {bundlesContaining.map((bundle) => {
@@ -590,7 +588,7 @@ export function ProductDetailClient({
                         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-blush">
                           <SafeImage
                             src={bundle.imageUrl}
-                            alt={bundle.name}
+                            alt={localized(bundle, "name", locale)}
                             fill
                             className="object-cover"
                           />
@@ -600,11 +598,11 @@ export function ProductDetailClient({
                             href={`/products/${bundle.slug}`}
                             className="text-sm font-semibold text-primary hover:text-primary transition-colors truncate block"
                           >
-                            {bundle.name}
+                            {localized(bundle, "name", locale)}
                           </Link>
                           {bPricing?.savingsAmount && bPricing.savingsAmount > 0 && (
                             <span className="text-[11px] text-green-700 font-medium">
-                              Save {formatPrice(bPricing.savingsAmount)} ({bPricing.savingsPercent}%)
+                              {locale === "ar" ? "وفر" : "Save"} {formatPrice(bPricing.savingsAmount)} ({bPricing.savingsPercent}٪)
                             </span>
                           )}
                         </div>
@@ -614,7 +612,7 @@ export function ProductDetailClient({
                         href={`/products/${bundle.slug}`}
                         className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white hover:bg-primary/90 transition-colors shrink-0"
                       >
-                        View Bundle
+                        {locale === "ar" ? "عرض الباقة" : "View Bundle"}
                       </Link>
                     </div>
                   );
@@ -630,40 +628,40 @@ export function ProductDetailClient({
         <Tabs defaultValue="details">
           <TabsList className="bg-blush/60 p-1 rounded-xl">
             <TabsTrigger value="details" className="rounded-lg text-xs font-medium">
-              Product Details
+              {t("productDetails")}
             </TabsTrigger>
             {product.type === "PERFUME" && (
               <TabsTrigger value="fragrance" className="rounded-lg text-xs font-medium">
-                Fragrance Profile
+                {t("fragranceProfile")}
               </TabsTrigger>
             )}
             {(product.type === "SKINCARE" ||
               product.type === "HAIRCARE" ||
               product.type === "BODYCARE") && (
               <TabsTrigger value="care" className="rounded-lg text-xs font-medium">
-                Application & Ingredients
+                {locale === "ar" ? "طريقة الاستخدام والمكونات" : "Application & Ingredients"}
               </TabsTrigger>
             )}
             <TabsTrigger value="shipping" className="rounded-lg text-xs font-medium">
-              Shipping & COD
+              {t("shippingCod")}
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
-            <h3 className="font-sans text-xl text-primary mb-3">About {displayName}</h3>
+            <h3 className="font-sans text-xl text-primary mb-3">{locale === "ar" ? `عن ${displayName}` : `About ${displayName}`}</h3>
             <p className="text-sm text-stone-700 leading-relaxed whitespace-pre-line">
-              {displayDescription || "Crafted with refined precision and verified authenticity."}
+              {displayDescription || (locale === "ar" ? "صُنع بعناية فائقة مع ضمان الأصالة." : "Crafted with refined precision and verified authenticity.")}
             </p>
           </TabsContent>
 
           {product.type === "PERFUME" && (
             <TabsContent value="fragrance" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
-              <h3 className="font-sans text-xl text-primary mb-4">Fragrance Architecture</h3>
+              <h3 className="font-sans text-xl text-primary mb-4">{locale === "ar" ? "تركيبة العطر" : "Fragrance Architecture"}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 {product.concentration && (
                   <div className="rounded-xl bg-blush/30 p-3">
                     <span className="block text-xs uppercase tracking-wider text-stone-500">
-                      Concentration
+                      {t("concentration")}
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
                       {localizeConcentration(product.concentration, locale)}
@@ -673,7 +671,7 @@ export function ProductDetailClient({
                 {displayFragranceFamily && (
                   <div className="rounded-xl bg-blush/30 p-3">
                     <span className="block text-xs uppercase tracking-wider text-stone-500">
-                      Fragrance Family
+                      {t("fragranceFamily")}
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
                       {displayFragranceFamily}
@@ -688,11 +686,11 @@ export function ProductDetailClient({
             product.type === "HAIRCARE" ||
             product.type === "BODYCARE") && (
             <TabsContent value="care" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6 space-y-4">
-              <h3 className="font-sans text-xl text-primary">Care Guide & Formulation</h3>
+              <h3 className="font-sans text-xl text-primary">{t("careGuide")}</h3>
               {displaySkinType && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Target Skin / Hair Type
+                    {locale === "ar" ? "نوع البشرة أو الشعر" : "Target Skin / Hair Type"}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{displaySkinType}</p>
                 </div>
@@ -700,7 +698,7 @@ export function ProductDetailClient({
               {displayKeyIngredients && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Key Active Ingredients
+                    {locale === "ar" ? "المكونات الفعالة" : "Key Active Ingredients"}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{displayKeyIngredients}</p>
                 </div>
@@ -708,7 +706,7 @@ export function ProductDetailClient({
               {displayHowToUse && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                    How to Use
+                    {locale === "ar" ? "طريقة الاستخدام" : "How to Use"}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700 leading-relaxed whitespace-pre-line">
                     {displayHowToUse}
@@ -719,16 +717,16 @@ export function ProductDetailClient({
           )}
 
           <TabsContent value="shipping" className="mt-6 rounded-2xl border border-line/60 bg-canvas p-6">
-            <h3 className="font-sans text-xl text-primary mb-3">Delivery & Payment Policy</h3>
+            <h3 className="font-sans text-xl text-primary mb-3">{locale === "ar" ? "سياسة التوصيل والدفع" : "Delivery & Payment Policy"}</h3>
             <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
               <p>
-                <strong>Cash on Delivery (COD) Only:</strong> You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier.
+                <strong>{locale === "ar" ? "الدفع نقدًا عند الاستلام فقط:" : "Cash on Delivery (COD) Only:"}</strong> {locale === "ar" ? "ادفع عند استلام طلبك، ويمكنك معاينة الطرد قبل الدفع لمندوب التوصيل." : "You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier."}
               </p>
               <p>
-                <strong>Egypt-Wide Shipping:</strong> Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout.
+                <strong>{locale === "ar" ? "التوصيل إلى جميع أنحاء مصر:" : "Egypt-Wide Shipping:"}</strong> {locale === "ar" ? "تُشحن الطلبات من مركزنا في القاهرة وتصل خلال ٢–٤ أيام عمل. تُحسب رسوم الشحن حسب المحافظة عند إتمام الطلب." : "Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout."}
               </p>
               <p>
-                <strong>Authenticity Guarantee:</strong> Every item sold at {BRAND_NAME} is 100% authentic, sealed, and handled in climate-controlled conditions.
+                <strong>{locale === "ar" ? "ضمان الأصالة:" : "Authenticity Guarantee:"}</strong> {locale === "ar" ? `كل منتج من ${BRAND_NAME} أصلي ومختوم ومحفوظ بعناية.` : `Every item sold at ${BRAND_NAME} is 100% authentic, sealed, and handled in climate-controlled conditions.`}
               </p>
             </div>
           </TabsContent>
@@ -740,13 +738,13 @@ export function ProductDetailClient({
         <section className="mt-16 border-t border-line/50 pt-16">
           <div className="mb-8 flex items-center justify-between">
             <h2 className="font-sans text-2xl md:text-3xl text-primary">
-              You May Also Like
+              {locale === "ar" ? "قد يعجبك أيضًا" : "You May Also Like"}
             </h2>
             <Link
               href="/products"
               className="text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1"
             >
-              <span>View All</span>
+              <span>{t("viewAll")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -788,7 +786,7 @@ export function ProductDetailClient({
             disabled={effectiveStock <= 0}
             className="bg-primary text-white hover:bg-primary/90 font-medium px-5"
           >
-            {isBundle ? "Add Bundle" : "Add to Cart"}
+            {isBundle ? (locale === "ar" ? "أضف الباقة" : "Add Bundle") : t("addToCart")}
           </Button>
         </motion.div>
       )}

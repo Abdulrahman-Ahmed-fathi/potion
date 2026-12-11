@@ -67,6 +67,7 @@ export async function GET(request: NextRequest) {
         select: {
           id: true,
           name: true,
+          nameAr: true,
           slug: true,
           logoUrl: true,
           isOwn: true,

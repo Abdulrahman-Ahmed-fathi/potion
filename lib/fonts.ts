@@ -1,17 +1,3 @@
-import { Poppins, Cairo } from "next/font/google";
-
-export const poppins = Poppins({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-export const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-export const FONT_VARIABLES = `${poppins.variable} ${cairo.variable}`;
+// Font faces are bundled from @fontsource in app/layout.tsx so production
+// builds do not depend on a Google Fonts request.
+export const FONT_VARIABLES = "";

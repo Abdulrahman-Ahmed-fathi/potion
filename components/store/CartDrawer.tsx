@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,6 +20,7 @@ interface CartDrawerProps {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
 
@@ -51,24 +53,24 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             onClick={onClose}
           />
           <motion.div
-            initial={{ x: "100%" }}
+            initial={{ x: locale === "ar" ? "-100%" : "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            exit={{ x: locale === "ar" ? "-100%" : "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-canvas shadow-luxury"
             role="dialog"
-            aria-label="Shopping cart"
+            aria-label={t("yourCart")}
           >
             <div className="flex items-center justify-between border-b border-line p-6">
-              <h2 className="font-sans font-bold text-2xl">Your Cart</h2>
-              <button type="button" onClick={onClose} aria-label="Close cart" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <h2 className="font-sans font-bold text-2xl">{t("yourCart")}</h2>
+              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-6">
               {items.length === 0 ? (
-                <p className="text-center text-black/60">Your cart is empty</p>
+                <p className="text-center text-black/60">{t("emptyCart")}</p>
               ) : (
                 <ul className="space-y-6">
                   {items.map((item) => {
@@ -97,14 +99,14 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                     Bundle
                                   </span>
                                 ) : (
-                                  item.size && <p className="text-xs text-black/50">Size: {item.size}</p>
+                                  item.size && <p className="text-xs text-muted">Size: {item.size}</p>
                                 )}
                               </div>
                               <button
                                 type="button"
                                 onClick={() => removeItem(item.productId, item.variantId)}
-                                className="text-black/40 hover:text-red-600 transition-colors p-1"
-                                aria-label="Remove item"
+                                className="text-muted hover:text-red-600 transition-colors p-1"
+                                aria-label={locale === "ar" ? "إزالة المنتج" : "Remove item"}
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -115,7 +117,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 {formatPrice(item.price * item.quantity)}
                               </span>
                               {item.isBundle && item.regularTotal && item.regularTotal > item.price && (
-                                <span className="text-xs text-black/40 line-through">
+                                <span className="text-xs text-muted line-through">
                                   {formatPrice(item.regularTotal * item.quantity)}
                                 </span>
                               )}
@@ -128,12 +130,12 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             ) : null}
 
                             <div className="mt-2.5 flex items-center justify-between">
-                              <div className="flex items-center rounded border border-line bg-white">
+                              <div dir="ltr" className="flex items-center rounded border border-line bg-white">
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label="Decrease quantity"
+                                  aria-label={locale === "ar" ? "تقليل الكمية" : "Decrease quantity"}
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
@@ -142,7 +144,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label="Increase quantity"
+                                  aria-label={locale === "ar" ? "زيادة الكمية" : "Increase quantity"}
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>
@@ -191,16 +193,16 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             {items.length > 0 && (
               <div className="border-t border-line p-6">
                 <div className="mb-3 flex justify-between border-t border-line pt-4">
-                  <span className="text-sm uppercase tracking-wider font-semibold">Subtotal</span>
+                  <span className="text-sm uppercase tracking-wider font-semibold">{t("subtotal")}</span>
                   <span className="font-body text-xl text-primary">{formatPrice(subtotal)}</span>
                 </div>
                 <PolicyNote className="mb-6" />
                 <div className="flex flex-col gap-3">
                   <Button variant="outline" onClick={onClose} asChild>
-                    <Link href="/products">Continue Shopping</Link>
+                    <Link href="/products">{t("continueShopping")}</Link>
                   </Button>
                   <Button asChild>
-                    <Link href="/cart" onClick={onClose}>Proceed to Cart</Link>
+                    <Link href="/cart" onClick={onClose}>{t("proceedToCart")}</Link>
                   </Button>
                 </div>
               </div>

@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { BRAND_NAME } from "@/lib/brand";
+import { getDefaultVariant } from "@/lib/product-display";
+export { getDefaultVariant, getInitialVariant, getProductDisplayPrice, getVariantDisplayPrice } from "@/lib/product-display";
 import type { Brand, Product, ProductType, ProductVariant, SiteSettings } from "@prisma/client";
 import {
   calculateBundlePricing,
@@ -41,63 +43,6 @@ export type ProductWithCategory = Product & {
   bundleStock?: number;
   outOfStockComponents?: BundleOutOfStockComponent[];
 };
-
-export function getDefaultVariant<T extends { isDefault: boolean }>(
-  product: { variants: T[] }
-): T | null {
-  return product.variants.find((v) => v.isDefault) || product.variants[0] || null;
-}
-
-/**
- * Variant to preselect: the default size, unless it is sold out and another
- * size is still available (otherwise "Add to cart" would fail on first click
- * although the product can be bought).
- */
-export function getInitialVariant<T extends { isDefault: boolean; stock: number }>(
-  product: { variants: T[] }
-): T | null {
-  const preferred = getDefaultVariant(product);
-  if (preferred && preferred.stock > 0) return preferred;
-  return product.variants.find((v) => v.stock > 0) || preferred;
-}
-
-export function getVariantDisplayPrice(
-  product: { comparePrice?: number | null },
-  variant: { price: number }
-): { price: number; comparePrice: number | null; hasSale: boolean } {
-  const comparePrice =
-    product.comparePrice != null && product.comparePrice > variant.price
-      ? product.comparePrice
-      : null;
-  return {
-    price: variant.price,
-    comparePrice,
-    hasSale: !!comparePrice && comparePrice > variant.price,
-  };
-}
-
-export function getProductDisplayPrice(product: {
-  price: number;
-  comparePrice?: number | null;
-  variants?: { price: number; isDefault: boolean }[];
-}): {
-  price: number;
-  comparePrice: number | null;
-  hasSale: boolean;
-} {
-  const defaultVariant =
-    product.variants?.find((v) => v.isDefault) || product.variants?.[0];
-  const basePrice = defaultVariant ? defaultVariant.price : product.price;
-  const comparePrice =
-    product.comparePrice != null && product.comparePrice > basePrice
-      ? product.comparePrice
-      : null;
-  return {
-    price: basePrice,
-    comparePrice,
-    hasSale: !!comparePrice && comparePrice > basePrice,
-  };
-}
 
 export const DEFAULT_SITE_SETTINGS = {
   id: "singleton",
@@ -490,8 +435,13 @@ export async function getProducts(filters?: {
   if (filters?.search) {
     where.OR = [
       { name: { contains: filters.search, mode: "insensitive" } },
+      { nameAr: { contains: filters.search, mode: "insensitive" } },
       { description: { contains: filters.search, mode: "insensitive" } },
+      { descriptionAr: { contains: filters.search, mode: "insensitive" } },
       { brand: { name: { contains: filters.search, mode: "insensitive" } } },
+      { brand: { nameAr: { contains: filters.search, mode: "insensitive" } } },
+      { category: { name: { contains: filters.search, mode: "insensitive" } } },
+      { category: { nameAr: { contains: filters.search, mode: "insensitive" } } },
     ];
   }
 

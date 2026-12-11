@@ -14,6 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import type { OrderStatus } from "@/lib/validations";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
+import { localizedStoreError } from "@/lib/store-copy";
 
 interface OrderLookupResult {
   orderNumber: string;
@@ -26,6 +30,7 @@ interface OrderLookupResult {
   createdAt: string;
   items: {
     name: string;
+    nameAr?: string | null;
     size: string | null;
     quantity: number;
     price: number;
@@ -34,6 +39,9 @@ interface OrderLookupResult {
 }
 
 export default function OrderStatusClient() {
+  const locale = useLocale();
+  const ar = locale === "ar";
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const searchParams = useSearchParams();
   const prefilled = searchParams.get("order") || "";
   const token = searchParams.get("t") || "";
@@ -55,8 +63,8 @@ export default function OrderStatusClient() {
       const data = await res.json();
       if (!res.ok) {
         const msg = data.error || "We could not find that order.";
-        setErrorMsg(msg);
-        toast.error(msg);
+        setErrorMsg(localizedStoreError(locale, msg));
+        toast.error(localizedStoreError(locale, msg));
         return;
       }
       setOrder({
@@ -72,12 +80,12 @@ export default function OrderStatusClient() {
       });
     } catch {
       const msg = "Something went wrong. Please try again.";
-      setErrorMsg(msg);
-      toast.error(msg);
+      setErrorMsg(localizedStoreError(locale, msg));
+      toast.error(localizedStoreError(locale, msg));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [locale]);
 
   // Auto-lookup when arriving with ?order=... in the URL (e.g. from the confirmation email)
   useEffect(() => {
@@ -95,23 +103,24 @@ export default function OrderStatusClient() {
   return (
     <div className="mx-auto max-w-container px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-lg text-center">
-        <h1 className="font-body text-4xl md:text-5xl">Track Your Order</h1>
-        <p className="mt-4 text-black/60">Enter your order number to check the latest status.</p>
+        <h1 className="font-body text-4xl md:text-5xl">{t("trackYourOrder")}</h1>
+        <p className="mt-4 text-black/60">{ar ? "أدخل رقم طلبك لمتابعة أحدث حالة له." : "Enter your order number to check the latest status."}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-md space-y-4">
         <div>
-          <Label htmlFor="orderNumber">Order Number</Label>
+          <Label htmlFor="orderNumber">{t("orderNumber")}</Label>
           <Input
             id="orderNumber"
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="ORD-20260101-0001-ABC"
+            dir="ltr"
             className="mt-1"
           />
         </div>
         <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? "Loading..." : "Track Order"}
+          {loading ? (ar ? "جارٍ التحميل..." : "Loading...") : t("trackOrder")}
         </Button>
       </form>
 
@@ -130,7 +139,7 @@ export default function OrderStatusClient() {
       {errorMsg && !loading && (
         <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-6 text-center text-sm text-ink">
           <p className="font-semibold text-primary">{errorMsg}</p>
-          <p className="mt-1 text-muted">Double-check the order number or check your confirmation email.</p>
+          <p className="mt-1 text-muted">{ar ? "تحقق من رقم الطلب أو راجع رسالة تأكيد الطلب." : "Double-check the order number or check your confirmation email."}</p>
         </div>
       )}
 
@@ -138,28 +147,28 @@ export default function OrderStatusClient() {
         <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-line bg-white p-8 shadow-luxury-sm">
           <div className="flex items-center justify-between">
             <p className="font-body text-2xl text-primary">{order.orderNumber}</p>
-            <OrderStatusBadge status={order.status} />
+            <OrderStatusBadge status={order.status} locale={locale} />
           </div>
-          <p className="mt-2 text-sm text-black/50">
+          <p className="mt-2 text-sm text-muted">
             {new Date(order.createdAt).toLocaleDateString()}
           </p>
           <OrderTimeline status={order.status} />
           {(order.courierName || order.trackingNumber || order.shippedAt) && (
             <div className="mt-6 rounded-xl border border-line bg-canvas/60 p-4 text-xs space-y-1">
-              <p className="font-semibold text-primary">Courier &amp; Tracking</p>
+              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier &amp; Tracking"}</p>
               {order.courierName && (
                 <p className="text-ink">
-                  <span className="text-muted">Courier:</span> {order.courierName}
+                  <span className="text-muted">{ar ? "شركة الشحن:" : "Courier:"}</span> {order.courierName}
                 </p>
               )}
               {order.trackingNumber && (
                 <p className="text-ink font-mono" dir="ltr">
-                  <span className="text-muted font-sans">Tracking Number:</span> {order.trackingNumber}
+                  <span className="text-muted font-sans">{ar ? "رقم التتبع:" : "Tracking Number:"}</span> {order.trackingNumber}
                 </p>
               )}
               {order.shippedAt && (
                 <p className="text-muted">
-                  Shipped: {new Date(order.shippedAt).toLocaleString()}
+                  {ar ? "تاريخ الشحن:" : "Shipped:"} {new Date(order.shippedAt).toLocaleString(ar ? "ar-EG" : "en")}
                 </p>
               )}
             </div>
@@ -174,11 +183,11 @@ export default function OrderStatusClient() {
                 <li key={i} className="border-b border-line/50 pb-2.5 last:border-0 last:pb-0">
                   <div className="flex justify-between">
                     <span>
-                      {item.name}
+                      {localized(item, "name", locale)}
                       {item.size && ` (${item.size})`} × {item.quantity}
                       {snapshot && (
                         <span className="ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
-                          Bundle
+                          {ar ? "باقة" : "Bundle"}
                         </span>
                       )}
                     </span>
@@ -206,7 +215,7 @@ export default function OrderStatusClient() {
                         ))}
                         {savingsAmount > 0 && (
                           <div className="text-[11px] text-green-700 font-medium pt-0.5">
-                            Saved: {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}%)
+                            {ar ? "وفرت:" : "Saved:"} {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}٪)
                           </div>
                         )}
                       </div>
@@ -217,17 +226,17 @@ export default function OrderStatusClient() {
             })}
           </ul>
           <div className="mt-4 flex justify-between text-sm">
-            <span>Items total</span>
+            <span>{t("itemsTotal")}</span>
             <span>{formatPrice(order.total)}</span>
           </div>
           <div className="mt-2 flex justify-between text-sm">
-            <span>Delivery fee</span>
+            <span>{t("deliveryFee")}</span>
             <span className={hasShippingFee(order) ? "" : "text-black/60"}>
               {hasShippingFee(order) ? formatPrice(order.shippingFee as number) : SHIPPING_PENDING_LABEL}
             </span>
           </div>
           <div className="mt-4 flex justify-between border-t border-line pt-4 font-body text-xl">
-            <span>{hasShippingFee(order) ? "Pay on delivery" : "Pay on delivery (excl. delivery)"}</span>
+            <span>{hasShippingFee(order) ? (ar ? "المبلغ عند الاستلام" : "Pay on delivery") : (ar ? "المبلغ عند الاستلام (دون رسوم التوصيل)" : "Pay on delivery (excl. delivery)")}</span>
             <span className="text-primary">{formatPrice(amountDue(order))}</span>
           </div>
           <PolicyNote className="mt-4" shippingKnown={hasShippingFee(order)} />
@@ -235,9 +244,9 @@ export default function OrderStatusClient() {
       )}
 
       <div className="mx-auto mt-12 max-w-lg text-center">
-        <p className="text-sm text-black/50">Not ready to track an order yet?</p>
+        <p className="text-sm text-muted">{ar ? "هل ترغب في التسوق قبل تتبع طلب؟" : "Not ready to track an order yet?"}</p>
         <Button className="mt-4" asChild>
-          <Link href="/products">Browse Products</Link>
+          <Link href="/products">{t("browseProducts")}</Link>
         </Button>
       </div>
     </div>

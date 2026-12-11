@@ -12,6 +12,7 @@ import {
   getBundlesContainingProduct,
 } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
+import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import { BRAND_NAME } from "@/lib/brand";
 import { serializeJsonLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
@@ -35,21 +36,36 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
   if (!product || !product.isActive) notFound();
-  const description =
-    product.description.slice(0, 160) ||
-    `Shop ${product.name} online with cash on delivery across Egypt from ${BRAND_NAME}.`;
-  const title = product.name;
+  const isArabic = params.locale === "ar";
+  const productName = localized(product, "name", params.locale);
+  const productTypeAr = ({
+    PERFUME: "عطر أصلي",
+    SKINCARE: "منتج عناية بالبشرة",
+    HAIRCARE: "منتج عناية بالشعر",
+    BODYCARE: "منتج عناية بالجسم",
+    BUNDLE: "باقة عناية وعطور",
+  } as Record<string, string>)[product.type] || "منتج أصلي";
+  const title = isArabic
+    ? `${productName} | ${productTypeAr}`
+    : productName;
+  const description = (
+    isArabic
+      ? product.descriptionAr?.trim() || `اكتشف ${productName}، ${productTypeAr} من ${BRAND_NAME}، مع التوصيل إلى جميع أنحاء مصر.`
+      : product.description?.trim() || `Shop ${product.name} online with cash on delivery across Egypt from ${BRAND_NAME}.`
+  ).slice(0, 160);
   const canonical = absoluteUrl(`/products/${product.slug}`);
+  const localeCanonical = params.locale === "ar" ? canonical : absoluteUrl(`/en/products/${product.slug}`);
 
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical: localeCanonical, languages: languageAlternates(`/products/${product.slug}`) },
     openGraph: {
-      title: product.name,
+      locale: openGraphLocale(params.locale),
+      title,
       description,
       type: "website",
-      url: canonical,
+      url: localeCanonical,
       images: [{ url: product.imageUrl }],
     },
   };
@@ -100,7 +116,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const { price } = getProductDisplayPrice(product);
   const isBundle = product.type === "BUNDLE";
   const stock = isBundle ? (product.bundleStock ?? 0) : (defaultVariant?.stock ?? product.stock);
-  const productUrl = absoluteUrl(`/products/${product.slug}`);
+  const productUrl = absoluteUrl(params.locale === "ar" ? `/products/${product.slug}` : `/en/products/${product.slug}`);
   const imageUrl = product.imageUrl.startsWith("http")
     ? product.imageUrl
     : absoluteUrl(product.imageUrl);
@@ -108,8 +124,9 @@ export default async function ProductDetailPage({ params }: Props) {
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": isBundle ? "ProductModel" : "Product",
-    name: product.name,
-    description: product.description,
+    inLanguage: params.locale === "ar" ? "ar-EG" : "en",
+    name: localized(product, "name", params.locale),
+    description: localized(product, "description", params.locale),
     image: imageUrl,
     url: productUrl,
     sku: product.slug,

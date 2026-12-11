@@ -1,11 +1,20 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
-import { getPolicyPageBySlug } from "@/lib/policies";
+import { getPolicyPageBySlug, getPublishedPolicySlugs } from "@/lib/policies";
 import { renderSafeMarkdown } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site-url";
+import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    return (await getPublishedPolicySlugs()).map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 
 interface PolicyPageProps {
   params: { locale: string; slug: string };
@@ -16,15 +25,15 @@ export async function generateMetadata({ params }: PolicyPageProps): Promise<Met
   if (!policy || !policy.isPublished) notFound();
   const isAr = params.locale === "ar";
   const title = isAr ? policy.titleAr : policy.titleEn;
+  const description = (isAr ? policy.bodyAr : policy.bodyEn).replace(/[#*_`>\[\]()]/g, "").slice(0, 160);
   return {
     title,
+    description,
     alternates: {
       canonical: absoluteUrl(isAr ? `/policies/${policy.slug}` : `/en/policies/${policy.slug}`),
-      languages: {
-        ar: absoluteUrl(`/policies/${policy.slug}`),
-        en: absoluteUrl(`/en/policies/${policy.slug}`),
-      },
+      languages: languageAlternates(`/policies/${policy.slug}`),
     },
+    openGraph: { title, description, type: "article", locale: openGraphLocale(params.locale) },
   };
 }
 

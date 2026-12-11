@@ -22,6 +22,7 @@ function resolveTs(base) {
 }
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "server-only") return { shortCircuit: true, url: "data:text/javascript,export%20{}" };
   if (specifier.startsWith("@/")) {
     const r = resolveTs(path.join(ROOT, specifier.slice(2)));
     if (r) return { shortCircuit: true, url: r };

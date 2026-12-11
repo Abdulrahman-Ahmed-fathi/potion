@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Link } from "@/i18n/routing";
 import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
+import { useLocale } from "next-intl";
 
 interface TypeTile {
   type: string;
@@ -74,6 +75,8 @@ interface DragState {
 export function ShopByTypeSection({
   counts,
 }: ShopByTypeSectionProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [isRTL, setIsRTL] = useState(false);
@@ -287,15 +290,15 @@ export function ShopByTypeSection({
 
           <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             <Sparkles className="h-3.5 w-3.5" />
-            Categories
+            {ar ? "الفئات" : "Categories"}
           </span>
 
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Shop by Product Type
+            {ar ? "تسوق حسب نوع المنتج" : "Shop by Product Type"}
           </h2>
 
           <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
-            Explore our collections and discover what suits you best.
+            {ar ? "اكتشف مجموعاتنا واختر ما يناسبك." : "Explore our collections and discover what suits you best."}
           </p>
 
         </div>
@@ -308,7 +311,7 @@ export function ShopByTypeSection({
           {/* Carousel Track */}
           <div
             ref={carouselRef}
-            aria-label="Shop by product category"
+            aria-label={ar ? "تسوق حسب فئة المنتج" : "Shop by product category"}
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden "
             style={{
               scrollbarWidth: "none",
@@ -341,7 +344,7 @@ export function ShopByTypeSection({
                     <div className="mb-5 flex items-center justify-between">
 
                       <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90">
-                        {tile.type}
+                      {ar ? ({ PERFUME: "عطور", SKINCARE: "عناية بالبشرة", HAIRCARE: "عناية بالشعر", BODYCARE: "عناية بالجسم", BUNDLE: "باقات" } as Record<string, string>)[tile.type] : tile.type}
                       </span>
 
                       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 transition-all duration-300 group-hover:bg-white/20">
@@ -354,18 +357,18 @@ export function ShopByTypeSection({
                     {tile.badge && (
                       <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
                         <Sparkles className="h-3 w-3" />
-                        {tile.badge}
+                        {ar ? "وفر حتى ٣٠٪" : tile.badge}
                       </span>
                     )}
 
                     {/* Title */}
                     <h3 className="font-serif text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl">
-                      {tile.title}
+                      {ar ? ({ PERFUME: "العطور", SKINCARE: "العناية بالبشرة", HAIRCARE: "العناية بالشعر", BODYCARE: "العناية بالجسم", BUNDLE: "باقات مميزة" } as Record<string, string>)[tile.type] : tile.title}
                     </h3>
 
                     {/* Subtitle */}
                     <p className="mt-2 max-w-[220px] text-xs leading-6 text-white/75">
-                      {tile.subtitle}
+                      {ar ? ({ PERFUME: "ابتكارات بوتشن وعطور أصلية مختارة", SKINCARE: "منظفات وتونر وسيروم فعال", HAIRCARE: "زيوت نباتية وأقنعة ترميمية", BODYCARE: "لوشن وغسول للجسم", BUNDLE: "مجموعات مختارة مع توفير مضمون" } as Record<string, string>)[tile.type] : tile.subtitle}
                     </p>
 
                   </div>
@@ -375,8 +378,8 @@ export function ShopByTypeSection({
 
                     <span className="text-xs font-medium text-white/75">
                       {count !== undefined
-                        ? `${count} items`
-                        : "Explore Collection"}
+                        ? `${count} ${ar ? "منتج" : "items"}`
+                        : (ar ? "اكتشف المجموعة" : "Explore Collection")}
                     </span>
 
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:text-burgundy">
@@ -403,7 +406,7 @@ export function ShopByTypeSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label="Previous categories"
+              aria-label={ar ? "الفئات السابقة" : "Previous categories"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-right-4" : "-left-4"
               }`}
@@ -420,7 +423,7 @@ export function ShopByTypeSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label="Next categories"
+              aria-label={ar ? "الفئات التالية" : "Next categories"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
                 isRTL ? "-left-4" : "-right-4"
               }`}
@@ -446,7 +449,7 @@ export function ShopByTypeSection({
             href="/products"
             className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
           >
-            <span>View All Products</span>
+            <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>

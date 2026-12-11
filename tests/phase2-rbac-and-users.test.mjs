@@ -34,6 +34,7 @@ function resolveAliasFile(subpath) {
 }
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "server-only") return { shortCircuit: true, url: "data:text/javascript,export%20{}" };
   if (specifier === "@/lib/auth") return { shortCircuit: true, url: "mock:auth" };
   if (specifier === "@/lib/prisma") return { shortCircuit: true, url: "mock:prisma" };
   if (specifier === "next/server") return { shortCircuit: true, url: "mock:next-server" };

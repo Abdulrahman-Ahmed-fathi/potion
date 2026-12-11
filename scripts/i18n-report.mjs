@@ -41,6 +41,7 @@ const emptyAr = [...arMap.entries()].filter(([, v]) => String(v).trim() === "").
 
 // Detect likely hard-coded English sentences inside JSX (>Some multi-word text<)
 const hardcodedStrings = [];
+const hardcodedStorefrontStrings = [];
 const jsxTextRe = />\s*([A-Z][a-zA-Z0-9,'’"?!.\-\s]{3,})\s*</g;
 
 for (const file of [...walkTsx(path.join(ROOT, "app")), ...walkTsx(path.join(ROOT, "components"))]) {
@@ -52,9 +53,17 @@ for (const file of [...walkTsx(path.join(ROOT, "app")), ...walkTsx(path.join(ROO
     let m;
     while ((m = jsxTextRe.exec(line)) !== null) {
       const text = m[1].trim();
+      // Conditional language branches are already localized at the call site.
+      if (/\b(ar|locale)\s*(?:===|\?|&&)/.test(line)) continue;
+      // Third-party map attribution names are proper nouns and have no translation.
+      if (text === "OpenStreetMap" || text === "CARTO") continue;
       // Ignore single-token brand name or pure punctuation
       if (text === "POTION" || !/[a-zA-Z]{2,}/.test(text)) continue;
-      hardcodedStrings.push({ file: rel, line: idx + 1, text });
+      const item = { file: rel, line: idx + 1, text };
+      hardcodedStrings.push(item);
+      if (rel.startsWith("app/(store)/") || rel.startsWith("components/store/")) {
+        hardcodedStorefrontStrings.push(item);
+      }
     }
   });
 }
@@ -65,6 +74,10 @@ console.log(`Missing in ar.json: ${missingInAr.length}`);
 console.log(`Missing in en.json: ${missingInEn.length}`);
 console.log(`Empty values: en=${emptyEn.length}, ar=${emptyAr.length}`);
 console.log(`Hard-coded Latin JSX strings in app/ & components/: ${hardcodedStrings.length}`);
+console.log(`Hard-coded Latin JSX strings in storefront: ${hardcodedStorefrontStrings.length}`);
+for (const item of hardcodedStorefrontStrings) {
+  console.log(`  ${item.file}:${item.line}: ${item.text}`);
+}
 
 if (missingInAr.length > 0) console.log("Missing in ar:", missingInAr);
 if (missingInEn.length > 0) console.log("Missing in en:", missingInEn);

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
 
 interface ProductCarouselProps {
   children: React.ReactNode;
@@ -10,20 +11,21 @@ interface ProductCarouselProps {
 }
 
 export function ProductCarousel({ children, className }: ProductCarouselProps) {
+  const ar = useLocale() === "ar";
   const carouselRef = useRef<HTMLDivElement>(null);
-  const [showLeftArrow, setShowLeftArrow] = useState(false);
-  const [showRightArrow, setShowRightArrow] = useState(false);
+  const [showPreviousArrow, setShowPreviousArrow] = useState(false);
+  const [showNextArrow, setShowNextArrow] = useState(false);
 
-  const checkScroll = () => {
+  const checkScroll = useCallback(() => {
     const el = carouselRef.current;
-    if (!el) return;
-    
-    // Check if we can scroll left
-    setShowLeftArrow(el.scrollLeft > 5);
-    
-    // Check if we can scroll right (allow 5px buffer for rounding errors)
-    setShowRightArrow(el.scrollLeft < el.scrollWidth - el.clientWidth - 5);
-  };
+    if (!el || !el.firstElementChild || !el.lastElementChild) return;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    const viewport = el.getBoundingClientRect();
+    const first = el.firstElementChild.getBoundingClientRect();
+    const last = el.lastElementChild.getBoundingClientRect();
+    setShowPreviousArrow(rtl ? first.right > viewport.right + 5 : first.left < viewport.left - 5);
+    setShowNextArrow(rtl ? last.left < viewport.left - 5 : last.right > viewport.right + 5);
+  }, []);
 
   useEffect(() => {
     const el = carouselRef.current;
@@ -31,7 +33,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
 
     checkScroll();
     
-    el.addEventListener("scroll", checkScroll);
+    el.addEventListener("scroll", checkScroll, { passive: true });
     window.addEventListener("resize", checkScroll);
     
     // Double check after content mounts
@@ -42,33 +44,33 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
       window.removeEventListener("resize", checkScroll);
       clearTimeout(timer);
     };
-  }, [children]);
+  }, [children, checkScroll]);
 
-  const scroll = (direction: "left" | "right") => {
+  const scroll = (direction: "previous" | "next") => {
     const el = carouselRef.current;
     if (!el) return;
-
-    const scrollAmount = el.clientWidth * 0.75;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    const scrollAmount = el.clientWidth * 0.75 * (rtl ? -1 : 1);
     el.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
+      left: direction === "previous" ? -scrollAmount : scrollAmount,
       behavior: "smooth",
     });
   };
 
   return (
     <div className={cn("relative group/carousel w-full", className)}>
-      {/* Left Arrow Button */}
+      {/* Previous Arrow */}
       <button
-        onClick={() => scroll("left")}
+        onClick={() => scroll("previous")}
         type="button"
         className={cn(
-          "absolute -left-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
-          showLeftArrow ? "opacity-100" : "opacity-0"
+          "absolute -start-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
+          showPreviousArrow ? "opacity-100" : "opacity-0"
         )}
-        disabled={!showLeftArrow}
-        aria-label="Scroll left"
+        disabled={!showPreviousArrow}
+        aria-label={ar ? "العناصر السابقة" : "Previous items"}
       >
-        <ChevronLeft className="h-5 w-5" />
+        <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
       </button>
 
       {/* Carousel Scroll Area */}
@@ -79,18 +81,18 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
         {children}
       </div>
 
-      {/* Right Arrow Button */}
+      {/* Next Arrow */}
       <button
-        onClick={() => scroll("right")}
+        onClick={() => scroll("next")}
         type="button"
         className={cn(
-          "absolute -right-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
-          showRightArrow ? "opacity-100" : "opacity-0"
+          "absolute -end-3 top-1/2 z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/60 bg-white/95 text-primary shadow-luxury backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-0",
+          showNextArrow ? "opacity-100" : "opacity-0"
         )}
-        disabled={!showRightArrow}
-        aria-label="Scroll right"
+        disabled={!showNextArrow}
+        aria-label={ar ? "العناصر التالية" : "Next items"}
       >
-        <ChevronRight className="h-5 w-5" />
+        <ChevronRight className="h-5 w-5 rtl:rotate-180" />
       </button>
     </div>
   );

@@ -43,6 +43,17 @@ const DEFAULT_PROMISES: Array<{
   },
 ];
 
+const DEFAULT_PROMISES_AR: Array<{
+  icon: typeof Banknote;
+  title: string;
+  description: string;
+}> = [
+  { icon: Banknote, title: "الدفع عند الاستلام", description: "ادفع نقدًا بأمان عند وصول طلبك إلى باب منزلك." },
+  { icon: ShieldCheck, title: "علامات أصلية ١٠٠٪", description: "نضمن أصالة عطور شركائنا ومنتجات بوتشن." },
+  { icon: Sparkles, title: "حرفية بوتشن المصرية", description: "عطور ومنتجات عناية مصنوعة بحرفية في مصر." },
+  { icon: Truck, title: "توصيل لجميع المحافظات", description: "توصيل سريع برسوم واضحة وتتبع مباشر لطلبك." },
+];
+
 interface TrustStripSectionProps {
   settings?: SiteSettings;
 }
@@ -51,12 +62,11 @@ export async function TrustStripSection({
   settings,
 }: TrustStripSectionProps) {
   const locale = await getLocale();
-  let items: TrustItem[] = DEFAULT_PROMISES;
+  let items: TrustItem[] = locale === "ar" ? DEFAULT_PROMISES_AR : DEFAULT_PROMISES;
 
-  const rawTrust =
-    locale === "ar" && settings?.trustStripItemsAr
-      ? settings.trustStripItemsAr
-      : settings?.trustStripItems;
+  const rawTrust = locale === "ar"
+    ? settings?.trustStripItemsAr
+    : settings?.trustStripItems;
 
   if (rawTrust) {
     try {
@@ -67,12 +77,6 @@ export async function TrustStripSection({
 
       if (Array.isArray(parsed) && parsed.length > 0) {
         items = parsed;
-      } else if (locale === "ar" && settings?.trustStripItems) {
-        const enParsed =
-          typeof settings.trustStripItems === "string"
-            ? JSON.parse(settings.trustStripItems)
-            : settings.trustStripItems;
-        if (Array.isArray(enParsed) && enParsed.length > 0) items = enParsed;
       }
     } catch {
       // Fallback to default promises

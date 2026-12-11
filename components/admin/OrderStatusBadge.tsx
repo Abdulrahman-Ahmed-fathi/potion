@@ -10,11 +10,12 @@ const variants: Record<OrderStatus, "warning" | "info" | "default" | "success" |
   CANCELLED: "destructive",
 };
 
-export function OrderStatusBadge({ status }: { status: OrderStatus | string }) {
+export function OrderStatusBadge({ status, locale = "en" }: { status: OrderStatus | string; locale?: string }) {
   const variant = variants[status as OrderStatus] || "secondary";
+  const labels: Record<string, string> = { PENDING: "قيد الانتظار", CONFIRMED: "تم التأكيد", PROCESSING: "قيد التجهيز", SHIPPED: "تم الشحن", DELIVERED: "تم التسليم", CANCELLED: "ملغي" };
   return (
     <Badge variant={variant}>
-      {status.charAt(0) + status.slice(1).toLowerCase()}
+      {locale === "ar" ? labels[status] || status : status.charAt(0) + status.slice(1).toLowerCase()}
     </Badge>
   );
 }

@@ -4,16 +4,13 @@ import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 import { SafeImage } from "@/components/store/SafeImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
-import {
-  getDefaultVariant,
-  getInitialVariant,
-  getVariantDisplayPrice,
-  type ProductWithCategory,
-} from "@/lib/products";
+import { getDefaultVariant, getInitialVariant, getVariantDisplayPrice } from "@/lib/product-display";
+import type { ProductWithCategory } from "@/lib/products";
 import { ProductSizeSelector } from "@/components/store/ProductSizeSelector";
 import { Button } from "@/components/ui/button";
 
@@ -26,6 +23,7 @@ interface QuickShopModalProps {
 
 export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModalProps) {
   const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const router = useRouter();
   const displayName = localized(product, "name", locale);
   const displayAlt = localized(product, "imageAlt", locale) || displayName;
@@ -69,11 +67,11 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
             transition={{ type: "spring", stiffness: 300, damping: 32 }}
             className="fixed inset-x-0 bottom-0 z-[60] max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white p-6 shadow-luxury lg:hidden"
             role="dialog"
-            aria-label="Quick shop"
+            aria-label={t("quickShop")}
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-sans font-bold text-xl">Quick Shop</h2>
-              <button type="button" onClick={onClose} aria-label="Close" className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <h2 className="font-sans font-bold text-xl">{t("quickShop")}</h2>
+              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -91,13 +89,13 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
                 <h3 className="font-body text-lg leading-tight">
                   {displayName}
                   {selectedVariant && (
-                    <span className="text-black/50"> ({selectedVariant.size})</span>
+                    <span className="text-muted"> ({selectedVariant.size})</span>
                   )}
                 </h3>
                 <div className="mt-1 flex items-center gap-2">
                   <span className="font-medium text-primary">{formatPrice(pricing.price)}</span>
                   {pricing.comparePrice && (
-                    <span className="text-sm text-black/40 line-through">
+                    <span className="text-sm text-muted line-through">
                       {formatPrice(pricing.comparePrice)}
                     </span>
                   )}
@@ -121,7 +119,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
               disabled={!selectedVariant || selectedVariant.stock <= 0}
               onClick={() => selectedVariant && onAdd(selectedVariant.id)}
             >
-              Add to Bag
+              {t("addToBag")}
             </Button>
 
             <button
@@ -132,7 +130,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
               }}
               className="mt-4 w-full text-center text-sm text-primary underline-offset-4 hover:underline"
             >
-              View product page
+              {locale === "ar" ? "عرض صفحة المنتج" : "View product page"}
             </button>
           </motion.div>
         </>

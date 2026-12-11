@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-poppins: "Poppins";
+  --font-cairo: "Cairo";
   --primary-color: #A82D49;   /* logo and highlights, main buttons */
   --primary-hover: #872138;   /* hover / pressed */
   --secondary-bg: #F8E5EA;    /* soft pink: hero, tags, soft sections */

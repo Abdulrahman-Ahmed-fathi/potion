@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useId } from "react";
 import { useLocale } from "next-intl";
 import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -46,6 +47,7 @@ interface SearchProductResult {
 interface SearchBrandResult {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   logoUrl: string | null;
   isOwn: boolean;
@@ -54,6 +56,7 @@ interface SearchBrandResult {
 
 export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) {
   const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const displayStoreName = localized(settings, "storeName", locale) || settings.storeName;
   const router = useRouter();
   const pathname = usePathname();
@@ -198,6 +201,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
     { label: "Haircare", type: "HAIRCARE", href: "/products?type=HAIRCARE", desc: "Revitalizing oils & care" },
     { label: "Body Care", type: "BODYCARE", href: "/products?type=BODYCARE", desc: "Botanical lotions & polishes" },
   ];
+  const typeLabel = (type: string) => locale === "ar"
+    ? ({ PERFUME: "العطور", SKINCARE: "العناية بالبشرة", HAIRCARE: "العناية بالشعر", BODYCARE: "العناية بالجسم" } as Record<string, string>)[type] || type
+    : productTypes.find((item) => item.type === type)?.label || type;
 
   return (
     <>
@@ -240,7 +246,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     : "text-ink/80 hover:text-primary"
                   }`}
               >
-                <span>Products</span>
+                <span>{t("products")}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "products" ? "rotate-180 text-primary" : "opacity-60"
                     }`}
@@ -264,7 +270,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     : "text-ink/80 hover:text-primary"
                   }`}
               >
-                <span>Brands</span>
+                <span>{t("brands")}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "brands" ? "rotate-180 text-primary" : "opacity-60"
                     }`}
@@ -278,7 +284,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/bundles" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
                 }`}
             >
-              Bundles
+              {t("bundles")}
             </Link>
 
             {/* 4. About */}
@@ -287,7 +293,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/about" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
                 }`}
             >
-              About
+              {t("about")}
             </Link>
 
             {/* 5. Track Order */}
@@ -296,7 +302,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/order-status" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
                 }`}
             >
-              Track Order
+              {t("trackOrder")}
             </Link>
           </div>
 
@@ -306,7 +312,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               type="button"
               onClick={() => setSearchOpen(true)}
               className="p-2.5 text-ink/80 hover:text-primary hover:bg-blush/50 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-              aria-label="Open search dialog"
+              aria-label={locale === "ar" ? "فتح البحث" : "Open search dialog"}
             >
               <Search className="h-5 w-5" />
             </button>
@@ -322,7 +328,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               type="button"
               className="p-2.5 text-ink/80 hover:text-primary rounded-full lg:hidden focus-visible:outline-2 focus-visible:outline-primary"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={locale === "ar" ? "فتح قائمة التنقل" : "Open navigation menu"}
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -353,7 +359,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
           <div className="col-span-8 flex flex-col">
 
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-              OUR BRANDS — {activeBrandCount}+ AND COUNTING
+              {locale === "ar" ? `${activeBrandCount}+ علامة تجارية` : `OUR BRANDS — ${activeBrandCount}+ AND COUNTING`}
             </p>
 
             <div className="grid grid-cols-4 gap-x-3 gap-y-3">
@@ -499,7 +505,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                   </span>
 
-                  <span>ALL BRANDS</span>
+                  <span>{locale === "ar" ? "كل العلامات" : "ALL BRANDS"}</span>
                 </Link>
               </div>
 
@@ -550,9 +556,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                             className="group block"
                           >
                             <h4 className="text-sm font-semibold text-ink group-hover:text-primary transition-colors">
-                              {pt.label}
+                              {typeLabel(pt.type)}
                             </h4>
-                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{pt.desc}</p>
+                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{locale === "ar" ? ({ PERFUME: "عطور أصلية وتركيبات بوتشن", SKINCARE: "سيروم وعلاجات مغذية", HAIRCARE: "زيوت ومنتجات عناية بالشعر", BODYCARE: "لوشن ومقشرات نباتية" } as Record<string, string>)[pt.type] : pt.desc}</p>
                           </Link>
 
                           <ul className="space-y-2 border-t border-line/50 pt-2.5">
@@ -562,7 +568,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-xs text-muted hover:text-primary transition-colors block py-0.5"
                               >
-                                All {pt.label}
+                                {locale === "ar" ? `كل ${typeLabel(pt.type)}` : `All ${pt.label}`}
                               </Link>
                             </li>
                             {typeCategories.slice(0, 4).map((c) => (
@@ -589,11 +595,11 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         <div className="flex items-center gap-2 text-primary">
                           <Package className="h-5 w-5" />
                           <span className="text-xs font-semibold uppercase tracking-wider">
-                            Curated Offers
+                            {locale === "ar" ? "عروض مختارة" : "Curated Offers"}
                           </span>
                         </div>
                         <h3 className="text-base font-semibold text-ink">
-                          Explore Value Bundles & Gift Sets
+                          {locale === "ar" ? "اكتشف الباقات ومجموعات الهدايا" : "Explore Value Bundles & Gift Sets"}
                         </h3>
                         <p className="text-xs text-muted leading-relaxed">
                           Save proportionally on curated pairs and full care routines. Every single component costs less than buying it alone.
@@ -646,7 +652,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products, brands, or notes..."
+                  placeholder={t("searchPlaceholder")}
+                  dir={locale === "ar" ? "rtl" : "ltr"}
                   className="w-full bg-transparent text-sm focus:outline-none placeholder:text-muted text-ink font-sans"
                 />
                 {searchQuery && (
@@ -655,14 +662,14 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     onClick={() => setSearchQuery("")}
                     className="p-1 text-muted hover:text-ink text-xs me-2"
                   >
-                    Clear
+                    {locale === "ar" ? "مسح" : "Clear"}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   className="p-1 text-muted hover:text-ink rounded-lg"
-                  aria-label="Close search"
+                  aria-label={t("close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -672,21 +679,21 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               <div className="max-h-96 overflow-y-auto p-4 space-y-4">
                 {searching && (
                   <p className="text-center py-6 text-xs text-muted animate-pulse">
-                    Searching catalog...
+                    {locale === "ar" ? "جارٍ البحث في المتجر..." : "Searching catalog..."}
                   </p>
                 )}
 
                 {!searching && searchQuery.trim().length >= 2 && searchResults.products.length === 0 && searchResults.brands.length === 0 && (
                   <div className="text-center py-8">
-                    <p className="text-sm text-ink">No products found for &quot;{searchQuery}&quot;</p>
-                    <p className="text-xs text-muted mt-1">Try searching by category (e.g. Perfume, Skincare) or brand name.</p>
+                    <p className="text-sm text-ink">{locale === "ar" ? `لا توجد نتائج عن "${searchQuery}"` : `No products found for "${searchQuery}"`}</p>
+                    <p className="text-xs text-muted mt-1">{locale === "ar" ? "جرّب البحث حسب نوع المنتج أو العلامة التجارية." : "Try searching by category or brand name."}</p>
                   </div>
                 )}
 
                 {/* Brand matches */}
                 {searchResults.brands.length > 0 && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Brands</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{t("brands")}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {searchResults.brands.map((b) => (
                         <Link
@@ -700,7 +707,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                               {localized(b, "name", locale)}
                               {b.isOwn && <Sparkles className="h-3 w-3 text-primary" />}
                             </p>
-                            <p className="text-[10px] text-muted">{b._count.products} products</p>
+                            <p className="text-[10px] text-muted">{b._count.products} {locale === "ar" ? "منتج" : "products"}</p>
                           </div>
                           <ArrowRight className="h-3.5 w-3.5 text-muted rtl:rotate-180" />
                         </Link>
@@ -712,7 +719,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 {/* Product matches */}
                 {searchResults.products.length > 0 && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Products</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{t("products")}</p>
                     <div className="space-y-1.5">
                       {searchResults.products.map((p) => (
                         <Link
@@ -735,7 +742,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                               {localized(p, "name", locale)}
                             </p>
                             <p className="text-[10px] text-muted truncate">
-                              {p.brand?.name || p.type}
+                              {localized(p.brand, "name", locale) || typeLabel(p.type)}
                             </p>
                           </div>
                           <div className="text-end">
@@ -757,7 +764,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 {/* Quick Shortcuts when search box is empty */}
                 {!searchQuery && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Quick Browse</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{locale === "ar" ? "تصفح سريع" : "Quick Browse"}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {["Perfumes", "Skincare", "Haircare", "Body Care", "Bundles", "POTION"].map((tag) => (
                         <button
@@ -802,13 +809,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
-              initial={{ x: "100%" }}
+              initial={{ x: locale === "ar" ? "-100%" : "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: locale === "ar" ? "-100%" : "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="fixed inset-y-0 end-0 z-50 flex w-full max-w-sm flex-col bg-canvas shadow-2xl lg:hidden"
               role="dialog"
-              aria-label="Mobile Navigation"
+              aria-label={locale === "ar" ? "قائمة التنقل" : "Mobile Navigation"}
             >
               <div className="flex items-center justify-between border-b border-line p-5 bg-surface">
                 <BrandLogo
@@ -821,9 +828,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 />
                 <button
                   type="button"
-                  className="rounded-full p-2.5 text-ink/70 hover:bg-blush hover:text-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
+                  className="rounded-full p-2.5 -me-2 text-ink/70 hover:bg-blush hover:text-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation menu"
+                  aria-label={t("close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -840,12 +847,12 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   }}
                   className="relative flex items-center"
                 >
-                  <Search className="absolute start-3.5 h-4 w-4 text-muted" />
+                    <Search className="absolute start-3.5 h-4 w-4 text-muted" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search products, brands..."
+                    placeholder={locale === "ar" ? "ابحث عن المنتجات والعلامات..." : "Search products, brands..."}
                     className="w-full rounded-xl border border-line bg-canvas ps-10 pe-4 py-3 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-primary min-h-[44px]"
                   />
                 </form>
@@ -865,8 +872,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                       >
-                        <span>{pt.label}</span>
-                        <ArrowRight className="h-4 w-4 text-muted" />
+                        <span>{typeLabel(pt.type)}</span>
+                        <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                       </Link>
                     ))}
                   </div>
@@ -874,7 +881,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
 
                 <div className="border-t border-line pt-3">
                   <p className="text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2">
-                    Brands & Bundles
+                    {locale === "ar" ? "العلامات والباقات" : "Brands & Bundles"}
                   </p>
                   <div className="space-y-1">
                     <Link
@@ -884,7 +891,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     >
                       <span className="flex items-center gap-1.5">
                         <Sparkles className="h-4 w-4 text-primary" />
-                        POTION House Line
+                        {locale === "ar" ? "مجموعة بوتشن" : "POTION House Line"}
                       </span>
                       <ArrowRight className="h-4 w-4 text-primary" />
                     </Link>
@@ -894,7 +901,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
-                      <span>Original Partner Brands</span>
+                      <span>{locale === "ar" ? "علامات تجارية أصلية" : "Original Partner Brands"}</span>
                       <ArrowRight className="h-4 w-4 text-muted" />
                     </Link>
 
@@ -904,7 +911,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
-                      <span>Bundles</span>
+                      <span>{t("bundles")}</span>
                       <ArrowRight className="h-4 w-4 text-muted" />
                     </Link>
                   </div>
@@ -917,14 +924,14 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-3 rounded-xl text-xs font-semibold text-ink/80 hover:bg-surface min-h-[44px] flex items-center"
                     >
-                      About POTION
+                      {locale === "ar" ? "عن بوتشن" : "About POTION"}
                     </Link>
                     <Link
                       href="/order-status"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-3 rounded-xl text-xs font-semibold text-ink/80 hover:bg-surface min-h-[44px] flex items-center"
                     >
-                      Track Your Order
+                      {locale === "ar" ? "تتبع طلبك" : "Track Your Order"}
                     </Link>
                   </div>
                 </div>
@@ -938,14 +945,14 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     onClick={() => setMobileOpen(false)}
                     className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-xs font-semibold text-ink hover:bg-canvas min-h-[44px]"
                   >
-                    <Heart className="h-4 w-4 text-primary" /> Wishlist
+                    <Heart className="h-4 w-4 text-primary" /> {t("wishlist")}
                   </Link>
                   <Link
                     href="/cart"
                     onClick={() => setMobileOpen(false)}
                     className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover min-h-[44px]"
                   >
-                    <ShoppingBagIcon className="h-4 w-4" /> Cart
+                    <ShoppingBagIcon className="h-4 w-4" /> {t("cart")}
                   </Link>
                 </div>
                 <LanguageSwitcher variant="mobile" />

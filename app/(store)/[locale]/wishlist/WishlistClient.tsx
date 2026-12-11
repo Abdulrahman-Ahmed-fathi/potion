@@ -6,8 +6,12 @@ import { useWishlistStore } from "@/lib/wishlist";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Button } from "@/components/ui/button";
 import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
+import { storeCopy } from "@/lib/store-copy";
 
 export default function WishlistClient() {
+  const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const { productIds, setAll } = useWishlistStore();
   const [products, setProducts] = useState<ProductWithCategory[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -56,13 +60,13 @@ export default function WishlistClient() {
 
   return (
     <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
-      <h1 className="mb-12 font-body text-4xl md:text-5xl">Your Wishlist</h1>
+      <h1 className="mb-12 font-body text-4xl md:text-5xl">{t("yourWishlist")}</h1>
 
       {products.length === 0 ? (
         <div className="py-20 text-center">
-          <p className="text-black/60">Your wishlist is empty.</p>
+          <p className="text-black/60">{t("emptyWishlist")}</p>
           <Button className="mt-6" asChild>
-            <Link href="/products">Browse Products</Link>
+            <Link href="/products">{t("browseProducts")}</Link>
           </Button>
         </div>
       ) : (
