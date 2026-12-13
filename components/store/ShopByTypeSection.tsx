@@ -357,7 +357,7 @@ export function ShopByTypeSection({
                     {tile.badge && (
                       <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
                         <Sparkles className="h-3 w-3" />
-                        {ar ? "وفر حتى ٣٠٪" : tile.badge}
+                        {ar ? "وفر حتى 30%" : tile.badge}
                       </span>
                     )}
 

@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
@@ -112,7 +113,9 @@ export function AboutContent({
   showMapSection,
   mapLocations,
 }: AboutContentProps) {
-  const ar = useLocale() === "ar";
+  const locale = useLocale();
+  const ar = locale === "ar";
+  const t = getAdminTranslator(locale);
   const whatsappUrl = buildWhatsAppUrl(whatsapp);
 
   const searchParams = useSearchParams();
@@ -177,19 +180,14 @@ export function AboutContent({
       const result = await res.json();
 
       if (!res.ok) {
-        toast.error(
-          result.error ||
-            "We could not send your message. Please try again."
-        );
+        toast.error(result.error || t("admin.toasts.contactFailed"));
         return;
       }
 
-      toast.success("Your message has been sent.");
+      toast.success(t("admin.toasts.contactSent"));
       reset();
     } catch {
-      toast.error(
-        "We could not send your message. Please try again."
-      );
+      toast.error(t("admin.toasts.contactFailed"));
     } finally {
       setLoading(false);
     }

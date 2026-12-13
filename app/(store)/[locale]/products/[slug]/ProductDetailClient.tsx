@@ -723,7 +723,7 @@ export function ProductDetailClient({
                 <strong>{locale === "ar" ? "الدفع نقدًا عند الاستلام فقط:" : "Cash on Delivery (COD) Only:"}</strong> {locale === "ar" ? "ادفع عند استلام طلبك، ويمكنك معاينة الطرد قبل الدفع لمندوب التوصيل." : "You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier."}
               </p>
               <p>
-                <strong>{locale === "ar" ? "التوصيل إلى جميع أنحاء مصر:" : "Egypt-Wide Shipping:"}</strong> {locale === "ar" ? "تُشحن الطلبات من مركزنا في القاهرة وتصل خلال ٢–٤ أيام عمل. تُحسب رسوم الشحن حسب المحافظة عند إتمام الطلب." : "Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout."}
+                <strong>{locale === "ar" ? "التوصيل إلى جميع أنحاء مصر:" : "Egypt-Wide Shipping:"}</strong> {locale === "ar" ? "تُشحن الطلبات من مركزنا في القاهرة وتصل خلال 2–4 أيام عمل. تُحسب رسوم الشحن حسب المحافظة عند إتمام الطلب." : "Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout."}
               </p>
               <p>
                 <strong>{locale === "ar" ? "ضمان الأصالة:" : "Authenticity Guarantee:"}</strong> {locale === "ar" ? `كل منتج من ${BRAND_NAME} أصلي ومختوم ومحفوظ بعناية.` : `Every item sold at ${BRAND_NAME} is 100% authentic, sealed, and handled in climate-controlled conditions.`}

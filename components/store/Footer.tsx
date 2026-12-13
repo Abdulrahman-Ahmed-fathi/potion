@@ -38,7 +38,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-blush" />
-            <span className="font-medium">{ar ? "عطور أصلية ١٠٠٪ وحرفية متقنة" : "100% Genuine Partner Fragrances & Artisanal Craftsmanship"}</span>
+            <span className="font-medium">{ar ? "عطور أصلية 100% وحرفية متقنة" : "100% Genuine Partner Fragrances & Artisanal Craftsmanship"}</span>
           </div>
         </div>
       </div>

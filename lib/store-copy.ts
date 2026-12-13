@@ -64,7 +64,7 @@ const VALIDATION_ERRORS_AR: Record<string, string> = {
   "First name is required": "الاسم الأول مطلوب",
   "Last name is required": "اسم العائلة مطلوب",
   "Invalid email address": "يرجى إدخال بريد إلكتروني صحيح",
-  "Phone must be 11 digits starting with 01": "يجب أن يتكون رقم الهاتف من ١١ رقمًا ويبدأ بـ 01",
+  "Phone must be 11 digits starting with 01": "يجب أن يتكون رقم الهاتف من 11 رقمًا ويبدأ بـ 01",
   "Address is required": "العنوان مطلوب",
   "City is required": "المدينة مطلوبة",
   "Governorate is required": "المحافظة مطلوبة",

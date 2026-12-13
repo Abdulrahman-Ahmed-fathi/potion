@@ -45,7 +45,7 @@ export function PotionLineSection({
   const features = [
     {
       icon: MapPin,
-      title: ar ? "صناعة مصرية ١٠٠٪" : "100% Egyptian Made",
+      title: ar ? "صناعة مصرية 100%" : "100% Egyptian Made",
       description: ar ? "تركيبات وتعبئة في القاهرة، مصر" : "Formulated and bottled in Cairo, Egypt",
     },
     {

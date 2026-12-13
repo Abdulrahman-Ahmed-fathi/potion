@@ -41,12 +41,11 @@ import { cn } from "@/lib/utils";
 const LOCAL_STORAGE_KEY = "potion_checkout_customer";
 
 function normalizeArabicDigits(input: string): string {
-  const arabicNumbers = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-  let out = input;
-  arabicNumbers.forEach((digit, i) => {
-    out = out.split(digit).join(String(i));
+  // Accept Arabic-Indic input while keeping stored and displayed phone digits Western.
+  return input.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (digit) => {
+    const code = digit.charCodeAt(0);
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
   });
-  return out;
 }
 
 function normalizeEgyptianPhone(input: string): string {
