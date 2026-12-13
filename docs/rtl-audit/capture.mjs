@@ -260,7 +260,8 @@ async function main() {
           const mDrawer = await metrics(page);
           await shot(page, "cart-drawer", locale, width);
           results.push({ screen: "cart-drawer", locale, width, ...mDrawer });
-          await page.keyboard.press("Escape").catch(() => {});
+          await page.getByRole("dialog").getByRole("button", { name: locale === "ar" ? "إغلاق" : "Close" }).click();
+          await page.waitForTimeout(400);
           const navName = locale === "ar" ? "فتح قائمة التنقل" : "Open navigation menu";
           await page.getByRole("button", { name: navName }).first().click();
           await page.waitForTimeout(400);
@@ -288,6 +289,7 @@ async function main() {
   }
 
   async function captureAdmin(roleLabel) {
+    let originalAdminLocale = null;
     for (const locale of ["en", "ar"]) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await context.route("**/api/csp-report", (r) => r.fulfill({ status: 204, body: "" }));
@@ -304,6 +306,13 @@ async function main() {
       await page.locator('button[type="submit"]').click();
       await page.waitForURL("**/admin**", { timeout: 30000 });
       await waitReady(page);
+      if (originalAdminLocale === null) {
+        const profileResponse = await page.request.get(BASE + "/api/admin/profile").catch(() => null);
+        if (profileResponse?.ok()) {
+          const profile = await profileResponse.json().catch(() => ({}));
+          originalAdminLocale = profile.locale === "en" ? "en" : "ar";
+        }
+      }
       await page
         .request.patch(BASE + "/api/admin/profile", {
           data: { action: "locale", locale },
@@ -365,6 +374,12 @@ async function main() {
           }
         }
         console.log("admin", roleLabel, locale, width);
+      }
+      if (originalAdminLocale) {
+        await page.request.patch(BASE + "/api/admin/profile", {
+          data: { action: "locale", locale: originalAdminLocale },
+          headers: { "Content-Type": "application/json" },
+        }).catch(() => {});
       }
       await context.close();
     }
