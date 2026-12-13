@@ -34,6 +34,12 @@ test("i18n review pairs English keys with their own Arabic values", () => {
   const governorateRows = extractInlinePairs(governorates, "lib/i18n-content.ts");
   assert.ok(governorateRows.some(([, en, ar]) => en === "Port Said" && ar === "بورسعيد"));
   assert.ok(governorateRows.some(([, en, ar]) => en === "Beni Suef" && ar === "بني سويف"));
+  const review = fs.readFileSync(path.join(ROOT, "docs/i18n-review.md"), "utf8");
+  const reviewedGovernorates = review.split(/\r?\n/).filter((line) => line.startsWith("| lib/i18n-content.ts:map."));
+  assert.equal(reviewedGovernorates.length, governorateRows.length, "every governorate must be represented once");
+  for (const [key, english, arabic] of governorateRows) {
+    assert.ok(reviewedGovernorates.includes(`| ${key} | ${english} | ${arabic} |`), `Governorate pair mismatch for ${english}`);
+  }
 });
 
 test("message catalogs stay aligned by key", () => {
