@@ -13,6 +13,7 @@ Continuation commits:
 - `b7a7c1c` — terminology, glossary wording, and Western digit consistency.
 - `58fc5e6` — regenerated review and source pairing regression test.
 - `630006a` — localized admin client feedback and upload validation.
+- `f29e118` — converted the remaining Arabic percentage digits in the trust strip.
 - Step 6 CI hook for the physical-direction rule is included with this report commit.
 
 ## Step 3 — Arabic terminology and digits
@@ -42,7 +43,7 @@ The regression test checks catalog source alignment and the affected Breadcrumbs
 - Admin toast localization and upload validation messages were added in the client; server routes still contain user-visible English error strings and do not yet consistently return stable error codes. Step 5.1 remains partial.
 - Authenticated OWNER/STAFF admin screenshots and axe checks were not run. The checkout has no installed Playwright/browser package; the existing audit also records that STAFF credentials and populated chart series were unavailable.
 - No test order was written, no email was sent, and no WhatsApp message was sent. The configured database is remote; although migrate status was read successfully, this continuation did not verify a safe test mailbox or exercise the order/product/email cleanup flow.
-- The PR is not created. The branch must be pushed before the owner can open the PR link.
+- The PR is not created. `git push` did not complete in this environment; the owner needs to push `fix/rtl-interface` before opening the [PR creation link](https://github.com/Abdulrahman-Ahmed-fathi/potion/pull/new/fix/rtl-interface).
 
 ## Step 6 — current verification state
 
