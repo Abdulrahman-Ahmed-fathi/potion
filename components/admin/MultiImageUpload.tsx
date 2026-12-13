@@ -134,7 +134,7 @@ export function MultiImageUpload({
                     className="h-7 w-7 rounded-full bg-white/90 text-black flex items-center justify-center hover:bg-white disabled:opacity-30 shadow-sm"
                     title="Move right"
                   >
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </button>
                 </div>
               </div>

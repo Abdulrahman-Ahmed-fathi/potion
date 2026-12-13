@@ -58,7 +58,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
             />
 
             <p className="text-xs text-white/75 leading-relaxed max-w-sm">
-              {(ar ? settings.taglineAr : settings.tagline)?.trim() || (ar ? "عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من بوتشن." : "Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION.")}
+              {(ar ? settings.taglineAr : settings.tagline)?.trim() || (ar ? "عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من POTION." : "Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION.")}
             </p>
 
             <div className="pt-2 text-xs text-blush font-medium flex items-center gap-1.5">
@@ -115,7 +115,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
             <ul className="space-y-2.5 text-xs text-white/80">
               <li>
                 <Link href="/brands/potion" className="hover:text-blush transition-colors font-medium">
-                  {ar ? "مجموعة بوتشن" : "POTION House Line"}
+                  {ar ? "مجموعة POTION" : "POTION House Line"}
                 </Link>
               </li>
               <li>
@@ -196,7 +196,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
 
         {/* Bottom copyright & payment note */}
         <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-          <p>© {new Date().getFullYear()} {BRAND_NAME}. {ar ? "جميع الحقوق محفوظة." : "All rights reserved."}</p>
+          <p><bdi dir="ltr">© {new Date().getFullYear()} {BRAND_NAME}.</bdi> {ar ? "جميع الحقوق محفوظة." : "All rights reserved."}</p>
           <LanguageSwitcher variant="footer" />
           <p className="flex items-center gap-1.5 text-blush/80">
             <span>{ar ? "صُنع بـ" : "Crafted with"}</span>

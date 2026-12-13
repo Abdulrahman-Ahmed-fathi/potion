@@ -71,7 +71,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
           >
             <div className="flex items-center justify-between">
               <h2 className="font-sans font-bold text-xl">{t("quickShop")}</h2>
-              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -me-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>

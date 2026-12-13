@@ -19,7 +19,7 @@ const FAQS: FaqItem[] = [
     answer:
       "All orders on POTION are paid exclusively via Cash on Delivery. You do not enter any credit card or online payment details. Simply enter your delivery address and mobile number at checkout; you inspect your package and pay the exact order total in cash directly to the courier upon delivery.",
     answerAr:
-      "جميع الطلبات في بوتشن تُدفع حصريًا عند الاستلام دون الحاجة لبطاقة ائتمان. أدخل عنوانك ورقم هاتفك عند إتمام الطلب، وافحص طردك وادفع الإجمالي نقدًا لمندوب التوصيل.",
+      "جميع الطلبات في POTION تُدفع حصريًا عند الاستلام دون الحاجة لبطاقة ائتمان. أدخل عنوانك ورقم هاتفك عند إتمام الطلب، وافحص طردك وادفع الإجمالي نقدًا لمندوب التوصيل.",
   },
   {
     question: "How is the delivery fee calculated?",
@@ -35,15 +35,15 @@ const FAQS: FaqItem[] = [
     answer:
       "Yes, absolutely. POTION carries authentic, factory-sealed perfumes from esteemed original houses (including Musal Assaf, Abraq, and others). We never sell counterfeit, replica, or tester grades. Every bottle arrives with its genuine batch codes and original manufacturer packaging.",
     answerAr:
-      "نعم بالتأكيد. توفر بوتشن عطورًا أصلية مختومة من المصنع من أرقى الدور العالمية والمحلية، ولا نبيع أي تقليد أو تستر، وتصل كل زجاجة برقم التشغيلة الأصلي.",
+      "نعم بالتأكيد. توفر POTION عطورًا أصلية مختومة من المصنع من أرقى الدور العالمية والمحلية، ولا نبيع أي تقليد أو عبوات تجريبية مفتوحة، وتصل كل زجاجة برقم التشغيلة الأصلي.",
   },
   {
     question: "What is the POTION House Line?",
-    questionAr: "ما هو خط إنتاج بوتشن الخاص؟",
+    questionAr: "ما هو خط إنتاج POTION الخاص؟",
     answer:
       "POTION manufactures its own exclusive line of perfumes, advanced skincare, and hair & body elixirs right here in Egypt. We formulate with premium imported fragrance oils and skin-tested active ingredients to provide world-class luxury at honest Egyptian prices.",
     answerAr:
-      "تصنع بوتشن خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة.",
+      "تصنع POTION خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة.",
   },
   {
     question: "How do Bundles work and what are the savings?",
@@ -76,8 +76,8 @@ export function FaqSection() {
     <section className="relative overflow-hidden bg-canvas py-16 md:py-20 lg:py-24">
 
       {/* Decorative Background */}
-      <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blush/30 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-primary/[0.04] blur-3xl" />
+      <div className="pointer-events-none absolute -end-32 top-10 h-80 w-80 rounded-full bg-blush/30 blur-3xl" />
+      <div className="pointer-events-none absolute -start-32 bottom-0 h-80 w-80 rounded-full bg-primary/[0.04] blur-3xl" />
 
       <div className="relative mx-auto max-w-container px-4 lg:px-8">
 
@@ -229,7 +229,7 @@ export function FaqSection() {
             </p>
 
             <p className="text-xs text-muted">
-              {ar ? "بوتشن — جمال مختار بعناية." : "POTION — Beauty, thoughtfully curated."}
+              {ar ? "POTION — جمال مختار بعناية." : "POTION — Beauty, thoughtfully curated."}
             </p>
 
           </div>

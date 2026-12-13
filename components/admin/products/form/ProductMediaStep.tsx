@@ -49,7 +49,7 @@ export function ProductMediaStep({
       <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3 text-xs text-blue-900 flex items-start gap-2">
         <Info className="h-4 w-4 shrink-0 mt-0.5 text-blue-700" />
         <div>
-          <p className="font-semibold">Recommended image size &amp; aspect ratio</p>
+          <p className="font-semibold">Recommended image size & aspect ratio</p>
           <p className="text-blue-800/80 mt-0.5">
             1000 × 1250 px (4:5 portrait) or 1000 × 1000 px (1:1 square), WebP / JPG / PNG under 5 MB.
           </p>

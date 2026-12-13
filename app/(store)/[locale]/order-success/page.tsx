@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site-url";
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
   const path = "/order-success";
-  const title = ar ? "تم استلام الطلب | بوتشن" : "Order Received | POTION";
+  const title = ar ? "تم استلام الطلب | POTION" : "Order Received | POTION";
   const description = ar ? "تم استلام طلبك. استخدم رقم الطلب لمتابعة حالة التوصيل." : "Your order has been received. Use your order number to track delivery.";
   return {
     title,

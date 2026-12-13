@@ -17,7 +17,7 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
   const locale = useLocale();
   const ar = locale === "ar";
-  const translate = (label: string) => ar ? ({ Home: "الرئيسية", Products: "المنتجات", Bundles: "الباقات", Brands: "العلامات التجارية", About: "عن بوتشن" }[label] ?? label) : label;
+  const translate = (label: string) => ar ? ({ Home: "الرئيسية", Products: "المنتجات", Bundles: "الباقات", Brands: "العلامات التجارية", About: "عن POTION" }[label] ?? label) : label;
   return (
     <nav
       aria-label={ar ? "مسار التنقل" : "Breadcrumbs"}

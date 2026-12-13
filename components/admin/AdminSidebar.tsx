@@ -115,7 +115,7 @@ export function AdminSidebar({
         )}
       >
         {active && (
-          <span className="absolute start-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
+          <span className="absolute start-0 top-1/4 h-1/2 w-1.5 rounded-e-full bg-primary" />
         )}
         <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-white" : "text-white/70")} />
         <span className="hidden lg:inline">{t(item.labelKey)}</span>
@@ -162,7 +162,7 @@ export function AdminSidebar({
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
-          <LogOut className="h-5 w-5 text-white/60" />
+          <LogOut className="h-5 w-5 text-white/60 rtl:-scale-x-100" />
           <span className="hidden lg:inline">{t("admin.nav.logout")}</span>
         </button>
       </aside>

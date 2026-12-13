@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   const ar = params.locale === "ar";
   const title = ar ? "المنتجات" : "Products";
   const description = ar
-    ? "اكتشف مجموعة بوتشن من العطور ومنتجات العناية بالبشرة والشعر والجسم والباقات المختارة."
+    ? "اكتشف مجموعة POTION من العطور ومنتجات العناية بالبشرة والشعر والجسم والباقات المختارة."
     : "Explore the full collection of POTION perfumes, skincare, haircare, body care, partner brands, and curated bundles.";
   const path = "/products";
   return {

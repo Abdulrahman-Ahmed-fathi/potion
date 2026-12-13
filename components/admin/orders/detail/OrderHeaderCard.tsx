@@ -61,11 +61,13 @@ export function OrderHeaderCard({
   return (
     <>
       <PageHeader
-        title={`Order #${order.orderNumber}`}
-        description={`Placed ${formatStoreDateTime(order.createdAt)} (${formatRelativeTime(order.createdAt)})`}
+        title={`${t("admin.orders.title")} #${order.orderNumber}`}
+        description={t("admin.orders.placedAt", {
+          when: `${formatStoreDateTime(order.createdAt)} (${formatRelativeTime(order.createdAt)})`,
+        })}
         breadcrumbs={[
-          { label: "Dashboard", href: "/admin" },
-          { label: "Orders", href: "/admin/orders" },
+          { label: t("admin.nav.dashboard"), href: "/admin" },
+          { label: t("admin.nav.orders"), href: "/admin/orders" },
           { label: order.orderNumber },
         ]}
         actions={
@@ -222,7 +224,7 @@ export function OrderHeaderCard({
                     <div
                       // rtl-allow: stepper bar spans from previous stage center
                       className={cn(
-                        "absolute top-4 -left-1/2 w-full h-1 -z-0",
+                        "absolute top-4 -start-1/2 w-full h-1 -z-0",
                         idx <= currentIdx ? "bg-primary" : "bg-line/60"
                       )}
                     />

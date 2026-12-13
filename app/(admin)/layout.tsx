@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { AppDirectionProvider } from "@/components/providers/DirectionProvider";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { getDirection, isAppLocale, type AppLocale } from "@/i18n/routing";
 import { auth } from "@/lib/auth";
@@ -22,10 +23,12 @@ export default async function AdminGroupLayout({ children }: { children: React.R
   return (
     <html lang={locale} dir={getDirection(locale)} className={FONT_VARIABLES}>
       <body className="font-sans bg-canvas text-ink antialiased">
+        <AppDirectionProvider dir={getDirection(locale)}>
         <SmoothScrollProvider>
           <AuthProvider>{children}</AuthProvider>
-          <ToastProvider />
+          <ToastProvider dir={getDirection(locale)} />
         </SmoothScrollProvider>
+        </AppDirectionProvider>
       </body>
     </html>
   );

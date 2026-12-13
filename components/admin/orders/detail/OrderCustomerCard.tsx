@@ -145,7 +145,7 @@ export function OrderCustomerCard({
           <div className="border-t border-line/60 pt-3 space-y-1">
             <p className="text-xs font-semibold text-muted flex items-center gap-1.5">
               <Truck className="h-3.5 w-3.5 text-primary" />
-              Courier &amp; Tracking
+              Courier & Tracking
             </p>
             {order.courierName && (
               <p className="text-xs text-ink">

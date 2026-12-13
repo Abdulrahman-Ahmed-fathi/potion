@@ -745,7 +745,7 @@ export function ProductDetailClient({
               className="text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1"
             >
               <span>{t("viewAll")}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
             </Link>
           </div>
           <ProductCarousel>

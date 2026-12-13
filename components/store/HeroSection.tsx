@@ -42,8 +42,8 @@ export function HeroSection({ settings }: HeroSectionProps) {
       {/* BACKGROUND DECORATION */}
       {/* ================================================== */}
 
-      <div className="pointer-events-none absolute -left-40 top-10 h-[400px] w-[400px] rounded-full bg-blush blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.06] blur-[150px]" />
+      <div className="pointer-events-none absolute -start-40 top-10 h-[400px] w-[400px] rounded-full bg-blush blur-[120px]" />
+      <div className="pointer-events-none absolute -end-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.06] blur-[150px]" />
 
       <div className="relative mx-auto max-w-container px-4 lg:px-8">
 
@@ -84,7 +84,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               initial={shouldReduceMotion ? {} : { opacity: 0, scaleX: 0 }}
               animate={shouldReduceMotion ? {} : { opacity: 1, scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-7 flex origin-left items-center gap-3"
+              className="mt-7 flex origin-start items-center gap-3"
             >
               <span className="h-[2px] w-12 bg-burgundy" />
 
@@ -156,11 +156,11 @@ export function HeroSection({ settings }: HeroSectionProps) {
           >
 
             {/* Decorative Rings */}
-            <div className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-right-7 sm:-top-7 sm:h-36 sm:w-36 lg:-right-9 lg:-top-9 lg:h-44 lg:w-44" />
+            <div className="pointer-events-none absolute -end-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-end-7 sm:-top-7 sm:h-36 sm:w-36 lg:-end-9 lg:-top-9 lg:h-44 lg:w-44" />
 
-            <div className="pointer-events-none absolute -bottom-8 -left-8 h-44 w-44 rounded-full bg-blush blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-8 -start-8 h-44 w-44 rounded-full bg-blush blur-3xl" />
 
-            <div className="pointer-events-none absolute -bottom-5 -left-5 h-24 w-24 rounded-full border border-primary/15 sm:-bottom-7 sm:-left-7 sm:h-32 sm:w-32" />
+            <div className="pointer-events-none absolute -bottom-5 -start-5 h-24 w-24 rounded-full border border-primary/15 sm:-bottom-7 sm:-start-7 sm:h-32 sm:w-32" />
 
             {/* Image Frame */}
             <div className="relative z-10 rounded-[2rem] border-[6px] border-white/80 bg-white p-1.5 shadow-[0_30px_80px_-25px_rgba(60,35,45,0.25)] sm:rounded-[2.5rem] sm:border-[8px]">

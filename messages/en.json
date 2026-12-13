@@ -149,6 +149,8 @@
     },
     "orders": {
       "title": "Orders",
+      "subtitle": "Manage customer orders, track phone confirmation, and process cash on delivery.",
+      "placedAt": "Placed {when}",
       "status": {
         "PENDING": "Pending",
         "CONFIRMED": "Confirmed",
@@ -439,6 +441,7 @@
       "highest": "Highest Amount",
       "lowest": "Lowest Amount",
       "addNewProduct": "Add New Product",
+      "productsHelp": "Manage products, variants, bundles, draft visibility, and stock.",
       "editProduct": "Edit Product",
       "deliverySheet": "Printable A5 Delivery Sheet",
       "deliveryNotes": "Delivery Notes",

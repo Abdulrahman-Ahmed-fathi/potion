@@ -172,7 +172,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
           className="rounded-xl p-2.5 transition-colors border border-line hover:bg-blush/30 text-ink/70 hover:text-primary"
           aria-label="Logout"
         >
-          <LogOut className="h-5 w-5" />
+          <LogOut className="h-5 w-5 rtl:-scale-x-100" />
         </button>
       </div>
     </header>

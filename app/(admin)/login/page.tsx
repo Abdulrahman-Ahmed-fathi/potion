@@ -64,11 +64,11 @@ export default function LoginPage() {
     <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-blush/40 via-canvas to-blush/60 px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative luxury blur elements */}
       {/* rtl-allow: decorative background glow */}
-      <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
+      <div className="absolute top-1/4 start-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
       <div className="absolute bottom-1/4 end-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
       <div className="relative w-full max-w-md" dir={locale === "ar" ? "rtl" : "ltr"}>
-        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{locale === "ar" ? "English" : "???????"}</button></div>
+        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{locale === "ar" ? "English" : "العربية"}</button></div>
         {/* Logo/Header */}
         <div className="mb-8 text-center flex flex-col items-center">
           <BrandLogo size="lg" asLink={false} className="mb-3" />
@@ -158,7 +158,8 @@ export default function LoginPage() {
         {/* Footer */}
         <div className="mt-8 text-center">
           <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
+            <bdi dir="ltr">&copy; {new Date().getFullYear()} {BRAND_NAME}.</bdi>{" "}
+            {locale === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
           </p>
         </div>
       </div>

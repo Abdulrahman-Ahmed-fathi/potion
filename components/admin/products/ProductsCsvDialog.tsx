@@ -132,7 +132,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileSpreadsheet className="h-5 w-5 text-primary" />
-              Import Products &amp; Variants (CSV)
+              Import Products & Variants (CSV)
             </DialogTitle>
             <p className="text-xs text-muted">
               Matches on productSlug + variantSize. Never deletes products. Bundles are skipped. Max 500 rows / 2 MB.

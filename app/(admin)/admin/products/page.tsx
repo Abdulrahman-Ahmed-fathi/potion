@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { Prisma } from "@prisma/client";
 import { requireAdminPage } from "@/lib/admin-auth";
+import { isAppLocale } from "@/i18n/routing";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { enrichProductsWithBundles } from "@/lib/products";
@@ -28,6 +30,7 @@ interface AdminProductsPageProps {
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const adminUser = await requireAdminPage();
   const isOwner = adminUser.role === "OWNER";
+  const t = getAdminTranslator(isAppLocale(adminUser.locale) ? adminUser.locale : "en");
 
   const page = Math.max(1, Number(searchParams.page) || 1);
   const limit = 20;
@@ -116,15 +119,15 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <PageHeader
-          title="Products"
-          description="Manage products, variants, bundles, draft visibility, and stock."
+          title={t("admin.nav.products")}
+          description={t("admin.crud.productsHelp")}
         />
         <div className="flex flex-wrap items-center gap-2">
           <ProductsCsvControls isOwner={isOwner} />
           <Button asChild size="sm" className="gap-1.5">
             <Link href="/admin/products/new">
               <Plus className="h-4 w-4" />
-              Add Product
+              {t("admin.crud.addNewProduct")}
             </Link>
           </Button>
         </div>

@@ -275,7 +275,7 @@ export function FeaturedBundlesSection({
             <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">
               {ar ? "باقات مختارة" : "Featured Bundles"}
               <span className="block font-normal italic text-primary">
-                {ar ? "ومجموعات هدايا" : "&amp; Gift Sets"}
+                {ar ? "وباقات هدايا" : "& Gift Sets"}
               </span>
             </h2>
 
@@ -291,7 +291,7 @@ export function FeaturedBundlesSection({
           >
             <span>{ar ? "اكتشف كل الباقات" : "Explore All Bundles"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
 
         </div>
@@ -485,7 +485,7 @@ export function FeaturedBundlesSection({
                         >
                           {ar ? "عرض المجموعة" : "View Set"}
 
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:rotate-180" />
                         </Link>
 
                       </div>
@@ -511,11 +511,11 @@ export function FeaturedBundlesSection({
               disabled={!canScrollPrevious}
               aria-label={ar ? "الباقات السابقة" : "Previous bundles"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-right-4" : "-left-4"
+                isRTL ? "-end-4" : "-start-4"
               }`}
             >
               {isRTL ? (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               ) : (
                 <ArrowLeft className="h-5 w-5" />
               )}
@@ -528,13 +528,13 @@ export function FeaturedBundlesSection({
               disabled={!canScrollNext}
               aria-label={ar ? "الباقات التالية" : "Next bundles"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-left-4" : "-right-4"
+                isRTL ? "-start-4" : "-end-4"
               }`}
             >
               {isRTL ? (
                 <ArrowLeft className="h-5 w-5" />
               ) : (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               )}
             </button>
 
@@ -555,7 +555,7 @@ export function FeaturedBundlesSection({
           >
             <span>{ar ? "اكتشف جميع الباقات" : "Discover All Bundles"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

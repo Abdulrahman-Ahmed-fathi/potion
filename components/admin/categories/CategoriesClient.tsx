@@ -225,7 +225,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                     <span className="text-xs text-muted/60">{t("admin.crud.none")}</span>
                   )}
                 </TableCell>
-                <TableCell className="space-x-2">
+                <TableCell className="space-x-2"> rtl:space-x-reverse
                   {editingId === cat.id ? (
                     <>
                       <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary font-medium hover:underline disabled:opacity-50">{t("admin.crud.save")}</button>

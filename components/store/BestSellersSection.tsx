@@ -350,11 +350,11 @@ export function BestSellersSection({
               disabled={!canScrollPrevious}
               aria-label={ar ? "المنتجات السابقة" : "Previous products"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-right-4" : "-left-4"
+                isRTL ? "-end-4" : "-start-4"
               }`}
             >
               {isRTL ? (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               ) : (
                 <ArrowLeft className="h-5 w-5" />
               )}
@@ -367,13 +367,13 @@ export function BestSellersSection({
               disabled={!canScrollNext}
               aria-label={ar ? "المنتجات التالية" : "Next products"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-left-4" : "-right-4"
+                isRTL ? "-start-4" : "-end-4"
               }`}
             >
               {isRTL ? (
                 <ArrowLeft className="h-5 w-5" />
               ) : (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               )}
             </button>
 
@@ -398,7 +398,7 @@ export function BestSellersSection({
           >
             <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
 
         </div>

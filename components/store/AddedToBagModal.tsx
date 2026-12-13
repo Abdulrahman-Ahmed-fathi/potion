@@ -58,13 +58,13 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 32 }}
             // rtl-allow: physical horizontal centering 
-            className="fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white p-6 shadow-luxury sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl"
+            className="fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white p-6 shadow-luxury sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl" // rtl-allow: viewport-centered overlay
             role="dialog"
             aria-label={t("addedToBag")}
           >
             <div className="flex items-center justify-between">
               <h2 className="font-sans font-bold text-xl">{t("addedToBag")}</h2>
-              <button type="button" onClick={onClose} aria-label={t("close")} className="shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <button type="button" onClick={onClose} aria-label={t("close")} className="shrink-0 p-2.5 -me-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>

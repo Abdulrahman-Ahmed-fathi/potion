@@ -44,7 +44,7 @@
       "cashOnDelivery": "الدفع عند الاستلام",
       "shipping": "الشحن",
       "governorate": "المحافظة",
-      "placeOrder": "تأكيد الطلب",
+      "placeOrder": "إرسال الطلب",
       "emailRequired": "البريد الإلكتروني مطلوب"
     },
     "orderStatus": {
@@ -149,6 +149,8 @@
     },
     "orders": {
       "title": "الطلبات",
+      "subtitle": "إدارة طلبات العملاء، وتتبع التأكيد الهاتفي، ومعالجة الدفع عند الاستلام.",
+      "placedAt": "أُنشئ {when}",
       "status": {
         "PENDING": "قيد الانتظار",
         "CONFIRMED": "تم التأكيد",
@@ -439,6 +441,7 @@
       "highest": "الأعلى سعرًا",
       "lowest": "الأقل سعرًا",
       "addNewProduct": "إضافة منتج جديد",
+      "productsHelp": "إدارة المنتجات والمتغيرات والباقات وحالة المسودة والمخزون.",
       "editProduct": "تعديل المنتج",
       "deliverySheet": "نموذج تسليم قابل للطباعة بحجم A5",
       "deliveryNotes": "ملاحظات التوصيل",

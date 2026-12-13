@@ -19,7 +19,7 @@ export function OrderTimelineCard({ events }: { events: OrderEvent[] }) {
         {events.map((evt) => (
           <div key={evt.id} className="relative group text-xs md:text-sm">
             {/* rtl-allow: timeline bullet aligns with start-2 track */}
-            <span className="absolute -left-6 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-surface bg-primary" />
+            <span className="absolute -start-6 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-surface bg-primary" />
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-semibold text-ink">{localizeAdminEvent(evt, locale)}</span>
               <span className="text-[11px] text-muted font-mono">

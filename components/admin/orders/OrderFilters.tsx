@@ -113,7 +113,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
   return (
     <div className="space-y-4">
       {/* Status tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="flex flex-wrap gap-2 pb-2">
         {TABS.map((tab) => {
           const isActive = activeStatus === tab.key;
           const count = statusCounts[tab.countKey] || 0;

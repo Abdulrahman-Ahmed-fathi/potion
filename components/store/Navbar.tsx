@@ -510,7 +510,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               </div>
 
               {/* Background Glow */}
-              <div className="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-10 -end-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl" />
 
             </div>
           </div>
@@ -558,7 +558,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                             <h4 className="text-sm font-semibold text-ink group-hover:text-primary transition-colors">
                               {typeLabel(pt.type)}
                             </h4>
-                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{locale === "ar" ? ({ PERFUME: "عطور أصلية وتركيبات بوتشن", SKINCARE: "سيروم وعلاجات مغذية", HAIRCARE: "زيوت ومنتجات عناية بالشعر", BODYCARE: "لوشن ومقشرات نباتية" } as Record<string, string>)[pt.type] : pt.desc}</p>
+                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{locale === "ar" ? ({ PERFUME: "عطور أصلية وتركيبات POTION", SKINCARE: "سيروم وعلاجات مغذية", HAIRCARE: "زيوت ومنتجات عناية بالشعر", BODYCARE: "لوشن ومقشرات نباتية" } as Record<string, string>)[pt.type] : pt.desc}</p>
                           </Link>
 
                           <ul className="space-y-2 border-t border-line/50 pt-2.5">
@@ -862,7 +862,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               <nav className="flex-1 overflow-y-auto p-4 space-y-4">
                 <div>
                   <p className="text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2">
-                    Shop Categories
+                    {locale === "ar" ? "تسوق حسب النوع" : "Shop Categories"}
                   </p>
                   <div className="space-y-1">
                     {productTypes.map((pt) => (
@@ -891,9 +891,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     >
                       <span className="flex items-center gap-1.5">
                         <Sparkles className="h-4 w-4 text-primary" />
-                        {locale === "ar" ? "مجموعة بوتشن" : "POTION House Line"}
+                        {locale === "ar" ? "مجموعة POTION" : "POTION House Line"}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-primary" />
+                      <ArrowRight className="h-4 w-4 text-primary rtl:rotate-180" />
                     </Link>
 
                     <Link
@@ -902,7 +902,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
                       <span>{locale === "ar" ? "علامات تجارية أصلية" : "Original Partner Brands"}</span>
-                      <ArrowRight className="h-4 w-4 text-muted" />
+                      <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                     </Link>
 
                     {/* Bundles (NO Save badge) */}
@@ -912,7 +912,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
                       <span>{t("bundles")}</span>
-                      <ArrowRight className="h-4 w-4 text-muted" />
+                      <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                     </Link>
                   </div>
                 </div>
@@ -924,7 +924,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-3 rounded-xl text-xs font-semibold text-ink/80 hover:bg-surface min-h-[44px] flex items-center"
                     >
-                      {locale === "ar" ? "عن بوتشن" : "About POTION"}
+                      {locale === "ar" ? "عن POTION" : "About POTION"}
                     </Link>
                     <Link
                       href="/order-status"

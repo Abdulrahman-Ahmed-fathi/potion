@@ -630,7 +630,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
         </div>
 
         <div className="border-t border-line pt-5">
-          <h3 className="text-sm font-bold text-black mb-3">Visibility &amp; Badges</h3>
+          <h3 className="text-sm font-bold text-black mb-3">Visibility & Badges</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div>
@@ -743,7 +743,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
             )}
             {currentStep < 4 && (
               <Button type="button" size="sm" onClick={() => setCurrentStep(currentStep + 1)} className="gap-1 bg-black text-white hover:bg-primary">
-                Next <ArrowRight className="h-3.5 w-3.5" />
+                Next <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </Button>
             )}
             <Button type="submit" size="sm" disabled={isSubmitting} className="gap-1.5 bg-primary text-white font-bold hover:bg-primary-hover shadow-luxury-sm">

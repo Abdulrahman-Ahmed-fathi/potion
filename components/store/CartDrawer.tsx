@@ -63,7 +63,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           >
             <div className="flex items-center justify-between border-b border-line p-6">
               <h2 className="font-sans font-bold text-2xl">{t("yourCart")}</h2>
-              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
+              <button type="button" onClick={onClose} aria-label={t("close")} className="p-2.5 -me-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -171,7 +171,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               Included in this bundle:
                             </p>
                             {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between ps-2 border-l-2 border-line text-[11px]">
+                              <div key={cIdx} className="flex justify-between ps-2 border-s-2 border-line text-[11px]">
                                 <span className="text-black/80">
                                   {c.quantity * item.quantity}× {c.productName}
                                   {c.variantSize ? ` (${c.variantSize})` : ""}

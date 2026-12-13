@@ -169,7 +169,7 @@ export function UsersClient({ currentUserId, initialUsers, uiLocale }: UsersClie
                     ? formatI18nDateTime(u.lastLoginAt, uiLocale)
                     : t("admin.profile.never")}
                 </td>
-                <td className="px-4 py-3 text-end space-x-2">
+                <td className="px-4 py-3 text-end space-x-2"> rtl:space-x-reverse
                   <Button
                     variant="outline"
                     size="sm"

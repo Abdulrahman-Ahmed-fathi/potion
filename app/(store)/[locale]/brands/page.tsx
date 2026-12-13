@@ -24,7 +24,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
   const title = ar ? "العلامات التجارية" : "Brands";
-  const description = ar ? "اكتشف مجموعات بوتشن وعلامات العطور الأصلية المعتمدة." : `Explore ${BRAND_NAME} house collections and our authorized original partner fragrance houses.`;
+  const description = ar ? "اكتشف مجموعات POTION وعلامات العطور الأصلية المعتمدة." : `Explore ${BRAND_NAME} house collections and our authorized original partner fragrance houses.`;
   const path = "/brands";
   return {
     title, description,
@@ -71,13 +71,13 @@ export default async function BrandsPage({ params }: { params: { locale: string 
           {/* Decorative Background */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl"
+            className="pointer-events-none absolute -end-20 -top-32 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl"
           />
 
           <div
             aria-hidden="true"
             // rtl-allow: decorative background glow 
-            className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-blush/60 blur-3xl"
+            className="pointer-events-none absolute -bottom-40 start-1/3 h-72 w-72 rounded-full bg-blush/60 blur-3xl"
           />
 
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -87,7 +87,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
                 <Gem className="h-3.5 w-3.5" />
-                {ar ? "دليل علامات بوتشن" : "The Potion Brand Directory"}
+                {ar ? "دليل علامات POTION" : "The Potion Brand Directory"}
               </div>
 
               <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
@@ -99,7 +99,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               </h1>
 
               <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                {ar ? "اكتشف مجموعة بوتشن المميزة إلى جانب علامات العطور العالمية والإقليمية المختارة بعناية." : "Explore our signature house collection alongside a carefully curated selection of prestigious international and regional fragrance houses."}
+                {ar ? "اكتشف مجموعة POTION المميزة إلى جانب علامات العطور العالمية والإقليمية المختارة بعناية." : "Explore our signature house collection alongside a carefully curated selection of prestigious international and regional fragrance houses."}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-medium text-muted">
@@ -159,7 +159,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               </span>
 
               <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
-                {ar ? "علامة بوتشن" : "Our House Brand"}
+                {ar ? "علامة POTION" : "Our House Brand"}
               </h2>
             </div>
 
@@ -176,18 +176,18 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             {/* Background Decorations */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full border border-white/[0.08]"
+              className="pointer-events-none absolute -end-32 -top-32 h-[420px] w-[420px] rounded-full border border-white/[0.08]"
             />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-[290px] w-[290px] rounded-full border border-white/[0.08]"
+              className="pointer-events-none absolute -end-16 -top-16 h-[290px] w-[290px] rounded-full border border-white/[0.08]"
             />
 
             <div
               aria-hidden="true"
               // rtl-allow: decorative background glow 
-              className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-white/[0.04] blur-3xl"
+              className="pointer-events-none absolute -bottom-32 start-1/4 h-80 w-80 rounded-full bg-white/[0.04] blur-3xl"
             />
 
             <div className="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr]">
@@ -197,7 +197,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
                 <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90">
                   <Sparkles className="h-3.5 w-3.5" />
-                  {ar ? "مجموعة بوتشن المميزة" : "Our Signature House Line"}
+                  {ar ? "مجموعة POTION المميزة" : "Our Signature House Line"}
                 </div>
 
                 <h2 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
@@ -217,7 +217,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
                     <ShieldCheck className="h-4 w-4 text-white/80" />
-                    {ar ? "مجموعة بوتشن" : "In-House Collection"}
+                    {ar ? "مجموعة POTION" : "In-House Collection"}
                   </span>
 
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
@@ -237,7 +237,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     <span>{ar ? `اكتشف ${localized(ownBrand, "name", params.locale)}` : `Explore ${localized(ownBrand, "name", params.locale)}`}</span>
 
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy/10 transition-all duration-300 group-hover/button:bg-burgundy group-hover/button:text-white">
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5 rtl:rotate-180" />
                     </span>
                   </Link>
 
@@ -279,7 +279,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                       </span>
 
                       <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted">
-                        {ar ? "مشغل بوتشن" : "Signature Atelier"}
+                        {ar ? "مشغل POTION" : "Signature Atelier"}
                       </span>
                     </div>
                   )}
@@ -472,7 +472,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
           <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             <Sparkles className="h-4 w-4" />
-            {ar ? "تجربة بوتشن" : "The Potion Experience"}
+            {ar ? "تجربة POTION" : "The Potion Experience"}
           </span>
 
           <h2 className="mt-4 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -480,7 +480,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
           </h2>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
-            {ar ? "اكتشف العطور ومنتجات الجمال الأساسية من العلامات التي اخترناها لتكون جزءًا من تجربة بوتشن." : "Discover fragrances and beauty essentials from the brands selected to be part of the Potion experience."}
+            {ar ? "اكتشف العطور ومنتجات الجمال الأساسية من العلامات التي اخترناها لتكون جزءًا من تجربة POTION." : "Discover fragrances and beauty essentials from the brands selected to be part of the Potion experience."}
           </p>
 
           <Link
@@ -488,7 +488,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
           >
             <span>{ar ? "اكتشف المنتجات" : "Explore Products"}</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
 
         </section>

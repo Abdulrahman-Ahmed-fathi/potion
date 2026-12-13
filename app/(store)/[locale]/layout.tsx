@@ -6,6 +6,7 @@ import { Footer } from "@/components/store/Footer";
 import { WhatsAppButton } from "@/components/store/WhatsAppButton";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { AppDirectionProvider } from "@/components/providers/DirectionProvider";
 import { getSiteSettings, getBrands, getCategories } from "@/lib/data";
 import { getPublishedPolicySlugs } from "@/lib/policies";
 import { BRAND_NAME } from "@/lib/brand";
@@ -59,6 +60,7 @@ export default async function StoreLayout({
   return (
     <html lang={locale} dir={getDirection(locale)} className={FONT_VARIABLES}>
       <body className="font-sans bg-canvas text-ink antialiased">
+        <AppDirectionProvider dir={getDirection(locale)}>
         <SmoothScrollProvider>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <script
@@ -70,8 +72,9 @@ export default async function StoreLayout({
             <Footer settings={settings} publishedPolicySlugs={publishedPolicySlugs} />
             {settings.showWhatsAppButton && <WhatsAppButton number={settings.whatsapp} />}
           </NextIntlClientProvider>
-          <ToastProvider />
+          <ToastProvider dir={getDirection(locale)} />
         </SmoothScrollProvider>
+        </AppDirectionProvider>
       </body>
     </html>
   );

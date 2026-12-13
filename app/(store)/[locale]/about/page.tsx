@@ -11,9 +11,9 @@ import type { Metadata } from "next";
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const settings = await getSiteSettings();
   const ar = params.locale === "ar";
-  const title = ar ? "عن بوتشن" : "About Us";
+  const title = ar ? "عن POTION" : "About Us";
   const description = ar
-    ? settings.aboutTextAr?.trim().slice(0, 160) || `تعرف على ${localized(settings, "storeName", "ar") || "بوتشن"} وقصة العلامة التجارية.`
+    ? settings.aboutTextAr?.trim().slice(0, 160) || `تعرف على ${localized(settings, "storeName", "ar") || "POTION"} وقصة العلامة التجارية.`
     : settings.aboutText ? settings.aboutText.slice(0, 160) : `Learn about ${settings.storeName} and the story behind the brand.`;
   return {
     title,

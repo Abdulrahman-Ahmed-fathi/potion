@@ -39,7 +39,7 @@ export function PotionLineSection({
     : title;
 
   const defaultStory = ar
-    ? "تأسست بوتشن برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية."
+    ? "تأسست POTION برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية."
     : "POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils.";
 
   const features = [
@@ -136,10 +136,10 @@ export function PotionLineSection({
         <div className="relative mb-20 overflow-hidden rounded-[28px] border border-line/70 bg-blush/40 shadow-luxury-sm">
 
           {/* Decorative Background */}
-          <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-primary/10" />
-          <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-primary/10" />
+          <div className="pointer-events-none absolute -end-24 -top-28 h-80 w-80 rounded-full border border-primary/10" />
+          <div className="pointer-events-none absolute -end-12 -top-16 h-64 w-64 rounded-full border border-primary/10" />
           {/* rtl-allow: decorative background glow */}
-          <div className="pointer-events-none absolute -bottom-28 left-[30%] h-72 w-72 rounded-full bg-primary/[0.04] blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 start-[30%] h-72 w-72 rounded-full bg-primary/[0.04] blur-3xl" />
 
           <div className="relative grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
 
@@ -150,7 +150,7 @@ export function PotionLineSection({
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                  {ar ? "مجموعة بوتشن" : "The POTION House Line"}
+                  {ar ? "مجموعة POTION" : "The POTION House Line"}
                 </span>
               </div>
 
@@ -175,7 +175,7 @@ export function PotionLineSection({
                   href="/brands/potion"
                   className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md"
                 >
-                  <span>{ar ? "اكتشف مجموعة بوتشن" : "Explore House Collection"}</span>
+                  <span>{ar ? "اكتشف مجموعة POTION" : "Explore House Collection"}</span>
 
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
@@ -193,8 +193,8 @@ export function PotionLineSection({
               <div className="relative overflow-hidden rounded-2xl bg-burgundy p-6 text-white shadow-luxury sm:p-8">
 
                 {/* Decorative Elements */}
-                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" />
-                <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-white/10" />
+                <div className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full border border-white/10" />
+                <div className="pointer-events-none absolute -end-8 -top-8 h-32 w-32 rounded-full border border-white/10" />
 
                 <div className="relative z-10 mb-7 flex items-center justify-between">
                   <div>
@@ -203,7 +203,7 @@ export function PotionLineSection({
                     </span>
 
                     <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
-                      {ar ? "ما يميز بوتشن" : "The POTION Difference"}
+                      {ar ? "ما يميز POTION" : "The POTION Difference"}
                     </h3>
                   </div>
 
@@ -246,7 +246,7 @@ export function PotionLineSection({
                   })}
                 </div>
 
-                <div className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-20 -start-16 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
 
               </div>
 
@@ -271,15 +271,15 @@ export function PotionLineSection({
           <div className="border-b border-line/70 pb-5">
             <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              {ar ? "منتجات بوتشن" : "House Products"}
+              {ar ? "منتجات POTION" : "House Products"}
             </span>
 
             <h3 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              {ar ? "صناعة بوتشن بحرفية" : "Handcrafted by POTION"}
+              {ar ? "صناعة POTION بحرفية" : "Handcrafted by POTION"}
             </h3>
 
             <p className="mt-2 text-sm text-muted">
-              {ar ? "اكتشف المجموعة المميزة من خط بوتشن." : "Discover the signature collection from our house line."}
+              {ar ? "اكتشف المجموعة المميزة من خط POTION." : "Discover the signature collection from our house line."}
             </p>
           </div>
 
@@ -292,9 +292,9 @@ export function PotionLineSection({
                 type="button"
                 onClick={() => scrollCarousel("right")}
               aria-label={ar ? "تصفح المنتجات التالية" : "Scroll products right"}
-                className="absolute -right-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
+                className="absolute -end-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
               >
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               </button>
             )}
 
@@ -304,7 +304,7 @@ export function PotionLineSection({
                 type="button"
                 onClick={() => scrollCarousel("left")}
               aria-label={ar ? "تصفح المنتجات السابقة" : "Scroll products left"}
-                className="absolute -left-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
+                className="absolute -start-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>

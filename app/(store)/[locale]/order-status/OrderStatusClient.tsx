@@ -155,7 +155,7 @@ export default function OrderStatusClient() {
           <OrderTimeline status={order.status} />
           {(order.courierName || order.trackingNumber || order.shippedAt) && (
             <div className="mt-6 rounded-xl border border-line bg-canvas/60 p-4 text-xs space-y-1">
-              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier &amp; Tracking"}</p>
+              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier & Tracking"}</p>
               {order.courierName && (
                 <p className="text-ink">
                   <span className="text-muted">{ar ? "شركة الشحن:" : "Courier:"}</span> {order.courierName}
@@ -203,7 +203,7 @@ export default function OrderStatusClient() {
                     return (
                       <div className="mt-1.5 rounded-lg bg-canvas/40 p-2 text-xs text-black/70 space-y-0.5">
                         {snapshot.map((comp, cIdx) => (
-                          <div key={cIdx} className="flex justify-between ps-2 border-l border-line text-[11px]">
+                          <div key={cIdx} className="flex justify-between ps-2 border-s border-line text-[11px]">
                             <span>
                               {comp.quantity * item.quantity}× {comp.name}
                               {comp.size ? ` (${comp.size})` : ""}

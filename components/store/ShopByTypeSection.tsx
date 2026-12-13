@@ -334,9 +334,9 @@ export function ShopByTypeSection({
                 >
 
                   {/* Decorative Background */}
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blush/15 blur-3xl transition-all duration-500 group-hover:bg-blush/25" />
+                  <div className="pointer-events-none absolute -end-12 -top-12 h-40 w-40 rounded-full bg-blush/15 blur-3xl transition-all duration-500 group-hover:bg-blush/25" />
 
-                  <div className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full border border-white/[0.08] transition-transform duration-700 group-hover:scale-125" />
+                  <div className="pointer-events-none absolute -bottom-20 -start-16 h-48 w-48 rounded-full border border-white/[0.08] transition-transform duration-700 group-hover:scale-125" />
 
                   {/* Top Content */}
                   <div className="relative z-10">
@@ -368,7 +368,7 @@ export function ShopByTypeSection({
 
                     {/* Subtitle */}
                     <p className="mt-2 max-w-[220px] text-xs leading-6 text-white/75">
-                      {ar ? ({ PERFUME: "ابتكارات بوتشن وعطور أصلية مختارة", SKINCARE: "منظفات وتونر وسيروم فعال", HAIRCARE: "زيوت نباتية وأقنعة ترميمية", BODYCARE: "لوشن وغسول للجسم", BUNDLE: "مجموعات مختارة مع توفير مضمون" } as Record<string, string>)[tile.type] : tile.subtitle}
+                      {ar ? ({ PERFUME: "ابتكارات POTION وعطور أصلية مختارة", SKINCARE: "منظفات وتونر وسيروم فعال", HAIRCARE: "زيوت نباتية وأقنعة ترميمية", BODYCARE: "لوشن وغسول للجسم", BUNDLE: "مجموعات مختارة مع توفير مضمون" } as Record<string, string>)[tile.type] : tile.subtitle}
                     </p>
 
                   </div>
@@ -383,7 +383,7 @@ export function ShopByTypeSection({
                     </span>
 
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:text-burgundy">
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                     </span>
 
                   </div>
@@ -408,11 +408,11 @@ export function ShopByTypeSection({
               disabled={!canScrollPrevious}
               aria-label={ar ? "الفئات السابقة" : "Previous categories"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-right-4" : "-left-4"
+                isRTL ? "-end-4" : "-start-4"
               }`}
             >
               {isRTL ? (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               ) : (
                 <ArrowLeft className="h-5 w-5" />
               )}
@@ -425,13 +425,13 @@ export function ShopByTypeSection({
               disabled={!canScrollNext}
               aria-label={ar ? "الفئات التالية" : "Next categories"}
               className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-left-4" : "-right-4"
+                isRTL ? "-start-4" : "-end-4"
               }`}
             >
               {isRTL ? (
                 <ArrowLeft className="h-5 w-5" />
               ) : (
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               )}
             </button>
 
@@ -451,7 +451,7 @@ export function ShopByTypeSection({
           >
             <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

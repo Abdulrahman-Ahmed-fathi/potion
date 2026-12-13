@@ -209,12 +209,12 @@ export function AboutContent({
       <section className="relative isolate overflow-hidden bg-canvas">
 
         {/* Background Decoration */}
-        <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-blush/70 blur-[130px]" />
+        <div className="pointer-events-none absolute -start-40 top-20 h-[420px] w-[420px] rounded-full bg-blush/70 blur-[130px]" />
 
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-primary/[0.07] blur-[140px]" />
+        <div className="pointer-events-none absolute -end-40 bottom-0 h-[450px] w-[450px] rounded-full bg-primary/[0.07] blur-[140px]" />
 
         {/* rtl-allow: decorative background glow */}
-        <div className="pointer-events-none absolute right-[45%] top-20 hidden h-64 w-64 rounded-full border border-primary/[0.06] lg:block" />
+        <div className="pointer-events-none absolute end-[45%] top-20 hidden h-64 w-64 rounded-full border border-primary/[0.06] lg:block" />
 
         <div className="relative mx-auto grid max-w-container items-center gap-12 px-4 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-28">
 
@@ -252,12 +252,12 @@ export function AboutContent({
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="mt-7 flex origin-left items-center gap-3"
+                  className="mt-7 flex origin-start items-center gap-3"
                 >
                   <span className="h-[2px] w-12 bg-burgundy" />
 
                   <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">
-                    {ar ? "قصتنا وفلسفتنا" : "Our Story &amp; Philosophy"}
+                    {ar ? "قصتنا وفلسفتنا" : "Our Story & Philosophy"}
                   </span>
                 </motion.div>
 
@@ -320,9 +320,9 @@ export function AboutContent({
           >
 
             {/* Decorative Rings */}
-            <div className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-right-7 sm:-top-7 sm:h-36 sm:w-36 lg:-right-8 lg:-top-8 lg:h-44 lg:w-44" />
+            <div className="pointer-events-none absolute -end-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-end-7 sm:-top-7 sm:h-36 sm:w-36 lg:-end-8 lg:-top-8 lg:h-44 lg:w-44" />
 
-            <div className="pointer-events-none absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-blush blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-8 -start-8 h-48 w-48 rounded-full bg-blush blur-3xl" />
 
             {/* Image Frame */}
             <div className="relative z-10 overflow-hidden rounded-[28px] border-[6px] border-white/80 bg-white p-2 shadow-[0_30px_80px_-25px_rgba(60,35,45,0.22)] sm:rounded-[36px] sm:border-[8px]">
@@ -352,7 +352,7 @@ export function AboutContent({
                       </p>
 
                       <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
-                        Beauty &amp; Fragrance
+                        Beauty & Fragrance
                       </p>
                     </div>
 
@@ -382,7 +382,7 @@ export function AboutContent({
         <section className="relative overflow-hidden border-t border-line/60 bg-white py-16 sm:py-20 lg:py-24">
 
           {/* Background Details */}
-          <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blush/60 blur-[130px]" />
+          <div className="pointer-events-none absolute -end-40 top-20 h-96 w-96 rounded-full bg-blush/60 blur-[130px]" />
 
           <div className="relative mx-auto max-w-container px-4 lg:px-8">
 
@@ -418,7 +418,7 @@ export function AboutContent({
               {/* Previous */}
               <button
                 type="button"
-                className="about-gallery-prev absolute -left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-left-5"
+                className="about-gallery-prev absolute -start-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-start-5"
                 aria-label={ar ? "السابق" : "Previous"}
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -427,7 +427,7 @@ export function AboutContent({
               {/* Next */}
               <button
                 type="button"
-                className="about-gallery-next absolute -right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-right-5"
+                className="about-gallery-next absolute -end-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-end-5"
                 aria-label={ar ? "التالي" : "Next"}
               >
                 <ChevronRight className="h-5 w-5" />
@@ -486,7 +486,7 @@ export function AboutContent({
 
                     {ar ? "تابعنا على إنستغرام" : "Follow on Instagram"}
 
-                    <ArrowRight className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
                   </a>
                 </Button>
 
@@ -504,7 +504,7 @@ export function AboutContent({
       <section className="relative overflow-hidden bg-canvas py-16 sm:py-20 lg:py-24">
 
         {/* Background Decoration */}
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-blush/70 blur-[130px]" />
+        <div className="pointer-events-none absolute -start-40 bottom-0 h-96 w-96 rounded-full bg-blush/70 blur-[130px]" />
 
         <div className="relative mx-auto max-w-container px-4 lg:px-8">
 
@@ -544,11 +544,11 @@ export function AboutContent({
             <div className="relative isolate flex flex-col justify-between overflow-hidden bg-burgundy p-7 text-white sm:p-9 lg:p-11">
 
               {/* Decorative Elements */}
-              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
 
-              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute -end-12 -top-12 h-48 w-48 rounded-full border border-white/10" />
 
-              <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-32 -start-20 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
 
               <div className="relative z-10">
 
@@ -558,16 +558,17 @@ export function AboutContent({
                 </div>
 
                 <span className="mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
-                  Get in Touch
+                  {ar ? "تواصل معنا" : "Get in Touch"}
                 </span>
 
                 <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                  We&apos;d Love to Hear From You
+                  {ar ? "يسعدنا سماعك" : "We'd Love to Hear From You"}
                 </h3>
 
                 <p className="mt-5 max-w-sm text-sm leading-8 text-white/65">
-                  Have a question, need assistance, or simply want to
-                  know more about our collection? Get in touch with us.
+                  {ar
+                    ? "هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا."
+                    : "Have a question, need assistance, or simply want to know more about our collection? Get in touch with us."}
                 </p>
 
               </div>

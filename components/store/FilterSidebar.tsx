@@ -350,7 +350,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-full p-2 -mr-1 text-stone-600 hover:bg-blush transition-colors"
+                className="rounded-full p-2 -me-1 text-stone-600 hover:bg-blush transition-colors"
                 aria-label={ar ? "إغلاق الفلاتر" : "Close filters"}
               >
                 <X className="h-5 w-5" />

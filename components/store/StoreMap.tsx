@@ -283,7 +283,7 @@ export function StoreMap({ locations, initialLocationId }: StoreMapProps) {
         {/* Sidebar list of locations */}
         <div
           ref={sidebarRef}
-          className="bg-stone-50 p-6 border-b lg:border-b-0 lg:border-r border-line max-h-[450px] overflow-y-auto"
+          className="bg-stone-50 p-6 border-b lg:border-b-0 lg:border-e border-line max-h-[450px] overflow-y-auto"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-600 mb-4">
             Our Physical Store

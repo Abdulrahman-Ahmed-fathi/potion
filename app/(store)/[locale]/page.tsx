@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   const tagline = (ar ? settings.taglineAr : settings.tagline)?.trim();
   const title = ar ? `${tagline || "عطور فاخرة ومنتجات عناية"} | ${name}` : tagline ? `${name} — ${tagline}` : name;
   const description = ar
-    ? tagline || "تسوق العطور الأصلية ومنتجات العناية والباقات المختارة من بوتشن، مع التوصيل إلى جميع أنحاء مصر."
+    ? tagline || "تسوق العطور الأصلية ومنتجات العناية والباقات المختارة من POTION، مع التوصيل إلى جميع أنحاء مصر."
     : tagline || `Shop ${name} online. Handcrafted Egyptian care, original international perfumes, and value bundles delivered across Egypt.`;
   return {
     title: { absolute: title },

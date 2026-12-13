@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { isAppLocale } from "@/i18n/routing";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 import { OrderFilters } from "@/components/admin/orders/OrderFilters";
 import { OrdersTable, type EnrichedOrder } from "@/components/admin/orders/OrdersTable";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
@@ -27,7 +29,9 @@ interface AdminOrdersPageProps {
 export default async function AdminOrdersPage({
   searchParams,
 }: AdminOrdersPageProps) {
-  await requireAdminPage();
+  const adminUser = await requireAdminPage();
+  const uiLocale = isAppLocale(adminUser.locale) ? adminUser.locale : "en";
+  const t = getAdminTranslator(uiLocale);
   const page = Math.max(1, Number(searchParams.page) || 1);
   const limit = Math.min(100, Math.max(1, Number(searchParams.limit) || 20));
   const searchTerm = (searchParams.q || searchParams.search || "").trim();
@@ -213,11 +217,11 @@ export default async function AdminOrdersPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Orders"
-        description="Manage customer orders, track confirmation and process cash on delivery."
+        title={t("admin.orders.title")}
+        description={t("admin.orders.subtitle")}
         breadcrumbs={[
-          { label: "Dashboard", href: "/admin" },
-          { label: "Orders" },
+          { label: t("admin.nav.dashboard"), href: "/admin" },
+          { label: t("admin.nav.orders") },
         ]}
       />
 

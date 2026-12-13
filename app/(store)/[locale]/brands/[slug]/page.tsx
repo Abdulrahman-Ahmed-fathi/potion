@@ -112,18 +112,18 @@ export default async function BrandDetailPage({
           {/* Decorative Background */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-32 -top-40 h-[450px] w-[450px] rounded-full border border-primary/[0.07]"
+            className="pointer-events-none absolute -end-32 -top-40 h-[450px] w-[450px] rounded-full border border-primary/[0.07]"
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-24 h-[320px] w-[320px] rounded-full border border-primary/[0.07]"
+            className="pointer-events-none absolute -end-16 -top-24 h-[320px] w-[320px] rounded-full border border-primary/[0.07]"
           />
 
           <div
             aria-hidden="true"
             // rtl-allow: decorative background glow 
-            className="pointer-events-none absolute -bottom-40 left-1/4 h-[350px] w-[350px] rounded-full bg-primary/[0.035] blur-3xl"
+            className="pointer-events-none absolute -bottom-40 start-1/4 h-[350px] w-[350px] rounded-full bg-primary/[0.035] blur-3xl"
           />
 
           <div className="relative z-10 grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_0.85fr] lg:gap-12 lg:p-14 xl:p-16">
@@ -225,13 +225,13 @@ export default async function BrandDetailPage({
                 <div
                   aria-hidden="true"
                   // rtl-allow: decorative background glow 
-                  className="absolute left-[7%] top-[20%] h-3 w-3 rounded-full bg-primary/30"
+                  className="absolute start-[7%] top-[20%] h-3 w-3 rounded-full bg-primary/30"
                 />
 
                 <div
                   aria-hidden="true"
                   // rtl-allow: decorative background glow 
-                  className="absolute bottom-[18%] left-[12%] h-2 w-2 rounded-full bg-primary/20"
+                  className="absolute bottom-[18%] start-[12%] h-2 w-2 rounded-full bg-primary/20"
                 />
 
               </div>

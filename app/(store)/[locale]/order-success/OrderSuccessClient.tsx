@@ -181,7 +181,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <Package className="h-3.5 w-3.5 text-primary" />
-                {ar ? "التجهيز والشحن" : "Preparation &amp; Dispatch"}
+                {ar ? "التجهيز والشحن" : "Preparation & Dispatch"}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
                 {ar ? "نجهز طلبك في عبواتنا المميزة ونسلمه إلى شركة الشحن." : "Your order is packaged in our luxury boxes and handed to our trusted courier."}
@@ -224,7 +224,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
           {(receipt.courierName || receipt.trackingNumber || receipt.shippedAt) && (
             <div className="rounded-xl border border-line bg-canvas/60 p-3 text-xs space-y-1">
-              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier &amp; Tracking"}</p>
+              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier & Tracking"}</p>
               {receipt.courierName && <p>{ar ? "شركة الشحن:" : "Courier:"} {receipt.courierName}</p>}
               {receipt.trackingNumber && (
                 <p className="font-mono" dir="ltr">
@@ -249,7 +249,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
                     <span className="font-semibold text-ink">{formatPrice(item.price * item.quantity)}</span>
                   </div>
                   {snapshot && (
-                    <div className="mt-1 ps-3 border-l-2 border-primary/30 text-xs text-muted space-y-0.5">
+                    <div className="mt-1 ps-3 border-s-2 border-primary/30 text-xs text-muted space-y-0.5">
                       {snapshot.map((comp, cIdx) => (
                         <div key={cIdx}>
                           ↳ {comp.quantity * item.quantity}× {comp.name} {comp.size && `(${comp.size})`}
@@ -314,7 +314,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
         <Button asChild variant="ghost" className="w-full sm:w-auto h-11 rounded-xl text-muted hover:text-ink">
           <Link href="/products" className="flex items-center gap-1.5">
             {t("continueShopping")}
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
         </Button>
       </div>

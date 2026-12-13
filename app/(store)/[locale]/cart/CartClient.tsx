@@ -177,7 +177,7 @@ export default function CartPage() {
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {item.components.map((c, cIdx) => (
-                            <div key={cIdx} className="flex justify-between ps-2.5 border-l-2 border-line text-[11px] bg-white/60 p-1.5 rounded">
+                            <div key={cIdx} className="flex justify-between ps-2.5 border-s-2 border-line text-[11px] bg-white/60 p-1.5 rounded">
                               <span className="text-black/80 font-medium">
                                 {c.quantity * item.quantity}× {c.productName}
                                 {c.variantSize ? ` (${c.variantSize})` : ""}

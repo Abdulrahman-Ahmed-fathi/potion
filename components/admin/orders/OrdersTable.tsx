@@ -150,7 +150,7 @@ export function OrdersTable({
                     key={order.id}
                     className={cn(
                       "transition-colors border-b border-line/60 hover:bg-blush/10",
-                      order.isPendingLong && "bg-amber-500/5 hover:bg-amber-500/10 border-l-4 border-l-amber-500"
+                      order.isPendingLong && "bg-amber-500/5 hover:bg-amber-500/10 border-s-4 border-s-amber-500"
                     )}
                   >
                     {/* Order & Time */}

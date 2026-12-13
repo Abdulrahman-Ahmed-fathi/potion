@@ -23,7 +23,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
   const title = ar ? "الباقات ومجموعات القيمة" : "Bundles & Value Sets";
-  const description = ar ? "باقات فاخرة مختارة بسعر أقل من شراء كل منتج على حدة. اكتشف باقات بوتشن ومجموعات الهدايا." : "Curated luxury sets where every item costs less than buying it alone. Discover POTION house bundles and partner gift sets.";
+  const description = ar ? "باقات فاخرة مختارة بسعر أقل من شراء كل منتج على حدة. اكتشف باقات POTION ومجموعات الهدايا." : "Curated luxury sets where every item costs less than buying it alone. Discover POTION house bundles and partner gift sets.";
   const path = "/bundles";
   return { title, description, alternates: { canonical: absoluteUrl(ar ? path : `/en${path}`), languages: languageAlternates(path) }, openGraph: { title, description, type: "website", url: absoluteUrl(ar ? path : `/en${path}`), locale: openGraphLocale(params.locale) } };
 }
@@ -48,10 +48,10 @@ export default async function BundlesPage({ params }: { params: { locale: string
         
         <section className="relative mb-14 overflow-hidden rounded-[28px] bg-burgundy text-white shadow-luxury">
           {/* Decorative Background */}
-          <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -end-24 -top-32 h-96 w-96 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -end-12 -top-20 h-72 w-72 rounded-full border border-white/10" />
           {/* rtl-allow: decorative background glow */}
-          <div className="pointer-events-none absolute -bottom-32 left-[35%] h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 start-[35%] h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
 
           <div className="relative grid grid-cols-1 items-center gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14">
 
@@ -61,7 +61,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2">
                 <Sparkles className="h-3.5 w-3.5 text-blush" />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blush">
-                  {ar ? "مجموعة بوتشن" : "The POTION Collection"}
+                  {ar ? "مجموعة POTION" : "The POTION Collection"}
                 </span>
               </div>
 
@@ -85,7 +85,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                 >
                   {ar ? "اكتشف الباقات" : "Explore Bundles"}
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
                 </a>
 
                 <span className="text-xs text-white/55">
@@ -160,7 +160,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                 </div>
 
-                <div className="pointer-events-none absolute -bottom-20 -right-16 h-48 w-48 rounded-full bg-blush/10 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-20 -end-16 h-48 w-48 rounded-full bg-blush/10 blur-3xl" />
               </div>
             </div>
 
@@ -230,7 +230,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                 >
                   {ar ? "تصفح كل المنتجات" : "Browse All Products"}
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
                 </Link>
               </div>
 
@@ -422,7 +422,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                           >
                             View Set
 
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:rotate-180" />
                           </Link>
 
                         </div>
@@ -463,7 +463,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
             >
               Explore All Products
 
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
             </Link>
 
           </div>
