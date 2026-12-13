@@ -1,0 +1,3202 @@
+{
+  "physical": [
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 64,
+      "classes": [
+        "bg-gradient-to-tr"
+      ],
+      "snippet": "<div className=\"relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-blush/40 via-canvas to-blush/60 px-4 py-12 sm:px-6 lg:px-8 overflow-hidden\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 67,
+      "classes": [
+        "left-1/4"
+      ],
+      "snippet": "<div className=\"absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 212,
+      "classes": [
+        "left-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-blush/70 blur-[130px]\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 214,
+      "classes": [
+        "right-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-primary/[0.07] blur-[140px]\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 255,
+      "classes": [
+        "origin-left"
+      ],
+      "snippet": "className=\"mt-7 flex origin-left items-center gap-3\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 323,
+      "classes": [
+        "right-5",
+        "right-7",
+        "right-8"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-right-7 sm:-top-7 sm:h-36 sm:w-36 lg:-right-8 lg:-top-8 lg:h-44 lg:w-44\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 325,
+      "classes": [
+        "left-8"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-blush blur-3xl\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 343,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "<div className=\"flex h-[340px] w-full flex-col items-center justify-center gap-5 bg-gradient-to-br from-blush via-blush/70 to-primary/10 text-center sm:h-[480px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 385,
+      "classes": [
+        "right-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blush/60 blur-[130px]\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 421,
+      "classes": [
+        "left-3",
+        "left-5"
+      ],
+      "snippet": "className=\"about-gallery-prev absolute -left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 430,
+      "classes": [
+        "right-3",
+        "right-5"
+      ],
+      "snippet": "className=\"about-gallery-next absolute -right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hove"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 507,
+      "classes": [
+        "left-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-blush/70 blur-[130px]\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 547,
+      "classes": [
+        "right-24"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 549,
+      "classes": [
+        "right-12"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 551,
+      "classes": [
+        "left-20"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-primary/30 blur-3xl\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 69,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "<header className=\"relative mb-12 overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-blush/50 via-canvas to-surface px-6 py-10 sm:px-10 sm:py-14 lg:mb-16 lg:px-14 lg:py-16\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 74,
+      "classes": [
+        "right-20"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-primary/[0.06] blur-3xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 80,
+      "classes": [
+        "left-1/3"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-blush/60 blur-3xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 179,
+      "classes": [
+        "right-32"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full border border-white/[0.08]\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 184,
+      "classes": [
+        "right-16"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -right-16 -top-16 h-[290px] w-[290px] rounded-full border border-white/[0.08]\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 190,
+      "classes": [
+        "left-1/4"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-white/[0.04] blur-3xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 377,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "<div className=\"relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#F6EAE8] via-[#F9F3F0] to-[#EEDDD9] p-3 sm:p-5\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 115,
+      "classes": [
+        "right-32"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -right-32 -top-40 h-[450px] w-[450px] rounded-full border border-primary/[0.07]\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 120,
+      "classes": [
+        "right-16"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -right-16 -top-24 h-[320px] w-[320px] rounded-full border border-primary/[0.07]\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 126,
+      "classes": [
+        "left-1/4"
+      ],
+      "snippet": "className=\"pointer-events-none absolute -bottom-40 left-1/4 h-[350px] w-[350px] rounded-full bg-primary/[0.035] blur-3xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 51,
+      "classes": [
+        "right-24"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 52,
+      "classes": [
+        "right-12"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 163,
+      "classes": [
+        "right-16"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-20 -right-16 h-48 w-48 rounded-full bg-blush/10 blur-3xl\" />"
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 180,
+      "classes": [
+        "border-l-2"
+      ],
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2.5 border-l-2 border-line text-[11px] bg-white/60 p-1.5 rounded\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-status/OrderStatusClient.tsx",
+      "line": 206,
+      "classes": [
+        "border-l"
+      ],
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2 border-l border-line text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-success/OrderSuccessClient.tsx",
+      "line": 252,
+      "classes": [
+        "border-l-2"
+      ],
+      "snippet": "<div className=\"mt-1 ps-3 border-l-2 border-primary/30 text-xs text-muted space-y-0.5\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 567,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "<div className=\"mt-8 rounded-2xl border border-line bg-gradient-to-br from-cream via-cream to-gold/10 p-5 shadow-sm\">"
+    },
+    {
+      "file": "components/admin/AdminSidebar.tsx",
+      "line": 118,
+      "classes": [
+        "rounded-r-full"
+      ],
+      "snippet": "<span className=\"absolute start-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary\" />"
+    },
+    {
+      "file": "components/admin/categories/CategoriesClient.tsx",
+      "line": 228,
+      "classes": [
+        "space-x-2"
+      ],
+      "snippet": "<TableCell className=\"space-x-2\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderHeaderCard.tsx",
+      "line": 225,
+      "classes": [
+        "left-1/2"
+      ],
+      "snippet": "\"absolute top-4 -left-1/2 w-full h-1 -z-0\","
+    },
+    {
+      "file": "components/admin/orders/detail/OrderTimelineCard.tsx",
+      "line": 22,
+      "classes": [
+        "left-6"
+      ],
+      "snippet": "<span className=\"absolute -left-6 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-surface bg-primary\" />"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 153,
+      "classes": [
+        "border-l-4",
+        "border-l-amber-500"
+      ],
+      "snippet": "order.isPendingLong && \"bg-amber-500/5 hover:bg-amber-500/10 border-l-4 border-l-amber-500\""
+    },
+    {
+      "file": "components/admin/users/UsersClient.tsx",
+      "line": 172,
+      "classes": [
+        "space-x-2"
+      ],
+      "snippet": "<td className=\"px-4 py-3 text-end space-x-2\">"
+    },
+    {
+      "file": "components/store/AddedToBagModal.tsx",
+      "line": 61,
+      "classes": [
+        "left-1/2"
+      ],
+      "snippet": "className=\"fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white p-6 shadow-luxury sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl\""
+    },
+    {
+      "file": "components/store/AddedToBagModal.tsx",
+      "line": 67,
+      "classes": [
+        "mr-2"
+      ],
+      "snippet": "<button type=\"button\" onClick={onClose} aria-label={t(\"close\")} className=\"shrink-0 p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 353,
+      "classes": [
+        "right-4",
+        "left-4"
+      ],
+      "snippet": "isRTL ? \"-right-4\" : \"-left-4\""
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 370,
+      "classes": [
+        "left-4",
+        "right-4"
+      ],
+      "snippet": "isRTL ? \"-left-4\" : \"-right-4\""
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 66,
+      "classes": [
+        "mr-2"
+      ],
+      "snippet": "<button type=\"button\" onClick={onClose} aria-label={t(\"close\")} className=\"p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 174,
+      "classes": [
+        "border-l-2"
+      ],
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2 border-l-2 border-line text-[11px]\">"
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 79,
+      "classes": [
+        "right-32"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blush/30 blur-3xl\" />"
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 80,
+      "classes": [
+        "left-32"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-primary/[0.04] blur-3xl\" />"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 514,
+      "classes": [
+        "right-4",
+        "left-4"
+      ],
+      "snippet": "isRTL ? \"-right-4\" : \"-left-4\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 531,
+      "classes": [
+        "left-4",
+        "right-4"
+      ],
+      "snippet": "isRTL ? \"-left-4\" : \"-right-4\""
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 353,
+      "classes": [
+        "mr-1"
+      ],
+      "snippet": "className=\"rounded-full p-2 -mr-1 text-stone-600 hover:bg-blush transition-colors\""
+    },
+    {
+      "file": "components/store/FragranceNotes.tsx",
+      "line": 25,
+      "classes": [
+        "border-l-2"
+      ],
+      "snippet": "className=\"border-l-2 border-brown ps-4\""
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 45,
+      "classes": [
+        "left-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -left-40 top-10 h-[400px] w-[400px] rounded-full bg-blush blur-[120px]\" />"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 46,
+      "classes": [
+        "right-40"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.06] blur-[150px]\" />"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 87,
+      "classes": [
+        "origin-left"
+      ],
+      "snippet": "className=\"mt-7 flex origin-left items-center gap-3\""
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 159,
+      "classes": [
+        "right-5",
+        "right-7",
+        "right-9"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-primary/20 sm:-right-7 sm:-top-7 sm:h-36 sm:w-36 lg:-right-9 lg:-top-9 lg:h-44 lg:w-44\" />"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 161,
+      "classes": [
+        "left-8"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-8 -left-8 h-44 w-44 rounded-full bg-blush blur-3xl\" />"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 163,
+      "classes": [
+        "left-5",
+        "left-7"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-5 -left-5 h-24 w-24 rounded-full border border-primary/15 sm:-bottom-7 sm:-left-7 sm:h-32 sm:w-32\" />"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 181,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "<div className=\"flex h-full w-full items-center justify-center bg-gradient-to-br from-blush via-blush/70 to-primary/10 p-8 text-center\">"
+    },
+    {
+      "file": "components/store/LtrText.tsx",
+      "line": 4,
+      "classes": [
+        "left-to"
+      ],
+      "snippet": "* Wraps inherently left-to-right tokens (phone numbers, emails, order numbers, URLs)"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 513,
+      "classes": [
+        "right-10"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 139,
+      "classes": [
+        "right-24"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-primary/10\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 140,
+      "classes": [
+        "right-12"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-primary/10\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 196,
+      "classes": [
+        "right-16"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 197,
+      "classes": [
+        "right-8"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-white/10\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 249,
+      "classes": [
+        "left-16"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-primary/30 blur-3xl\" />"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 295,
+      "classes": [
+        "right-3"
+      ],
+      "snippet": "className=\"absolute -right-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary h"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 307,
+      "classes": [
+        "left-3"
+      ],
+      "snippet": "className=\"absolute -left-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary ho"
+    },
+    {
+      "file": "components/store/QuickShopModal.tsx",
+      "line": 74,
+      "classes": [
+        "mr-2"
+      ],
+      "snippet": "<button type=\"button\" onClick={onClose} aria-label={t(\"close\")} className=\"p-2.5 -mr-2 text-black/60 hover:text-black rounded-full hover:bg-blush/50 transition-colors\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 333,
+      "classes": [
+        "bg-gradient-to-br"
+      ],
+      "snippet": "className={`group relative flex min-w-0 shrink-0 basis-[78%] snap-start flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br ${tile.bgGradient} p-5 text-white shadow-luxury tra"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 337,
+      "classes": [
+        "right-12"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blush/15 blur-3xl transition-all duration-500 group-hover:bg-blush/25\" />"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 339,
+      "classes": [
+        "left-16"
+      ],
+      "snippet": "<div className=\"pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full border border-white/[0.08] transition-transform duration-700 group-hover:scale-125\" />"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 411,
+      "classes": [
+        "right-4",
+        "left-4"
+      ],
+      "snippet": "isRTL ? \"-right-4\" : \"-left-4\""
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 428,
+      "classes": [
+        "left-4",
+        "right-4"
+      ],
+      "snippet": "isRTL ? \"-left-4\" : \"-right-4\""
+    },
+    {
+      "file": "components/store/StoreMap.tsx",
+      "line": 286,
+      "classes": [
+        "border-r"
+      ],
+      "snippet": "className=\"bg-stone-50 p-6 border-b lg:border-b-0 lg:border-r border-line max-h-[450px] overflow-y-auto\""
+    },
+    {
+      "file": "tests/homepage-sections.test.mjs",
+      "line": 23,
+      "classes": [
+        "left-5",
+        "right-5"
+      ],
+      "snippet": "assert.ok(!src.includes(\"bottom-5 left-5 right-5\"), \"Floating pill must be removed from HeroSection\");"
+    }
+  ],
+  "tracking": [
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 59,
+      "snippet": "<h1 className=\"text-xl font-bold tracking-tight text-ink\">{storeName}</h1>"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 75,
+      "snippet": "<p className=\"font-sans text-xs uppercase tracking-widest text-muted font-semibold\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 85,
+      "snippet": "<Label htmlFor=\"email\" className=\"text-ink font-medium text-xs uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 108,
+      "snippet": "<Label htmlFor=\"password\" className=\"text-ink font-medium text-xs uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 143,
+      "snippet": "className=\"mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold tracking-wide shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 233,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 245,
+      "snippet": "className=\"max-w-2xl font-serif text-4xl font-semibold leading-[1.16] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem]\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 259,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 290,
+      "snippet": "className=\"mt-2 font-serif text-5xl font-semibold leading-tight tracking-tight text-ink sm:text-6xl lg:text-7xl\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 307,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 354,
+      "snippet": "<p className=\"mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 366,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 398,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 450,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg s"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 519,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 560,
+      "snippet": "<span className=\"mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 626,
+      "snippet": "<p className=\"mb-4 text-[9px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 720,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 817,
+      "snippet": "className=\"group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disa"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 854,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 88,
+      "snippet": "<div className=\"mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 93,
+      "snippet": "<h1 className=\"font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 135,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 157,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 166,
+      "snippet": "<span className=\"rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 198,
+      "snippet": "<div className=\"mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 277,
+      "snippet": "<span className=\"font-serif text-4xl font-bold tracking-wide text-primary sm:text-5xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 296,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-widest text-white/65\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 322,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.25em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 326,
+      "snippet": "<h2 className=\"mt-3 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 340,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase leading-relaxed tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 418,
+      "snippet": "<span className=\"text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 442,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 473,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 488,
+      "snippet": "className=\"mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 135,
+      "snippet": "<div className=\"mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 152,
+      "snippet": "<h1 className=\"max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] tracking-tight text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 256,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 260,
+      "snippet": "<h2 className=\"mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 277,
+      "snippet": "<span className=\"mt-1 block text-[9px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 63,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 68,
+      "snippet": "<h1 className=\"max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 84,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-burgundy transition-all duration-300 hover:bg-blush\""
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 103,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 179,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 214,
+      "snippet": "<span className=\"mt-6 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 229,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-primary\""
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 275,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 307,
+      "snippet": "<p className=\"text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 332,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.15em] text-ink\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 393,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 421,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 462,
+      "snippet": "className=\"group mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 175,
+      "snippet": "<p className=\"font-bold text-primary uppercase tracking-wider text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 571,
+      "snippet": "<span className=\"rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 680,
+      "snippet": "<span className=\"text-[10px] text-muted block uppercase tracking-wider\">{t(\"total\")}</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/not-found.tsx",
+      "line": 12,
+      "snippet": "<p className=\"text-sm font-bold uppercase tracking-widest text-primary\">404</p>"
+    },
+    {
+      "file": "app/(store)/[locale]/not-found.tsx",
+      "line": 13,
+      "snippet": "<h1 className=\"mt-4 font-sans text-4xl font-bold tracking-tight md:text-5xl\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-success/OrderSuccessClient.tsx",
+      "line": 132,
+      "snippet": "<span className=\"text-xs uppercase tracking-wider text-muted font-medium\">{t(\"orderNumber\")}:</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/products/page.tsx",
+      "line": 123,
+      "snippet": "<h1 className=\"font-sans text-3xl md:text-4xl lg:text-5xl text-primary tracking-tight\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 255,
+      "snippet": "<span className=\"rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 311,
+      "snippet": "className=\"text-xs font-bold uppercase tracking-widest text-primary hover:text-primary transition-colors\""
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 319,
+      "snippet": "<span className=\"text-xs font-medium uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 343,
+      "snippet": "<h1 className=\"font-sans text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 393,
+      "snippet": "<span className=\"flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 455,
+      "snippet": "<span className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 485,
+      "snippet": "<span className=\"text-xs font-bold uppercase tracking-wider text-stone-600\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 569,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 663,
+      "snippet": "<span className=\"block text-xs uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 673,
+      "snippet": "<span className=\"block text-xs uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 692,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 700,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 708,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 745,
+      "snippet": "className=\"text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1\""
+    },
+    {
+      "file": "app/error.tsx",
+      "line": 26,
+      "snippet": "<h1 className=\"font-sans text-3xl md:text-4xl font-bold text-ink tracking-tight\">"
+    },
+    {
+      "file": "app/not-found.tsx",
+      "line": 14,
+      "snippet": "<p className=\"text-sm font-bold uppercase tracking-widest text-primary\">404</p>"
+    },
+    {
+      "file": "app/not-found.tsx",
+      "line": 15,
+      "snippet": "<h1 className=\"mt-4 font-sans text-4xl font-bold tracking-tight md:text-5xl\">{ar ? \"الصفحة غير موجودة\" : \"Page Not Found\"}</h1>"
+    },
+    {
+      "file": "components/admin/AdminSidebar.tsx",
+      "line": 183,
+      "snippet": "<span className=\"text-sm font-medium uppercase tracking-wider text-white/70\">"
+    },
+    {
+      "file": "components/admin/AdminTopbar.tsx",
+      "line": 96,
+      "snippet": "<h1 className=\"font-sans text-xl font-bold tracking-tight text-ink md:text-2xl\">{localizedTitle}</h1>"
+    },
+    {
+      "file": "components/admin/AdminTopbar.tsx",
+      "line": 128,
+      "snippet": "<div className=\"border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/admin/brands/BrandsClient.tsx",
+      "line": 288,
+      "snippet": "<h1 className=\"text-2xl font-bold text-ink font-sans tracking-tight flex items-center gap-2\">"
+    },
+    {
+      "file": "components/admin/BundleBuilder.tsx",
+      "line": 349,
+      "snippet": "<span className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/dashboard/DashboardCharts.tsx",
+      "line": 41,
+      "snippet": "<h2 className=\"mb-4 font-sans text-base font-semibold tracking-wide text-primary\">"
+    },
+    {
+      "file": "components/admin/dashboard/DashboardCharts.tsx",
+      "line": 69,
+      "snippet": "<h2 className=\"mb-4 font-sans text-base font-semibold tracking-wide text-primary uppercase\">"
+    },
+    {
+      "file": "components/admin/dashboard/DashboardContent.tsx",
+      "line": 195,
+      "snippet": "<h2 className=\"font-sans text-base font-semibold tracking-wide text-primary\">{t(\"admin.dashboard.recentOrders\")}</h2>"
+    },
+    {
+      "file": "components/admin/dashboard/LowStockCard.tsx",
+      "line": 19,
+      "snippet": "<h2 className=\"font-sans text-base font-semibold tracking-wide text-primary\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderDetailDialogs.tsx",
+      "line": 149,
+      "snippet": "<Label htmlFor=\"tracking-number\">{t(\"admin.crud.trackingNumber\")}</Label>"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderDetailDialogs.tsx",
+      "line": 151,
+      "snippet": "id=\"tracking-number\""
+    },
+    {
+      "file": "components/admin/orders/detail/OrderFinancialsCard.tsx",
+      "line": 152,
+      "snippet": "<p className=\"font-semibold text-xs text-ink uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderItemsCard.tsx",
+      "line": 63,
+      "snippet": "<p className=\"font-semibold text-primary text-[11px] uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 161,
+      "snippet": "className=\"hover:underline font-mono text-sm tracking-tight\""
+    },
+    {
+      "file": "components/admin/PageHeader.tsx",
+      "line": 60,
+      "snippet": "<h1 className=\"font-sans text-2xl font-bold tracking-tight text-ink md:text-3xl\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 701,
+      "snippet": "<Label className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 744,
+      "snippet": "<Label className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 879,
+      "snippet": "<h3 className=\"text-xs font-semibold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/admin/StatsCard.tsx",
+      "line": 39,
+      "snippet": "<p className={`text-xs font-semibold uppercase tracking-wider ${accent === \"amber\" ? \"text-amber-800\" : \"text-stone-400\"}`}>"
+    },
+    {
+      "file": "components/admin/StatsCard.tsx",
+      "line": 42,
+      "snippet": "<p className={`mt-3 font-body text-4xl font-light tracking-wide ${accent === \"amber\" ? \"text-amber-950\" : \"text-primary\"}`}>"
+    },
+    {
+      "file": "components/store/AddedToBagModal.tsx",
+      "line": 78,
+      "snippet": "<p className=\"text-xs uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 252,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 397,
+      "snippet": "className=\"group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 ho"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 170,
+      "snippet": "<p className=\"text-[11px] font-bold text-primary uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 196,
+      "snippet": "<span className=\"text-sm uppercase tracking-wider font-semibold\">{t(\"subtotal\")}</span>"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 44,
+      "snippet": "<p className=\"text-xs uppercase tracking-[0.3em] text-primary/70\">{ar ? \"تصفح المنتجات\" : \"Browse Products\"}</p>"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 75,
+      "snippet": "<p className=\"mt-1 text-xs uppercase tracking-[0.2em] text-black/45\">"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 120,
+      "snippet": "<p className=\"mt-1 text-xs uppercase tracking-[0.2em] text-black/45\">"
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 89,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 94,
+      "snippet": "<h2 className=\"mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 270,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 290,
+      "snippet": "className=\"group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 352,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 380,
+      "snippet": "<p className=\"mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 405,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.14em] text-ink\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 457,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 484,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 554,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/FeaturedProductsSection.tsx",
+      "line": 33,
+      "snippet": "<p className=\"text-xs uppercase tracking-[0.3em] text-primary/70\">{storeCopy(locale, \"featured\")}</p>"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 134,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 162,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 198,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 226,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 251,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 293,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 328,
+      "snippet": "<span className=\"flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 347,
+      "snippet": "<span className=\"text-sm font-semibold uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 73,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 112,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 141,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/FragranceNotes.tsx",
+      "line": 28,
+      "snippet": "<p className=\"text-xs uppercase tracking-wider text-muted\">{layer.label}</p>"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 67,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 77,
+      "snippet": "className=\"max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]\""
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 91,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 115,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-luxury transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-xl sm:p"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 128,
+      "snippet": "className=\"group h-auto rounded-full border border-primary/20 bg-white/60 px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:borde"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 193,
+      "snippet": "<p className=\"mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 209,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 244,
+      "snippet": "className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === \"products\" || pathn"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 268,
+      "snippet": "className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === \"brands\" || pathnam"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 284,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/bundles\" ? \"text-primary font-semibold\" : \"text-i"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 293,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/about\" ? \"text-primary font-semibold\" : \"text-ink"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 302,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/order-status\" ? \"text-primary font-semibold\" : \"t"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 361,
+      "snippet": "<p className=\"mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 488,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-wider text-blush\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 502,
+      "snippet": "className=\"inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visi"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 597,
+      "snippet": "<span className=\"text-xs font-semibold uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 696,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"brands\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 722,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"products\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 767,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{locale === \"ar\" ? \"تصفح سريع\" : \"Quick Browse\"}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 864,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 883,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 46,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 61,
+      "snippet": "className=\"group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 185,
+      "snippet": "className=\"group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 152,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 157,
+      "snippet": "<h2 className=\"max-w-2xl font-serif text-3xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 164,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 176,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md\""
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 183,
+      "snippet": "<span className=\"text-[10px] font-medium uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 201,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 254,
+      "snippet": "<div className=\"mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 272,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 342,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs\""
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 136,
+      "snippet": "<Badge className=\"bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1\">"
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 166,
+      "snippet": "<div className=\"absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white\">"
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 188,
+      "snippet": "className=\"flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-primary-hover\""
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 197,
+      "snippet": "<div className=\"flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate\">"
+    },
+    {
+      "file": "components/store/QuickShopModal.tsx",
+      "line": 85,
+      "snippet": "<p className=\"text-xs uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 291,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 296,
+      "snippet": "<h2 className=\"mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 346,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 365,
+      "snippet": "<h3 className=\"font-serif text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 450,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/StoreMap.tsx",
+      "line": 288,
+      "snippet": "<p className=\"text-xs font-semibold uppercase tracking-[0.25em] text-amber-600 mb-4\">"
+    },
+    {
+      "file": "components/ui/BrandLogo.tsx",
+      "line": 65,
+      "snippet": "className={`font-sans font-semibold tracking-wide select-none ${"
+    },
+    {
+      "file": "components/ui/card.tsx",
+      "line": 25,
+      "snippet": "className={cn(\"font-body text-2xl font-semibold leading-none tracking-tight\", className)}"
+    },
+    {
+      "file": "components/ui/dialog.tsx",
+      "line": 68,
+      "snippet": "className={cn(\"font-body text-2xl font-semibold leading-none tracking-tight\", className)}"
+    },
+    {
+      "file": "components/ui/tabs.tsx",
+      "line": 31,
+      "snippet": "\"inline-flex items-center justify-center whitespace-nowrap px-4 py-2 text-sm uppercase tracking-wider ring-offset-cream transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown disabled:poi"
+    }
+  ],
+  "tinyType": [
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 66,
+      "snippet": "<p className=\"text-[11px] text-muted\">{formatStoreDateTime(order.createdAt)}</p>"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 233,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 259,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 307,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 354,
+      "snippet": "<p className=\"mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 366,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 398,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 450,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg s"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 519,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 560,
+      "snippet": "<span className=\"mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 626,
+      "snippet": "<p className=\"mb-4 text-[9px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 720,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 743,
+      "snippet": "className=\"text-[11px] font-semibold text-ink\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 767,
+      "snippet": "className=\"text-[11px] font-semibold text-ink\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 792,
+      "snippet": "className=\"text-[11px] font-semibold text-ink\""
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 817,
+      "snippet": "className=\"group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disa"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 831,
+      "snippet": "<div className=\"flex items-center justify-center gap-2 pt-1 text-[10px] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 854,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 88,
+      "snippet": "<div className=\"mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 135,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 157,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 166,
+      "snippet": "<span className=\"rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 198,
+      "snippet": "<div className=\"mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 218,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 223,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 296,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-widest text-white/65\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 322,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.25em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 340,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase leading-relaxed tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 418,
+      "snippet": "<span className=\"text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 431,
+      "snippet": "<p className=\"mt-2 line-clamp-2 text-[11px] leading-5 text-muted sm:text-xs sm:leading-6\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 442,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 473,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 135,
+      "snippet": "<div className=\"mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 256,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 277,
+      "snippet": "<span className=\"mt-1 block text-[9px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 63,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 103,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 179,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 214,
+      "snippet": "<span className=\"mt-6 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 275,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 290,
+      "snippet": "<div className=\"absolute bottom-4 end-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 307,
+      "snippet": "<p className=\"text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 332,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.15em] text-ink\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 336,
+      "snippet": "<span className=\"text-[10px] font-medium text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 368,
+      "snippet": "<span className=\"shrink-0 text-[11px] font-medium tabular-nums text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 393,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 411,
+      "snippet": "<span className=\"mt-1 block text-[10px] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 421,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 462,
+      "snippet": "className=\"group mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 175,
+      "snippet": "<p className=\"font-bold text-primary uppercase tracking-wider text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 180,
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2.5 border-l-2 border-line text-[11px] bg-white/60 p-1.5 rounded\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 426,
+      "snippet": "<p className=\"mt-1 text-[11px] text-muted\">{t(\"callConfirm\")}</p>"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 444,
+      "snippet": "<p className=\"mt-1 text-[11px] text-muted\">{t(\"receiptStatus\")}</p>"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 571,
+      "snippet": "<span className=\"rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 680,
+      "snippet": "<span className=\"text-[10px] text-muted block uppercase tracking-wider\">{t(\"total\")}</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/order-status/OrderStatusClient.tsx",
+      "line": 189,
+      "snippet": "<span className=\"ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-status/OrderStatusClient.tsx",
+      "line": 206,
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2 border-l border-line text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-status/OrderStatusClient.tsx",
+      "line": 217,
+      "snippet": "<div className=\"text-[11px] text-green-700 font-medium pt-0.5\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 396,
+      "snippet": "<span className=\"text-[11px] text-stone-500\">{locale === \"ar\" ? \"تم تطبيق الخصم بالتناسب\" : \"Proportional Discount Applied\"}</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 432,
+      "snippet": "<span className=\"block text-[10px] text-green-700 font-medium\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 572,
+      "snippet": "<span className=\"text-[11px] font-medium text-green-700\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 604,
+      "snippet": "<span className=\"text-[11px] text-green-700 font-medium\">"
+    },
+    {
+      "file": "components/admin/AdminSidebar.tsx",
+      "line": 238,
+      "snippet": "<span className=\"absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white\">"
+    },
+    {
+      "file": "components/admin/AdminSidebar.tsx",
+      "line": 243,
+      "snippet": "<span className=\"absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white\">"
+    },
+    {
+      "file": "components/admin/brands/BrandsClient.tsx",
+      "line": 640,
+      "snippet": "<span className=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary uppercase\">"
+    },
+    {
+      "file": "components/admin/brands/BrandsClient.tsx",
+      "line": 726,
+      "snippet": "<span className=\"text-[10px] text-muted\">"
+    },
+    {
+      "file": "components/admin/BundleBuilder.tsx",
+      "line": 386,
+      "snippet": "<p className=\"text-[11px] text-black/50\">"
+    },
+    {
+      "file": "components/admin/dashboard/LowStockCard.tsx",
+      "line": 43,
+      "snippet": "<span className=\"ms-2 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-muted\">"
+    },
+    {
+      "file": "components/admin/dashboard/LowStockCard.tsx",
+      "line": 59,
+      "snippet": "<p className=\"text-[11px] text-muted\">"
+    },
+    {
+      "file": "components/admin/MultiImageUpload.tsx",
+      "line": 102,
+      "snippet": "<span className=\"absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm\">"
+    },
+    {
+      "file": "components/admin/MultiImageUpload.tsx",
+      "line": 151,
+      "snippet": "<span className=\"text-[10px] text-black/40\">Up to {MAX_UPLOAD_LABEL}</span>"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderConfirmationCard.tsx",
+      "line": 42,
+      "snippet": "<p className=\"text-[11px] text-muted text-center\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderCustomerCard.tsx",
+      "line": 96,
+      "snippet": "className=\"h-6 px-2 text-[10px] rounded border-line\""
+    },
+    {
+      "file": "components/admin/orders/detail/OrderCustomerCard.tsx",
+      "line": 103,
+      "snippet": "<p className=\"text-[11px] text-muted mt-1\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderFinancialsCard.tsx",
+      "line": 72,
+      "snippet": "<span className=\"rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderFinancialsCard.tsx",
+      "line": 115,
+      "snippet": "className=\"h-6 px-2 text-[11px] rounded-md border-line\""
+    },
+    {
+      "file": "components/admin/orders/detail/OrderItemsCard.tsx",
+      "line": 63,
+      "snippet": "<p className=\"font-semibold text-primary text-[11px] uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderTimelineCard.tsx",
+      "line": 25,
+      "snippet": "<span className=\"text-[11px] text-muted font-mono\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderTimelineCard.tsx",
+      "line": 30,
+      "snippet": "<p className=\"text-[11px] text-muted mt-0.5\">{locale === \"ar\" ? \"بواسطة\" : \"By\"} <bdi dir=\"ltr\">{evt.actorEmail}</bdi></p>"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 186,
+      "snippet": "<span className=\"ms-1 inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded\">"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 238,
+      "snippet": "<span className=\"text-[11px] text-muted\">"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 248,
+      "snippet": "<div className=\"flex items-center gap-1 text-[11px] font-medium text-green-700\">"
+    },
+    {
+      "file": "components/admin/orders/OrdersTable.tsx",
+      "line": 360,
+      "snippet": "<span className=\"text-[11px] text-amber-600 ms-1.5 font-medium\">(Fee pending)</span>"
+    },
+    {
+      "file": "components/admin/ProductForm.tsx",
+      "line": 638,
+      "snippet": "<p className=\"text-[11px] text-black/50\">{watch(\"isActive\") ? \"Visible in shop\" : \"Hidden until published\"}</p>"
+    },
+    {
+      "file": "components/admin/ProductForm.tsx",
+      "line": 643,
+      "snippet": "<div><p className=\"text-xs font-semibold text-black\">{t(\"admin.crud.featured\")}</p><p className=\"text-[11px] text-black/50\">{t(\"admin.crud.homepageGrid\")}</p></div>"
+    },
+    {
+      "file": "components/admin/ProductForm.tsx",
+      "line": 647,
+      "snippet": "<div><p className=\"text-xs font-semibold text-black\">{t(\"admin.crud.bestSeller\")}</p><p className=\"text-[11px] text-black/50\">{t(\"admin.crud.bestSellerHelp\")}</p></div>"
+    },
+    {
+      "file": "components/admin/ProductForm.tsx",
+      "line": 651,
+      "snippet": "<div><p className=\"text-xs font-semibold text-black\">{t(\"admin.crud.newArrival\")}</p><p className=\"text-[11px] text-black/50\">{t(\"admin.crud.newArrivalHelp\")}</p></div>"
+    },
+    {
+      "file": "components/admin/ProductForm.tsx",
+      "line": 733,
+      "snippet": "<span className=\"inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full\">"
+    },
+    {
+      "file": "components/admin/products/form/ProductVariantsStep.tsx",
+      "line": 154,
+      "snippet": "<p className=\"text-[11px] text-black/50\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 363,
+      "snippet": "<p className=\"truncate font-mono text-[11px] text-black/50\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 370,
+      "snippet": "<span className=\"mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 376,
+      "snippet": "<p className=\"mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 384,
+      "snippet": "<p className=\"mt-1 text-[11px] font-medium text-red-600\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 461,
+      "snippet": "<p className=\"text-[11px] text-emerald-700\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 487,
+      "snippet": "<span className=\"rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 492,
+      "snippet": "<span className=\"rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800\">"
+    },
+    {
+      "file": "components/admin/products/ProductsTableClient.tsx",
+      "line": 499,
+      "snippet": "className=\"h-6 px-2 text-[11px]\""
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 885,
+      "snippet": "<span className=\"text-[11px] font-medium text-muted block\">Light Surface / Header</span>"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 899,
+      "snippet": "<span className=\"text-[11px] font-medium text-muted block\">{t(\"admin.crud.burgundyFooter\")}</span>"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 915,
+      "snippet": "<span className=\"text-[11px] font-medium text-muted flex items-center justify-center gap-1\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 932,
+      "snippet": "<div className=\"w-5 h-5 rounded-full border border-ink flex items-center justify-center text-[10px] font-bold\">"
+    },
+    {
+      "file": "components/admin/shipping/ShippingClient.tsx",
+      "line": 264,
+      "snippet": "<span className=\"ms-2 text-[10px] font-semibold uppercase text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 252,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 397,
+      "snippet": "className=\"group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 ho"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 97,
+      "snippet": "<span className=\"mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 127,
+      "snippet": "<p className=\"text-[11px] font-medium text-green-700\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 157,
+      "snippet": "className=\"flex items-center gap-1 text-[11px] font-medium text-black/70 hover:text-primary transition-colors\""
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 170,
+      "snippet": "<p className=\"text-[11px] font-bold text-primary uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 174,
+      "snippet": "<div key={cIdx} className=\"flex justify-between ps-2 border-l-2 border-line text-[11px]\">"
+    },
+    {
+      "file": "components/store/CartIcon.tsx",
+      "line": 37,
+      "snippet": "className=\"absolute top-1 end-1 flex h-4.5 w-4.5 min-w-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white px-1 shadow-sm\""
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 89,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 270,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 290,
+      "snippet": "className=\"group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 352,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 368,
+      "snippet": "<div className=\"absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 380,
+      "snippet": "<p className=\"mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 405,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.14em] text-ink\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 409,
+      "snippet": "<span className=\"text-[10px] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 430,
+      "snippet": "<span className=\"shrink-0 text-[10px] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 437,
+      "snippet": "<span className=\"shrink-0 text-[10px] font-medium tabular-nums text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 457,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 475,
+      "snippet": "<span className=\"mt-1 block text-[10px] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 484,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 554,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 184,
+      "snippet": "<span className=\"rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 67,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 91,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 115,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-luxury transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-xl sm:p"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 128,
+      "snippet": "className=\"group h-auto rounded-full border border-primary/20 bg-white/60 px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:borde"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 193,
+      "snippet": "<p className=\"mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 209,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 361,
+      "snippet": "<p className=\"mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 488,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-wider text-blush\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 502,
+      "snippet": "className=\"inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visi"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 561,
+      "snippet": "<p className=\"text-[11px] text-muted mt-0.5 line-clamp-1\">{locale === \"ar\" ? ({ PERFUME: \"عطور أصلية وتركيبات بوتشن\", SKINCARE: \"سيروم وعلاجات مغذية\", HAIRCARE: \"زيوت ومنتجات عناية بالشعر\", BODYCARE: \"لوشن ومقشرات نباتية"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 696,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"brands\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 710,
+      "snippet": "<p className=\"text-[10px] text-muted\">{b._count.products} {locale === \"ar\" ? \"منتج\" : \"products\"}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 722,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"products\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 744,
+      "snippet": "<p className=\"text-[10px] text-muted truncate\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 753,
+      "snippet": "<span className=\"block text-[10px] text-muted line-through\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 767,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{locale === \"ar\" ? \"تصفح سريع\" : \"Quick Browse\"}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 864,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 883,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 46,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 170,
+      "snippet": "<p className=\"mt-1.5 text-[10px] text-muted sm:text-xs\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 152,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 164,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 183,
+      "snippet": "<span className=\"text-[10px] font-medium uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 201,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 254,
+      "snippet": "<div className=\"mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 272,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 342,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs\""
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 166,
+      "snippet": "<div className=\"absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white\">"
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 197,
+      "snippet": "<div className=\"flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate\">"
+    },
+    {
+      "file": "components/store/ProductSizeSelector.tsx",
+      "line": 59,
+      "snippet": "size === \"lg\" ? \"mt-0.5 text-sm\" : \"text-[11px]\""
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 291,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 346,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 450,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/TrustStripSection.tsx",
+      "line": 117,
+      "snippet": "<p className=\"mt-1.5 text-[11px] leading-[1.7] text-muted sm:text-xs\">"
+    },
+    {
+      "file": "components/store/WishlistIcon.tsx",
+      "line": 33,
+      "snippet": "className=\"absolute top-1 end-1 flex h-4.5 w-4.5 min-w-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white px-1 shadow-sm\""
+    }
+  ],
+  "uppercase": [
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 72,
+      "snippet": "<p className=\"font-semibold uppercase text-muted\">{t(\"admin.crud.customer\")}</p>"
+    },
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 81,
+      "snippet": "<p className=\"font-semibold uppercase text-muted\">{t(\"admin.crud.deliveryAddress\")}</p>"
+    },
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 90,
+      "snippet": "<p className=\"mb-2 text-xs font-semibold uppercase text-muted\">"
+    },
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 106,
+      "snippet": "<span className=\"text-xs font-bold uppercase text-ink\">{t(\"admin.crud.amountDueOnDelivery\")}</span>"
+    },
+    {
+      "file": "app/(admin)/admin/orders/[id]/slip/page.tsx",
+      "line": 111,
+      "snippet": "<p className=\"font-semibold uppercase text-muted\">{t(\"admin.crud.deliveryNotes\")}</p>"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 75,
+      "snippet": "<p className=\"font-sans text-xs uppercase tracking-widest text-muted font-semibold\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 85,
+      "snippet": "<Label htmlFor=\"email\" className=\"text-ink font-medium text-xs uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(admin)/login/page.tsx",
+      "line": 108,
+      "snippet": "<Label htmlFor=\"password\" className=\"text-ink font-medium text-xs uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 233,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 259,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 307,
+      "snippet": "<span className=\"text-[9px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 354,
+      "snippet": "<p className=\"mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 366,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 398,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 450,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg s"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 519,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 560,
+      "snippet": "<span className=\"mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 626,
+      "snippet": "<p className=\"mb-4 text-[9px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 720,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 817,
+      "snippet": "className=\"group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disa"
+    },
+    {
+      "file": "app/(store)/[locale]/about/AboutContent.tsx",
+      "line": 854,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 88,
+      "snippet": "<div className=\"mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 135,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 157,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 166,
+      "snippet": "<span className=\"rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 198,
+      "snippet": "<div className=\"mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 296,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-widest text-white/65\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 322,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.25em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 340,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase leading-relaxed tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 418,
+      "snippet": "<span className=\"text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 442,
+      "snippet": "<span className=\"text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 473,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/page.tsx",
+      "line": 488,
+      "snippet": "className=\"mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg\""
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 135,
+      "snippet": "<div className=\"mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 256,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/brands/[slug]/page.tsx",
+      "line": 277,
+      "snippet": "<span className=\"mt-1 block text-[9px] font-bold uppercase tracking-widest text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 63,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 84,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-burgundy transition-all duration-300 hover:bg-blush\""
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 103,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 179,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 214,
+      "snippet": "<span className=\"mt-6 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 229,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-primary\""
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 275,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 281,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 307,
+      "snippet": "<p className=\"text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 332,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.15em] text-ink\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 393,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 421,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px"
+    },
+    {
+      "file": "app/(store)/[locale]/bundles/page.tsx",
+      "line": 462,
+      "snippet": "className=\"group mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 111,
+      "snippet": "<span className=\"inline-flex items-center gap-1 rounded bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary uppercase\">"
+    },
+    {
+      "file": "app/(store)/[locale]/cart/CartClient.tsx",
+      "line": 175,
+      "snippet": "<p className=\"font-bold text-primary uppercase tracking-wider text-[11px]\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 571,
+      "snippet": "<span className=\"rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider\">"
+    },
+    {
+      "file": "app/(store)/[locale]/checkout/CheckoutClient.tsx",
+      "line": 680,
+      "snippet": "<span className=\"text-[10px] text-muted block uppercase tracking-wider\">{t(\"total\")}</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/not-found.tsx",
+      "line": 12,
+      "snippet": "<p className=\"text-sm font-bold uppercase tracking-widest text-primary\">404</p>"
+    },
+    {
+      "file": "app/(store)/[locale]/order-status/OrderStatusClient.tsx",
+      "line": 189,
+      "snippet": "<span className=\"ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase\">"
+    },
+    {
+      "file": "app/(store)/[locale]/order-success/OrderSuccessClient.tsx",
+      "line": 132,
+      "snippet": "<span className=\"text-xs uppercase tracking-wider text-muted font-medium\">{t(\"orderNumber\")}:</span>"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 255,
+      "snippet": "<span className=\"rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 311,
+      "snippet": "className=\"text-xs font-bold uppercase tracking-widest text-primary hover:text-primary transition-colors\""
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 319,
+      "snippet": "<span className=\"text-xs font-medium uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 393,
+      "snippet": "<span className=\"flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 455,
+      "snippet": "<span className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 485,
+      "snippet": "<span className=\"text-xs font-bold uppercase tracking-wider text-stone-600\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 569,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 663,
+      "snippet": "<span className=\"block text-xs uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 673,
+      "snippet": "<span className=\"block text-xs uppercase tracking-wider text-stone-500\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 692,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 700,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 708,
+      "snippet": "<h4 className=\"text-xs font-bold uppercase tracking-wider text-primary\">"
+    },
+    {
+      "file": "app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx",
+      "line": 745,
+      "snippet": "className=\"text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1\""
+    },
+    {
+      "file": "app/not-found.tsx",
+      "line": 14,
+      "snippet": "<p className=\"text-sm font-bold uppercase tracking-widest text-primary\">404</p>"
+    },
+    {
+      "file": "components/admin/activity/ActivityClient.tsx",
+      "line": 117,
+      "snippet": "<thead className=\"border-b border-line bg-canvas/60 text-xs uppercase text-muted\">"
+    },
+    {
+      "file": "components/admin/AdminSidebar.tsx",
+      "line": 183,
+      "snippet": "<span className=\"text-sm font-medium uppercase tracking-wider text-white/70\">"
+    },
+    {
+      "file": "components/admin/AdminTopbar.tsx",
+      "line": 128,
+      "snippet": "<div className=\"border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/admin/brands/BrandsClient.tsx",
+      "line": 640,
+      "snippet": "<span className=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary uppercase\">"
+    },
+    {
+      "file": "components/admin/BundleBuilder.tsx",
+      "line": 349,
+      "snippet": "<span className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/dashboard/DashboardCharts.tsx",
+      "line": 69,
+      "snippet": "<h2 className=\"mb-4 font-sans text-base font-semibold tracking-wide text-primary uppercase\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderFinancialsCard.tsx",
+      "line": 152,
+      "snippet": "<p className=\"font-semibold text-xs text-ink uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/orders/detail/OrderItemsCard.tsx",
+      "line": 63,
+      "snippet": "<p className=\"font-semibold text-primary text-[11px] uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 701,
+      "snippet": "<Label className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 744,
+      "snippet": "<Label className=\"text-xs font-bold text-black uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/admin/settings/SettingsClient.tsx",
+      "line": 879,
+      "snippet": "<h3 className=\"text-xs font-semibold uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/admin/shipping/ShippingClient.tsx",
+      "line": 264,
+      "snippet": "<span className=\"ms-2 text-[10px] font-semibold uppercase text-primary\">"
+    },
+    {
+      "file": "components/admin/StatsCard.tsx",
+      "line": 39,
+      "snippet": "<p className={`text-xs font-semibold uppercase tracking-wider ${accent === \"amber\" ? \"text-amber-800\" : \"text-stone-400\"}`}>"
+    },
+    {
+      "file": "components/admin/users/UsersClient.tsx",
+      "line": 138,
+      "snippet": "<thead className=\"border-b border-line bg-canvas/60 text-xs uppercase text-muted\">"
+    },
+    {
+      "file": "components/store/AddedToBagModal.tsx",
+      "line": 78,
+      "snippet": "<p className=\"text-xs uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 252,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/BestSellersSection.tsx",
+      "line": 397,
+      "snippet": "className=\"group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 ho"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 97,
+      "snippet": "<span className=\"mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 170,
+      "snippet": "<p className=\"text-[11px] font-bold text-primary uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/store/CartDrawer.tsx",
+      "line": 196,
+      "snippet": "<span className=\"text-sm uppercase tracking-wider font-semibold\">{t(\"subtotal\")}</span>"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 44,
+      "snippet": "<p className=\"text-xs uppercase tracking-[0.3em] text-primary/70\">{ar ? \"تصفح المنتجات\" : \"Browse Products\"}</p>"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 75,
+      "snippet": "<p className=\"mt-1 text-xs uppercase tracking-[0.2em] text-black/45\">"
+    },
+    {
+      "file": "components/store/CategorySection.tsx",
+      "line": 120,
+      "snippet": "<p className=\"mt-1 text-xs uppercase tracking-[0.2em] text-black/45\">"
+    },
+    {
+      "file": "components/store/FaqSection.tsx",
+      "line": 89,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 270,
+      "snippet": "<span className=\"inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 290,
+      "snippet": "className=\"group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 352,
+      "snippet": "<span className=\"inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 380,
+      "snippet": "<p className=\"mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 405,
+      "snippet": "<h4 className=\"text-[10px] font-bold uppercase tracking-[0.14em] text-ink\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 457,
+      "snippet": "<span className=\"mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted\">"
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 484,
+      "snippet": "className=\"group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5\""
+    },
+    {
+      "file": "components/store/FeaturedBundlesSection.tsx",
+      "line": 554,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/FeaturedProductsSection.tsx",
+      "line": 33,
+      "snippet": "<p className=\"text-xs uppercase tracking-[0.3em] text-primary/70\">{storeCopy(locale, \"featured\")}</p>"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 134,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 162,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 198,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 226,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 251,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 293,
+      "snippet": "<h3 className=\"mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 328,
+      "snippet": "<span className=\"flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/FilterSidebar.tsx",
+      "line": 347,
+      "snippet": "<span className=\"text-sm font-semibold uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 73,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 112,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/Footer.tsx",
+      "line": 141,
+      "snippet": "<h4 className=\"mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush\">"
+    },
+    {
+      "file": "components/store/FragranceNotes.tsx",
+      "line": 28,
+      "snippet": "<p className=\"text-xs uppercase tracking-wider text-muted\">{layer.label}</p>"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 67,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 91,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 115,
+      "snippet": "className=\"group h-auto rounded-full bg-burgundy px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-luxury transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-xl sm:p"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 128,
+      "snippet": "className=\"group h-auto rounded-full border border-primary/20 bg-white/60 px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:borde"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 193,
+      "snippet": "<p className=\"mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted\">"
+    },
+    {
+      "file": "components/store/HeroSection.tsx",
+      "line": 209,
+      "snippet": "<div className=\"relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 244,
+      "snippet": "className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === \"products\" || pathn"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 268,
+      "snippet": "className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === \"brands\" || pathnam"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 284,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/bundles\" ? \"text-primary font-semibold\" : \"text-i"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 293,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/about\" ? \"text-primary font-semibold\" : \"text-ink"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 302,
+      "snippet": "className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === \"/order-status\" ? \"text-primary font-semibold\" : \"t"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 361,
+      "snippet": "<p className=\"mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 488,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-wider text-blush\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 502,
+      "snippet": "className=\"inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visi"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 597,
+      "snippet": "<span className=\"text-xs font-semibold uppercase tracking-wider\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 696,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"brands\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 722,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{t(\"products\")}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 767,
+      "snippet": "<p className=\"text-[10px] uppercase tracking-wider font-bold text-muted mb-2\">{locale === \"ar\" ? \"تصفح سريع\" : \"Quick Browse\"}</p>"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 864,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/Navbar.tsx",
+      "line": 883,
+      "snippet": "<p className=\"text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 46,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.22em] text-primary\">"
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 61,
+      "snippet": "className=\"group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "components/store/PartnerBrandsSection.tsx",
+      "line": 185,
+      "snippet": "className=\"group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover\""
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 152,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 164,
+      "snippet": "<span className=\"text-[10px] font-semibold uppercase tracking-[0.18em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 176,
+      "snippet": "className=\"group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md\""
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 183,
+      "snippet": "<span className=\"text-[10px] font-medium uppercase tracking-wider text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 201,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 254,
+      "snippet": "<div className=\"mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 272,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/PotionLineSection.tsx",
+      "line": 342,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs\""
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 188,
+      "snippet": "className=\"flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-primary-hover\""
+    },
+    {
+      "file": "components/store/ProductCard.tsx",
+      "line": 197,
+      "snippet": "<div className=\"flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate\">"
+    },
+    {
+      "file": "components/store/QuickShopModal.tsx",
+      "line": 85,
+      "snippet": "<p className=\"text-xs uppercase tracking-widest text-primary\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 291,
+      "snippet": "<span className=\"inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 346,
+      "snippet": "<span className=\"text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 358,
+      "snippet": "<span className=\"mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm\">"
+    },
+    {
+      "file": "components/store/ShopByTypeSection.tsx",
+      "line": 450,
+      "snippet": "className=\"group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:b"
+    },
+    {
+      "file": "components/store/StoreMap.tsx",
+      "line": 288,
+      "snippet": "<p className=\"text-xs font-semibold uppercase tracking-[0.25em] text-amber-600 mb-4\">"
+    },
+    {
+      "file": "components/ui/tabs.tsx",
+      "line": 31,
+      "snippet": "\"inline-flex items-center justify-center whitespace-nowrap px-4 py-2 text-sm uppercase tracking-wider ring-offset-cream transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown disabled:poi"
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 83,
+      "snippet": "${snapshot ? ` <span style=\"display:inline-block;background:${brandColors.primary};color:#FFFFFF;font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;text-transform:uppercase;\">${copy.bundleLabel}</span>` : \"\""
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 111,
+      "snippet": "<h2 style=\"font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:${brandColors.burgundy};margin:0 0 10px;font-weight:700;\">"
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 117,
+      "snippet": "<th align=\"${locale === \"ar\" ? \"right\" : \"left\"}\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.product}</th>"
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 118,
+      "snippet": "<th align=\"center\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.quantity}</th>"
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 119,
+      "snippet": "<th align=\"${locale === \"ar\" ? \"left\" : \"right\"}\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.total}</th>"
+    },
+    {
+      "file": "lib/email/customer-order-received.ts",
+      "line": 150,
+      "snippet": "<h3 style=\"font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:${brandColors.muted};margin:0 0 6px;font-weight:700;\">"
+    },
+    {
+      "file": "lib/email/layout.ts",
+      "line": 80,
+      "snippet": "<span style=\"font-family:'Poppins',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:0.1em;color:#FFFFFF;text-transform:uppercase;\">"
+    },
+    {
+      "file": "lib/email/owner-new-order.ts",
+      "line": 75,
+      "snippet": "${snapshot ? ` <span style=\"display:inline-block;background:${brandColors.primary};color:#FFFFFF;font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;text-transform:uppercase;\">${copy.bundleLabel}</span>` : \"\""
+    },
+    {
+      "file": "lib/email/owner-new-order.ts",
+      "line": 115,
+      "snippet": "<h3 style=\"font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:${brandColors.burgundy};margin:0 0 8px;font-weight:700;\">"
+    },
+    {
+      "file": "lib/email/owner-new-order.ts",
+      "line": 131,
+      "snippet": "<th align=\"${locale === \"ar\" ? \"right\" : \"left\"}\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.product}</th>"
+    },
+    {
+      "file": "lib/email/owner-new-order.ts",
+      "line": 132,
+      "snippet": "<th align=\"center\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.quantity}</th>"
+    },
+    {
+      "file": "lib/email/owner-new-order.ts",
+      "line": 133,
+      "snippet": "<th align=\"${locale === \"ar\" ? \"left\" : \"right\"}\" style=\"padding:6px 8px;font-size:11px;color:${brandColors.muted};text-transform:uppercase;\">${copy.total}</th>"
+    },
+    {
+      "file": "scripts/email-preview.mjs",
+      "line": 74,
+      "snippet": "<span style=\"font-family:'Poppins',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:0.1em;color:#FFFFFF;text-transform:uppercase;\">"
+    },
+    {
+      "file": "scripts/email-preview.mjs",
+      "line": 112,
+      "snippet": "<h2 style=\"font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:${brandColors.burgundy};margin:0 0 10px;font-weight:700;\">Ordered Products</h2>"
+    },
+    {
+      "file": "scripts/email-preview.mjs",
+      "line": 155,
+      "snippet": "<h3 style=\"font-size:13px;text-transform:uppercase;color:${brandColors.burgundy};margin:0 0 8px;font-weight:700;\">Action Required:</h3>"
+    },
+    {
+      "file": "tests/business-rules.test.mjs",
+      "line": 66,
+      "snippet": "// Pattern: ORD-20261120-0001-XXXXX  (5 alphanumeric chars, uppercase)"
+    }
+  ]
+}

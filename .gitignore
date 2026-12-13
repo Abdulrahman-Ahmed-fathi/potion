@@ -45,3 +45,6 @@ next-env.d.ts
 public/uploads/
 *.zip
 email-previews/
+
+# RTL audit working singles (pairs are the review artifacts)
+docs/rtl-audit/raw-*.png
