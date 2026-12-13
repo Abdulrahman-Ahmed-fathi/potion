@@ -49,7 +49,7 @@ const DEFAULT_PROMISES_AR: Array<{
   description: string;
 }> = [
   { icon: Banknote, title: "الدفع عند الاستلام", description: "ادفع نقدًا بأمان عند وصول طلبك إلى باب منزلك." },
-  { icon: ShieldCheck, title: "علامات أصلية ١٠٠٪", description: "نضمن أصالة عطور شركائنا ومنتجات POTION." },
+  { icon: ShieldCheck, title: "علامات أصلية 100%", description: "نضمن أصالة عطور شركائنا ومنتجات POTION." },
   { icon: Sparkles, title: "حرفية POTION المصرية", description: "عطور ومنتجات عناية مصنوعة بحرفية في مصر." },
   { icon: Truck, title: "توصيل لجميع المحافظات", description: "توصيل سريع برسوم واضحة وتتبع مباشر لطلبك." },
 ];
