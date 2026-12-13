@@ -1,7 +1,7 @@
 "use client";
 
 import { cn, formatPrice } from "@/lib/utils";
-import { getVariantDisplayPrice } from "@/lib/products";
+import { getVariantDisplayPrice } from "@/lib/product-display";
 import type { ProductVariant } from "@prisma/client";
 
 interface ProductSizeSelectorProps {
@@ -37,7 +37,7 @@ export function ProductSizeSelector({
               onSelect(variant.id);
             }}
             className={cn(
-              "relative overflow-hidden rounded-lg border text-left transition-colors",
+              "relative overflow-hidden rounded-lg border text-start transition-colors",
               size === "lg" ? "px-4 py-3" : "px-2 py-1.5",
               isSelected
                 ? "border-brown bg-primary/5"

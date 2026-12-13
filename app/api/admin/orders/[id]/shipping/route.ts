@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 // null clears the fee (back to "to be confirmed").
 const shippingSchema = z.object({
@@ -13,10 +15,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   let body: unknown;
   try {
@@ -36,7 +37,7 @@ export async function PATCH(
   try {
     const order = await prisma.order.findUnique({
       where: { id: params.id },
-      select: { status: true },
+      select: { status: true, shippingFee: true },
     });
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -53,10 +54,26 @@ export async function PATCH(
         ? null
         : Math.round(parsed.data.shippingFee * 100) / 100;
 
-    const updated = await prisma.order.update({
-      where: { id: params.id },
-      data: { shippingFee: fee },
-      select: { id: true, total: true, shippingFee: true },
+    const updated = await prisma.$transaction(async (tx) => {
+      const ord = await tx.order.update({
+        where: { id: params.id },
+        data: { shippingFee: fee },
+        select: { id: true, total: true, shippingFee: true },
+      });
+
+      await tx.orderEvent.create({
+        data: {
+          orderId: params.id,
+          type: "FEE_CHANGE",
+          message: fee !== null
+            ? "i18n.admin.events.deliveryFeeChanged"
+            : "i18n.admin.events.deliveryFeeCleared",
+          meta: fee !== null ? JSON.stringify({ amount: fee.toFixed(2) }) : null,
+          actorEmail: adminUser.email || null,
+        },
+      });
+
+      return ord;
     });
 
     return NextResponse.json(updated);

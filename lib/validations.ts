@@ -15,9 +15,12 @@ export const productTypeSchema = z.enum(PRODUCT_TYPES);
 
 export const brandSchema = z.object({
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().optional().nullable().default(""),
   slug: z.string().min(2, "Slug is required"),
   logoUrl: z.string().optional().nullable().default(""),
+  coverImageUrl: z.string().optional().nullable().default(""),
   description: z.string().optional().nullable().default(""),
+  descriptionAr: z.string().optional().nullable().default(""),
   isOwn: z.boolean().default(false),
   isActive: z.boolean().default(true),
   sortOrder: z.coerce.number().int().default(0),
@@ -111,22 +114,37 @@ const variantsSchema = z
 /** Fields shared by create and update. None of them carry a default. */
 const productShape = {
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().max(180).optional().nullable(),
   slug: z.string().min(2, "Slug is required"),
   description: z.string().min(10, "Description is required"),
+  descriptionAr: z.string().optional().nullable(),
   comparePrice: optionalPositivePrice,
   imageUrl: imagePathSchema,
+  imageAlt: z.string().max(180).optional().nullable(),
+  imageAltAr: z.string().max(180).optional().nullable(),
+  lowStockThreshold: z.coerce.number().int().min(0).max(10000).optional(),
+  startsAt: z.string().datetime({ offset: true }).optional().nullable().or(z.literal("")),
+  endsAt: z.string().datetime({ offset: true }).optional().nullable().or(z.literal("")),
   type: productTypeSchema.optional(),
   brandId: z.string().optional().nullable(),
   gender: z.enum(["Unisex", "Men", "Women"]).optional().nullable(),
   categoryId: z.string().optional().nullable(),
   concentration: z.string().optional().nullable(),
   fragranceFamily: z.string().optional().nullable(),
+  fragranceFamilyAr: z.string().optional().nullable(),
   topNotes: z.string().optional().nullable(),
+  topNotesAr: z.string().optional().nullable(),
   heartNotes: z.string().optional().nullable(),
+  heartNotesAr: z.string().optional().nullable(),
   baseNotes: z.string().optional().nullable(),
+  baseNotesAr: z.string().optional().nullable(),
   skinType: z.string().optional().nullable(),
+  skinTypeAr: z.string().optional().nullable(),
   keyIngredients: z.string().optional().nullable(),
+  keyIngredientsAr: z.string().optional().nullable(),
   howToUse: z.string().optional().nullable(),
+  howToUseAr: z.string().optional().nullable(),
+  notesAr: z.string().optional().nullable(),
   bundleItems: z.array(bundleItemInputSchema).optional(),
   notes: z
     .object({
@@ -145,7 +163,7 @@ const productCoreSchema = z.object({
   isFeatured: z.boolean().default(false),
   isBestSeller: z.boolean().default(false),
   isNew: z.boolean().default(false),
-  isActive: z.boolean().default(true),
+  isActive: z.boolean().default(false),
 });
 
 /**
@@ -168,6 +186,7 @@ export const productPatchSchema = z
 
 export const categorySchema = z.object({
   name: z.string().min(2, "Name is required"),
+  nameAr: z.string().optional().nullable().default(""),
   slug: z.string().min(2, "Slug is required"),
   imageUrl: z.string().optional().default(""),
 });
@@ -176,6 +195,7 @@ export const categorySchema = z.object({
 export const categoryPatchSchema = z
   .object({
     name: z.string().min(2, "Name is required"),
+    nameAr: z.string().nullable(),
     slug: z.string().min(2, "Slug is required"),
     imageUrl: z.string(),
   })
@@ -183,16 +203,22 @@ export const categoryPatchSchema = z
 
 export const settingsSchema = z.object({
   storeName: z.string().min(1),
+  storeNameAr: z.string().optional().nullable().default(""),
   tagline: z.string(),
+  taglineAr: z.string().optional().nullable().default(""),
   phone: z.string(),
   email: z.string().email().or(z.literal("")),
   address: z.string(),
+  addressAr: z.string().optional().nullable().default(""),
   instagram: z.string(),
   facebook: z.string(),
   whatsapp: z.string(),
   aboutText: z.string(),
+  aboutTextAr: z.string().optional().nullable().default(""),
   heroTitle: z.string(),
+  heroTitleAr: z.string().optional().nullable().default(""),
   heroSubtitle: z.string(),
+  heroSubtitleAr: z.string().optional().nullable().default(""),
   heroImageUrl: z.string(),
   logoUrl: z.string().default(""),
   logoLightUrl: z.string().nullable().optional(),
@@ -200,8 +226,10 @@ export const settingsSchema = z.object({
   logoHeight: z.number().int().positive().nullable().optional(),
   faviconUrl: z.string().nullable().optional(),
   heroPrimaryCtaText: z.string().default("Shop Products"),
+  heroPrimaryCtaTextAr: z.string().optional().nullable().default(""),
   heroPrimaryCtaLink: z.string().default("/products"),
   heroSecondaryCtaText: z.string().default("View Bundles"),
+  heroSecondaryCtaTextAr: z.string().optional().nullable().default(""),
   heroSecondaryCtaLink: z.string().default("/bundles"),
   trustStripItems: z.array(
     z.object({
@@ -209,14 +237,25 @@ export const settingsSchema = z.object({
       description: z.string(),
     })
   ).default([]),
+  trustStripItemsAr: z.array(
+    z.object({
+      title: z.string().min(1),
+      description: z.string(),
+    })
+  ).optional().nullable().default([]),
   homepageSections: z.array(z.string()).default([]),
   featuredBundleIds: z.array(z.string()).default([]),
   featuredCategoryIds: z.array(z.string()).default([]),
   featuredBrandIds: z.array(z.string()).default([]),
   brandStoryTitle: z.string().default("The POTION Story"),
+  brandStoryTitleAr: z.string().optional().nullable().default(""),
   brandStoryText: z.string().default(""),
+  brandStoryTextAr: z.string().optional().nullable().default(""),
   aboutHeroImageUrl: z.string().default(""),
   aboutGalleryImages: z.array(z.string()).max(6).default([]),
+  sendStatusEmails: z.boolean().default(true),
+  enableDeliverySheet: z.boolean().default(false),
+  ownerNotificationEmail: z.string().email().or(z.literal("")).default(""),
   showAboutGallerySection: z.boolean().default(true),
   showMapSection: z.boolean().default(true),
   showWhatsAppButton: z.boolean().default(true),
@@ -261,6 +300,7 @@ export const createOrderSchema = z.object({
     .regex(/^[A-Za-z0-9_-]{16,64}$/)
     .optional(),
   items: z.array(orderItemSchema).min(1),
+  locale: z.enum(["ar", "en"]).optional(),
 });
 
 export const ORDER_STATUSES = [
@@ -313,13 +353,40 @@ export type SettingsFormData = z.infer<typeof settingsSchema>;
 export const shippingRatesSchema = z.object({
   rates: z
     .array(
-      z.object({
-        governorate: z.enum(EGYPTIAN_GOVERNORATES as unknown as [string, ...string[]]),
-        // null = no rate configured (row removed; fee confirmed manually per order)
-        fee: z.number().finite().min(0).max(100000).nullable(),
-        isActive: z.boolean(),
-      })
+      z
+        .object({
+          governorate: z.enum(EGYPTIAN_GOVERNORATES as unknown as [string, ...string[]]),
+          // null = no rate configured (row removed; fee confirmed manually per order)
+          fee: z.number().finite().min(0).max(100000).nullable(),
+          minDays: z.number().int().min(1).max(60).nullable().optional(),
+          maxDays: z.number().int().min(1).max(60).nullable().optional(),
+          isActive: z.boolean(),
+        })
+        .superRefine((rate, ctx) => {
+          if (
+            rate.minDays !== null &&
+            rate.minDays !== undefined &&
+            rate.maxDays !== null &&
+            rate.maxDays !== undefined &&
+            rate.minDays > rate.maxDays
+          ) {
+            ctx.addIssue({
+              code: "custom",
+              message: `Min days (${rate.minDays}) cannot exceed max days (${rate.maxDays}) for ${rate.governorate}`,
+              path: ["minDays"],
+            });
+          }
+        })
     )
     .min(1)
     .max(EGYPTIAN_GOVERNORATES.length),
+});
+
+export const policyPageUpdateSchema = z.object({
+  slug: z.enum(["shipping", "returns", "privacy", "terms"]),
+  titleEn: z.string().min(2, "English title is required").max(160),
+  titleAr: z.string().min(2, "Arabic title is required").max(160),
+  bodyEn: z.string().min(10, "English body is required").max(20000),
+  bodyAr: z.string().min(10, "Arabic body is required").max(20000),
+  isPublished: z.boolean().optional(),
 });

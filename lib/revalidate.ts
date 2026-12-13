@@ -7,7 +7,9 @@ import { CACHE_TAGS } from "@/lib/revalidate-tags";
 /** Products, variants/stock or categories changed. */
 export function revalidateCatalog(): void {
   revalidateTag(CACHE_TAGS.catalog);
-  revalidatePath("/", "layout");
+  // Invalidate both localized storefront trees after a bilingual catalog edit.
+  revalidatePath("/ar", "layout");
+  revalidatePath("/en", "layout");
 }
 
 /** Stock changed (order placed / cancelled): refresh cached catalogue data only. */
@@ -25,4 +27,9 @@ export function revalidateSettings(): void {
 /** Shipping prices changed. */
 export function revalidateShipping(): void {
   revalidateTag(CACHE_TAGS.shipping);
+}
+
+/** Admin layout badges (orders count, unread messages). */
+export function revalidateAdminBadges(): void {
+  revalidateTag(CACHE_TAGS.adminBadges);
 }

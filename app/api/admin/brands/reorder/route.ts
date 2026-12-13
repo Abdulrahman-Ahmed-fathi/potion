@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 const reorderSchema = z.object({
   items: z.array(
@@ -14,10 +15,9 @@ const reorderSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -36,6 +36,13 @@ export async function POST(request: NextRequest) {
     );
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "BRANDS_REORDERED",
+      entityType: "Brand",
+      summary: `Reordered ${parsed.data.items.length} brand(s)`,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

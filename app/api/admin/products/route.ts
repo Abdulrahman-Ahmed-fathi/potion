@@ -1,22 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { productSchema } from "@/lib/validations";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 import {
   calculateBundleStock,
   validateBundleRules,
   type BundleComponentInput,
 } from "@/lib/bundle";
-import { enrichProductWithBundleData, productInclude } from "@/lib/products";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
+import { suggestAvailableSlug } from "@/lib/products-helpers";
+import { enrichProductWithBundleData, enrichProductsWithBundles, productInclude } from "@/lib/products";
+import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const timing = createServerTiming();
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
     const { searchParams } = request.nextUrl;
@@ -41,28 +45,105 @@ export async function GET(request: NextRequest) {
       where.isActive = active === "true";
     }
 
-    const products = await prisma.product.findMany({
-      where,
-      include: {
-        ...productInclude,
-        _count: { select: { orderItems: true } },
-      },
-      orderBy: { createdAt: "desc" },
-    });
+    const pageParam = searchParams.get("page");
+    const isPaginated = pageParam !== null || searchParams.get("paginated") === "true";
+    const page = Math.max(1, Number(pageParam) || 1);
+    const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 20));
 
-    const enriched = products.map(enrichProductWithBundleData);
-    return NextResponse.json(enriched);
+    const listSelect = {
+      id: true,
+      name: true,
+      slug: true,
+      description: true,
+      type: true,
+      price: true,
+      comparePrice: true,
+      stock: true,
+      lowStockThreshold: true,
+      imageUrl: true,
+      imageAlt: true,
+      imageAltAr: true,
+      images: true,
+      gender: true,
+      isActive: true,
+      isFeatured: true,
+      isBestSeller: true,
+      isNew: true,
+      startsAt: true,
+      endsAt: true,
+      createdAt: true,
+      brandId: true,
+      categoryId: true,
+      brand: { select: { id: true, name: true, slug: true, isOwn: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      variants: {
+        select: {
+          id: true,
+          size: true,
+          price: true,
+          stock: true,
+          isDefault: true,
+          sortOrder: true,
+        },
+        orderBy: { sortOrder: "asc" as const },
+      },
+      _count: { select: { orderItems: true } },
+    };
+
+    if (isPaginated) {
+      const [products, total] = await timing.time("db", () =>
+        withDbRetry(() =>
+          Promise.all([
+            prisma.product.findMany({
+              where,
+              select: listSelect,
+              orderBy: { createdAt: "desc" },
+              skip: (page - 1) * limit,
+              take: limit,
+            }),
+            prisma.product.count({ where }),
+          ])
+        )
+      );
+
+      const enriched = await enrichProductsWithBundles(products as never);
+      const response = NextResponse.json({
+        products: enriched,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit) || 1,
+      });
+      response.headers.set("Server-Timing", timing.header());
+      return response;
+    }
+
+    const products = await timing.time("db", () =>
+      withDbRetry(() =>
+        prisma.product.findMany({
+          where,
+          select: listSelect,
+          orderBy: { createdAt: "desc" },
+        })
+      )
+    );
+
+    const response = NextResponse.json(products);
+    response.headers.set("Server-Timing", timing.header());
+    return response;
   } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("Failed to fetch products:", error);
     return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
   }
 }
 
 export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const body = await request.json();
@@ -79,7 +160,11 @@ export async function POST(request: NextRequest) {
       where: { slug: data.slug },
     });
     if (existing) {
-      return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
+      const suggestedSlug = await suggestAvailableSlug(prisma, data.slug);
+      return NextResponse.json(
+        { error: "This slug is already in use.", suggestedSlug },
+        { status: 409 }
+      );
     }
 
     const primaryVariant = data.variants.find((v) => v.isDefault) || data.variants[0];
@@ -149,58 +234,100 @@ export async function POST(request: NextRequest) {
       totalStock = calculateBundleStock(componentsForValidation);
     }
 
-    const product = await prisma.product.create({
-      data: {
-        name: data.name,
-        slug: data.slug,
-        description: data.description,
-        type: data.type || "PERFUME",
-        brandId: resolvedBrandId,
-        price: primaryVariant.price,
-        comparePrice: data.comparePrice,
-        stock: totalStock,
-        imageUrl: data.imageUrl,
-        images: JSON.stringify(data.images || []),
-        gender: data.gender,
-        categoryId: data.categoryId || null,
-        concentration: data.concentration || null,
-        fragranceFamily: data.fragranceFamily || null,
-        topNotes: data.topNotes || null,
-        heartNotes: data.heartNotes || null,
-        baseNotes: data.baseNotes || null,
-        skinType: data.skinType || null,
-        keyIngredients: data.keyIngredients || null,
-        howToUse: data.howToUse || null,
-        notes: data.notes ? JSON.stringify(data.notes) : null,
-        isFeatured: data.isFeatured,
-        isBestSeller: data.isBestSeller,
-        isNew: data.isNew,
-        isActive: data.isActive,
-        variants: {
-          create: data.variants.map((v, i) => ({
-            size: v.size,
-            price: v.price,
-            stock: data.type === "BUNDLE" ? totalStock : v.stock,
-            isDefault: v.isDefault,
-            sortOrder: i,
-          })),
+    const product = await prisma.$transaction(async (tx) => {
+      const created = await tx.product.create({
+        data: {
+          name: data.name,
+          nameAr: data.nameAr?.trim() || null,
+          slug: data.slug,
+          description: data.description,
+          descriptionAr: data.descriptionAr?.trim() || null,
+          type: data.type || "PERFUME",
+          brandId: resolvedBrandId,
+          price: primaryVariant.price,
+          comparePrice: data.comparePrice,
+          stock: totalStock,
+          lowStockThreshold: data.lowStockThreshold ?? 3,
+          imageUrl: data.imageUrl,
+          imageAlt: data.imageAlt?.trim() || data.name,
+          imageAltAr: data.imageAltAr?.trim() || null,
+          images: JSON.stringify(data.images || []),
+          gender: data.gender,
+          categoryId: data.categoryId || null,
+          concentration: data.concentration || null,
+          fragranceFamily: data.fragranceFamily || null,
+          fragranceFamilyAr: data.fragranceFamilyAr?.trim() || null,
+          topNotes: data.topNotes || null,
+          topNotesAr: data.topNotesAr?.trim() || null,
+          heartNotes: data.heartNotes || null,
+          heartNotesAr: data.heartNotesAr?.trim() || null,
+          baseNotes: data.baseNotes || null,
+          baseNotesAr: data.baseNotesAr?.trim() || null,
+          skinType: data.skinType || null,
+          skinTypeAr: data.skinTypeAr?.trim() || null,
+          keyIngredients: data.keyIngredients || null,
+          keyIngredientsAr: data.keyIngredientsAr?.trim() || null,
+          howToUse: data.howToUse || null,
+          howToUseAr: data.howToUseAr?.trim() || null,
+          notes: data.notes ? JSON.stringify(data.notes) : null,
+          notesAr: data.notesAr?.trim() || null,
+          isFeatured: data.isFeatured,
+          isBestSeller: data.isBestSeller,
+          isNew: data.isNew,
+          isActive: data.isActive,
+          startsAt: data.startsAt ? new Date(data.startsAt) : null,
+          endsAt: data.endsAt ? new Date(data.endsAt) : null,
+          variants: {
+            create: data.variants.map((v, i) => ({
+              size: v.size,
+              price: v.price,
+              stock: data.type === "BUNDLE" ? totalStock : v.stock,
+              isDefault: v.isDefault,
+              sortOrder: i,
+            })),
+          },
+          ...(data.type === "BUNDLE" && data.bundleItems
+            ? {
+                bundleItems: {
+                  create: data.bundleItems.map((bi, i) => ({
+                    variantId: bi.variantId,
+                    quantity: bi.quantity,
+                    sortOrder: bi.sortOrder ?? i,
+                  })),
+                },
+              }
+            : {}),
         },
-        ...(data.type === "BUNDLE" && data.bundleItems
-          ? {
-              bundleItems: {
-                create: data.bundleItems.map((bi, i) => ({
-                  variantId: bi.variantId,
-                  quantity: bi.quantity,
-                  sortOrder: bi.sortOrder ?? i,
-                })),
-              },
-            }
-          : {}),
-      },
-      include: productInclude,
+        include: productInclude,
+      });
+
+      if (created.type !== "BUNDLE") {
+        for (const v of created.variants) {
+          if (v.stock > 0) {
+            await recordStockEvent(tx, {
+              productId: created.id,
+              variantId: v.id,
+              delta: v.stock,
+              reason: "MANUAL_EDIT",
+              actorEmail: adminUser.email || null,
+            });
+          }
+        }
+        await syncProductStock(tx, created.id);
+      }
+
+      return created;
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: product.type === "BUNDLE" ? "BUNDLE_CREATED" : "PRODUCT_CREATED",
+      entityType: product.type === "BUNDLE" ? "Bundle" : "Product",
+      entityId: product.id,
+      summary: `Created ${product.type === "BUNDLE" ? "bundle" : "product"} ${product.name}`,
+    });
 
     return NextResponse.json(enrichProductWithBundleData(product), { status: 201 });
   } catch (error) {

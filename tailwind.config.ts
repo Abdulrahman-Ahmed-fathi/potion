@@ -67,10 +67,10 @@ const config: Config = {
         ],
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "Poppins", "system-ui", "-apple-system", "sans-serif"],
-        body: ["var(--font-poppins)", "Poppins", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["var(--font-poppins)", "Poppins", "system-ui", "-apple-system", "sans-serif"],
-        display: ["var(--font-poppins)", "Poppins", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
       },
       maxWidth: {
         container: "1400px",

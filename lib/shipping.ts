@@ -12,11 +12,16 @@ export function roundMoney(n: number): number {
 export async function loadActiveShippingRates(): Promise<PublicShippingRate[]> {
   const rows = await prisma.shippingRate.findMany({
     where: { isActive: true },
-    select: { governorate: true, fee: true },
+    select: { governorate: true, fee: true, minDays: true, maxDays: true },
   });
   const order = new Map<string, number>(EGYPTIAN_GOVERNORATES.map((g, i) => [g, i]));
   return rows
-    .map((r) => ({ governorate: r.governorate, fee: roundMoney(r.fee) }))
+    .map((r) => ({
+      governorate: r.governorate,
+      fee: roundMoney(r.fee),
+      minDays: r.minDays ?? null,
+      maxDays: r.maxDays ?? null,
+    }))
     .sort((a, b) => (order.get(a.governorate) ?? 99) - (order.get(b.governorate) ?? 99));
 }
 

@@ -1,0 +1,20 @@
+[
+  {
+    "locale": "ar",
+    "triggerSide": "left",
+    "panel": {
+      "side": "left",
+      "left": -18.063474655151367,
+      "width": 384
+    }
+  },
+  {
+    "locale": "en",
+    "triggerSide": "right",
+    "panel": {
+      "side": "right",
+      "left": 27.9777774810791,
+      "width": 384
+    }
+  }
+]

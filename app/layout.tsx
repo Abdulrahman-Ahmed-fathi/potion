@@ -1,16 +1,15 @@
-import { Poppins } from "next/font/google";
 import "./globals.css";
-import { ToastProvider } from "@/components/providers/ToastProvider";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/cairo/400.css";
+import "@fontsource/cairo/500.css";
+import "@fontsource/cairo/600.css";
+import "@fontsource/cairo/700.css";
 import type { Metadata, Viewport } from "next";
 import { getStoreName, getStoreFavicon } from "@/lib/site-settings";
-
-const poppins = Poppins({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+import { getSiteUrl } from "@/lib/site-url";
 
 export const viewport: Viewport = {
   themeColor: "#A82D49",
@@ -19,7 +18,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const [name, favicon] = await Promise.all([getStoreName(), getStoreFavicon()]);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(getSiteUrl()),
     applicationName: name,
     title: { default: name, template: `%s | ${name}` },
     openGraph: { siteName: name },
@@ -35,14 +34,5 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en" className={poppins.variable}>
-      <body className="font-sans bg-canvas text-ink antialiased">
-        <SmoothScrollProvider>
-          {children}
-          <ToastProvider />
-        </SmoothScrollProvider>
-      </body>
-    </html>
-  );
+  return children;
 }

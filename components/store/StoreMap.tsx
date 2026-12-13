@@ -7,6 +7,7 @@ import { MapPin } from "lucide-react";
 import toast from "react-hot-toast";
 import { storeLocationUrl } from "@/lib/store-map-url";
 import { escapeHtml } from "@/lib/escape-html";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -85,11 +86,14 @@ async function handleShareClick(locationId: string, locationName: string) {
   }
 
   // Clipboard fallback
+  const t = getAdminTranslator(
+    typeof document !== "undefined" && document.documentElement.lang === "ar" ? "ar" : "en"
+  );
   try {
     await navigator.clipboard.writeText(url);
-    toast.success("Location link copied to clipboard");
+    toast.success(t("admin.toasts.locationCopied"));
   } catch {
-    toast.error("Could not copy link");
+    toast.error(t("admin.toasts.locationCopyFailed"));
   }
 }
 
@@ -283,7 +287,7 @@ export function StoreMap({ locations, initialLocationId }: StoreMapProps) {
         {/* Sidebar list of locations */}
         <div
           ref={sidebarRef}
-          className="bg-stone-50 p-6 border-b lg:border-b-0 lg:border-r border-line max-h-[450px] overflow-y-auto"
+          className="bg-stone-50 p-6 border-b lg:border-b-0 lg:border-e border-line max-h-[450px] overflow-y-auto"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-600 mb-4">
             Our Physical Store
@@ -298,7 +302,7 @@ export function StoreMap({ locations, initialLocationId }: StoreMapProps) {
                     if (el) cardRefsMap.current.set(loc.id, el);
                   }}
                   onClick={() => handleSelectLocation(loc)}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 ${
+                  className={`w-full text-start p-4 rounded-2xl border transition-all duration-300 ${
                     isSelected
                       ? "border-amber-500 bg-white shadow-md ring-1 ring-amber-500/20"
                       : "border-transparent bg-stone-100/50 hover:bg-stone-100"

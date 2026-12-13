@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateCatalog } from "@/lib/revalidate";
+import { logActivity } from "@/lib/activity-log";
 
 export async function POST(
   _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     const original = await prisma.product.findUnique({
@@ -78,6 +78,14 @@ export async function POST(
     });
 
     revalidateCatalog();
+    await logActivity({
+      actorId: adminUser.id,
+      actorEmail: adminUser.email,
+      action: "PRODUCT_DUPLICATED",
+      entityType: "Product",
+      entityId: duplicate.id,
+      summary: `Duplicated product ${params.id} -> ${duplicate.name}`,
+    });
 
     return NextResponse.json(duplicate, { status: 201 });
   } catch (error) {

@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { revalidateStock } from "@/lib/revalidate";
-import { syncProductStock } from "@/lib/inventory";
+import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { parseBundleSnapshot } from "@/lib/bundle";
+import { isValidTransition, type OrderStatus } from "@/lib/order-transitions";
+import { courierNameSchema, trackingNumberSchema } from "@/lib/orders-helpers";
+import { dispatchStatusEmailAfterCommit } from "@/lib/email/status-dispatch";
 import { z } from "zod";
 
 const statusSchema = z.object({
@@ -15,36 +18,26 @@ const statusSchema = z.object({
     "DELIVERED",
     "CANCELLED",
   ]),
+  courierName: courierNameSchema,
+  trackingNumber: trackingNumberSchema,
 });
 
-/** Thrown inside the transaction; rolls everything back and maps to an HTTP error. */
 class OrderConflictError extends Error {
-  constructor(
-    message: string,
-    public status: 409 | 422
-  ) {
+  status: 409 | 422;
+
+  constructor(message: string, status: 409 | 422) {
     super(message);
+    this.status = status;
   }
 }
 
-/**
- * Stock rules (stock is reserved when an order is placed):
- *  - moving INTO "CANCELLED" returns the items to stock — exactly once, because
- *    the status change below is a compare-and-set (a repeated or concurrent
- *    request finds the status already changed and does nothing);
- *  - moving OUT of "CANCELLED" reserves the items again, and is refused if the
- *    stock is no longer there;
- *  - a DELIVERED order cannot be cancelled (the goods are with the customer);
- *  - every other change is stock-neutral.
- */
 export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  const adminUser = guard.user;
 
   try {
     let body: unknown;
@@ -57,7 +50,10 @@ export async function PATCH(
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
-    const newStatus = parsed.data.status;
+    const newStatus = parsed.data.status as OrderStatus;
+    const courierName = parsed.data.courierName || null;
+    const trackingNumber = parsed.data.trackingNumber || null;
+    let statusChanged = false;
 
     const order = await prisma.$transaction(async (tx) => {
       const existing = await tx.order.findUnique({
@@ -66,29 +62,105 @@ export async function PATCH(
       });
       if (!existing) return null;
 
-      // Nothing to do (also makes a double-click harmless).
+      // Nothing to do
       if (existing.status === newStatus) return existing;
+      statusChanged = true;
+
+      // Enforce status transition table
+      const fromStatus = existing.status as OrderStatus;
+      if (!isValidTransition(fromStatus, newStatus)) {
+        throw new OrderConflictError(
+          `Cannot transition order from ${fromStatus} to ${newStatus}.`,
+          422
+        );
+      }
 
       const wasCancelled = existing.status === "CANCELLED";
       const isCancelling = newStatus === "CANCELLED";
 
       if (isCancelling && existing.status === "DELIVERED") {
         throw new OrderConflictError(
-          "A delivered order can't be cancelled.",
+          "A delivered order cannot be cancelled.",
           422
         );
       }
 
-      // Compare-and-set: only one request can win this transition.
+      // Prepare updates
+      const updateData: Record<string, unknown> = { status: newStatus };
+
+      if (newStatus === "SHIPPED") {
+        updateData.shippedAt = existing.shippedAt ?? new Date();
+        if (courierName !== null) updateData.courierName = courierName;
+        if (trackingNumber !== null) updateData.trackingNumber = trackingNumber;
+      }
+
+      if (newStatus === "CONFIRMED") {
+        // Phone confirmation must be recorded as CONFIRMED before the order can be confirmed.
+        if (existing.confirmationStatus !== "CONFIRMED") {
+          throw new OrderConflictError(
+            "Phone confirmation must be recorded before confirming the order.",
+            422
+          );
+        }
+        updateData.confirmationStatus = "CONFIRMED";
+        updateData.confirmedAt = new Date();
+      }
+
+      // If marking DELIVERED, automatically collect payment if pending
+      let paymentWasMarked = false;
+      const amountToCollect = existing.total + (existing.shippingFee ?? 0) - (existing.discount ?? 0);
+      if (newStatus === "DELIVERED" && existing.paymentStatus !== "COLLECTED") {
+        updateData.paymentStatus = "COLLECTED";
+        updateData.paymentCollectedAt = new Date();
+        updateData.paymentCollectedAmount = amountToCollect;
+        paymentWasMarked = true;
+      }
+
+      // Compare-and-set: only one request can win this transition
       const changed = await tx.order.updateMany({
         where: { id: params.id, status: existing.status },
-        data: { status: newStatus },
+        data: updateData,
       });
       if (changed.count !== 1) {
         throw new OrderConflictError(
           "This order was just changed by someone else. Refresh the page and try again.",
           409
         );
+      }
+
+      // Record OrderEvent for status change
+      await tx.orderEvent.create({
+        data: {
+          orderId: params.id,
+          type: "STATUS_CHANGE",
+          message: "i18n.admin.events.statusChanged",
+          meta: JSON.stringify({ from: existing.status, to: newStatus }),
+          actorEmail: adminUser.email || null,
+        },
+      });
+
+      if (newStatus === "SHIPPED" && (courierName || trackingNumber)) {
+        await tx.orderEvent.create({
+          data: {
+            orderId: params.id,
+            type: "NOTE",
+            message: "i18n.admin.events.shippedDetails",
+            meta: JSON.stringify({ courier: courierName || "—", trackingNumber: trackingNumber || "—" }),
+            actorEmail: adminUser.email || null,
+          },
+        });
+      }
+
+      if (paymentWasMarked) {
+        await tx.orderEvent.create({
+          data: {
+            orderId: params.id,
+            type: "PAYMENT",
+            message: "i18n.admin.events.paymentCollectedDelivery",
+            meta: JSON.stringify({ amount: amountToCollect.toFixed(2) }),
+            actorEmail: adminUser.email || null,
+          },
+        });
       }
 
       const touchesStock = isCancelling || wasCancelled;
@@ -127,25 +199,39 @@ export async function PATCH(
                   where: { id: comp.variantId },
                   select: { productId: true },
                 });
-                if (variant?.productId) productIds.add(variant.productId);
+                if (variant?.productId) {
+                  productIds.add(variant.productId);
+                  await recordStockEvent(tx, {
+                    productId: variant.productId,
+                    variantId: comp.variantId,
+                    delta: isCancelling ? compQty : -compQty,
+                    reason: isCancelling ? "ORDER_CANCEL" : "ORDER_REOPEN",
+                    orderId: params.id,
+                    actorEmail: adminUser.email || null,
+                  });
+                }
               }
               continue;
             }
           }
 
-          // Standard items: variant already deleted from catalogue: nothing to adjust.
+          // Standard items
           if (!item.variantId) continue;
 
           if (isCancelling) {
-            // Return the reserved units. updateMany: no error if the variant
-            // row disappeared in the meantime.
             await tx.productVariant.updateMany({
               where: { id: item.variantId },
               data: { stock: { increment: item.quantity } },
             });
+            await recordStockEvent(tx, {
+              productId: item.productId,
+              variantId: item.variantId,
+              delta: item.quantity,
+              reason: "ORDER_CANCEL",
+              orderId: params.id,
+              actorEmail: adminUser.email || null,
+            });
           } else {
-            // Reopening a cancelled order: reserve the units again, but only
-            // if they are still available.
             const reserved = await tx.productVariant.updateMany({
               where: { id: item.variantId, stock: { gte: item.quantity } },
               data: { stock: { decrement: item.quantity } },
@@ -157,6 +243,14 @@ export async function PATCH(
                 409
               );
             }
+            await recordStockEvent(tx, {
+              productId: item.productId,
+              variantId: item.variantId,
+              delta: -item.quantity,
+              reason: "ORDER_REOPEN",
+              orderId: params.id,
+              actorEmail: adminUser.email || null,
+            });
           }
         }
 
@@ -171,9 +265,15 @@ export async function PATCH(
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
-    // Cancelling / reopening moves stock: the cached storefront must follow.
+
     revalidateStock();
-    return NextResponse.json(order);
+    revalidateAdminBadges();
+
+    const updatedOrder = statusChanged
+      ? await dispatchStatusEmailAfterCommit(order, newStatus, adminUser.email)
+      : order;
+
+    return NextResponse.json(updatedOrder);
   } catch (error) {
     if (error instanceof OrderConflictError) {
       return NextResponse.json({ error: error.message }, { status: error.status });

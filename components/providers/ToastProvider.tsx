@@ -2,10 +2,10 @@
 
 import { Toaster } from "react-hot-toast";
 
-export function ToastProvider() {
+export function ToastProvider({ dir = "ltr" }: { dir?: "ltr" | "rtl" }) {
   return (
     <Toaster
-      position="top-right"
+      position={dir === "rtl" ? "top-left" : "top-right"}
       toastOptions={{
         style: {
           background: "#FFFFFF",
@@ -13,7 +13,7 @@ export function ToastProvider() {
           border: "1px solid #E5C6CE",
           borderRadius: "12px",
           boxShadow: "0 4px 16px rgba(45, 35, 38, 0.08)",
-          fontFamily: "var(--font-poppins), sans-serif",
+          fontFamily: "var(--font-body), sans-serif",
           fontSize: "14px",
         },
         success: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLocale } from "next-intl";
 
 const steps = [
   { key: "PENDING", label: "Placed" },
@@ -17,11 +18,13 @@ interface OrderTimelineProps {
 }
 
 export function OrderTimeline({ status = "PENDING" }: OrderTimelineProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   const currentIndex = status === "CANCELLED" ? -1 : statusOrder.indexOf(status);
 
   if (status === "CANCELLED") {
     return (
-      <p className="mx-auto mt-10 max-w-lg text-center text-sm text-red-600">Cancelled</p>
+      <p className="mx-auto mt-10 max-w-lg text-center text-sm text-red-600">{ar ? "تم إلغاء الطلب" : "Cancelled"}</p>
     );
   }
 
@@ -42,13 +45,13 @@ export function OrderTimeline({ status = "PENDING" }: OrderTimelineProps) {
                     ? "bg-primary text-white ring-4 ring-brown/20"
                     : isActive
                     ? "bg-primary text-white"
-                    : "bg-blush text-black/40"
+                    : "bg-blush text-muted"
                 }`}
               >
                 {i + 1}
               </motion.div>
-              <span className={`mt-2 text-xs ${isActive ? "text-primary" : "text-black/40"}`}>
-                {step.label}
+              <span className={`mt-2 text-xs ${isActive ? "text-primary" : "text-muted"}`}>
+                {ar ? ({ Placed: "تم الاستلام", Confirmed: "تم التأكيد", Processing: "قيد التجهيز", Shipped: "تم الشحن", Delivered: "تم التسليم" } as Record<string, string>)[step.label] : step.label}
               </span>
             </div>
           );

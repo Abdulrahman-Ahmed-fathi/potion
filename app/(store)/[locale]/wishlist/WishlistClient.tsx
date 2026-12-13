@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Link } from "@/i18n/routing";
+import { useWishlistStore } from "@/lib/wishlist";
+import { ProductGrid } from "@/components/store/ProductGrid";
+import { Button } from "@/components/ui/button";
+import type { ProductWithCategory } from "@/lib/products";
+import { useLocale } from "next-intl";
+import { storeCopy } from "@/lib/store-copy";
+
+export default function WishlistClient() {
+  const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const { productIds, setAll } = useWishlistStore();
+  const [products, setProducts] = useState<ProductWithCategory[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    async function load() {
+      if (productIds.length === 0) {
+        setProducts([]);
+        setLoaded(true);
+        return;
+      }
+
+      const res = await fetch(`/api/products?ids=${productIds.join(",")}`);
+      if (!res.ok) {
+        setLoaded(true);
+        return;
+      }
+      const found: ProductWithCategory[] = await res.json();
+      const foundIds = new Set(found.map((p) => p.id));
+
+      // Silently drop any wishlist items that are no longer active/existing
+      const validIds = productIds.filter((id) => foundIds.has(id));
+      if (validIds.length !== productIds.length) {
+        setAll(validIds);
+      }
+
+      setProducts(found);
+      setLoaded(true);
+    }
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productIds.length]);
+
+  if (!loaded) {
+    return (
+      <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
+        <div className="mb-8 h-8 w-48 skeleton" />
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="aspect-[3/4] skeleton" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-container px-4 py-12 lg:px-8">
+      <h1 className="mb-12 font-body text-4xl md:text-5xl">{t("yourWishlist")}</h1>
+
+      {products.length === 0 ? (
+        <div className="py-20 text-center">
+          <p className="text-black/60">{t("emptyWishlist")}</p>
+          <Button className="mt-6" asChild>
+            <Link href="/products">{t("browseProducts")}</Link>
+          </Button>
+        </div>
+      ) : (
+        <ProductGrid products={products} />
+      )}
+    </div>
+  );
+}

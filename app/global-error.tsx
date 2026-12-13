@@ -1,10 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 // Last-resort boundary: replaces the root layout, so it must be self-contained
 // (inline styles, no providers, no data fetching).
 export default function GlobalError({ reset }: { reset: () => void }) {
+  const pathname = usePathname();
+  const locale = pathname?.startsWith("/en") ? "en" : "ar";
   return (
-    <html lang="en">
+    <html lang={locale === "ar" ? "ar" : "en"} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body
         style={{
           margin: 0,
@@ -20,9 +24,9 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           color: "#2D2326",
         }}
       >
-        <h1 style={{ fontSize: 28, margin: 0, color: "#5E1627", fontWeight: 700 }}>Something went wrong</h1>
+        <h1 style={{ fontSize: 28, margin: 0, color: "#5E1627", fontWeight: 700 }}>{locale === "ar" ? "حدث خطأ" : "Something went wrong"}</h1>
         <p style={{ color: "#7A686D", marginTop: 12, fontSize: 16 }}>
-          Please try again in a moment.
+          {locale === "ar" ? "يرجى المحاولة مرة أخرى بعد قليل" : "Please try again in a moment."}
         </p>
         <button
           type="button"
@@ -39,7 +43,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
             cursor: "pointer",
           }}
         >
-          Try again
+          {locale === "ar" ? "حاول مرة أخرى" : "Try again"}
         </button>
       </body>
     </html>

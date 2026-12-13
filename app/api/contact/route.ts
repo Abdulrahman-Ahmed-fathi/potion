@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations";
 import { sendContactEmail } from "@/lib/email";
+import { revalidateAdminBadges } from "@/lib/revalidate";
+import { getClientIp } from "@/lib/rate-limit";
 import {
-  checkRateLimit,
-  getClientIp,
-  isRateLimited,
-  recordHit,
-  retryAfterSeconds,
-} from "@/lib/rate-limit";
+  checkDbRateLimit,
+  dbRetryAfterSeconds,
+  isDbRateLimited,
+  recordDbHit,
+} from "@/lib/rate-limit-db";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request: NextRequest) {
@@ -20,9 +21,10 @@ export async function POST(request: NextRequest) {
     if (
       ip &&
       sentKey &&
-      (isRateLimited(sentKey, 5) || !checkRateLimit(`contact-attempt:${ip}`, 30, WINDOW_MS))
+      ((await isDbRateLimited(sentKey, 5, { failOpen: true })) ||
+        !(await checkDbRateLimit(`contact-attempt:${ip}`, 30, WINDOW_MS, { failOpen: true })))
     ) {
-      const retryAfter = retryAfterSeconds(sentKey);
+      const retryAfter = await dbRetryAfterSeconds(sentKey);
       return NextResponse.json(
         { error: "Too many messages. Please try again later." },
         { status: 429, headers: { "Retry-After": String(retryAfter) } }
@@ -41,8 +43,9 @@ export async function POST(request: NextRequest) {
     await prisma.contactMessage.create({
       data: parsed.data,
     });
+    revalidateAdminBadges();
 
-    if (sentKey) recordHit(sentKey, WINDOW_MS);
+    if (sentKey) await recordDbHit(sentKey, WINDOW_MS, { failOpen: true });
 
     await sendContactEmail(parsed.data);
 

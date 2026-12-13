@@ -1,72 +1,187 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { Prisma } from "@prisma/client";
+import { z } from "zod";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/validations";
-
-const PAGE_SIZE = 20;
+import { buildPhoneSearchVariants } from "@/lib/orders-helpers";
+import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
 
+const querySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  status: z.string().optional(),
+  q: z.string().optional(),
+  search: z.string().optional(), // alias
+  from: z.string().optional(),
+  to: z.string().optional(),
+  governorate: z.string().optional(),
+  sort: z.enum(["createdAt_desc", "createdAt_asc", "total_desc", "total_asc"]).default("createdAt_desc"),
+});
+
 export async function GET(request: NextRequest) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const timing = createServerTiming();
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
-    const { searchParams } = request.nextUrl;
-    const limit = PAGE_SIZE;
-    // Garbage ("abc", "-3", "1.5") falls back to page 1 instead of crashing Prisma.
-    const requestedPage = Number.parseInt(searchParams.get("page") ?? "1", 10);
-    const page = Number.isFinite(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
-    // "all" / empty means "no status filter"; anything else must be a real status.
-    const statusParam = searchParams.get("status")?.trim() ?? "";
-    const status =
-      statusParam && statusParam.toLowerCase() !== "all" ? statusParam : null;
-    if (status && !(ORDER_STATUSES as readonly string[]).includes(status)) {
-      return NextResponse.json({ error: "Invalid status filter" }, { status: 400 });
+    const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
+    const parsed = querySchema.safeParse(rawParams);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid query parameters", details: parsed.error.flatten() }, { status: 400 });
     }
-    const search = searchParams.get("search")?.trim();
+
+    const { page, limit, status: rawStatus, q, search, from, to, governorate, sort } = parsed.data;
+    const searchTerm = (q || search || "").trim();
 
     const where: Prisma.OrderWhereInput = {};
-    if (status) where.status = status as OrderStatus;
-    if (search) {
+
+    // Status filter
+    const statusParam = (rawStatus || "").trim().toUpperCase();
+    if (statusParam && statusParam !== "ALL") {
+      if (statusParam === "NEEDS_CONFIRMATION") {
+        where.status = "PENDING";
+      } else if ((ORDER_STATUSES as readonly string[]).includes(statusParam)) {
+        where.status = statusParam as OrderStatus;
+      }
+    }
+
+    // Search filter (order number, first/last name, normalized Egyptian phone)
+    if (searchTerm) {
+      const phoneVariants = buildPhoneSearchVariants(searchTerm);
       where.OR = [
-        { orderNumber: { contains: search, mode: "insensitive" } },
-        { firstName: { contains: search, mode: "insensitive" } },
-        { lastName: { contains: search, mode: "insensitive" } },
-        { phone: { contains: search, mode: "insensitive" } },
+        { orderNumber: { contains: searchTerm, mode: "insensitive" } },
+        { firstName: { contains: searchTerm, mode: "insensitive" } },
+        { lastName: { contains: searchTerm, mode: "insensitive" } },
+        { phone: { contains: searchTerm, mode: "insensitive" } },
+        ...phoneVariants.map((variant) => ({
+          phone: { contains: variant, mode: "insensitive" as const },
+        })),
       ];
     }
 
-    const [orders, total, statusCountsRaw] = await Promise.all([
-      prisma.order.findMany({
-        where,
-        include: { _count: { select: { items: true } } },
-        orderBy: { createdAt: "desc" },
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      prisma.order.count({ where }),
-      prisma.order.groupBy({
-        by: ["status"],
-        _count: { status: true },
-      }),
-    ]);
+    // Governorate filter
+    if (governorate && governorate.trim() && governorate.toLowerCase() !== "all") {
+      where.governorate = { equals: governorate.trim(), mode: "insensitive" };
+    }
 
-    const counts = Object.fromEntries(
-      statusCountsRaw.map((s) => [s.status, s._count.status])
+    // Date range filter
+    if (from || to) {
+      where.createdAt = {};
+      if (from) {
+        const fromDate = new Date(from);
+        if (!isNaN(fromDate.getTime())) {
+          fromDate.setHours(0, 0, 0, 0);
+          where.createdAt.gte = fromDate;
+        }
+      }
+      if (to) {
+        const toDate = new Date(to);
+        if (!isNaN(toDate.getTime())) {
+          toDate.setHours(23, 59, 59, 999);
+          where.createdAt.lte = toDate;
+        }
+      }
+    }
+
+    // Sort order
+    let orderBy: Prisma.OrderOrderByWithRelationInput = { createdAt: "desc" };
+    if (sort === "createdAt_asc") orderBy = { createdAt: "asc" };
+    else if (sort === "total_desc") orderBy = { total: "desc" };
+    else if (sort === "total_asc") orderBy = { total: "asc" };
+
+    const [orders, total, statusCountsRaw] = await timing.time("db", () =>
+      withDbRetry(() =>
+        Promise.all([
+          prisma.order.findMany({
+            where,
+            include: {
+              items: {
+                select: {
+                  name: true,
+                  size: true,
+                  quantity: true,
+                  price: true,
+                  bundleItemsSnapshot: true,
+                },
+              },
+              _count: { select: { items: true } },
+            },
+            orderBy,
+            skip: (page - 1) * limit,
+            take: limit,
+          }),
+          prisma.order.count({ where }),
+          prisma.order.groupBy({
+            by: ["status"],
+            _count: { status: true },
+          }),
+        ])
+      )
     );
 
-    return NextResponse.json({
-      orders,
+    const counts: Record<string, number> = Object.fromEntries(
+      statusCountsRaw.map((s) => [s.status, s._count.status])
+    );
+    counts["ALL"] = Object.values(counts).reduce((a, b) => a + b, 0);
+    // Needs confirmation count is pending
+    counts["NEEDS_CONFIRMATION"] = counts["PENDING"] || 0;
+
+    const now = Date.now();
+    const enrichedOrders = orders.map((order) => {
+      const shippingFeeMissing = order.shippingFee === null || order.shippingFee === undefined;
+      const amountDue = order.total + (order.shippingFee ?? 0) - (order.discount ?? 0);
+      const isPendingLong =
+        order.status === "PENDING" && now - new Date(order.createdAt).getTime() > 30 * 60 * 1000;
+      const firstItem = order.items[0];
+      const itemsPreview = firstItem
+        ? `${firstItem.quantity}× ${firstItem.name}${order.items.length > 1 ? ` +${order.items.length - 1} more` : ""}`
+        : "No items";
+
+      return {
+        id: order.id,
+        orderNumber: order.orderNumber,
+        status: order.status,
+        confirmationStatus: order.confirmationStatus,
+        paymentStatus: order.paymentStatus,
+        firstName: order.firstName,
+        lastName: order.lastName,
+        email: order.email,
+        phone: order.phone,
+        governorate: order.governorate,
+        city: order.city,
+        address: order.address,
+        subtotal: order.subtotal,
+        discount: order.discount,
+        total: order.total,
+        shippingFee: order.shippingFee,
+        amountDue,
+        shippingFeeMissing,
+        isPendingLong,
+        itemsCount: order._count.items,
+        itemsPreview,
+        items: order.items,
+        createdAt: order.createdAt.toISOString(),
+      };
+    });
+
+    const response = NextResponse.json({
+      orders: enrichedOrders,
       total,
       page,
-      totalPages: Math.ceil(total / limit),
+      limit,
+      totalPages: Math.ceil(total / limit) || 1,
       statusCounts: counts,
     });
+    response.headers.set("Server-Timing", timing.header());
+    return response;
   } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("Failed to fetch orders:", error);
     return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
   }

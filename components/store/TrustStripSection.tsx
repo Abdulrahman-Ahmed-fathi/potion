@@ -1,4 +1,11 @@
-import { Banknote, ShieldCheck, Sparkles, Truck } from "lucide-react";
+
+import {
+  Banknote,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+} from "lucide-react";
+import { getLocale } from "next-intl/server";
 import type { SiteSettings } from "@prisma/client";
 
 interface TrustItem {
@@ -19,64 +26,102 @@ const DEFAULT_PROMISES: Array<{
   {
     icon: ShieldCheck,
     title: "100% Authentic Brands",
-    description: "All partner perfumes (Musal Assaf, Abraq & more) are guaranteed genuine.",
+    description:
+      "All partner perfumes (Musal Assaf, Abraq & more) are guaranteed genuine.",
   },
   {
     icon: Sparkles,
     title: "POTION Egyptian Craft",
-    description: "Handcrafted house perfumes, skincare & haircare formulated in Egypt.",
+    description:
+      "Handcrafted house perfumes, skincare & haircare formulated in Egypt.",
   },
   {
     icon: Truck,
     title: "All Egypt Governorates",
-    description: "Fast delivery with fixed shipping rates and real-time SMS tracking.",
+    description:
+      "Fast delivery with fixed shipping rates and real-time SMS tracking.",
   },
+];
+
+const DEFAULT_PROMISES_AR: Array<{
+  icon: typeof Banknote;
+  title: string;
+  description: string;
+}> = [
+  { icon: Banknote, title: "الدفع عند الاستلام", description: "ادفع نقدًا بأمان عند وصول طلبك إلى باب منزلك." },
+  { icon: ShieldCheck, title: "علامات أصلية 100%", description: "نضمن أصالة عطور شركائنا ومنتجات POTION." },
+  { icon: Sparkles, title: "حرفية POTION المصرية", description: "عطور ومنتجات عناية مصنوعة بحرفية في مصر." },
+  { icon: Truck, title: "توصيل لجميع المحافظات", description: "توصيل سريع برسوم واضحة وتتبع مباشر لطلبك." },
 ];
 
 interface TrustStripSectionProps {
   settings?: SiteSettings;
 }
 
-export function TrustStripSection({ settings }: TrustStripSectionProps) {
-  let items: TrustItem[] = DEFAULT_PROMISES;
+export async function TrustStripSection({
+  settings,
+}: TrustStripSectionProps) {
+  const locale = await getLocale();
+  let items: TrustItem[] = locale === "ar" ? DEFAULT_PROMISES_AR : DEFAULT_PROMISES;
 
-  if (settings?.trustStripItems) {
+  const rawTrust = locale === "ar"
+    ? settings?.trustStripItemsAr
+    : settings?.trustStripItems;
+
+  if (rawTrust) {
     try {
       const parsed =
-        typeof settings.trustStripItems === "string"
-          ? JSON.parse(settings.trustStripItems)
-          : settings.trustStripItems;
+        typeof rawTrust === "string"
+          ? JSON.parse(rawTrust)
+          : rawTrust;
+
       if (Array.isArray(parsed) && parsed.length > 0) {
         items = parsed;
       }
     } catch {
-      // fallback
+      // Fallback to default promises
     }
   }
 
   const icons = [Banknote, ShieldCheck, Sparkles, Truck];
 
   return (
-    <section className="border-y border-line bg-white py-10">
+    <section className="relative border-y border-line/70 bg-white py-8 md:py-10">
       <div className="mx-auto max-w-container px-4 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-5 lg:grid-cols-4 lg:gap-0">
+
           {items.slice(0, 4).map((item, index) => {
             const IconComponent = icons[index % icons.length];
+
             return (
               <div
                 key={index}
-                className="flex items-start gap-4 p-3 rounded-xl transition-colors hover:bg-canvas/30"
+                className={`group relative flex items-center gap-4 rounded-2xl px-3 py-4 transition-colors duration-300 hover:bg-canvas/60 sm:px-4 lg:rounded-none lg:px-5 ${
+                  index !== 0
+                    ? "lg:border-s lg:border-line/70"
+                    : ""
+                }`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <IconComponent className="h-5 w-5 text-primary" />
+                {/* Icon */}
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/10 bg-blush/50 transition-all duration-300 group-hover:border-primary/25 group-hover:bg-blush">
+                  <IconComponent className="h-[21px] w-[21px] stroke-[1.7] text-burgundy transition-transform duration-300 group-hover:scale-110" />
                 </div>
-                <div>
-                  <h3 className="font-sans font-bold text-base font-bold text-black">{item.title}</h3>
-                  <p className="mt-1 text-xs text-black/60 leading-relaxed">{item.description}</p>
+
+                {/* Content */}
+                <div className="min-w-0">
+                  <h3 className="font-sans text-[13px] font-bold leading-snug text-ink sm:text-sm">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1.5 text-[11px] leading-[1.7] text-muted sm:text-xs">
+                    {item.description}
+                  </p>
                 </div>
               </div>
             );
           })}
+
         </div>
       </div>
     </section>

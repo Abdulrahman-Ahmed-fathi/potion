@@ -5,6 +5,7 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import { Upload, X, ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { readJson, apiErrorMessage } from "@/lib/api-client";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import {
   MAX_UPLOAD_LABEL,
   UPLOAD_ACCEPT,
@@ -22,6 +23,7 @@ export function MultiImageUpload({
   onChange,
   maxImages = 8,
 }: MultiImageUploadProps) {
+  const { t } = useAdminLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -30,7 +32,7 @@ export function MultiImageUpload({
     if (files.length === 0) return;
 
     if (images.length + files.length > maxImages) {
-      toast.error(`You can upload at most ${maxImages} images`);
+      toast.error(t("admin.toasts.uploadMaxImages", { count: maxImages }));
       if (inputRef.current) inputRef.current.value = "";
       return;
     }
@@ -41,7 +43,9 @@ export function MultiImageUpload({
     for (const file of files) {
       const invalid = validateUploadFile(file);
       if (invalid) {
-        toast.error(invalid);
+        toast.error(invalid.code === "empty"
+          ? t("admin.toasts.uploadEmpty")
+          : t("admin.toasts.uploadTooLarge", { size: invalid.size ?? "0", maximum: MAX_UPLOAD_LABEL }));
         continue;
       }
 
@@ -51,18 +55,18 @@ export function MultiImageUpload({
         const res = await fetch("/api/admin/uploads", { method: "POST", body: formData });
         const data = await readJson<{ path?: string; error?: string }>(res);
         if (!res.ok || !data.path) {
-          toast.error(data.error || apiErrorMessage(res.status, "Upload failed"));
+          toast.error(data.error || apiErrorMessage(res.status, t("admin.toasts.uploadFailed")));
           continue;
         }
         uploadedUrls.push(data.path);
       } catch (err: unknown) {
-        toast.error((err as Error).message || "Upload failed");
+        toast.error((err as Error).message || t("admin.toasts.uploadFailed"));
       }
     }
 
     if (uploadedUrls.length > 0) {
       onChange([...images, ...uploadedUrls]);
-      toast.success(`Uploaded ${uploadedUrls.length} image(s)`);
+      toast.success(t("admin.toasts.uploadCount", { count: uploadedUrls.length }));
     }
 
     setUploading(false);
@@ -99,7 +103,7 @@ export function MultiImageUpload({
 
               {/* Cover badge */}
               {isCover && (
-                <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
+                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
                   <Star className="h-3 w-3 fill-brown" /> Cover Photo
                 </span>
               )}
@@ -134,7 +138,7 @@ export function MultiImageUpload({
                     className="h-7 w-7 rounded-full bg-white/90 text-black flex items-center justify-center hover:bg-white disabled:opacity-30 shadow-sm"
                     title="Move right"
                   >
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </button>
                 </div>
               </div>

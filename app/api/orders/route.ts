@@ -3,20 +3,29 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { createOrderSchema } from "@/lib/validations";
 import { generateOrderNumber } from "@/lib/utils";
+import { startOfCairoDay } from "@/lib/time";
 import { sendOrderEmails } from "@/lib/email";
+import { getClientIp } from "@/lib/rate-limit";
 import {
-  checkRateLimit,
-  getClientIp,
-  isRateLimited,
-  recordHit,
-  retryAfterSeconds,
-} from "@/lib/rate-limit";
-import { syncProductStock } from "@/lib/inventory";
+  checkDbRateLimit,
+  dbRetryAfterSeconds,
+  isDbRateLimited,
+  recordDbHit,
+} from "@/lib/rate-limit-db";
+import { syncProductStock, recordStockEvent } from "@/lib/inventory";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { getSiteSettings } from "@/lib/data";
 import { resolveShippingFee } from "@/lib/shipping";
-import { revalidateStock } from "@/lib/revalidate";
-import { calculateBundleStock, calculateBundlePricing, formatBundleSnapshot } from "@/lib/bundle";
+import { formatDeliveryRange } from "@/lib/shipping-types";
+import { revalidateStock, revalidateAdminBadges } from "@/lib/revalidate";
+import {
+  calculateBundleStock,
+  calculateBundlePricing,
+  formatBundleSnapshot,
+  isBundleWithinWindow,
+} from "@/lib/bundle";
+import { generateReceiptToken } from "@/lib/receipt-token";
+import { normalizeOrderLocale } from "@/lib/order-locale";
 
 // Rate limiting (per client IP, in-memory — see lib/rate-limit.ts).
 //  - PLACED:   orders actually created. Strict, but counts only successes, so a
@@ -72,12 +81,14 @@ export async function POST(request: NextRequest) {
     if (
       ip &&
       placedKey &&
-      (isRateLimited(placedKey, MAX_ORDERS_PER_WINDOW) ||
-        !checkRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS))
+      ((await isDbRateLimited(placedKey, MAX_ORDERS_PER_WINDOW, { failOpen: true })) ||
+        !(await checkDbRateLimit(`order-attempt:${ip}`, MAX_ATTEMPTS_PER_WINDOW, WINDOW_MS, {
+          failOpen: true,
+        })))
     ) {
       const retryAfter = Math.max(
-        retryAfterSeconds(placedKey),
-        retryAfterSeconds(`order-attempt:${ip}`)
+        await dbRetryAfterSeconds(placedKey),
+        await dbRetryAfterSeconds(`order-attempt:${ip}`)
       );
       return NextResponse.json(
         {
@@ -159,6 +170,17 @@ export async function POST(request: NextRequest) {
           available: 0,
         });
       } else if (product.type === "BUNDLE") {
+        if (!isBundleWithinWindow(product)) {
+          unavailable.push({
+            variantId: item.variantId,
+            productId: product.id,
+            name: product.name,
+            reason: "not_found",
+            available: 0,
+          });
+          continue;
+        }
+
         if (!product.bundleItems || product.bundleItems.length < 2) {
           unavailable.push({
             variantId: item.variantId,
@@ -261,6 +283,7 @@ export async function POST(request: NextRequest) {
         quantity: item.quantity,
         price: pricing.price,
         name: product.name,
+        nameAr: product.nameAr ?? null,
         bundleItemsSnapshot,
       };
     });
@@ -286,19 +309,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const cairoDay = startOfCairoDay();
     const todayOrders = await prisma.order.count({
-      where: { createdAt: { gte: today } },
+      where: { createdAt: { gte: cairoDay } },
     });
-    const orderNumber = generateOrderNumber(todayOrders + 1);
+    let orderNumber = generateOrderNumber(todayOrders + 1);
 
     let order;
-    try {
+    let attempts = 0;
+    while (true) {
+      attempts++;
+      try {
       order = await prisma.$transaction(async (tx) => {
         // Atomic conditional decrement: succeeds only while enough stock is
         // left, so two customers racing for the last unit cannot both win.
         const productsToSync = new Set<string>(productIds);
+        const reservedEvents: Array<{ productId: string; variantId: string; delta: number }> = [];
 
         for (const item of orderLines) {
           const product = products.find((p) => p.id === item.productId)!;
@@ -311,6 +337,11 @@ export async function POST(request: NextRequest) {
               });
               if (result.count !== 1) throw new StockConflictError(bi.variantId);
               productsToSync.add(bi.variant.productId);
+              reservedEvents.push({
+                productId: bi.variant.productId,
+                variantId: bi.variantId,
+                delta: -decrementQty,
+              });
             }
           } else {
             const result = await tx.productVariant.updateMany({
@@ -318,6 +349,11 @@ export async function POST(request: NextRequest) {
               data: { stock: { decrement: item.quantity } },
             });
             if (result.count !== 1) throw new StockConflictError(item.variantId);
+            reservedEvents.push({
+              productId: product.id,
+              variantId: item.variantId,
+              delta: -item.quantity,
+            });
           }
         }
 
@@ -326,7 +362,7 @@ export async function POST(request: NextRequest) {
           await syncProductStock(tx, pId);
         }
 
-        return tx.order.create({
+        const created = await tx.order.create({
           data: {
             orderNumber,
             firstName: data.firstName,
@@ -337,6 +373,7 @@ export async function POST(request: NextRequest) {
             city: data.city,
             governorate: data.governorate,
             notes: data.notes,
+            locale: normalizeOrderLocale(data.locale),
             idempotencyKey: data.idempotencyKey,
             subtotal,
             discount,
@@ -346,10 +383,32 @@ export async function POST(request: NextRequest) {
           },
           include: { items: { include: { product: true } } },
         });
+
+        await tx.orderEvent.create({
+          data: {
+            orderId: created.id,
+            type: "STATUS_CHANGE",
+            message: "Order placed — status: PENDING",
+          },
+        });
+
+        for (const ev of reservedEvents) {
+          await recordStockEvent(tx, {
+            productId: ev.productId,
+            variantId: ev.variantId,
+            delta: ev.delta,
+            reason: "ORDER_RESERVE",
+            orderId: created.id,
+          });
+        }
+
+        return created;
         // Interactive transactions default to 5 s, which a remote database
         // (Neon, cold start) can exceed: give them room instead of failing.
       }, { maxWait: 10000, timeout: 30000 });
-    } catch (error) {
+      // Success — exit the retry loop.
+      break;
+      } catch (error) {
       // Two identical requests raced past the lookup above: the unique key let
       // only one create the order (the other's stock changes were rolled back).
       if (
@@ -357,11 +416,28 @@ export async function POST(request: NextRequest) {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
-        const existing = await prisma.order.findUnique({
-          where: { idempotencyKey: data.idempotencyKey },
-          select: { orderNumber: true, status: true, total: true, shippingFee: true },
-        });
-        if (existing) return NextResponse.json(existing, { status: 200 });
+        // Check whether it was the idempotencyKey that conflicted (duplicate
+        // request) or the orderNumber (two orders landed in the same millisecond).
+        const conflictFields =
+          (error.meta?.target as string[] | undefined) ?? [];
+        const isIdempotencyConflict = conflictFields.some((f) =>
+          f.toLowerCase().includes("idempotency")
+        );
+        if (isIdempotencyConflict) {
+          const existing = await prisma.order.findUnique({
+            where: { idempotencyKey: data.idempotencyKey },
+            select: { orderNumber: true, status: true, total: true, shippingFee: true, createdAt: true },
+          });
+          if (existing) {
+            const receiptToken = generateReceiptToken(existing.orderNumber, existing.createdAt);
+            return NextResponse.json({ ...existing, receiptToken }, { status: 200 });
+          }
+        }
+        // orderNumber conflict: regenerate and retry once.
+        if (attempts < 2) {
+          orderNumber = generateOrderNumber(todayOrders + 1);
+          continue;
+        }
       }
       if (error instanceof StockConflictError) {
         // Someone else bought the stock between our check and the transaction.
@@ -384,22 +460,64 @@ export async function POST(request: NextRequest) {
         );
       }
       throw error;
+      }
     }
 
     // The order exists: now it counts against this client's quota.
-    if (placedKey) recordHit(placedKey, WINDOW_MS);
+    if (placedKey) await recordDbHit(placedKey, WINDOW_MS, { failOpen: true });
     // Stock changed: product pages must not keep showing the old availability.
     revalidateStock();
+    revalidateAdminBadges();
 
     // Emails must never fail or delay a placed order. sendOrderEmails never
     // throws and has its own SMTP timeouts; we additionally cap how long the
     // customer waits for it.
+    let emailStatus = "not_sent";
     try {
-      const settings = await getSiteSettings();
-      await withTimeout(sendOrderEmails(order, settings.storeName), EMAIL_WAIT_MS);
+      const [settings, rateRow] = await Promise.all([
+        getSiteSettings(),
+        prisma.shippingRate.findUnique({
+          where: { governorate: order.governorate },
+          select: { minDays: true, maxDays: true, isActive: true },
+        }),
+      ]);
+      const deliveryEstimate = rateRow?.isActive
+        ? formatDeliveryRange(rateRow.minDays, rateRow.maxDays)
+        : null;
+      await withTimeout(
+        sendOrderEmails(order, settings.storeName, {
+          ownerNotificationEmail: settings.ownerNotificationEmail,
+          deliveryEstimate,
+        }),
+        EMAIL_WAIT_MS
+      );
+      emailStatus = "sent";
     } catch (error) {
       console.error(`[Email] Order ${order.orderNumber} emails not confirmed sent:`, error);
+      emailStatus = "failed";
     }
+
+    // Record email status in an OrderEvent and Order field
+    try {
+      await prisma.$transaction([
+        prisma.orderEvent.create({
+          data: {
+            orderId: order.id,
+            type: "EMAIL",
+            message: `Order confirmation emails: ${emailStatus}`,
+            meta: JSON.stringify({ emailStatus }),
+          },
+        }),
+        prisma.order.update({
+          where: { id: order.id },
+          data: { lastEmailStatus: emailStatus },
+        }),
+      ]);
+    } catch (e) {
+      console.error("[Email] Failed to record email event:", e);
+    }
+
+    const receiptToken = generateReceiptToken(order.orderNumber, order.createdAt);
 
     return NextResponse.json(
       {
@@ -407,6 +525,7 @@ export async function POST(request: NextRequest) {
         status: order.status,
         total: order.total,
         shippingFee: order.shippingFee,
+        receiptToken,
       },
       { status: 201 }
     );

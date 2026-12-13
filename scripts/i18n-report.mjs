@@ -1,0 +1,88 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const EN_PATH = path.join(ROOT, "messages", "en.json");
+const AR_PATH = path.join(ROOT, "messages", "ar.json");
+
+function flattenKeys(obj, prefix = "") {
+  const keys = new Map();
+  for (const [k, v] of Object.entries(obj)) {
+    const full = prefix ? `${prefix}.${k}` : k;
+    if (v !== null && typeof v === "object" && !Array.isArray(v)) {
+      for (const [subK, subV] of flattenKeys(v, full)) {
+        keys.set(subK, subV);
+      }
+    } else {
+      keys.set(full, v);
+    }
+  }
+  return keys;
+}
+
+function walkTsx(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkTsx(full));
+    else if (entry.name.endsWith(".tsx")) out.push(full);
+  }
+  return out;
+}
+
+const enMap = flattenKeys(JSON.parse(fs.readFileSync(EN_PATH, "utf8")));
+const arMap = flattenKeys(JSON.parse(fs.readFileSync(AR_PATH, "utf8")));
+
+const missingInAr = [...enMap.keys()].filter((k) => !arMap.has(k));
+const missingInEn = [...arMap.keys()].filter((k) => !enMap.has(k));
+const emptyEn = [...enMap.entries()].filter(([, v]) => String(v).trim() === "").map(([k]) => k);
+const emptyAr = [...arMap.entries()].filter(([, v]) => String(v).trim() === "").map(([k]) => k);
+
+// Detect likely hard-coded English sentences inside JSX (>Some multi-word text<)
+const hardcodedStrings = [];
+const hardcodedStorefrontStrings = [];
+const jsxTextRe = />\s*([A-Z][a-zA-Z0-9,'’"?!.\-\s]{3,})\s*</g;
+
+for (const file of [...walkTsx(path.join(ROOT, "app")), ...walkTsx(path.join(ROOT, "components"))]) {
+  const rel = path.relative(ROOT, file).replace(/\\/g, "/");
+  const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("//") || trimmed.startsWith("*")) return;
+    let m;
+    while ((m = jsxTextRe.exec(line)) !== null) {
+      const text = m[1].trim();
+      // TypeScript generic syntax and the language's endonym are not UI sentences.
+      if (text === "Promise" && line.includes("Promise<void>")) continue;
+      if (text === "English") continue;
+      // Conditional language branches are already localized at the call site.
+      if (/\b(ar|locale)\s*(?:===|\?|&&)/.test(line)) continue;
+      // Third-party map attribution names are proper nouns and have no translation.
+      if (text === "OpenStreetMap" || text === "CARTO") continue;
+      // Ignore single-token brand name or pure punctuation
+      if (text === "POTION" || !/[a-zA-Z]{2,}/.test(text)) continue;
+      const item = { file: rel, line: idx + 1, text };
+      hardcodedStrings.push(item);
+      if (rel.startsWith("app/(store)/") || rel.startsWith("components/store/")) {
+        hardcodedStorefrontStrings.push(item);
+      }
+    }
+  });
+}
+
+console.log("=== i18n Report ===");
+console.log(`Total keys: en=${enMap.size}, ar=${arMap.size}`);
+console.log(`Missing in ar.json: ${missingInAr.length}`);
+console.log(`Missing in en.json: ${missingInEn.length}`);
+console.log(`Empty values: en=${emptyEn.length}, ar=${emptyAr.length}`);
+console.log(`Hard-coded Latin JSX strings in app/ & components/: ${hardcodedStrings.length}`);
+console.log(`Hard-coded Latin JSX strings in storefront: ${hardcodedStorefrontStrings.length}`);
+for (const item of hardcodedStorefrontStrings) {
+  console.log(`  ${item.file}:${item.line}: ${item.text}`);
+}
+
+if (missingInAr.length > 0) console.log("Missing in ar:", missingInAr);
+if (missingInEn.length > 0) console.log("Missing in en:", missingInEn);
+if (emptyEn.length > 0) console.log("Empty in en:", emptyEn);
+if (emptyAr.length > 0) console.log("Empty in ar:", emptyAr);

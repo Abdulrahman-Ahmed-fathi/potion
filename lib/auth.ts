@@ -4,17 +4,14 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { authConfig } from "@/lib/auth.config";
+import { getClientIp } from "@/lib/rate-limit";
 import {
-  getClientIp,
-  isRateLimited,
-  recordHit,
-  resetKey,
-} from "@/lib/rate-limit";
+  isDbRateLimited,
+  recordDbHit,
+  resetDbRateLimit,
+} from "@/lib/rate-limit-db";
+import { logActivity } from "@/lib/activity-log";
 
-// Brute-force protection for admin sign-in. It lives here (not in middleware)
-// because only here do we know whether the attempt FAILED: successful logins
-// don't count, and a locked-out client gets a specific error code the login
-// page can show instead of a generic "invalid password".
 const LOGIN_MAX_FAILURES = 5;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
@@ -32,27 +29,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, request) {
-        // No proxy header -> can't tell clients apart, so don't throttle (a
-        // shared bucket would lock everybody out).
         const ip = request ? getClientIp(request) : null;
         const limitKey = ip ? `login:${ip}` : null;
 
-        if (limitKey && isRateLimited(limitKey, LOGIN_MAX_FAILURES)) {
+        if (limitKey && (await isDbRateLimited(limitKey, LOGIN_MAX_FAILURES))) {
           throw new TooManyAttemptsError();
         }
-        const fail = () => {
-          if (limitKey) recordHit(limitKey, LOGIN_WINDOW_MS);
+        const fail = async () => {
+          if (limitKey) await recordDbHit(limitKey, LOGIN_WINDOW_MS);
           return null;
         };
 
         const parsed = loginSchema.safeParse(credentials);
         if (!parsed.success) return fail();
 
-        const user = await prisma.adminUser.findUnique({
-          where: { email: parsed.data.email },
+        const normalizedEmail = parsed.data.email.trim().toLowerCase();
+        const user = await prisma.adminUser.findFirst({
+          where: { email: { equals: normalizedEmail, mode: "insensitive" } },
         });
 
-        if (!user) return fail();
+        if (!user || !user.isActive) return fail();
 
         const valid = await bcrypt.compare(
           parsed.data.password,
@@ -60,8 +56,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         );
         if (!valid) return fail();
 
-        if (limitKey) resetKey(limitKey);
-        return { id: user.id, email: user.email };
+        if (limitKey) await resetDbRateLimit(limitKey);
+
+        await prisma.adminUser
+          .update({
+            where: { id: user.id },
+            data: { lastLoginAt: new Date() },
+          })
+          .catch(() => {});
+
+        await logActivity({
+          actorId: user.id,
+          actorEmail: user.email,
+          action: "LOGIN",
+          entityType: "AdminUser",
+          entityId: user.id,
+          summary: "Signed in to dashboard",
+        });
+
+        return {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          locale: user.locale,
+          tokenVersion: user.tokenVersion,
+          mustChangePassword: user.mustChangePassword,
+        };
       },
     }),
   ],

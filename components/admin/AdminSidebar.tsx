@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
@@ -13,35 +13,42 @@ import {
   Truck,
   MessageSquare,
   Settings,
+  Users,
+  Activity,
+  UserCircle,
   LogOut,
   MoreHorizontal,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { getAdminTranslator } from "@/lib/admin-i18n";
+import type { AppLocale } from "@/i18n/routing";
 
-const navItems = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/brands", label: "Brands", icon: Sparkles },
-  { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/shipping", label: "Shipping", icon: Truck },
-  { href: "/admin/messages", label: "Get in Touch", icon: MessageSquare },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+interface NavItem {
+  href: string;
+  labelKey: string;
+  icon: typeof LayoutDashboard;
+  ownerOnly?: boolean;
+}
+
+const navItems: NavItem[] = [
+  { href: "/admin", labelKey: "admin.nav.dashboard", icon: LayoutDashboard },
+  { href: "/admin/orders", labelKey: "admin.nav.orders", icon: ShoppingBag },
+  { href: "/admin/products", labelKey: "admin.nav.products", icon: Package },
+  { href: "/admin/brands", labelKey: "admin.nav.brands", icon: Sparkles },
+  { href: "/admin/categories", labelKey: "admin.nav.categories", icon: Tag },
+  { href: "/admin/shipping", labelKey: "admin.nav.shipping", icon: Truck, ownerOnly: true },
+  { href: "/admin/messages", labelKey: "admin.nav.messages", icon: MessageSquare },
+  { href: "/admin/settings", labelKey: "admin.nav.settings", icon: Settings, ownerOnly: true },
+  { href: "/admin/users", labelKey: "admin.nav.users", icon: Users, ownerOnly: true },
+  { href: "/admin/activity", labelKey: "admin.nav.activity", icon: Activity, ownerOnly: true },
+  { href: "/admin/profile", labelKey: "admin.nav.profile", icon: UserCircle },
 ];
 
-// Bottom bar keeps the highest-traffic sections directly reachable (plus the
-// two that carry live notification badges), everything else lives behind
-// "More" so icons stay large enough to tap reliably on small screens.
-const mobileItems = navItems.filter((i) =>
-  ["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
-);
-const moreItems = navItems.filter(
-  (i) => !["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
-);
-
 interface AdminSidebarProps {
+  role?: "OWNER" | "STAFF";
+  uiLocale?: AppLocale;
   pendingCount?: number;
   unreadMessages?: number;
   logoUrl?: string | null;
@@ -52,6 +59,8 @@ interface AdminSidebarProps {
 }
 
 export function AdminSidebar({
+  role = "OWNER",
+  uiLocale = "en",
   pendingCount: initialPending = 0,
   unreadMessages: initialUnread = 0,
   logoUrl,
@@ -60,25 +69,25 @@ export function AdminSidebar({
   logoHeight,
   storeName,
 }: AdminSidebarProps) {
+  const t = getAdminTranslator(uiLocale);
   const pathname = usePathname();
+  const router = useRouter();
   const [pendingCount, setPendingCount] = useState(initialPending);
   const [unreadMessages, setUnreadMessages] = useState(initialUnread);
   const [moreOpen, setMoreOpen] = useState(false);
+
+  const visibleItems = navItems.filter((item) => !item.ownerOnly || role === "OWNER");
+  const mobileItems = visibleItems.filter((i) =>
+    ["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
+  );
+  const moreItems = visibleItems.filter(
+    (i) => !["/admin/orders", "/admin/products", "/admin/messages"].includes(i.href)
+  );
 
   useEffect(() => {
     setPendingCount(initialPending);
     setUnreadMessages(initialUnread);
   }, [initialPending, initialUnread]);
-
-  useEffect(() => {
-    fetch("/api/admin/stats")
-      .then((r) => r.json())
-      .then((d) => {
-        if (typeof d.pendingOrders === "number") setPendingCount(d.pendingOrders);
-        if (typeof d.unreadMessages === "number") setUnreadMessages(d.unreadMessages);
-      })
-      .catch(() => {});
-  }, [pathname]);
 
   // Close the "More" sheet automatically on navigation.
   useEffect(() => {
@@ -97,6 +106,7 @@ export function AdminSidebar({
     return (
       <Link
         href={item.href}
+        onMouseEnter={() => router.prefetch(item.href)}
         className={cn(
           "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 mx-3 my-0.5",
           active
@@ -105,10 +115,10 @@ export function AdminSidebar({
         )}
       >
         {active && (
-          <span className="absolute left-0 top-1/4 h-1/2 w-1.5 rounded-r-full bg-primary" />
+          <span className="absolute start-0 top-1/4 h-1/2 w-1.5 rounded-e-full bg-primary" />
         )}
         <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200", active ? "text-white" : "text-white/70")} />
-        <span className="hidden lg:inline">{item.label}</span>
+        <span className="hidden lg:inline">{t(item.labelKey)}</span>
         {item.href === "/admin/orders" && pendingCount > 0 && (
           <span className="ms-auto rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white lg:inline">
             {pendingCount}
@@ -125,7 +135,7 @@ export function AdminSidebar({
 
   return (
     <>
-      <aside className="hidden min-h-screen w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-r border-white/10 shadow-luxury">
+      <aside className="hidden h-full overflow-y-auto w-16 flex-col bg-burgundy text-white md:flex lg:w-64 border-e border-white/10 shadow-luxury shrink-0 z-30">
         <div className="border-b border-white/10 px-5 py-4 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
             <div className="hidden lg:block">
@@ -144,7 +154,7 @@ export function AdminSidebar({
           </Link>
         </div>
         <nav className="flex-1 space-y-1 py-6">
-          {navItems.map((item) => (
+          {visibleItems.map((item) => (
             <NavLink key={item.href} item={item} />
           ))}
         </nav>
@@ -152,8 +162,8 @@ export function AdminSidebar({
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
-          <LogOut className="h-5 w-5 text-white/60" />
-          <span className="hidden lg:inline">Logout</span>
+          <LogOut className="h-5 w-5 text-white/60 rtl:-scale-x-100" />
+          <span className="hidden lg:inline">{t("admin.nav.logout")}</span>
         </button>
       </aside>
 
@@ -167,17 +177,17 @@ export function AdminSidebar({
           <div
             className="fixed inset-x-0 bottom-[64px] z-50 rounded-t-2xl border-t border-white/15 bg-burgundy pb-[env(safe-area-inset-bottom)] shadow-luxury md:hidden"
             role="dialog"
-            aria-label="More admin sections"
+            aria-label={t("admin.sidebar.moreSections")}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <span className="text-sm font-medium uppercase tracking-wider text-white/70">
-                More
+                {t("admin.sidebar.more")}
               </span>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
                 className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
-                aria-label="Close"
+                aria-label={t("admin.common.close")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -192,13 +202,14 @@ export function AdminSidebar({
                   <Link
                     key={item.href}
                     href={item.href}
+                    onMouseEnter={() => router.prefetch(item.href)}
                     className={cn(
                       "flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-colors",
                       active ? "bg-blush/20 text-white font-semibold" : "text-white/70 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
-                    {item.label}
+                    {t(item.labelKey)}
                   </Link>
                 );
               })}
@@ -215,13 +226,14 @@ export function AdminSidebar({
             <Link
               key={item.href}
               href={item.href}
+              onMouseEnter={() => router.prefetch(item.href)}
               className={cn(
                 "relative flex flex-1 flex-col items-center py-3 text-xs transition-colors duration-200",
                 active ? "text-white font-medium" : "text-white/60"
               )}
             >
               <Icon className="h-5 w-5 mb-1" />
-              {item.label}
+              {t(item.labelKey)}
               {item.href === "/admin/orders" && pendingCount > 0 && (
                 <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                   {pendingCount > 9 ? "9+" : pendingCount}
@@ -244,7 +256,7 @@ export function AdminSidebar({
           )}
         >
           <MoreHorizontal className="h-5 w-5 mb-1" />
-          More
+          {t("admin.sidebar.more")}
         </button>
       </nav>
     </>

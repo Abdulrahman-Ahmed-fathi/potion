@@ -3,7 +3,12 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getVariantDisplayPrice } from "@/lib/products";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { calculateBundleStock, calculateBundlePricing } from "@/lib/bundle";
+import {
+  calculateBundleStock,
+  calculateBundlePricing,
+  getBundleOutOfStockComponents,
+  isBundleWithinWindow,
+} from "@/lib/bundle";
 
 const bodySchema = z.object({
   items: z
@@ -110,6 +115,15 @@ export async function POST(request: NextRequest) {
 
       // Bundle product handling
       if (product.type === "BUNDLE") {
+        if (!isBundleWithinWindow(product)) {
+          return {
+            ...base,
+            available: false,
+            reason: "product_unavailable" as const,
+            name: product.name,
+          };
+        }
+
         if (!product.bundleItems || product.bundleItems.length < 2) {
           return {
             ...base,
@@ -158,6 +172,8 @@ export async function POST(request: NextRequest) {
           effectivePrice: pricing.lines[idx]?.effectiveUnitPrice ?? bi.variant.price,
         }));
 
+        const outOfStockComponents = getBundleOutOfStockComponents(product.bundleItems);
+
         const info = {
           name: product.name,
           slug: product.slug,
@@ -170,6 +186,7 @@ export async function POST(request: NextRequest) {
           savingsAmount: pricing.savingsAmount,
           savingsPercent: pricing.savingsPercent,
           components,
+          outOfStockComponents,
         };
 
         if (derivedStock <= 0) {

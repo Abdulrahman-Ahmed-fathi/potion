@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getShippingRates } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
+
 // Public: feeds the governorate dropdown at checkout. Cached; refreshed the
 // moment the admin saves new prices (revalidateShipping).
 export async function GET() {

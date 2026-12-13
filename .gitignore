@@ -44,3 +44,7 @@ next-env.d.ts
 /app/generated/prisma
 public/uploads/
 *.zip
+email-previews/
+
+# RTL audit working singles (pairs are the review artifacts)
+docs/rtl-audit/raw-*.png

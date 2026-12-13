@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef, useId } from "react";
-import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
+import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -20,6 +22,7 @@ import { CartIcon } from "./CartIcon";
 import { CartDrawer } from "./CartDrawer";
 import { WishlistIcon } from "./WishlistIcon";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { LanguageSwitcher } from "@/components/store/LanguageSwitcher";
 import { formatPrice } from "@/lib/utils";
 import type { SiteSettings, Brand, Category } from "@prisma/client";
 
@@ -32,6 +35,7 @@ interface NavbarProps {
 interface SearchProductResult {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   price: number;
   comparePrice: number | null;
@@ -43,6 +47,7 @@ interface SearchProductResult {
 interface SearchBrandResult {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   logoUrl: string | null;
   isOwn: boolean;
@@ -50,6 +55,9 @@ interface SearchBrandResult {
 }
 
 export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) {
+  const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const displayStoreName = localized(settings, "storeName", locale) || settings.storeName;
   const router = useRouter();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -193,16 +201,18 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
     { label: "Haircare", type: "HAIRCARE", href: "/products?type=HAIRCARE", desc: "Revitalizing oils & care" },
     { label: "Body Care", type: "BODYCARE", href: "/products?type=BODYCARE", desc: "Botanical lotions & polishes" },
   ];
+  const typeLabel = (type: string) => locale === "ar"
+    ? ({ PERFUME: "العطور", SKINCARE: "العناية بالبشرة", HAIRCARE: "العناية بالشعر", BODYCARE: "العناية بالجسم" } as Record<string, string>)[type] || type
+    : productTypes.find((item) => item.type === type)?.label || type;
 
   return (
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled || activeDropdown
+        className={`fixed top-0 start-0 end-0 z-40 transition-all duration-300 ${scrolled || activeDropdown
             ? "bg-surface/95 backdrop-blur-md shadow-xs border-b border-line"
             : "bg-canvas/90 backdrop-blur-sm border-b border-line/60"
-        }`}
+          }`}
       >
         <nav className="mx-auto flex max-w-container items-center justify-between px-4 py-3 sm:py-3.5 lg:px-8">
           {/* Brand Logo */}
@@ -212,7 +222,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               logoLightUrl={settings.logoLightUrl}
               logoWidth={settings.logoWidth}
               logoHeight={settings.logoHeight}
-              storeName={settings.storeName}
+              storeName={displayStoreName}
               priority
               size="header"
             />
@@ -231,17 +241,15 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 onClick={() => setActiveDropdown(activeDropdown === "products" ? null : "products")}
                 aria-expanded={activeDropdown === "products"}
                 aria-controls={productsDropdownId}
-                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                  activeDropdown === "products" || pathname.startsWith("/products")
+                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === "products" || pathname.startsWith("/products")
                     ? "text-primary font-semibold"
                     : "text-ink/80 hover:text-primary"
-                }`}
-              >
-                <span>Products</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    activeDropdown === "products" ? "rotate-180 text-primary" : "opacity-60"
                   }`}
+              >
+                <span>{t("products")}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "products" ? "rotate-180 text-primary" : "opacity-60"
+                    }`}
                 />
               </button>
             </div>
@@ -257,17 +265,15 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 onClick={() => setActiveDropdown(activeDropdown === "brands" ? null : "brands")}
                 aria-expanded={activeDropdown === "brands"}
                 aria-controls={brandsDropdownId}
-                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                  activeDropdown === "brands" || pathname.startsWith("/brands")
+                className={`flex items-center gap-1.5 text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${activeDropdown === "brands" || pathname.startsWith("/brands")
                     ? "text-primary font-semibold"
                     : "text-ink/80 hover:text-primary"
-                }`}
-              >
-                <span>Brands</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    activeDropdown === "brands" ? "rotate-180 text-primary" : "opacity-60"
                   }`}
+              >
+                <span>{t("brands")}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "brands" ? "rotate-180 text-primary" : "opacity-60"
+                    }`}
                 />
               </button>
             </div>
@@ -275,31 +281,28 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
             {/* 3. Bundles (No "Save" badge) */}
             <Link
               href="/bundles"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/bundles" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/bundles" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
-              Bundles
+              {t("bundles")}
             </Link>
 
             {/* 4. About */}
             <Link
               href="/about"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/about" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/about" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
-              About
+              {t("about")}
             </Link>
 
             {/* 5. Track Order */}
             <Link
               href="/order-status"
-              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${
-                pathname === "/order-status" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
-              }`}
+              className={`text-[13px] uppercase tracking-[0.08em] font-medium transition-colors py-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary ${pathname === "/order-status" ? "text-primary font-semibold" : "text-ink/80 hover:text-primary"
+                }`}
             >
-              Track Order
+              {t("trackOrder")}
             </Link>
           </div>
 
@@ -309,11 +312,14 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               type="button"
               onClick={() => setSearchOpen(true)}
               className="p-2.5 text-ink/80 hover:text-primary hover:bg-blush/50 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-              aria-label="Open search dialog"
+              aria-label={locale === "ar" ? "فتح البحث" : "Open search dialog"}
             >
               <Search className="h-5 w-5" />
             </button>
 
+            <div className="hidden sm:flex items-center">
+              <LanguageSwitcher variant="header" />
+            </div>
             <WishlistIcon />
             <CartIcon onClick={() => setCartOpen(true)} />
 
@@ -322,107 +328,200 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               type="button"
               className="p-2.5 text-ink/80 hover:text-primary rounded-full lg:hidden focus-visible:outline-2 focus-visible:outline-primary"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={locale === "ar" ? "فتح قائمة التنقل" : "Open navigation menu"}
             >
               <Menu className="h-6 w-6" />
             </button>
           </div>
         </nav>
 
-        {/* ============================================================== */}
-        {/* DESKTOP MEGA MENU: BRANDS DROPDOWN (Matches Reference Layout) */}
-        {/* ============================================================== */}
-        <AnimatePresence>
-          {activeDropdown === "brands" && (
-            <motion.div
-              id={brandsDropdownId}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              onMouseEnter={() => handleDropdownMouseEnter("brands")}
-              onMouseLeave={handleDropdownMouseLeave}
-              className="hidden lg:block border-t border-line bg-surface shadow-luxury"
-            >
-              <div className="mx-auto max-w-container px-8 py-8">
-                <div className="grid grid-cols-12 gap-8 items-stretch">
-                  {/* Left Area: Eyebrow + Brand Tiles Grid */}
-                  <div className="col-span-8 flex flex-col justify-between">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.14em] font-semibold text-muted mb-4">
-                        OUR BRANDS — {activeBrandCount}+ AND COUNTING
-                      </p>
 
-                      <div className="grid grid-cols-4 gap-3.5">
-                        {displayBrands.length > 0 ? (
-                          displayBrands.map((b) => (
-                            <Link
-                              key={b.id}
-                              href={`/brands/${b.slug}`}
-                              onClick={() => setActiveDropdown(null)}
-                              className="group relative flex h-20 items-center justify-center rounded-2xl bg-canvas border border-line/60 p-3 transition-all hover:border-primary hover:shadow-xs hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary"
-                            >
-                              {b.logoUrl ? (
-                                <SafeImage
-                                  src={b.logoUrl}
-                                  alt={b.name}
-                                  fill
-                                  sizes="160px"
-                                  className="object-contain p-2.5 transition-transform group-hover:scale-105"
-                                />
-                              ) : (
-                                <span className="font-sans font-semibold text-xs text-ink text-center line-clamp-1 group-hover:text-primary transition-colors">
-                                  {b.name}
-                                </span>
-                              )}
-                              {b.isOwn && (
-                                <span className="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-primary" title="POTION House Brand" />
-                              )}
-                            </Link>
-                          ))
+        
+{/* ============================================================== */}
+{/* DESKTOP MEGA MENU: BRANDS DROPDOWN */}
+{/* ============================================================== */}
+<AnimatePresence>
+  {activeDropdown === "brands" && (
+    <motion.div
+      id={brandsDropdownId}
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -4 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
+      onMouseEnter={() => handleDropdownMouseEnter("brands")}
+      onMouseLeave={handleDropdownMouseLeave}
+      className="hidden lg:block border-t border-line bg-surface shadow-luxury"
+    >
+      <div className="mx-auto max-w-container px-8 py-5">
+        <div className="grid grid-cols-12 items-stretch gap-6">
+
+          {/* Left Area: Compact Circular Brands Showcase */}
+          <div className="col-span-8 flex flex-col">
+
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              {locale === "ar" ? `${activeBrandCount}+ علامة تجارية` : `OUR BRANDS — ${activeBrandCount}+ AND COUNTING`}
+            </p>
+
+            <div className="grid grid-cols-4 gap-x-3 gap-y-3">
+
+              {displayBrands.length > 0 ? (
+                displayBrands.map((b) => (
+                  <Link
+                    key={b.id}
+                    href={`/brands/${b.slug}`}
+                    aria-label={`Explore ${localized(b, "name", locale)} products`}
+                    onClick={() => setActiveDropdown(null)}
+                    className="group flex min-w-0 flex-col items-center text-center focus-visible:outline-none"
+                  >
+
+                    {/* Compact Circular Image + Decorative Ring */}
+                    <div className="relative aspect-square w-full max-w-[96px]">
+
+                      {/* Image Container */}
+                      <div className="absolute inset-[8px] overflow-hidden rounded-full border-[4px] border-white bg-white shadow-[0_3px_12px_rgba(0,0,0,0.10)]">
+
+                        {b.logoUrl ? (
+                          <SafeImage
+                            src={b.logoUrl}
+                            alt={localized(b, "name", locale)}
+                            width={180}
+                            height={180}
+                            className="h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-110"
+                          />
                         ) : (
-                          <div className="col-span-4 py-8 text-center text-xs text-muted">
-                            Loading brand directory...
+                          <div className="flex h-full w-full items-center justify-center bg-blush/40">
+                            <span className="font-serif text-xl font-bold text-primary">
+                              {b.name.slice(0, 2).toUpperCase()}
+                            </span>
                           </div>
                         )}
+
                       </div>
+
+                      {/* Hand-Drawn Burgundy Ring */}
+                      <svg
+                        viewBox="0 0 220 220"
+                        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible transition-transform duration-500 group-hover:rotate-[-8deg]"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        {/* White Outline */}
+                        <path
+                          d="M 176 29 C 203 50, 214 88, 203 124 C 194 156, 173 183, 144 194"
+                          stroke="white"
+                          strokeWidth="17"
+                          strokeLinecap="round"
+                        />
+
+                        <path
+                          d="M 37 177 C 12 153, 5 116, 17 79 C 29 42, 61 17, 99 13"
+                          stroke="white"
+                          strokeWidth="17"
+                          strokeLinecap="round"
+                        />
+
+                        {/* Burgundy Main Ring */}
+                        <path
+                          d="M 176 29 C 203 50, 214 88, 203 124 C 194 156, 173 183, 144 194"
+                          stroke="#86152D"
+                          strokeWidth="12"
+                          strokeLinecap="round"
+                        />
+
+                        <path
+                          d="M 37 177 C 12 153, 5 116, 17 79 C 29 42, 61 17, 99 13"
+                          stroke="#86152D"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                        />
+
+                        {/* Secondary Fine Decorative Line */}
+                        <path
+                          d="M 185 39 C 207 69, 207 111, 188 143"
+                          stroke="#86152D"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          opacity="0.65"
+                        />
+
+                        <path
+                          d="M 28 153 C 16 122, 21 84, 43 57"
+                          stroke="#86152D"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          opacity="0.65"
+                        />
+                      </svg>
+
+                      {/* POTION House Brand Indicator */}
+                      {b.isOwn && (
+                        <span
+                          className="absolute end-1 top-1 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary"
+                          title="POTION House Brand"
+                        />
+                      )}
+
                     </div>
-                  </div>
 
-                  {/* Right Area: Call to Action Card (Burgundy) */}
-                  <div className="col-span-4">
-                    <div className="h-full rounded-2xl bg-burgundy text-white p-7 flex flex-col justify-between shadow-sm relative overflow-hidden">
-                      <div className="space-y-3 relative z-10">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-blush">
-                          Authentic Atelier Standard
-                        </span>
-                        <h3 className="text-xl font-semibold leading-snug text-white">
-                          One standard of luxury, original brands and the POTION line, all in one place.
-                        </h3>
-                      </div>
+                    {/* Brand Name */}
+                    <h3 className="mt-2 w-full truncate px-1 font-serif text-xs font-bold text-ink transition-colors duration-300 group-hover:text-primary">
+                      {localized(b, "name", locale)}
+                    </h3>
 
-                      <div className="pt-6 relative z-10">
-                        <Link
-                          href="/brands"
-                          onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visible:outline-white"
-                        >
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white">
-                            <ArrowRight className="h-3 w-3" />
-                          </span>
-                          <span>ALL BRANDS</span>
-                        </Link>
-                      </div>
-
-                      {/* Subtle background glow */}
-                      <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl pointer-events-none" />
-                    </div>
-                  </div>
+                  </Link>
+                ))
+              ) : (
+                <div className="col-span-4 py-5 text-center text-xs text-muted">
+                  Loading brand directory...
                 </div>
+              )}
+
+            </div>
+          </div>
+
+          {/* Right Area: Call to Action Card */}
+          <div className="col-span-4">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-burgundy p-5 text-white shadow-sm">
+
+              <div className="relative z-10 space-y-2">
+
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-blush">
+                  Authentic Atelier Standard
+                </span>
+
+                <h3 className="text-lg font-semibold leading-snug text-white">
+                  One standard of luxury, original brands and the POTION line, all in one place.
+                </h3>
+
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <div className="relative z-10 pt-4">
+                <Link
+                  href="/brands"
+                  onClick={() => setActiveDropdown(null)}
+                  className="inline-flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm transition-all hover:bg-blush hover:gap-3.5 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white">
+                    <ArrowRight className="h-3 w-3 rtl:rotate-180" />
+                  </span>
+
+                  <span>{locale === "ar" ? "كل العلامات" : "ALL BRANDS"}</span>
+                </Link>
+              </div>
+
+              {/* Background Glow */}
+              <div className="pointer-events-none absolute -bottom-10 -end-10 h-40 w-40 rounded-full bg-primary/20 blur-2xl" />
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+
 
         {/* ============================================================== */}
         {/* DESKTOP MEGA MENU: PRODUCTS DROPDOWN */}
@@ -457,9 +556,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                             className="group block"
                           >
                             <h4 className="text-sm font-semibold text-ink group-hover:text-primary transition-colors">
-                              {pt.label}
+                              {typeLabel(pt.type)}
                             </h4>
-                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{pt.desc}</p>
+                            <p className="text-[11px] text-muted mt-0.5 line-clamp-1">{locale === "ar" ? ({ PERFUME: "عطور أصلية وتركيبات POTION", SKINCARE: "سيروم وعلاجات مغذية", HAIRCARE: "زيوت ومنتجات عناية بالشعر", BODYCARE: "لوشن ومقشرات نباتية" } as Record<string, string>)[pt.type] : pt.desc}</p>
                           </Link>
 
                           <ul className="space-y-2 border-t border-line/50 pt-2.5">
@@ -469,7 +568,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-xs text-muted hover:text-primary transition-colors block py-0.5"
                               >
-                                All {pt.label}
+                                {locale === "ar" ? `كل ${typeLabel(pt.type)}` : `All ${pt.label}`}
                               </Link>
                             </li>
                             {typeCategories.slice(0, 4).map((c) => (
@@ -479,7 +578,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                                   onClick={() => setActiveDropdown(null)}
                                   className="text-xs text-muted hover:text-primary transition-colors block py-0.5"
                                 >
-                                  {c.name}
+                                  {localized(c, "name", locale)}
                                 </Link>
                               </li>
                             ))}
@@ -496,11 +595,11 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         <div className="flex items-center gap-2 text-primary">
                           <Package className="h-5 w-5" />
                           <span className="text-xs font-semibold uppercase tracking-wider">
-                            Curated Offers
+                            {locale === "ar" ? "عروض مختارة" : "Curated Offers"}
                           </span>
                         </div>
                         <h3 className="text-base font-semibold text-ink">
-                          Explore Value Bundles & Gift Sets
+                          {locale === "ar" ? "اكتشف الباقات ومجموعات الهدايا" : "Explore Value Bundles & Gift Sets"}
                         </h3>
                         <p className="text-xs text-muted leading-relaxed">
                           Save proportionally on curated pairs and full care routines. Every single component costs less than buying it alone.
@@ -509,19 +608,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
 
                       <div className="pt-6 flex items-center gap-3">
                         <Link
-                          href="/bundles"
+                          href="/products"
                           onClick={() => setActiveDropdown(null)}
                           className="btn-primary text-xs py-2.5 px-4"
                         >
-                          Shop Bundles
-                        </Link>
-                        <Link
-                          href="/products"
-                          onClick={() => setActiveDropdown(null)}
-                          className="text-xs font-medium text-ink hover:text-primary transition-colors px-2"
-                        >
                           View all products →
                         </Link>
+
                       </div>
                     </div>
                   </div>
@@ -553,29 +646,30 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               className="relative w-full max-w-xl rounded-2xl border border-line bg-surface shadow-2xl overflow-hidden z-10"
             >
               <form onSubmit={handleSearchSubmit} className="flex items-center border-b border-line px-4 py-3 bg-canvas">
-                <Search className="h-5 w-5 text-muted mr-3" />
+                <Search className="h-5 w-5 text-muted me-3" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products, brands, or notes..."
+                  placeholder={t("searchPlaceholder")}
+                  dir={locale === "ar" ? "rtl" : "ltr"}
                   className="w-full bg-transparent text-sm focus:outline-none placeholder:text-muted text-ink font-sans"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="p-1 text-muted hover:text-ink text-xs mr-2"
+                    className="p-1 text-muted hover:text-ink text-xs me-2"
                   >
-                    Clear
+                    {locale === "ar" ? "مسح" : "Clear"}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   className="p-1 text-muted hover:text-ink rounded-lg"
-                  aria-label="Close search"
+                  aria-label={t("close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -585,21 +679,21 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               <div className="max-h-96 overflow-y-auto p-4 space-y-4">
                 {searching && (
                   <p className="text-center py-6 text-xs text-muted animate-pulse">
-                    Searching catalog...
+                    {locale === "ar" ? "جارٍ البحث في المتجر..." : "Searching catalog..."}
                   </p>
                 )}
 
                 {!searching && searchQuery.trim().length >= 2 && searchResults.products.length === 0 && searchResults.brands.length === 0 && (
                   <div className="text-center py-8">
-                    <p className="text-sm text-ink">No products found for &quot;{searchQuery}&quot;</p>
-                    <p className="text-xs text-muted mt-1">Try searching by category (e.g. Perfume, Skincare) or brand name.</p>
+                    <p className="text-sm text-ink">{locale === "ar" ? `لا توجد نتائج عن "${searchQuery}"` : `No products found for "${searchQuery}"`}</p>
+                    <p className="text-xs text-muted mt-1">{locale === "ar" ? "جرّب البحث حسب نوع المنتج أو العلامة التجارية." : "Try searching by category or brand name."}</p>
                   </div>
                 )}
 
                 {/* Brand matches */}
                 {searchResults.brands.length > 0 && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Brands</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{t("brands")}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {searchResults.brands.map((b) => (
                         <Link
@@ -610,12 +704,12 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         >
                           <div>
                             <p className="text-xs font-bold text-ink flex items-center gap-1">
-                              {b.name}
+                              {localized(b, "name", locale)}
                               {b.isOwn && <Sparkles className="h-3 w-3 text-primary" />}
                             </p>
-                            <p className="text-[10px] text-muted">{b._count.products} products</p>
+                            <p className="text-[10px] text-muted">{b._count.products} {locale === "ar" ? "منتج" : "products"}</p>
                           </div>
-                          <ArrowRight className="h-3.5 w-3.5 text-muted" />
+                          <ArrowRight className="h-3.5 w-3.5 text-muted rtl:rotate-180" />
                         </Link>
                       ))}
                     </div>
@@ -625,7 +719,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 {/* Product matches */}
                 {searchResults.products.length > 0 && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Products</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{t("products")}</p>
                     <div className="space-y-1.5">
                       {searchResults.products.map((p) => (
                         <Link
@@ -637,7 +731,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                           <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-blush">
                             <SafeImage
                               src={p.imageUrl}
-                              alt={p.name}
+                              alt={localized(p, "name", locale)}
                               fill
                               className="object-cover"
                               sizes="40px"
@@ -645,13 +739,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-semibold text-ink group-hover:text-primary truncate">
-                              {p.name}
+                              {localized(p, "name", locale)}
                             </p>
                             <p className="text-[10px] text-muted truncate">
-                              {p.brand?.name || p.type}
+                              {localized(p.brand, "name", locale) || typeLabel(p.type)}
                             </p>
                           </div>
-                          <div className="text-right">
+                          <div className="text-end">
                             <span className="text-xs font-bold text-primary">
                               {formatPrice(p.price)}
                             </span>
@@ -670,7 +764,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                 {/* Quick Shortcuts when search box is empty */}
                 {!searchQuery && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">Quick Browse</p>
+                    <p className="text-[10px] uppercase tracking-wider font-bold text-muted mb-2">{locale === "ar" ? "تصفح سريع" : "Quick Browse"}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {["Perfumes", "Skincare", "Haircare", "Body Care", "Bundles", "POTION"].map((tag) => (
                         <button
@@ -715,13 +809,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
-              initial={{ x: "100%" }}
+              initial={{ x: locale === "ar" ? "-100%" : "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: locale === "ar" ? "-100%" : "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-canvas shadow-2xl lg:hidden"
+              className="fixed inset-y-0 end-0 z-50 flex w-full max-w-sm flex-col bg-canvas shadow-2xl lg:hidden"
               role="dialog"
-              aria-label="Mobile Navigation"
+              aria-label={locale === "ar" ? "قائمة التنقل" : "Mobile Navigation"}
             >
               <div className="flex items-center justify-between border-b border-line p-5 bg-surface">
                 <BrandLogo
@@ -729,14 +823,14 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   logoLightUrl={settings.logoLightUrl}
                   logoWidth={settings.logoWidth}
                   logoHeight={settings.logoHeight}
-                  storeName={settings.storeName}
+                  storeName={displayStoreName}
                   size="sm"
                 />
                 <button
                   type="button"
-                  className="rounded-full p-2.5 text-ink/70 hover:bg-blush hover:text-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
+                  className="rounded-full p-2.5 -me-2 text-ink/70 hover:bg-blush hover:text-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation menu"
+                  aria-label={t("close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -753,13 +847,13 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                   }}
                   className="relative flex items-center"
                 >
-                  <Search className="absolute left-3.5 h-4 w-4 text-muted" />
+                    <Search className="absolute start-3.5 h-4 w-4 text-muted" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search products, brands..."
-                    className="w-full rounded-xl border border-line bg-canvas pl-10 pr-4 py-3 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-primary min-h-[44px]"
+                    placeholder={locale === "ar" ? "ابحث عن المنتجات والعلامات..." : "Search products, brands..."}
+                    className="w-full rounded-xl border border-line bg-canvas ps-10 pe-4 py-3 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-primary min-h-[44px]"
                   />
                 </form>
               </div>
@@ -768,7 +862,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
               <nav className="flex-1 overflow-y-auto p-4 space-y-4">
                 <div>
                   <p className="text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2">
-                    Shop Categories
+                    {locale === "ar" ? "تسوق حسب النوع" : "Shop Categories"}
                   </p>
                   <div className="space-y-1">
                     {productTypes.map((pt) => (
@@ -778,8 +872,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                       >
-                        <span>{pt.label}</span>
-                        <ArrowRight className="h-4 w-4 text-muted" />
+                        <span>{typeLabel(pt.type)}</span>
+                        <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                       </Link>
                     ))}
                   </div>
@@ -787,7 +881,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
 
                 <div className="border-t border-line pt-3">
                   <p className="text-[10px] uppercase font-bold tracking-wider text-muted px-2 mb-2">
-                    Brands & Bundles
+                    {locale === "ar" ? "العلامات والباقات" : "Brands & Bundles"}
                   </p>
                   <div className="space-y-1">
                     <Link
@@ -797,9 +891,9 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                     >
                       <span className="flex items-center gap-1.5">
                         <Sparkles className="h-4 w-4 text-primary" />
-                        POTION House Line
+                        {locale === "ar" ? "مجموعة POTION" : "POTION House Line"}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-primary" />
+                      <ArrowRight className="h-4 w-4 text-primary rtl:rotate-180" />
                     </Link>
 
                     <Link
@@ -807,8 +901,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
-                      <span>Original Partner Brands</span>
-                      <ArrowRight className="h-4 w-4 text-muted" />
+                      <span>{locale === "ar" ? "علامات تجارية أصلية" : "Original Partner Brands"}</span>
+                      <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                     </Link>
 
                     {/* Bundles (NO Save badge) */}
@@ -817,8 +911,8 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-surface text-sm font-medium text-ink transition-colors min-h-[44px]"
                     >
-                      <span>Bundles</span>
-                      <ArrowRight className="h-4 w-4 text-muted" />
+                      <span>{t("bundles")}</span>
+                      <ArrowRight className="h-4 w-4 text-muted rtl:rotate-180" />
                     </Link>
                   </div>
                 </div>
@@ -830,35 +924,38 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-3 rounded-xl text-xs font-semibold text-ink/80 hover:bg-surface min-h-[44px] flex items-center"
                     >
-                      About POTION
+                      {locale === "ar" ? "عن POTION" : "About POTION"}
                     </Link>
                     <Link
                       href="/order-status"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-3 rounded-xl text-xs font-semibold text-ink/80 hover:bg-surface min-h-[44px] flex items-center"
                     >
-                      Track Your Order
+                      {locale === "ar" ? "تتبع طلبك" : "Track Your Order"}
                     </Link>
                   </div>
                 </div>
               </nav>
 
               {/* Bottom Quick Actions */}
-              <div className="border-t border-line p-4 bg-surface flex items-center justify-between gap-3">
-                <Link
-                  href="/wishlist"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-xs font-semibold text-ink hover:bg-canvas min-h-[44px]"
-                >
-                  <Heart className="h-4 w-4 text-primary" /> Wishlist
-                </Link>
-                <Link
-                  href="/cart"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover min-h-[44px]"
-                >
-                  <ShoppingBagIcon className="h-4 w-4" /> Cart
-                </Link>
+              <div className="border-t border-line p-4 bg-surface space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-xs font-semibold text-ink hover:bg-canvas min-h-[44px]"
+                  >
+                    <Heart className="h-4 w-4 text-primary" /> {t("wishlist")}
+                  </Link>
+                  <Link
+                    href="/cart"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover min-h-[44px]"
+                  >
+                    <ShoppingBagIcon className="h-4 w-4" /> {t("cart")}
+                  </Link>
+                </div>
+                <LanguageSwitcher variant="mobile" />
               </div>
             </motion.div>
           </>

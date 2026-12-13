@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "next-intl";
+import { localized } from "@/lib/i18n-content";
 
 const DEFAULT_CATEGORY_IMAGE =
   "https://images.unsplash.com/photo-1587017539504-67cfbddac3ff?w=600&h=450&fit=crop";
@@ -15,6 +17,7 @@ const PER_PAGE = 3;
 interface Category {
   id: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   imageUrl?: string | null;
   _count?: { products: number };
@@ -25,6 +28,8 @@ interface CategorySectionProps {
 }
 
 export function CategorySection({ categories }: CategorySectionProps) {
+  const locale = useLocale();
+  const ar = locale === "ar";
   const [page, setPage] = useState(0);
   const totalPages = Math.max(1, Math.ceil(categories.length / PER_PAGE));
   const start = page * PER_PAGE;
@@ -36,8 +41,8 @@ export function CategorySection({ categories }: CategorySectionProps) {
     <section className="section-padding bg-canvas overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Browse Products</p>
-          <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">Collections</h2>
+          <p className="text-xs uppercase tracking-[0.3em] text-primary/70">{ar ? "تصفح المنتجات" : "Browse Products"}</p>
+          <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">{ar ? "المجموعات" : "Collections"}</h2>
         </div>
 
         {/* ── Mobile: horizontal scroll strip ── */}
@@ -51,24 +56,24 @@ export function CategorySection({ categories }: CategorySectionProps) {
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-blush shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
                 <SafeImage
                   src={cat.imageUrl || `${DEFAULT_CATEGORY_IMAGE}&seed=${cat.slug}`}
-                  alt={cat.name}
+                  alt={localized(cat, "name", locale)}
                   fill
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   sizes="(max-width: 768px) 72vw, 48vw"
                 />
                 <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
-                <div className="absolute right-3 top-3 flex h-9 w-9 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute end-3 top-3 flex h-9 w-9 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4" />
                 </div>
               </div>
               <div className="mt-4 flex items-start justify-between gap-3 px-1">
                 <div>
                   <h3 className="font-sans text-xl leading-tight text-black transition-colors group-hover:text-primary">
-                    {cat.name}
+                    {localized(cat, "name", locale)}
                   </h3>
                   {cat._count !== undefined && (
                     <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
-                      {cat._count.products} {cat._count.products === 1 ? "Piece" : "Pieces"}
+                      {cat._count.products} {ar ? "منتج" : cat._count.products === 1 ? "Piece" : "Pieces"}
                     </p>
                   )}
                 </div>
@@ -94,14 +99,14 @@ export function CategorySection({ categories }: CategorySectionProps) {
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-blush shadow-sm transition-shadow duration-500 group-hover:shadow-luxury-sm">
                     <SafeImage
                       src={cat.imageUrl || `${DEFAULT_CATEGORY_IMAGE}&seed=${cat.slug}`}
-                      alt={cat.name}
+                      alt={localized(cat, "name", locale)}
                       fill
                       className="object-cover transition-transform  duration-700 ease-out group-hover:scale-[1.06]"
                       sizes="33vw"
                     />
                     <div className="absolute  inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
 
-                    <div className="absolute right-4 top-4 flex h-10 w-10 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="absolute end-4 top-4 flex h-10 w-10 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       <ArrowUpRight className="h-4 w-4  " />
                     </div>
                   </div>
@@ -109,11 +114,11 @@ export function CategorySection({ categories }: CategorySectionProps) {
                   <div className="mt-5 flex items-start  justify-between gap-3 px-1">
                     <div>
                       <h3 className="font-sans text-2xl leading-tight text-black transition-colors group-hover:text-primary">
-                        {cat.name}
+                        {localized(cat, "name", locale)}
                       </h3>
                       {cat._count !== undefined && (
                         <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
-                          {cat._count.products} {cat._count.products === 1 ? "Piece" : "Pieces"}
+                          {cat._count.products} {ar ? "منتج" : cat._count.products === 1 ? "Piece" : "Pieces"}
                         </p>
                       )}
                     </div>
@@ -132,7 +137,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 size="icon"
                 disabled={page === 0}
                 onClick={() => setPage((p) => p - 1)}
-                aria-label="Previous categories"
+                aria-label={ar ? "الفئات السابقة" : "Previous categories"}
               >
                 <ChevronLeft className="h-5 w-5" />
               </Button>
@@ -143,7 +148,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     type="button"
                     onClick={() => setPage(i)}
                     className="flex h-10 w-10 items-center justify-center"
-                    aria-label={`Page ${i + 1}`}
+                    aria-label={`${ar ? "صفحة" : "Page"} ${i + 1}`}
                   >
                     <span
                       className={`block h-2 w-2 rounded-full transition-colors ${
@@ -159,7 +164,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 size="icon"
                 disabled={page >= totalPages - 1}
                 onClick={() => setPage((p) => p + 1)}
-                aria-label="Next categories"
+                aria-label={ar ? "الفئات التالية" : "Next categories"}
               >
                 <ChevronRight className="h-5 w-5" />
               </Button>

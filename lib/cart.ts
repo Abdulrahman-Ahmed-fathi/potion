@@ -8,6 +8,7 @@ migrateLegacyKey(LEGACY_STORAGE_KEYS.cart, STORAGE_KEYS.cart);
 
 export interface CartItemComponent {
   productName: string;
+  productNameAr?: string | null;
   variantSize?: string;
   quantity: number;
   regularPrice: number;
@@ -19,6 +20,7 @@ export interface CartItem {
   variantId: string;
   size: string;
   name: string;
+  nameAr?: string | null;
   price: number;
   imageUrl: string;
   quantity: number;

@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import toast from "react-hot-toast";
 import { Crown, Sparkles, ShoppingBag } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useCartStore } from "@/lib/cart";
+import { localized } from "@/lib/i18n-content";
+import { storeCopy } from "@/lib/store-copy";
 import { formatPrice, parseFragranceNotes } from "@/lib/utils";
 import {
   getDefaultVariant,
   getInitialVariant,
   getProductDisplayPrice,
   getVariantDisplayPrice,
-  type ProductWithCategory,
-} from "@/lib/products";
+} from "@/lib/product-display";
+import type { ProductWithCategory } from "@/lib/products";
 import { Badge } from "@/components/ui/badge";
 import { WishlistButton } from "@/components/store/WishlistButton";
 import { ProductSizeSelector } from "@/components/store/ProductSizeSelector";
@@ -27,7 +30,13 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
+  const locale = useLocale();
+  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const addItem = useCartStore((s) => s.addItem);
+  const displayName = localized(product, "name", locale);
+  const displayAlt = localized(product, "imageAlt", locale) || displayName;
+  const displayBrand = localized(product.brand, "name", locale);
+  const displayCategory = localized(product.category, "name", locale);
 
   const defaultVariant = getDefaultVariant(product);
   const [selectedVariantId, setSelectedVariantId] = useState(getInitialVariant(product)?.id || "");
@@ -50,7 +59,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     const variant = product.variants.find((v) => v.id === variantId);
     if (!variant) return;
     if ((isBundle ? bundleStock : variant.stock) <= 0) {
-      toast.error("This product is sold out");
+      toast.error(t("outOfStock"));
       return;
     }
     const variantPricing = getVariantDisplayPrice(product, variant);
@@ -64,6 +73,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         savingsPercent: product.bundlePricing.savingsPercent,
         components: product.bundleItems?.map((bi, idx) => ({
           productName: bi.variant.product.name,
+          productNameAr: bi.variant.product.nameAr ?? null,
           variantSize: bi.variant.size,
           quantity: bi.quantity,
           regularPrice: bi.variant.price,
@@ -77,13 +87,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       variantId: variant.id,
       size: variant.size,
       name: product.name,
+      nameAr: product.nameAr ?? null,
       price: variantPricing.price,
       imageUrl: product.imageUrl,
       slug: product.slug,
       stock: isBundle ? bundleStock : variant.stock,
       ...bundlePayload,
     });
-    toast.success("Added to cart");
+    toast.success(locale === "ar" ? "أُضيف المنتج إلى السلة" : "Added to cart");
     setLastAddedVariantId(variant.id);
     setQuickShopOpen(false);
     setAddedOpen(true);
@@ -99,7 +110,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     if (outOfStock) {
-      toast.error("Out of stock");
+      toast.error(t("outOfStock"));
       return;
     }
     setQuickShopOpen(true);
@@ -112,7 +123,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-blush shadow-sm transition-shadow duration-300 group-hover:shadow-luxury-sm">
             <SafeImage
               src={product.imageUrl}
-              alt={product.name}
+              alt={displayAlt}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 768px) 50vw, 25vw"
@@ -120,40 +131,44 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               fetchPriority={priority ? "high" : undefined}
             />
 
-            <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
+            <div className="absolute start-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:start-3 sm:top-3">
               {isBundle ? (
                 <Badge className="bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" /> BUNDLE
+                  <Sparkles className="h-3 w-3" /> {locale === "ar" ? "باقة" : "Bundle"}
                 </Badge>
               ) : null}
               {isBundle && product.bundlePricing?.savingsAmount && product.bundlePricing.savingsAmount > 0 ? (
                 <Badge className="bg-green-700 text-white font-medium shadow-sm">
-                  Save {formatPrice(product.bundlePricing.savingsAmount)}
+                  {locale === "ar" ? "وفّر" : "Save"} {formatPrice(product.bundlePricing.savingsAmount)}
                 </Badge>
               ) : null}
               {!isBundle && pricing.hasSale && (
-                <Badge className="bg-primary text-white shadow-sm">Sale</Badge>
+                <Badge className="bg-primary text-white shadow-sm">{t("sale")}</Badge>
               )}
               {product.isBestSeller && (
                 <Badge className="flex items-center gap-1 bg-black/85 text-white shadow-sm">
-                  <Crown className="h-3 w-3" /> Best Seller
+                  <Crown className="h-3 w-3" /> {locale === "ar" ? "الأكثر مبيعًا" : "Best Seller"}
                 </Badge>
               )}
               {product.isNew && !isBundle && (
                 <Badge className="flex items-center gap-1 bg-white/95 text-primary shadow-sm">
-                  <Sparkles className="h-3 w-3" /> New
+                  <Sparkles className="h-3 w-3" /> {locale === "ar" ? "جديد" : "New"}
                 </Badge>
               )}
             </div>
 
             <WishlistButton
               productId={product.id}
-              className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3"
+              className="absolute end-2.5 top-2.5 sm:end-3 sm:top-3"
             />
 
             {outOfStock && (
-              <div className="absolute inset-x-0 bottom-0 bg-black/70 py-1.5 text-center text-[11px] uppercase tracking-widest text-white">
-                Out of Stock
+              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white">
+                {isBundle && product.outOfStockComponents && product.outOfStockComponents.length > 0
+                  ? locale === "ar"
+                    ? `غير متوفر (${product.outOfStockComponents.map((c) => localized(c, "productName", locale)).join("، ")})`
+                    : `Unavailable (${product.outOfStockComponents.map((c) => c.productName).join(", ")} out of stock)`
+                  : "Out of Stock"}
               </div>
             )}
 
@@ -179,23 +194,23 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
 
           <div className="mt-4 flex flex-1 flex-col px-1 min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-black/50 truncate">
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate">
               {product.brand && (
                 <span className="font-semibold text-primary truncate">
-                  {product.brand.name}
+                  {displayBrand}
                 </span>
               )}
               {product.brand && product.category && <span>•</span>}
               {product.category && (
-                <span className="truncate">{product.category.name}</span>
+                <span className="truncate">{displayCategory}</span>
               )}
             </div>
 
             <h3 className="mt-1 font-body text-base sm:text-lg leading-snug line-clamp-2 text-black/90 group-hover:text-primary transition-colors">
-              {product.name}
+              {displayName}
             </h3>
 
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-black/50 truncate">
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted truncate">
               {isBundle ? (
                 <span className="font-medium text-primary truncate">
                   {product.bundleItems?.length || 0} Products Included
@@ -229,12 +244,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                   {formatPrice(pricing.price)}
                 </span>
                 {isBundle && product.bundlePricing?.regularTotal && product.bundlePricing.regularTotal > pricing.price ? (
-                  <span className="text-xs text-black/40 line-through whitespace-nowrap">
+                  <span className="text-xs text-muted line-through whitespace-nowrap">
                     {formatPrice(product.bundlePricing.regularTotal)}
                   </span>
                 ) : (
                   pricing.comparePrice && (
-                    <span className="text-xs text-black/40 line-through whitespace-nowrap">
+                    <span className="text-xs text-muted line-through whitespace-nowrap">
                       {formatPrice(pricing.comparePrice)}
                     </span>
                   )
@@ -246,7 +261,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 onClick={handleMobileIconClick}
                 disabled={outOfStock}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-md transition-all hover:scale-105 hover:bg-primary-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-black/20 disabled:hover:scale-100 sm:h-9 sm:w-9 lg:hidden"
-                aria-label="Quick shop"
+                aria-label={t("quickShop")}
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
               </button>

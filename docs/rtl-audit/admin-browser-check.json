@@ -1,0 +1,2927 @@
+[
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "login",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "order-detail",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "product-form",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "dashboard",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "orders",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "products",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 306,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "bundles",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 88,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "brands",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 42,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "categories",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "shipping",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "messages",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "settings",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "users",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 9,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "activity",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 57,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "count": 1
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 360,
+    "screen": "profile",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "login",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 5
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "order-detail",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "product-form",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "dashboard",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 4
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "orders",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "products",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 298,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "bundles",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 75,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "brands",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 35,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "categories",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "shipping",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "messages",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "settings",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "users",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "activity",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 390,
+    "screen": "profile",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "login",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "order-detail",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "product-form",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "dashboard",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "orders",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 41,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 3
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "products",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 70,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 18
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "bundles",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 9
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "brands",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "categories",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "shipping",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "messages",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "settings",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "users",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "activity",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 768,
+    "screen": "profile",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "login",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "order-detail",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "product-form",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "dashboard",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 4
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "orders",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "products",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "bundles",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "brands",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "categories",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "shipping",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "messages",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "settings",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "users",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "activity",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1024,
+    "screen": "profile",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "login",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "order-detail",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "product-form",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "dashboard",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 4
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "orders",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "products",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 5
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "bundles",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 4
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "brands",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "categories",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "shipping",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "messages",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "settings",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "users",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "activity",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "en",
+    "width": 1440,
+    "screen": "profile",
+    "lang": "en",
+    "dir": "ltr",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "login",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "order-detail",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "product-form",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "dashboard",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "orders",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "products",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 301,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "bundles",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 88,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "brands",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 35,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "categories",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "shipping",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "messages",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "settings",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "users",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 9,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "activity",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 57,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "count": 1
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 360,
+    "screen": "profile",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 360,
+    "viewportWidth": 360,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "login",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "order-detail",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "product-form",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "dashboard",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "orders",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "products",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 298,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "bundles",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 80,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "brands",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 35,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "categories",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "shipping",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "messages",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "settings",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "users",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "activity",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 390,
+    "screen": "profile",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "login",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "order-detail",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "product-form",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "dashboard",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "orders",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 41,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 3
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "products",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 70,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 18
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "bundles",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 9
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "brands",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "categories",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "shipping",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "messages",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "settings",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "users",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "activity",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 768,
+    "screen": "profile",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 768,
+    "viewportWidth": 768,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 1
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "count": 11
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "login",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "order-detail",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "product-form",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "dashboard",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "orders",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "products",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 31,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "bundles",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 3
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "brands",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "categories",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "shipping",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "messages",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "settings",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "users",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "activity",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1024,
+    "screen": "profile",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "viewportWidth": 1024,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "login",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "order-detail",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "product-form",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 7
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "dashboard",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "orders",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 2
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "products",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 17
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 5
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "bundles",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "count": 8
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 4
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "brands",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "categories",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "shipping",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "messages",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "settings",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "users",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "activity",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "count": 2
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "role": "owner",
+    "locale": "ar",
+    "width": 1440,
+    "screen": "profile",
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "outsideCount": 0,
+    "axeViolations": [
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "count": 1
+      }
+    ],
+    "consoleErrors": []
+  }
+]

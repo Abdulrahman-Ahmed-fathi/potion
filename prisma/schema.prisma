@@ -17,82 +17,168 @@ enum ProductType {
   OTHER
 }
 
+enum OrderEventType {
+  STATUS_CHANGE
+  NOTE
+  CONTACT
+  CONFIRMATION
+  FEE_CHANGE
+  PAYMENT
+  EMAIL
+}
+
+enum PaymentStatus {
+  PENDING
+  COLLECTED
+}
+
+enum ConfirmationStatus {
+  NOT_CONTACTED
+  NO_ANSWER
+  CONFIRMED
+}
+
+enum AdminRole {
+  OWNER
+  STAFF
+}
+
+enum MessageStatus {
+  NEW
+  REPLIED
+  ARCHIVED
+}
+
 model AdminUser {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  password           String
+  role               AdminRole @default(OWNER)
+  isActive           Boolean   @default(true)
+  locale             String    @default("ar")
+  tokenVersion       Int       @default(0)
+  mustChangePassword Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  lastLoginAt        DateTime?
+}
+
+model AdminActivity {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  meta       String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
 }
 
 model Category {
   id       String    @id @default(cuid())
   name     String    @unique
+  nameAr   String?
   slug     String    @unique
   imageUrl String    @default("")
   products Product[]
 }
 
 model Brand {
-  id          String    @id @default(cuid())
-  name        String    @unique
-  slug        String    @unique
-  logoUrl     String?
-  description String?
-  isOwn       Boolean   @default(false)
-  isActive    Boolean   @default(true)
-  sortOrder   Int       @default(0)
-  products    Product[]
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id            String    @id @default(cuid())
+  name          String    @unique
+  nameAr        String?
+  slug          String    @unique
+  logoUrl       String?
+  coverImageUrl String?
+  description   String?
+  descriptionAr String?
+  isOwn         Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  sortOrder     Int       @default(0)
+  products      Product[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([isActive, isOwn, sortOrder])
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
+  id        String        @id @default(cuid())
   name      String
   email     String
   message   String
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
+  isRead    Boolean       @default(false)
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  @@index([isRead, createdAt])
+  @@index([status, createdAt])
 }
 
 model Product {
   id              String           @id @default(cuid())
   name            String
+  nameAr          String?
   slug            String           @unique
   description     String
+  descriptionAr   String?
   price           Float
   comparePrice    Float?
   imageUrl        String
+  imageAlt        String?
+  imageAltAr      String?
   images          String           @default("[]")
   stock           Int              @default(0)
+  lowStockThreshold Int            @default(3)
   isActive        Boolean          @default(true)
   isFeatured      Boolean          @default(false)
   isBestSeller    Boolean          @default(false)
   isNew           Boolean          @default(false)
+  startsAt        DateTime?
+  endsAt          DateTime?
   type            ProductType      @default(PERFUME)
   brandId         String?
   brand           Brand?           @relation(fields: [brandId], references: [id])
   categoryId      String?
   category        Category?        @relation(fields: [categoryId], references: [id])
   // Common / fragrance details
-  notes           String?
-  volume          String?
-  gender          String?
-  concentration   String?
-  fragranceFamily String?
-  topNotes        String?
-  heartNotes      String?
-  baseNotes       String?
+  notes             String?
+  notesAr           String?
+  volume            String?
+  gender            String?
+  concentration     String?
+  fragranceFamily   String?
+  fragranceFamilyAr String?
+  topNotes          String?
+  topNotesAr        String?
+  heartNotes        String?
+  heartNotesAr      String?
+  baseNotes         String?
+  baseNotesAr       String?
   // Care products details
-  skinType        String?
-  keyIngredients  String?
-  howToUse        String?
+  skinType          String?
+  skinTypeAr        String?
+  keyIngredients    String?
+  keyIngredientsAr  String?
+  howToUse          String?
+  howToUseAr        String?
   orderItems      OrderItem[]
   variants        ProductVariant[]
+  stockEvents     StockEvent[]
   // Bundles: items inside this bundle (if type == BUNDLE)
   bundleItems     BundleItem[]     @relation("BundleToItems")
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
+
+  @@index([isActive, createdAt])
+  @@index([isActive, isFeatured, createdAt])
+  @@index([isActive, isBestSeller, createdAt])
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([type, isActive])
 }
 
 model ProductVariant {
@@ -106,8 +192,11 @@ model ProductVariant {
   sortOrder   Int          @default(0)
   orderItems  OrderItem[]
   bundleItems BundleItem[]
+  stockEvents StockEvent[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+
+  @@index([productId])
 }
 
 model BundleItem {
@@ -123,6 +212,23 @@ model BundleItem {
 
   @@index([bundleId])
   @@index([variantId])
+}
+
+model StockEvent {
+  id         String          @id @default(cuid())
+  productId  String
+  product    Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantId  String?
+  variant    ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  delta      Int
+  reason     String
+  orderId    String?
+  actorEmail String?
+  createdAt  DateTime        @default(now())
+
+  @@index([productId, createdAt])
+  @@index([variantId, createdAt])
+  @@index([createdAt])
 }
 
 model Order {
@@ -146,9 +252,38 @@ model Order {
   // Client-generated key that makes "place order" safe to retry (double click,
   // flaky network): the same key never creates a second order.
   idempotencyKey String? @unique
+  paymentStatus          PaymentStatus      @default(PENDING)
+  paymentCollectedAt     DateTime?
+  paymentCollectedAmount Float?
+  confirmationStatus     ConfirmationStatus @default(NOT_CONTACTED)
+  confirmedAt            DateTime?
+  adminNote              String?
+  lastEmailStatus        String?
+  courierName            String?
+  trackingNumber         String?
+  shippedAt              DateTime?
+  locale                 String      @default("en")
   items       OrderItem[]
+  events      OrderEvent[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([governorate])
+}
+
+model OrderEvent {
+  id         String         @id @default(cuid())
+  orderId    String
+  order      Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type       OrderEventType
+  message    String
+  meta       String?
+  actorEmail String?
+  createdAt  DateTime       @default(now())
+
+  @@index([orderId, createdAt])
 }
 
 model OrderItem {
@@ -163,22 +298,33 @@ model OrderItem {
   quantity            Int
   price               Float
   name                String
+  nameAr              String?
   bundleItemsSnapshot String?
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([variantId])
 }
 
 model SiteSettings {
-  id           String   @id @default("singleton")
-  storeName    String   @default("POTION")
-  tagline      String   @default("")
-  phone        String   @default("")
-  email        String   @default("")
-  address      String   @default("")
-  instagram    String   @default("")
-  facebook     String   @default("")
-  whatsapp     String   @default("")
-  aboutText    String   @default("")
-  heroTitle    String   @default("Welcome to POTION")
-  heroSubtitle String   @default("")
+  id             String   @id @default("singleton")
+  storeName      String   @default("POTION")
+  storeNameAr    String?
+  tagline        String   @default("")
+  taglineAr      String?
+  phone          String   @default("")
+  email          String   @default("")
+  address        String   @default("")
+  addressAr      String?
+  instagram      String   @default("")
+  facebook       String   @default("")
+  whatsapp       String   @default("")
+  aboutText      String   @default("")
+  aboutTextAr    String?
+  heroTitle      String   @default("Welcome to POTION")
+  heroTitleAr    String?
+  heroSubtitle   String   @default("")
+  heroSubtitleAr String?
   heroImageUrl String   @default("")
   logoUrl      String   @default("")
   logoLightUrl String?
@@ -187,16 +333,21 @@ model SiteSettings {
   faviconUrl   String?
 
   heroPrimaryCtaText      String   @default("Shop Products")
+  heroPrimaryCtaTextAr    String?
   heroPrimaryCtaLink      String   @default("/products")
   heroSecondaryCtaText    String   @default("View Bundles")
+  heroSecondaryCtaTextAr  String?
   heroSecondaryCtaLink    String   @default("/bundles")
   trustStripItems         String   @default("[]")
+  trustStripItemsAr       String?
   homepageSections        String   @default("[]")
   featuredBundleIds       String   @default("[]")
   featuredCategoryIds     String   @default("[]")
   featuredBrandIds        String   @default("[]")
   brandStoryTitle         String   @default("The POTION Story")
+  brandStoryTitleAr       String?
   brandStoryText          String   @default("")
+  brandStoryTextAr        String?
 
   aboutHeroImageUrl       String   @default("")
   aboutGalleryImages      String   @default("[]")
@@ -204,6 +355,9 @@ model SiteSettings {
   showMapSection          Boolean  @default(true)
   showWhatsAppButton      Boolean  @default(true)
   mapLocations            String   @default("[]")
+  sendStatusEmails        Boolean  @default(true)
+  enableDeliverySheet     Boolean  @default(false)
+  ownerNotificationEmail  String   @default("")
 
   updatedAt DateTime @updatedAt
 }
@@ -214,6 +368,26 @@ model SiteSettings {
 model ShippingRate {
   governorate String   @id
   fee         Float
+  minDays     Int?
+  maxDays     Int?
   isActive    Boolean  @default(true)
   updatedAt   DateTime @updatedAt
+}
+
+model PolicyPage {
+  slug        String   @id
+  titleEn     String
+  titleAr     String
+  bodyEn      String
+  bodyAr      String
+  isPublished Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
+  @@index([resetAt])
 }

@@ -1,6 +1,41 @@
 import type { Prisma } from "@prisma/client";
 import { calculateBundleStock } from "@/lib/bundle";
 
+export type StockEventReason =
+  | "MANUAL_EDIT"
+  | "ORDER_RESERVE"
+  | "ORDER_CANCEL"
+  | "ORDER_REOPEN"
+  | "CSV_IMPORT";
+
+/**
+ * Records a StockEvent row inside the same Prisma transaction as the stock mutation.
+ * Skips zero-delta writes.
+ */
+export async function recordStockEvent(
+  tx: Prisma.TransactionClient,
+  input: {
+    productId: string;
+    variantId?: string | null;
+    delta: number;
+    reason: StockEventReason;
+    orderId?: string | null;
+    actorEmail?: string | null;
+  }
+): Promise<void> {
+  if (!input.delta) return;
+  await tx.stockEvent.create({
+    data: {
+      productId: input.productId,
+      variantId: input.variantId ?? null,
+      delta: input.delta,
+      reason: input.reason,
+      orderId: input.orderId ?? null,
+      actorEmail: input.actorEmail ?? null,
+    },
+  });
+}
+
 /**
  * `Product.stock` is a denormalised total of its variants' stock (or derived bottleneck
  * quantity for bundles). Recompute it from the source of truth rather than

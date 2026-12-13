@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry, is503Error } from "@/lib/db-retry";
 import { lastStoreDateKeys, storeDateKey } from "@/lib/time";
+import { createServerTiming } from "@/lib/server-timing";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const timing = createServerTiming();
+  const guard = await timing.time("auth", () => requireAdmin());
+  if (!guard.ok) return guard.response;
 
   try {
     // 31 days back so the oldest Egypt-day bucket is always fully covered.
@@ -24,37 +25,41 @@ export async function GET() {
       ordersByDay,
       ordersByStatus,
       unreadMessages,
-    ] = await Promise.all([
-      prisma.order.count(),
-      prisma.order.count({ where: { status: "PENDING" } }),
-      prisma.product.count({ where: { isActive: true } }),
-      prisma.order.aggregate({
-        where: { status: "DELIVERED" },
-        _sum: { total: true },
-      }),
-      prisma.order.findMany({
-        take: 5,
-        orderBy: { createdAt: "desc" },
-        select: {
-          id: true,
-          orderNumber: true,
-          firstName: true,
-          lastName: true,
-          total: true,
-          status: true,
-          createdAt: true,
-        },
-      }),
-      prisma.order.findMany({
-        where: { createdAt: { gte: thirtyDaysAgo } },
-        select: { createdAt: true, total: true },
-      }),
-      prisma.order.groupBy({
-        by: ["status"],
-        _count: { status: true },
-      }),
-      prisma.contactMessage.count({ where: { isRead: false } }),
-    ]);
+    ] = await timing.time("db", () =>
+      withDbRetry(() =>
+        Promise.all([
+          prisma.order.count(),
+          prisma.order.count({ where: { status: "PENDING" } }),
+          prisma.product.count({ where: { isActive: true } }),
+          prisma.order.aggregate({
+            where: { status: "DELIVERED" },
+            _sum: { total: true },
+          }),
+          prisma.order.findMany({
+            take: 5,
+            orderBy: { createdAt: "desc" },
+            select: {
+              id: true,
+              orderNumber: true,
+              firstName: true,
+              lastName: true,
+              total: true,
+              status: true,
+              createdAt: true,
+            },
+          }),
+          prisma.order.findMany({
+            where: { createdAt: { gte: thirtyDaysAgo } },
+            select: { createdAt: true, total: true },
+          }),
+          prisma.order.groupBy({
+            by: ["status"],
+            _count: { status: true },
+          }),
+          prisma.contactMessage.count({ where: { isRead: false } }),
+        ])
+      )
+    );
 
     // Buckets are Egypt calendar days (not UTC), so an order placed at 1 AM
     // Cairo time counts for that day.
@@ -72,7 +77,7 @@ export async function GET() {
       count,
     }));
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       totalOrders,
       pendingOrders,
       totalProducts,
@@ -85,7 +90,13 @@ export async function GET() {
       })),
       unreadMessages,
     });
-  } catch {
+    response.headers.set("Server-Timing", timing.header());
+    return response;
+  } catch (error) {
+    if (is503Error(error)) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
+    console.error("Failed to fetch stats:", error);
     return NextResponse.json({ error: "Failed to fetch stats" }, { status: 500 });
   }
 }

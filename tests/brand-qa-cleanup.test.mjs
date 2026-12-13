@@ -28,11 +28,15 @@ function readFile(rel) {
 // Test 2: Poppins font stack and viewport theme-color
 {
   const layout = readFile("app/layout.tsx");
-  assert.ok(layout.includes('subsets: ["latin", "latin-ext"]'), "Poppins subsets must be latin + latin-ext");
-  assert.ok(layout.includes('variable: "--font-poppins"'), "Poppins variable must be --font-poppins");
+  const fonts = readFile("lib/fonts.ts");
+  const css = readFile("app/globals.css");
+  assert.ok(layout.includes('@fontsource/poppins/400.css'), "Poppins must be bundled locally");
+  assert.ok(layout.includes('@fontsource/cairo/400.css'), "Cairo must be bundled locally");
+  assert.ok(css.includes('--font-poppins: "Poppins"'), "Poppins family variable must be defined");
+  assert.ok(css.includes('--font-cairo: "Cairo"'), "Cairo family variable must be defined");
   assert.ok(layout.includes('themeColor: "#A82D49"'), "Theme color must be #A82D49");
-  assert.ok(!layout.includes("Cormorant_Garamond"), "Cormorant Garamond must not be loaded");
-  assert.ok(!layout.includes("Jost"), "Jost must not be loaded");
+  assert.ok(!fonts.includes("Cormorant_Garamond"), "Cormorant Garamond must not be loaded");
+  assert.ok(!fonts.includes("Jost"), "Jost must not be loaded");
   console.log("✓ RootLayout: Poppins typography and theme-color verified");
 }
 

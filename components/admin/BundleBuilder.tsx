@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Plus, Trash2, AlertTriangle, CheckCircle2, Sparkles, Building2, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -68,6 +69,7 @@ export function BundleBuilder({
   availableVariants,
   brands,
 }: BundleBuilderProps) {
+  const { t } = useAdminLocale();
   // Side state: 'own' (POTION house collection) or 'partner'
   const initialSide = items.length > 0 && !items[0].isOwnBrand ? "partner" : "own";
   const [side, setSide] = useState<"own" | "partner">(initialSide);
@@ -217,7 +219,7 @@ export function BundleBuilder({
           <button
             type="button"
             onClick={() => handleSideChange("own")}
-            className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
+            className={`flex items-center gap-3 p-4 rounded-xl border text-start transition-all ${
               side === "own"
                 ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
                 : "border-line bg-white/60 hover:bg-white"
@@ -231,15 +233,15 @@ export function BundleBuilder({
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-black">POTION Own Line</p>
-              <p className="text-xs text-black/60">Bundle products manufactured by POTION</p>
+              <p className="text-sm font-bold text-black">{t("admin.crud.potionOwnLine")}</p>
+              <p className="text-xs text-black/60">{t("admin.crud.potionOwnLineHelp")}</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleSideChange("partner")}
-            className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all ${
+            className={`flex items-center gap-3 p-4 rounded-xl border text-start transition-all ${
               side === "partner"
                 ? "border-line bg-white shadow-luxury-sm ring-1 ring-gold"
                 : "border-line bg-white/60 hover:bg-white"
@@ -253,15 +255,15 @@ export function BundleBuilder({
               <Building2 className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-black">Original Partner Brand</p>
-              <p className="text-xs text-black/60">Bundle products from one selected partner brand</p>
+              <p className="text-sm font-bold text-black">{t("admin.crud.partnerBrand")}</p>
+              <p className="text-xs text-black/60">{t("admin.crud.partnerBrandHelp")}</p>
             </div>
           </button>
         </div>
 
         {side === "partner" && (
           <div className="pt-2">
-            <Label className="text-xs font-semibold text-black">Select Partner Brand *</Label>
+            <Label className="text-xs font-semibold text-black">{t("admin.crud.selectPartner")}</Label>
             <Select value={selectedPartnerBrandId} onValueChange={handlePartnerBrandChange}>
               <SelectTrigger className="mt-1 bg-white">
                 <SelectValue placeholder="Choose a partner brand…" />
@@ -286,16 +288,16 @@ export function BundleBuilder({
               <Package className="h-4 w-4 text-primary" />
               Add Component Products
             </h3>
-            <p className="text-xs text-black/50">Pick variants from {side === "own" ? "POTION" : "the selected brand"}</p>
+            <p className="text-xs text-black/50">{t("admin.crud.pickVariants", { brand: side === "own" ? "POTION" : t("admin.crud.partnerBrand") })}</p>
           </div>
           <span className="text-xs font-medium text-black/60">
-            {items.length} component line{items.length !== 1 ? "s" : ""} selected
+            {t("admin.crud.selectedLines", { count: items.length })}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div className="sm:col-span-8 space-y-1">
-            <Label className="text-xs text-black/70">Select Product & Size</Label>
+            <Label className="text-xs text-black/70">{t("admin.crud.selectProductSize")}</Label>
             <Select value={selectedVariantId} onValueChange={setSelectedVariantId}>
               <SelectTrigger className="bg-white">
                 <SelectValue placeholder="Choose a product variant…" />
@@ -303,12 +305,12 @@ export function BundleBuilder({
               <SelectContent className="max-h-64">
                 {filteredAvailableVariants.length === 0 ? (
                   <div className="p-3 text-xs text-black/50 text-center">
-                    No matching products available for this side.
+                    {t("admin.crud.noMatchingProducts")}
                   </div>
                 ) : (
                   filteredAvailableVariants.map((v) => (
                     <SelectItem key={v.variantId} value={v.variantId}>
-                      {v.productName} ({v.variantSize}) — {v.price} EGP · {v.stock} in stock
+                      {v.productName} ({v.variantSize}) — {v.price} EGP · {v.stock} {t("admin.crud.inStock")}
                     </SelectItem>
                   ))
                 )}
@@ -317,7 +319,7 @@ export function BundleBuilder({
           </div>
 
           <div className="sm:col-span-2 space-y-1">
-            <Label className="text-xs text-black/70">Qty per Bundle</Label>
+            <Label className="text-xs text-black/70">{t("admin.crud.qtyBundle")}</Label>
             <Input
               type="number"
               min={1}
@@ -334,7 +336,7 @@ export function BundleBuilder({
               disabled={!selectedVariantId}
               className="w-full gap-1.5"
             >
-              <Plus className="h-4 w-4" /> Add
+              <Plus className="h-4 w-4" /> {t("admin.crud.add")}
             </Button>
           </div>
         </div>
@@ -345,16 +347,16 @@ export function BundleBuilder({
         <div className="rounded-2xl border border-line bg-white overflow-hidden shadow-luxury-sm">
           <div className="p-4 bg-canvas/30 border-b border-line flex items-center justify-between">
             <span className="text-xs font-bold text-black uppercase tracking-wider">
-              Bundle Component Breakdown ({items.length} lines)
+              {t("admin.crud.breakdown", { count: items.length })}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-black/60">Derived Available Stock:</span>
+              <span className="text-xs text-black/60">{t("admin.crud.derivedStock")}</span>
               <span
                 className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                   derivedStock > 0 ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"
                 }`}
               >
-                {derivedStock} bundle{derivedStock !== 1 ? "s" : ""}
+                {t("admin.crud.bundleCount", { count: derivedStock })}
               </span>
             </div>
           </div>
@@ -367,22 +369,22 @@ export function BundleBuilder({
                   <div className="space-y-0.5">
                     <p className="text-sm font-semibold text-black">
                       {line.name || item?.productName}
-                      <span className="ml-2 text-xs text-black/50 font-normal">
+                      <span className="ms-2 text-xs text-black/50 font-normal">
                         ({line.size || item?.variantSize})
                       </span>
                     </p>
                     <p className="text-xs text-black/50">
-                      Regular: {line.regularPrice} EGP × {line.quantity} = {line.regularTotal} EGP
+                      {t("admin.crud.regularPriceLine", { price: line.regularPrice, quantity: line.quantity, total: line.regularTotal })}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="text-xs font-bold text-primary">
-                        Effective: {line.effectiveUnitPrice} EGP each
+                        {t("admin.crud.effectivePrice", { price: line.effectiveUnitPrice })}
                       </p>
                       <p className="text-[11px] text-black/50">
-                        Line Total: {line.effectiveLineTotal} EGP
+                        {t("admin.crud.lineTotal", { total: line.effectiveLineTotal })}
                       </p>
                     </div>
 
@@ -402,7 +404,7 @@ export function BundleBuilder({
                         size="sm"
                         onClick={() => removeItem(line.variantId)}
                         className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"
-                        title="Remove from bundle"
+                        title={t("admin.crud.removeBundle")}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -420,7 +422,7 @@ export function BundleBuilder({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div className="space-y-2">
             <Label htmlFor="bundle-price-input" className="text-sm font-bold text-black">
-              Single Bundle Price (EGP) *
+              {t("admin.crud.singleBundlePrice")}
             </Label>
             <div className="relative">
               <Input
@@ -431,9 +433,9 @@ export function BundleBuilder({
                 placeholder="e.g. 799"
                 value={bundlePrice || ""}
                 onChange={(e) => onBundlePriceChange(parseFloat(e.target.value) || 0)}
-                className="text-lg font-bold pr-12"
+                className="text-lg font-bold pe-12"
               />
-              <span className="absolute right-3 top-2.5 text-xs font-semibold text-black/50">
+              <span className="absolute end-3 top-2.5 text-xs font-semibold text-black/50">
                 EGP
               </span>
             </div>
@@ -443,25 +445,25 @@ export function BundleBuilder({
           </div>
 
           <div className="rounded-xl border border-line bg-canvas/30 p-4 space-y-1">
-            <p className="text-xs text-black/50">Regular Component Total</p>
+            <p className="text-xs text-black/50">{t("admin.crud.regularComponentTotal")}</p>
             <p className="text-xl font-bold line-through text-black/60">
               {pricing.regularTotal} EGP
             </p>
-            <p className="text-xs text-black/50">Sum of components bought separately</p>
+            <p className="text-xs text-black/50">{t("admin.crud.componentTotalHelp")}</p>
           </div>
 
           <div className="rounded-xl border border-line/30 bg-primary/5 p-4 space-y-1">
-            <p className="text-xs text-primary/70 font-semibold">Customer Savings</p>
+            <p className="text-xs text-primary/70 font-semibold">{t("admin.crud.customerSavings")}</p>
             <div className="flex items-baseline gap-2">
               <p className="text-xl font-extrabold text-primary">
                 {pricing.savingsAmount} EGP
               </p>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-primary">
-                Save {pricing.savingsPercent}%
+                {t("admin.crud.savePercent", { percent: pricing.savingsPercent })}
               </span>
             </div>
             <p className="text-xs text-primary/60">
-              Guaranteed lower than regular purchase price
+              {t("admin.crud.lowerThanRegular")}
             </p>
           </div>
         </div>
