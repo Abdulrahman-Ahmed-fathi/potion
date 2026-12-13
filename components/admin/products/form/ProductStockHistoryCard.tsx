@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { History } from "lucide-react";
 import { formatStoreDateTime } from "@/lib/time";

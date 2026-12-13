@@ -626,23 +626,23 @@ export function ProductDetailClient({
       {/* Tabs: Specifications & Policies */}
       <div className="mt-16">
         <Tabs defaultValue="details">
-          <TabsList className="bg-blush/60 p-1 rounded-xl">
-            <TabsTrigger value="details" className="rounded-lg text-xs font-medium">
+          <TabsList className="w-full h-auto flex-wrap bg-blush/60 p-1 rounded-xl">
+            <TabsTrigger value="details" className="min-w-0 flex-1 whitespace-normal px-2 text-center rounded-lg text-xs font-medium sm:px-4">
               {t("productDetails")}
             </TabsTrigger>
             {product.type === "PERFUME" && (
-              <TabsTrigger value="fragrance" className="rounded-lg text-xs font-medium">
+              <TabsTrigger value="fragrance" className="min-w-0 flex-1 whitespace-normal px-2 text-center rounded-lg text-xs font-medium sm:px-4">
                 {t("fragranceProfile")}
               </TabsTrigger>
             )}
             {(product.type === "SKINCARE" ||
               product.type === "HAIRCARE" ||
               product.type === "BODYCARE") && (
-              <TabsTrigger value="care" className="rounded-lg text-xs font-medium">
+              <TabsTrigger value="care" className="min-w-0 flex-1 whitespace-normal px-2 text-center rounded-lg text-xs font-medium sm:px-4">
                 {locale === "ar" ? "طريقة الاستخدام والمكونات" : "Application & Ingredients"}
               </TabsTrigger>
             )}
-            <TabsTrigger value="shipping" className="rounded-lg text-xs font-medium">
+            <TabsTrigger value="shipping" className="min-w-0 flex-1 whitespace-normal px-2 text-center rounded-lg text-xs font-medium sm:px-4">
               {t("shippingCod")}
             </TabsTrigger>
           </TabsList>

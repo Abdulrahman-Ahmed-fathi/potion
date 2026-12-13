@@ -15,6 +15,8 @@ Continuation commits:
 - `630006a` — localized admin client feedback and upload validation.
 - `f29e118` — converted the remaining Arabic percentage digits in the trust strip.
 - Step 6 CI hook for the physical-direction rule is included with this report commit.
+- `pending` — responsive product detail tabs fix D021, with no overflow at all five widths in either locale.
+- `pending` — added the client boundary required by the admin product stock history panel.
 
 ## Step 3 — Arabic terminology and digits
 
@@ -41,7 +43,7 @@ The regression test checks catalog source alignment and the affected Breadcrumbs
 ## Step 5 — current verification state
 
 - Admin toast localization and upload validation messages were added in the client; server routes still contain user-visible English error strings and do not yet consistently return stable error codes. Step 5.1 remains partial.
-- Authenticated OWNER/STAFF admin screenshots and axe checks were not run. The checkout has no installed Playwright/browser package; the existing audit also records that STAFF credentials and populated chart series were unavailable.
+- Authenticated OWNER screenshots were captured in both locales at five widths; `admin-browser-check.json` records 150 route/viewport checks. lang/dir were correct, overflow and console errors were zero, and the product edit screen rendered after a client-boundary fix. Axe reports violations across 90 route/viewport checks (button names, links, color contrast, select names, labels and scrollable regions); these remain unresolved. STAFF checks remain unavailable because no STAFF credentials are documented.
 - No test order was written, no email was sent, and no WhatsApp message was sent. The configured database is remote; although migrate status was read successfully, this continuation did not verify a safe test mailbox or exercise the order/product/email cleanup flow.
 - The PR is not created. `git push` did not complete in this environment; the owner needs to push `fix/rtl-interface` before opening the [PR creation link](https://github.com/Abdulrahman-Ahmed-fathi/potion/pull/new/fix/rtl-interface).
 
@@ -49,7 +51,7 @@ The regression test checks catalog source alignment and the affected Breadcrumbs
 
 - The physical-direction check passes and is part of `npm run lint` and CI.
 - Existing unit coverage exercises Western-digit locale formatting and Arabic CLDR plural categories. The new review test covers catalog source pairing.
-- The requested full Playwright matrix and visual baselines are not present.
+- The requested full Playwright regression matrix and separate visual baselines are not present. Storefront capture scripts and admin JSON metrics provide partial browser evidence, not a clean axe pass.
 
 ## Commands and results
 
