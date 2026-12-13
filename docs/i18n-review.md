@@ -1,10 +1,12 @@
-# Arabic storefront review
+# Arabic storefront and admin review
 
-Generated from storefront source files on 2026-12-11. Inline keys use file:line so each phrase can be traced to its bilingual source expression. Database-driven values (product, brand, category, settings, policy content) are covered separately in the Phase 6 field inventory and data-gap list.
+Generated from keyed catalogs and bilingual source pairs on 2026-12-13. Each row is one English source and its matching Arabic string. Database-driven values (product, brand, category, settings, policy content) stay in the Phase 6 field inventory.
 
-## Arabic message catalog
+A native Arabic reader still needs to review this list. Terminology (العلامات التجارية, الدور, المالك / موظف, الحساب, POTION, السلة) must be confirmed by the owner.
 
-| Screen key | English source | Arabic |
+### common
+
+| Key | English source | Arabic for review |
 | --- | --- | --- |
 | common.brandName | POTION | POTION |
 | common.currency | EGP | ج.م |
@@ -18,41 +20,76 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | common.close | Close | إغلاق |
 | common.itemCount | {count, plural, =0 {0 items} one {1 item} other {# items}} | {count, plural, zero {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}} |
 | common.deliveryDays | {min}–{max, plural, one {# day} other {# days}} | التوصيل خلال {min} إلى {max, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} |
+
+### store.nav
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.nav.home | Home | الرئيسية |
 | store.nav.products | Products | المنتجات |
-| store.nav.brands | Brands | الماركات |
+| store.nav.brands | Brands | العلامات التجارية |
 | store.nav.bundles | Bundles | الباقات |
 | store.nav.about | About | عن POTION |
 | store.nav.trackOrder | Track Order | تتبع الطلب |
 | store.nav.wishlist | Wishlist | المفضلة |
 | store.nav.cart | Cart | السلة |
-| store.nav.searchPlaceholder | Search perfumes, skincare, brands... | ابحث عن العطور، العناية بالبشرة، الماركات... |
+| store.nav.searchPlaceholder | Search perfumes, skincare, brands... | ابحث عن العطور، العناية بالبشرة، العلامات التجارية... |
+
+### store.home
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.home.heroTitle | Welcome to POTION | أهلًا بكم في POTION |
 | store.home.featuredProducts | Featured Products | منتجات مختارة |
 | store.home.bestSellers | Best Sellers | الأكثر مبيعًا |
 | store.home.shopAll | Shop All Products | تصفح جميع المنتجات |
+
+### store.cart
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.cart.title | Your Cart | السلة |
 | store.cart.empty | Your cart is empty. | سلتك فارغة حاليًا. |
 | store.cart.subtotal | Subtotal | المجموع الفرعي |
 | store.cart.checkout | Proceed to Checkout | إتمام الطلب |
 | store.cart.addToCart | Add to cart | أضف إلى السلة |
 | store.cart.outOfStock | Out of stock | غير متوفر |
+
+### store.checkout
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.checkout.title | Checkout | إتمام الطلب |
 | store.checkout.cashOnDelivery | Cash on delivery | الدفع عند الاستلام |
 | store.checkout.shipping | Shipping | الشحن |
 | store.checkout.governorate | Governorate | المحافظة |
-| store.checkout.placeOrder | Place Order | تأكيد الطلب |
+| store.checkout.placeOrder | Place Order | إرسال الطلب |
 | store.checkout.emailRequired | Email is required | البريد الإلكتروني مطلوب |
+
+### store.orderStatus
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.orderStatus.courier | Courier | شركة الشحن |
 | store.orderStatus.trackingNumber | Tracking Number | رقم التتبع |
 | store.orderStatus.shippedAt | Shipped At | تاريخ الشحن |
+
+### store.footer
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | store.footer.cashOnDelivery | Cash on delivery only across all Egyptian governorates | الدفع عند الاستلام فقط في جميع محافظات مصر |
 | store.footer.madeInEgypt | Made with pride in Egypt | صُنع بفخر في مصر |
 | store.footer.deliveredNationwide | Delivered nationwide | توصيل لجميع المحافظات |
+
+### admin.nav
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.nav.dashboard | Dashboard | لوحة التحكم |
 | admin.nav.orders | Orders | الطلبات |
 | admin.nav.products | Products | المنتجات |
-| admin.nav.brands | Brands | الماركات |
+| admin.nav.brands | Brands | العلامات التجارية |
 | admin.nav.categories | Categories | الفئات |
 | admin.nav.shipping | Shipping | الشحن |
 | admin.nav.messages | Messages | الرسائل |
@@ -61,12 +98,17 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.nav.activity | Activity Log | سجل النشاط |
 | admin.nav.profile | Profile | الملف الشخصي |
 | admin.nav.logout | Sign out | تسجيل الخروج |
+
+### admin.profile
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.profile.title | My Profile | الملف الشخصي |
 | admin.profile.subtitle | Manage your password, dashboard language, and session security. | إدارة كلمة المرور، ولغة لوحة التحكم، وأمان الجلسات. |
 | admin.profile.mustChangeBanner | You are using a temporary password. Please change your password now. | أنت تستخدم كلمة مرور مؤقتة، يرجى تغيير كلمة المرور الآن. |
 | admin.profile.accountInfo | Account Information | بيانات الحساب |
 | admin.profile.email | Email | البريد الإلكتروني |
-| admin.profile.role | Role | الصلاحية |
+| admin.profile.role | Role | الدور |
 | admin.profile.lastLogin | Last Login | آخر تسجيل دخول |
 | admin.profile.never | Never | لم يسجل بعد |
 | admin.profile.languageTitle | Dashboard Language | لغة لوحة التحكم |
@@ -80,15 +122,20 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.profile.passwordTooShort | New password must be at least 10 characters. | يجب أن تتكون كلمة المرور الجديدة من 10 أحرف على الأقل. |
 | admin.profile.passwordChanged | Password updated. Other active sessions have been signed out. | تم تحديث كلمة المرور، وتم تسجيل خروج الجلسات الأخرى. |
 | admin.profile.changePassword | Update Password | تحديث كلمة المرور |
+
+### admin.users
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.users.title | Admin Users | حسابات الإدارة |
 | admin.users.subtitle | Manage dashboard accounts and roles (Owner only). | إدارة حسابات لوحة التحكم والصلاحيات (للمالك فقط). |
-| admin.users.addUser | Add Admin User | إضافة مشرف |
+| admin.users.addUser | Add Admin User | إضافة موظف |
 | admin.users.email | Email | البريد الإلكتروني |
-| admin.users.role | Role | الصلاحية |
+| admin.users.role | Role | الدور |
 | admin.users.status | Status | الحالة |
 | admin.users.lastLogin | Last Login | آخر دخول |
 | admin.users.actions | Actions | الإجراءات |
-| admin.users.owner | Owner | مالك |
+| admin.users.owner | Owner | المالك |
 | admin.users.staff | Staff | موظف |
 | admin.users.active | Active | نشط |
 | admin.users.disabled | Disabled | معطل |
@@ -99,8 +146,13 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.users.disable | Disable | تعطيل |
 | admin.users.makeOwner | Make Owner | ترقية لمالك |
 | admin.users.makeStaff | Make Staff | تحويل لموظف |
-| admin.users.createdToast | Admin account created. | تم إنشاء حساب المشرف. |
-| admin.users.updatedToast | Admin account updated. | تم تحديث حساب المشرف. |
+| admin.users.createdToast | Admin account created. | تم إنشاء الحساب. |
+| admin.users.updatedToast | Admin account updated. | تم تحديث الحساب. |
+
+### admin.activity
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.activity.title | Activity Log | سجل النشاط |
 | admin.activity.subtitle | Audit trail of admin sign-ins and changes (Owner only). | سجل تسجيلات الدخول والتعديلات الإدارية (للمالك فقط). |
 | admin.activity.filterActor | Filter by email | بحث بالبريد الإلكتروني |
@@ -110,7 +162,7 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.activity.apply | Filter | تصفية |
 | admin.activity.clear | Clear | مسح |
 | admin.activity.when | When | الوقت |
-| admin.activity.actor | Actor | المسؤول |
+| admin.activity.actor | Actor | الحساب |
 | admin.activity.action | Action | الإجراء |
 | admin.activity.target | Target | العنصر |
 | admin.activity.summary | Summary | الملخص |
@@ -118,7 +170,23 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.activity.prev | Previous | السابق |
 | admin.activity.next | Next | التالي |
 | admin.activity.pageOf | Page {page} of {totalPages} | صفحة {page} من {totalPages} |
+| admin.activity.entity.AdminUser | Admin user | مدير |
+| admin.activity.entity.Product | Product | منتج |
+| admin.activity.entity.Bundle | Bundle | باقة |
+| admin.activity.entity.Brand | Brand | العلامة التجارية |
+| admin.activity.entity.Category | Category | فئة |
+| admin.activity.entity.Order | Order | طلب |
+| admin.activity.entity.ShippingRate | Shipping rate | سعر شحن |
+| admin.activity.entity.SiteSettings | Site settings | إعدادات المتجر |
+| admin.activity.entity.ContactMessage | Contact message | رسالة عميل |
+
+### admin.orders
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.orders.title | Orders | الطلبات |
+| admin.orders.subtitle | Manage customer orders, track phone confirmation, and process cash on delivery. | إدارة طلبات العملاء، وتتبع التأكيد الهاتفي، ومعالجة الدفع عند الاستلام. |
+| admin.orders.placedAt | Placed {when} | أُنشئ {when} |
 | admin.orders.status.PENDING | Pending | قيد الانتظار |
 | admin.orders.status.CONFIRMED | Confirmed | تم التأكيد |
 | admin.orders.status.PROCESSING | Processing | قيد التجهيز |
@@ -133,21 +201,120 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.orders.oldAmountDue | Old amount due | المبلغ المستحق السابق |
 | admin.orders.newAmountDue | New amount due | المبلغ المستحق الجديد |
 | admin.orders.difference | Difference | الفرق |
+| admin.crud.cancel | Cancel | إلغاء |
+| admin.crud.customerMessages | Customer Messages | رسائل العملاء |
+| admin.crud.ordersEmpty | No orders found | لا توجد طلبات حتى الآن |
+| admin.crud.ordersFilterEmpty | No orders match the current filter criteria. Try clearing your search or status tabs. | لا توجد طلبات تطابق عوامل التصفية. جرّب تعديل البحث أو عوامل التصفية. |
+| admin.crud.orderTime | Order & Time | وقت الطلب |
+| admin.crud.destination | Destination | وجهة الشحن |
+| admin.crud.amountCollect | Amount to Collect | المبلغ المستحق عند التسليم |
+| admin.crud.confirmed | Confirmed | تم التأكيد |
+| admin.crud.toCollect | To collect: | المبلغ للتحصيل: |
+| admin.crud.searchOrders | Search by order #, customer, phone... | ابحث بالاسم أو الهاتف أو رقم الطلب... |
+| admin.crud.confirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
+| admin.crud.customerName | Customer Name | اسم العميل |
+| admin.crud.phoneNumber | Phone Number | رقم الهاتف |
+| admin.crud.emailAddress | Email Address | البريد الإلكتروني |
+| admin.crud.customerNotes | Customer Order Notes | ملاحظات العميل للطلب |
+| admin.crud.deliveryFee | Delivery Fee | رسوم الشحن |
+| admin.crud.cancelConfirm | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
+| admin.crud.customerSavings | Customer Savings | وفورات العميل |
+| admin.crud.customer | Customer | العميل |
+| admin.crud.phone | Phone Number | رقم الهاتف |
+| admin.crud.email | Email Address | البريد الإلكتروني |
+| admin.crud.customerOrderNotes | Customer Order Notes | ملاحظات العميل على الطلب |
+| admin.crud.cancelOrderQuestion | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
+| admin.crud.amountInEgp | Amount in EGP | المبلغ بالجنيه المصري |
+| admin.crud.productsSubtotal | Products Subtotal | إجمالي المنتجات |
+| admin.crud.deliveryFeeLabel | Delivery Fee | رسوم التوصيل |
+| admin.crud.totalCashDue | Total Cash Due on Delivery | إجمالي المبلغ النقدي عند الاستلام |
+| admin.crud.deliveryFeeNotRecorded | Delivery fee has not been recorded yet. | لم تُسجل رسوم التوصيل بعد. |
+| admin.crud.customerDetails | Customer Details | بيانات العميل |
+| admin.crud.cancelOrderTitle | Cancel Order #{orderNumber} | إلغاء الطلب رقم {orderNumber} |
+| admin.crud.recordCash | Record Cash Collected | تسجيل المبلغ المحصل |
+| admin.crud.amountCollectedPrompt | Confirm the cash amount collected from the courier or customer: | أكد المبلغ الذي استلمته من مندوب الشحن أو العميل: |
+| admin.crud.confirmCollected | Confirm Collected | تأكيد التحصيل |
+| admin.crud.shipOrderTitle | Mark Order #{orderNumber} as Shipped | تغيير حالة الطلب {orderNumber} إلى تم الشحن |
+| admin.crud.markShipped | Mark as Shipped | تأكيد الشحن |
+| admin.crud.courierName | Courier Name (optional) | اسم شركة الشحن (اختياري) |
+| admin.crud.trackingNumber | Tracking Number (optional) | رقم التتبع (اختياري) |
+| admin.crud.phoneConfirmation | Phone Confirmation | التأكيد بالتليفون |
+| admin.crud.timeline | Order Timeline | سجل الطلب |
+| admin.crud.paymentInfo | Payment Information | بيانات الدفع |
+| admin.crud.paymentStatus | Payment Status | حالة الدفع |
+| admin.crud.paymentMethod | Payment Method | طريقة الدفع |
+| admin.crud.callCount | Call attempts: {count} | عدد محاولات الاتصال: {count} |
+| admin.crud.deliveryAddress | Delivery Address | عنوان التوصيل |
+| admin.crud.itemsCount | {count, plural, one {# item} other {# items}} | {count, plural, zero {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}} |
+
+### admin.settings
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.settings.sendStatusEmails | Send status emails to customers | إرسال رسائل تحديث الحالة للعملاء |
 | admin.settings.enableDeliverySheet | Enable delivery sheet | تفعيل ورقة التوصيل |
 | admin.settings.ownerNotificationEmail | Owner notification email | بريد إشعارات المالك |
 | admin.settings.previewStore | Preview Store | معاينة المتجر |
 | admin.settings.refreshed | Settings saved — public storefront cache refreshed. | تم حفظ الإعدادات وتحديث واجهة المتجر. |
+| admin.crud.descriptionEnglish | Description (English) | الوصف بالإنجليزية |
+| admin.crud.settingsTitle | Store Settings & Homepage Control | إعدادات محتوى المتجر والهوية |
+| admin.crud.visible | Visible | ظاهر |
+| admin.crud.heroHeadline | Hero Headline (English) | العنوان الرئيسي بالإنجليزية |
+| admin.crud.heroSubtitle | Hero Subtitle / Description (English) | العنوان الفرعي بالإنجليزية |
+| admin.crud.primaryButton | Primary Button Text (English) | نص الزر الرئيسي بالإنجليزية |
+| admin.crud.primaryLink | Primary Button Link | رابط الزر الرئيسي |
+| admin.crud.secondaryButton | Secondary Button Text | نص الزر الثانوي |
+| admin.crud.secondaryLink | Secondary Button Link | رابط الزر الثانوي |
+| admin.crud.title | Title | العنوان |
+| admin.crud.description | Description | الوصف |
+| admin.crud.brandStory | POTION Brand Story Section | قصة POTION |
+| admin.crud.brandStoryHeading | Brand Story Heading (English) | عنوان القصة بالإنجليزية |
+| admin.crud.brandStoryProse | Brand Story Prose (English) | نص القصة بالإنجليزية |
+| admin.crud.lightSurface | Light Surface / Header | خلفية فاتحة / بيضاء |
+| admin.crud.footerBackground | Burgundy Footer Background | خلفية التذييل الوردية |
+| admin.crud.identity | Store Identity & Contact | هوية العلامة التجارية |
+| admin.crud.storeName | Store Name (English) | اسم المتجر بالإنجليزية |
+| admin.crud.tagline | Tagline | الشعار المختصر |
+| admin.crud.contactPhone | Contact Phone | هاتف التواصل |
+| admin.crud.contactEmail | Contact Email | بريد التواصل |
+| admin.crud.whatsappNumber | WhatsApp Number (digits with country code) | رقم واتساب مع رمز الدولة |
+| admin.crud.unsavedChanges | You have unsaved changes | لديك تغييرات غير محفوظة |
+| admin.crud.primaryButtonLink | Primary Button Link | رابط الزر الرئيسي |
+| admin.crud.secondaryButtonText | Secondary Button Text | نص الزر الثانوي |
+| admin.crud.secondaryButtonLink | Secondary Button Link | رابط الزر الثانوي |
+| admin.crud.brandStorySection | POTION Brand Story Section | قسم قصة POTION |
+| admin.crud.sendStatusEmails | Send status emails to customers | إرسال رسائل الحالة إلى العملاء |
+| admin.crud.enableDeliverySheet | Enable delivery sheet | تفعيل نموذج التسليم |
+| admin.crud.contactLog | Contact Log | سجل التواصل |
+| admin.crud.contactResult | Contact Result | نتيجة التواصل |
+| admin.crud.deliverySheetSubtitle | Cash on Delivery ? Delivery Sheet | الدفع عند الاستلام — نموذج التسليم |
+| admin.crud.titleField | Title | العنوان |
+| admin.crud.descriptionField | Description | الوصف |
+
+### admin.policies
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.policies.shipping | Shipping Policy | سياسة الشحن |
 | admin.policies.returns | Returns & Exchanges | سياسة الاسترجاع والاستبدال |
 | admin.policies.privacy | Privacy Policy | سياسة الخصوصية |
 | admin.policies.terms | Terms & Conditions | الشروط والأحكام |
+
+### admin.messages
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.messages.new | NEW | جديد |
 | admin.messages.replied | REPLIED | تم الرد |
 | admin.messages.archived | ARCHIVED | مؤرشف |
 | admin.messages.replyEmail | Reply Email | رد بالبريد |
 | admin.messages.replyWhatsApp | WhatsApp | واتساب |
 | admin.messages.archive | Archive | أرشفة |
+
+### admin.products
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | admin.products.title | Products | المنتجات |
 | admin.products.draftHidden | Draft (hidden) | مسودة (مخفي) |
 | admin.products.published | Published | منشور |
@@ -160,3596 +327,1142 @@ Generated from storefront source files on 2026-12-11. Inline keys use file:line 
 | admin.products.dryRunPreview | Dry-Run Preview | معاينة الاستيراد |
 | admin.products.slugConflict | This slug is already in use. | هذا الرابط مستخدم بالفعل. |
 | admin.products.bundleSchedule | Bundle Availability Schedule | فترة توفر الباقة |
+| admin.crud.products | Products | المنتجات |
+| admin.crud.product | Product | المنتج |
+| admin.crud.typeBrand | Type / Brand | النوع / العلامة التجارية |
+| admin.crud.priceStock | Price & Stock | السعر والمخزون |
+| admin.crud.visibility | Visibility | الظهور |
+| admin.crud.newItem | New | جديد |
+| admin.crud.slugSize | Slug / Size | المعرّف / الحجم |
+| admin.crud.lowStockThreshold | Low-Stock Alert Threshold | حد تنبيه المخزون المنخفض |
+| admin.crud.concentration | Concentration | التركيز |
+| admin.crud.gender | Gender | الجنس |
+| admin.crud.fragranceFamily | Fragrance Family (English) | عائلة العطر بالإنجليزية |
+| admin.crud.fragranceNotes | Fragrance Pyramid Notes | نفحات العطر |
+| admin.crud.variant | Variant | المتغير |
+| admin.crud.addNewProduct | Add New Product | إضافة منتج جديد |
+| admin.crud.productsHelp | Manage products, variants, bundles, draft visibility, and stock. | إدارة المنتجات والمتغيرات والباقات وحالة المسودة والمخزون. |
+| admin.crud.editProduct | Edit Product | تعديل المنتج |
+| admin.crud.bodyCareType | Body Care | العناية بالجسم |
+| admin.crud.bestSeller | Best Seller | الأكثر مبيعًا |
+| admin.crud.bestSellerHelp | Top seller badge | شارة المنتج الأكثر مبيعًا |
+| admin.crud.newArrival | New Arrival | وصل حديثًا |
+| admin.crud.newArrivalHelp | New badge | شارة منتج جديد |
+| admin.crud.fragrancePyramid | Fragrance Pyramid Notes | نفحات العطر |
+| admin.crud.productStep | Step 4: Product Specifications ({type}) | الخطوة 4: مواصفات المنتج ({type}) |
+| admin.crud.concentrationInput | Concentration | التركيز |
+| admin.crud.concentrationExample | e.g. Eau de Parfum, Extrait | مثال: ماء عطر، عطر مركز |
+| admin.crud.genderInput | Gender | الفئة |
+| admin.crud.fragranceFamilyEnglish | Fragrance Family (English) | عائلة العطر بالإنجليزية |
+| admin.crud.fragranceFamilyArabic | Fragrance Family (Arabic) | عائلة العطر بالعربية |
+| admin.crud.fragranceFamilyExample | e.g. Oriental Woody, Citrus Floral | مثال: خشبي شرقي، زهري حمضي |
+| admin.crud.variantsStep | Step 3: Sizes, Prices & Inventory | الخطوة 3: الأحجام والأسعار والمخزون |
+| admin.crud.variantsHelp | Configure volume/size options with independent pricing and inventory. | أضف خيارات الحجم مع سعر ومخزون مستقل لكل خيار. |
+| admin.crud.featured | Featured | مميز |
+| admin.crud.homepageGrid | Homepage grid | شبكة الصفحة الرئيسية |
+| admin.crud.csvChanged | Changed | تم التعديل |
+| admin.crud.csvUnchanged | Unchanged | بلا تغيير |
+| admin.crud.csvInvalid | Invalid | غير صالح |
+| admin.crud.csvStatus | Status | الحالة |
+| admin.crud.csvDetails | Details | التفاصيل |
+| admin.crud.csvRow | Row | الصف |
+
+### admin.topbar
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.topbar.portal | Admin Portal | بوابة الإدارة |
+| admin.topbar.notifications | Notifications | الإشعارات |
+| admin.topbar.recentOrders | Recent Orders | أحدث الطلبات |
+| admin.topbar.noRecentOrders | No recent orders | لا توجد طلبات حديثة |
+| admin.topbar.pendingNotice | {count, plural, one {# pending order requires action} other {# pending orders require action}} | {count, plural, zero {لا توجد طلبات معلقة} one {طلب واحد معلق يحتاج إلى إجراء} two {طلبان معلقان يحتاجان إلى إجراء} few {# طلبات معلقة تحتاج إلى إجراء} many {# طلبًا معلقًا يحتاج إلى إجراء} other {# طلب معلق يحتاج إلى إجراء}} |
+| admin.topbar.switchArabic | Switch dashboard to Arabic | التبديل إلى لوحة التحكم باللغة العربية |
+| admin.topbar.switchEnglish | Switch dashboard to English | التبديل إلى لوحة التحكم باللغة الإنجليزية |
+| admin.topbar.languageError | Could not change dashboard language. | تعذر تغيير لغة لوحة التحكم. |
+
+### admin.dashboard
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.dashboard.title | Dashboard | لوحة التحكم |
+| admin.dashboard.description | Overview of your store performance, revenue and recent orders. | نظرة عامة على أداء المتجر والطلبات والمنتجات. |
+| admin.dashboard.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
+| admin.dashboard.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
+| admin.dashboard.recentOrders | Recent Orders | أحدث الطلبات |
+| admin.dashboard.viewAll | View all orders | عرض كل الطلبات |
+| admin.dashboard.orderNumber | Order # | رقم الطلب |
+| admin.dashboard.customer | Customer | العميل |
+| admin.dashboard.total | Total | الإجمالي |
+| admin.dashboard.status | Status | الحالة |
+| admin.dashboard.date | Date | التاريخ |
+| admin.dashboard.noOrders | No recent orders. | لا توجد طلبات حتى الآن. |
+| admin.dashboard.totalOrders | Total Orders | إجمالي الطلبات |
+| admin.dashboard.pendingOrders | Pending Orders | الطلبات قيد الانتظار |
+| admin.dashboard.revenue | Revenue | الإيرادات |
+| admin.dashboard.activeProducts | Active Products | المنتجات النشطة |
+| admin.dashboard.lowStock | Low Stock | مخزون منخفض |
+| admin.dashboard.manageProducts | Manage Products | إدارة المنتجات |
+| admin.dashboard.viewOrders | View Orders | عرض الطلبات |
+| admin.dashboard.welcome | Welcome to your dashboard | مرحبًا بك في لوحة التحكم |
+| admin.dashboard.emptyHint | Add products and start receiving orders to see your stats here. | ستظهر هنا ملخصات المتجر والطلبات بعد بدء استقبال الطلبات. |
+| admin.dashboard.noOrdersYet | No orders yet | لا توجد طلبات بعد |
+| admin.dashboard.view | View | عرض |
+
+### admin.common
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.common.cancel | Cancel | إلغاء |
+| admin.common.save | Save | حفظ |
+| admin.common.search | Search | بحث |
+| admin.common.filter | Filter | تصفية |
+| admin.common.clear | Clear | مسح |
+| admin.common.loading | Loading... | جارٍ التحميل... |
+| admin.common.error | Something went wrong. | حدث خطأ. يرجى المحاولة مرة أخرى. |
+| admin.common.confirm | Confirm | تأكيد |
+| admin.common.delete | Delete | حذف |
+| admin.common.edit | Edit | تعديل |
+| admin.common.actions | Actions | الإجراءات |
+| admin.common.previous | Previous | السابق |
+| admin.common.next | Next | التالي |
+| admin.common.pageOf | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
+| admin.common.yes | Yes | نعم |
+| admin.common.no | No | لا |
+| admin.common.close | Close | إغلاق |
+
+### admin.sidebar
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.sidebar.more | More | المزيد |
+| admin.sidebar.moreSections | More admin sections | أقسام إضافية |
+
+### admin.login
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.login.title | Secure Administrator Sign In | تسجيل الدخول إلى لوحة التحكم |
+| admin.login.email | Email Address | البريد الإلكتروني |
+| admin.login.password | Password | كلمة المرور |
+| admin.login.authenticating | Authenticating... | جارٍ تسجيل الدخول... |
+| admin.login.submit | Enter Dashboard | تسجيل الدخول |
+| admin.login.invalid | Invalid email or password | البريد الإلكتروني أو كلمة المرور غير صحيحة. |
+| admin.login.tooMany | Too many failed attempts. Please try again in 15 minutes. | محاولات كثيرة. يرجى المحاولة بعد 15 دقيقة. |
+| admin.login.network | Could not reach the server. Check your connection and try again. | تعذر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى. |
+| admin.login.emailRequired | Email is required. | يرجى إدخال البريد الإلكتروني. |
+| admin.login.emailInvalid | Enter a valid email address. | يرجى إدخال بريد إلكتروني صحيح. |
+| admin.login.passwordRequired | Password is required. | يرجى إدخال كلمة المرور. |
+
+### admin.charts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.charts.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
+| admin.charts.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
+
+### admin.events
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.events.statusChanged | Status changed from {from} to {to} | تغيرت حالة الطلب من {from} إلى {to} |
+| admin.events.confirmedByPhone | Order confirmed with customer | تم تأكيد الطلب عبر الهاتف |
+| admin.events.paymentCollected | Payment collected: {amount} EGP | تم تسجيل تحصيل {amount} جنيه |
+| admin.events.paymentCollectedDelivery | Payment collected on delivery: {amount} EGP | تم تسجيل تحصيل {amount} جنيه عند التسليم |
+| admin.events.deliveryFeeChanged | Delivery fee updated to {amount} EGP | تم تحديث رسوم الشحن إلى {amount} جنيه |
+| admin.events.deliveryFeeCleared | Delivery fee cleared (pending) | تم حذف رسوم الشحن المخصصة |
+| admin.events.shippedWithCourier | Shipment details saved for {courier} | تم شحن الطلب عبر {courier} |
+| admin.events.contactLogged | Customer contact logged: {result} | تم تسجيل محاولة التواصل: {result} |
+| admin.events.contactResult.ANSWERED | Call answered | تم الرد |
+| admin.events.contactResult.NO_ANSWER | No answer | لا يوجد رد |
+| admin.events.contactResult.BUSY | Line busy | الخط مشغول |
+| admin.events.contactResult.WRONG_NUMBER | Wrong number | رقم غير صحيح |
+| admin.events.contactLoggedWithNote | Customer contact logged: {result}. Note: {notes} | تم تسجيل محاولة التواصل: {result}، ملاحظة: {notes} |
+| admin.events.shippedDetails | Shipping details saved ? courier: {courier}, tracking: {trackingNumber} | تم شحن الطلب عبر {courier}، رقم التتبع: {trackingNumber} |
+
+### admin.confirm
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.confirm.yes | Confirm | تأكيد |
+| admin.confirm.no | Cancel | إلغاء |
+
+### admin.brands
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.crud.newBrand | newBrand | علامة تجارية جديدة |
+| admin.crud.brandNameEnglish | Brand Name (English) * | اسم العلامة التجارية بالإنجليزية * |
+| admin.crud.urlSlug | URL Slug * | معرّف الرابط * |
+| admin.crud.ownLine | POTION Own Line | من مجموعة POTION الخاصة |
+| admin.crud.brandName | Brand Name | اسم العلامة التجارية |
+| admin.crud.storefrontPreview | Storefront Brands Dropdown Preview | معاينة العلامات التجارية النشطة في المتجر |
+| admin.crud.failedBrands | Failed to load brands | تعذر تحميل العلامات التجارية |
+| admin.crud.brandLoadError | There was an error loading brand information. Please check your connection and try again. | حدث خطأ أثناء تحميل بيانات العلامات التجارية. تحقق من اتصالك وحاول مرة أخرى. |
+
+### admin.shared
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.crud.activeStatus | Active Status | حالة النشاط |
+| admin.crud.order | Order | الترتيب |
+| admin.crud.logo | Logo | الشعار |
+| admin.crud.type | Type | النوع |
+| admin.crud.status | Status | الحالة |
+| admin.crud.actions | Actions | الإجراءات |
+| admin.crud.activeBrandsOrder | Active brands in display order | الترتيب النشط حسب العرض |
+| admin.crud.noActiveBrands | No active brands. | لا توجد علامات تجارية نشطة. |
+| admin.crud.name | Name | الاسم |
+| admin.crud.slug | Slug | معرّف الرابط |
+| admin.crud.image | Image | الصورة |
+| admin.crud.uploaded | Uploaded | تم الرفع |
+| admin.crud.none | None | لا يوجد |
+| admin.crud.save | Save | حفظ |
+| admin.crud.noMatch | No match | لا توجد نتائج |
+| admin.crud.items | Items | المنتجات |
+| admin.crud.view | View | عرض |
+| admin.crud.copied | Copied {orderNumber} | تم نسخ {orderNumber} |
+| admin.crud.previous | Previous | السابق |
+| admin.crud.next | Next | التالي |
+| admin.crud.page | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
+| admin.crud.allTypes | All Types | كل الأنواع |
+| admin.crud.perfumes | Perfumes | العطور |
+| admin.crud.skincare | Skincare | العناية بالبشرة |
+| admin.crud.bodyCare | Body Care | العناية بالجسم |
+| admin.crud.giftSets | Gift Sets | مجموعات الهدايا |
+| admin.crud.bundles | Bundles | الباقات |
+| admin.crud.allBrands | All Brands | كل العلامات التجارية |
+| admin.crud.allCategories | All Categories | كل الفئات |
+| admin.crud.allStatuses | All Statuses | كل الحالات |
+| admin.crud.published | Published | منشور |
+| admin.crud.draftHidden | Draft (hidden) | مسودة (مخفي) |
+| admin.crud.changed | Changed | تم التعديل |
+| admin.crud.unchanged | Unchanged | بلا تغيير |
+| admin.crud.invalid | Invalid | غير صالح |
+| admin.crud.row | Row | صف |
+| admin.crud.details | Details | التفاصيل |
+| admin.crud.startsAt | Starts At | يبدأ في |
+| admin.crud.endsAt | Ends At | ينتهي في |
+| admin.crud.unisex | Unisex | للجنسين |
+| admin.crud.men | Men | للرجال |
+| admin.crud.women | Women | للنساء |
+| admin.crud.topNotes | Top Notes ? English | النفحات العليا بالإنجليزية |
+| admin.crud.heartNotes | Heart Notes ? English | النفحات الوسطى بالإنجليزية |
+| admin.crud.baseNotes | Base Notes ? English | النفحات الأساسية بالإنجليزية |
+| admin.crud.skinHair | Target Skin / Hair Type (English) | نوع البشرة / الشعر بالإنجليزية |
+| admin.crud.ingredients | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
+| admin.crud.howToUse | How To Use (English) | طريقة الاستخدام بالإنجليزية |
+| admin.crud.recommendedImage | Recommended image size & aspect ratio | ارفع صورًا مربعة واضحة للمنتج |
+| admin.crud.coverAlt | Cover Image Alt Text (English) | النص البديل للغلاف بالإنجليزية |
+| admin.crud.coverAltAr | Cover Image Alt Text (Arabic) | النص البديل للغلاف بالعربية |
+| admin.crud.stockHistory | Stock History | سجل تغييرات المخزون |
+| admin.crud.whenEgypt | When (Egypt) | موعد مصر (القاهرة) |
+| admin.crud.change | Change | التغيير |
+| admin.crud.reason | Reason | السبب |
+| admin.crud.actorOrder | Actor / Order | المستخدم / الترتيب |
+| admin.crud.attentionItems | Order Attention Items: | عناصر تحتاج إلى مراجعة: |
+| admin.crud.courier | Courier: | شركة الشحن: |
+| admin.crud.tracking | Tracking: | رقم التتبع: |
+| admin.crud.subtotalProducts | Products Subtotal | إجمالي المنتجات |
+| admin.crud.discount | Discount | الخصم |
+| admin.crud.oldAmount | Old amount due: | المبلغ السابق: |
+| admin.crud.newAmount | New amount due: | المبلغ الجديد: |
+| admin.crud.difference | Difference: | الفرق: |
+| admin.crud.cashDue | Total Cash Due on Delivery | المبلغ النقدي المستحق عند التسليم |
+| admin.crud.amountEGP | Amount in EGP | المبلغ بالجنيه المصري |
+| admin.crud.courierOptional | Courier Name (optional) | اسم شركة الشحن (اختياري) |
+| admin.crud.trackingOptional | Tracking Number (optional) | رقم التتبع (اختياري) |
+| admin.crud.filter | Filter | تصفية |
+| admin.crud.updating | Updating... | جارٍ التحديث... |
+| admin.crud.newest | Newest First | الأحدث أولًا |
+| admin.crud.oldest | Oldest First | الأقدم أولًا |
+| admin.crud.highest | Highest Amount | الأعلى سعرًا |
+| admin.crud.lowest | Lowest Amount | الأقل سعرًا |
+| admin.crud.deliverySheet | Printable A5 Delivery Sheet | نموذج تسليم قابل للطباعة بحجم A5 |
+| admin.crud.deliveryNotes | Delivery Notes | ملاحظات التوصيل |
+| admin.crud.burgundyFooter | Burgundy Footer Background | خلفية التذييل باللون العنابي |
+| admin.crud.recentEvents | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
+| admin.crud.noStockEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
+| admin.crud.reasonManual | Manual Edit | تعديل يدوي |
+| admin.crud.reasonReserved | Order Reserved | حجز طلب |
+| admin.crud.reasonCancelled | Order Cancelled | إلغاء طلب |
+| admin.crud.reasonReopened | Order Reopened | إعادة فتح طلب |
+| admin.crud.reasonCsv | CSV Import | استيراد CSV |
+| admin.crud.noMatchingProducts | No matching products available for this side. | لا توجد منتجات متاحة لهذا الاختيار. |
+| admin.crud.add | Add | إضافة |
+| admin.crud.singleBundlePrice | Single Bundle Price (EGP) * | سعر الباقة (بالجنيه) * |
+| admin.crud.examplePrice | e.g. 799 | مثال: 799 |
+| admin.crud.wholeBundlePrice | One price for the whole bundle. Stored on the default variant. | سعر واحد للباقة كاملة. يُحفظ في الحجم الافتراضي. |
+| admin.crud.regularComponentTotal | Regular Component Total | إجمالي الأسعار الأصلية |
+| admin.crud.componentTotalHelp | Sum of components bought separately | مجموع أسعار المنتجات عند شرائها منفردة |
+| admin.crud.savePercent | Save {percent}% | وفّر {percent}٪ |
+| admin.crud.lowerThanRegular | Guaranteed lower than regular purchase price | السعر أقل من سعر الشراء المنفرد |
+| admin.crud.typeSpecific | Type-specific attributes displayed on the storefront product page (English \| Arabic). | تظهر هذه المواصفات حسب نوع المنتج في صفحة المتجر (بالإنجليزية والعربية). |
+| admin.crud.topNotesEnglish | Top Notes — English | النفحات العليا بالإنجليزية |
+| admin.crud.topNotesArabic | Top Notes — Arabic | النفحات العليا بالعربية |
+| admin.crud.heartNotesEnglish | Heart Notes — English | النفحات الوسطى بالإنجليزية |
+| admin.crud.heartNotesArabic | Heart Notes — Arabic | النفحات الوسطى بالعربية |
+| admin.crud.baseNotesEnglish | Base Notes — English | النفحات الأساسية بالإنجليزية |
+| admin.crud.baseNotesArabic | Base Notes — Arabic | النفحات الأساسية بالعربية |
+| admin.crud.skinHairEnglish | Target Skin / Hair Type (English) | نوع البشرة أو الشعر بالإنجليزية |
+| admin.crud.skinHairArabic | Target Skin / Hair Type (Arabic) | نوع البشرة أو الشعر بالعربية |
+| admin.crud.ingredientsEnglish | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
+| admin.crud.ingredientsArabic | Key Ingredients (Arabic) | المكونات الرئيسية بالعربية |
+| admin.crud.howToUseEnglish | How To Use (English) | طريقة الاستخدام بالإنجليزية |
+| admin.crud.howToUseArabic | How To Use (Arabic) | طريقة الاستخدام بالعربية |
+| admin.crud.stockEvents | Stock History | سجل تغييرات المخزون |
+| admin.crud.noEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
+| admin.crud.eventCount | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
+| admin.crud.when | When (Egypt) | التوقيت في مصر (القاهرة) |
+| admin.crud.startDate | Starts At | يبدأ في |
+| admin.crud.endDate | Ends At | ينتهي في |
+| admin.crud.stockThreshold | Low-Stock Alert Threshold | حد تنبيه انخفاض المخزون |
+| admin.crud.orderConfirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
+| admin.crud.scheduleOptional | Bundle Availability Schedule (Optional) | جدول إتاحة الباقة (اختياري) |
+| admin.crud.scheduleHelp | Outside this window, the bundle is hidden from the storefront and rejected at cart/checkout. | خارج هذه الفترة، لن تظهر الباقة في المتجر ولن يمكن إتمام شرائها. |
+| admin.crud.addSize | Add Size | إضافة حجم |
+| admin.crud.restoreInventory | All reserved inventory will be automatically restored to stock. | ستُعاد كل الكميات المحجوزة إلى المخزون تلقائيًا. |
+| admin.crud.markCancelled | The customer order will be marked CANCELLED. | ستتغير حالة الطلب إلى ملغي. |
+| admin.crud.back | Back | رجوع |
+| admin.crud.confirmCancellation | Confirm Cancellation | تأكيد الإلغاء |
+| admin.crud.shipPrompt | Optionally enter courier and tracking details. They will appear on the tracking page and shipped email. | أدخل بيانات شركة الشحن ورقم التتبع اختياريًا. ستظهر في صفحة التتبع ورسالة الشحن. |
+| admin.crud.notes | Notes | ملاحظات |
+| admin.crud.saveNote | Save Note | حفظ الملاحظة |
+| admin.crud.addNote | Add an internal note... | أضف ملاحظة داخلية... |
+| admin.crud.haircare | Haircare | العناية بالشعر |
+| admin.crud.tryAgain | Try Again | حاول مرة أخرى |
+| admin.crud.amountDueOnDelivery | Amount Due on Delivery | المبلغ المستحق عند الاستلام |
+| admin.crud.inStock | in stock | في المخزون |
+| admin.crud.other | Other | أخرى |
+| admin.crud.noChanges | No changes | لا توجد تغييرات |
+| admin.crud.brandFieldName | Name | الاسم |
+| admin.crud.brandFieldSlug | Slug | معرّف الرابط |
+| admin.crud.discountLabel | Discount | الخصم |
+
+### admin.categories
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.crud.newCategory | New Category | فئة جديدة |
+| admin.crud.nameEnglish | Name (English) * | الاسم بالإنجليزية * |
+| admin.crud.categoryName | Category | الفئة |
+
+### admin.shipping
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.crud.shippingTitle | Shipping prices & delivery windows | إعداد أسعار الشحن حسب المحافظة |
+| admin.crud.allGovernorates | All Governorates | كل المحافظات |
+| admin.crud.feeMissing | Delivery fee has not been recorded yet. | لم يُضبط سعر الشحن بعد. |
+| admin.crud.shippingAddress | Shipping Address | عنوان الشحن |
+| admin.crud.shippingAddressLabel | Shipping Address | عنوان الشحن |
+
+### admin.bundles
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.crud.potionOwnLine | POTION Own Line | منتجات POTION الخاصة |
+| admin.crud.potionOwnLineHelp | Bundle products manufactured by POTION | باقات من منتجات تصنعها POTION |
+| admin.crud.partnerBrand | Original Partner Brand | علامة تجارية شريكة |
+| admin.crud.partnerBrandHelp | Bundle products from one selected partner brand | باقة من منتجات علامة تجارية شريكة واحدة |
+| admin.crud.selectPartner | Select Partner Brand * | اختر علامة تجارية شريكة * |
+| admin.crud.choosePartner | Choose a partner brand… | اختر علامة تجارية شريكة… |
+| admin.crud.addComponents | Add Component Products | إضافة منتجات إلى الباقة |
+| admin.crud.pickVariants | Pick variants from {brand} | اختر الأحجام من {brand} |
+| admin.crud.selectedLines | {count, plural, one {# component line selected} other {# component lines selected}} | {count, plural, zero {لم تُحدد منتجات} one {منتج واحد محدد} two {منتجان محددان} few {# منتجات محددة} many {# منتجًا محددًا} other {# منتج محدد}} |
+| admin.crud.selectProductSize | Select Product & Size | اختر المنتج والحجم |
+| admin.crud.chooseVariant | Choose a product variant… | اختر حجم المنتج… |
+| admin.crud.qtyBundle | Qty per Bundle | الكمية في الباقة |
+| admin.crud.breakdown | {count, plural, one {Bundle Component Breakdown (# line)} other {Bundle Component Breakdown (# lines)}} | {count, plural, zero {تفاصيل منتجات الباقة: لا توجد منتجات} one {تفاصيل منتج واحد في الباقة} two {تفاصيل منتجين في الباقة} few {تفاصيل # منتجات في الباقة} many {تفاصيل # منتجًا في الباقة} other {تفاصيل # منتج في الباقة}} |
+| admin.crud.derivedStock | Derived Available Stock: | المخزون المتاح حسب المكونات: |
+| admin.crud.bundleCount | {count, plural, one {# bundle} other {# bundles}} | {count, plural, zero {لا توجد باقات} one {باقة واحدة} two {باقتان} few {# باقات} many {# باقة} other {# باقة}} |
+| admin.crud.regularPriceLine | Regular: {price} EGP × {quantity} = {total} EGP | السعر الأصلي: {price} جنيه × {quantity} = {total} جنيه |
+| admin.crud.effectivePrice | Effective: {price} EGP each | سعر الوحدة: {price} جنيه |
+| admin.crud.lineTotal | Line Total: {total} EGP | إجمالي المنتج: {total} جنيه |
+| admin.crud.removeBundle | Remove from bundle | إزالة من الباقة |
+
+### admin.toasts
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.toasts.brandNameRequired | Brand name is required | اسم العلامة التجارية مطلوب |
+| admin.toasts.brandCreated | Brand created successfully | تم إنشاء العلامة التجارية |
+| admin.toasts.brandUpdated | Brand updated successfully | تم تحديث العلامة التجارية |
+| admin.toasts.brandDeactivated | Brand deactivated | تم إيقاف العلامة التجارية |
+| admin.toasts.brandActivated | Brand activated | تم تفعيل العلامة التجارية |
+| admin.toasts.brandDeleted | Brand deleted | تم حذف العلامة التجارية |
+| admin.toasts.brandDeleteFailed | Failed to delete brand | تعذر حذف العلامة التجارية |
+| admin.toasts.brandMoveDeleteFailed | Failed to move products and delete brand | تعذر نقل المنتجات وحذف العلامة التجارية |
+| admin.toasts.brandMovedDeleted | Moved {count} product(s) and deleted brand | تم نقل {count} منتجًا وحذف العلامة التجارية |
+| admin.toasts.categoryCreated | Category created | تم إنشاء الفئة |
+| admin.toasts.categoryUpdated | Category updated | تم تحديث الفئة |
+| admin.toasts.categoryDeleted | Category deleted | تم حذف الفئة |
+| admin.toasts.categoryDeleteFailed | Failed to delete | تعذر الحذف |
+| admin.toasts.categoryMoveDeleteFailed | Failed to move & delete | تعذر النقل والحذف |
+| admin.toasts.categoryMovedDeleted | Moved {count} product(s) and deleted category | تم نقل {count} منتجًا وحذف الفئة |
+| admin.toasts.settingsSaved | Settings saved successfully | تم حفظ الإعدادات |
+| admin.toasts.settingsSaveFailed | Failed to save settings | تعذر حفظ الإعدادات |
+| admin.toasts.policiesLoadFailed | Failed to load policies | تعذر تحميل السياسات |
+| admin.toasts.policySaveFailed | Failed to save policy | تعذر حفظ السياسة |
+| admin.toasts.policySaved | Saved {name} and refreshed public page | تم حفظ {name} وتحديث الصفحة العامة |
+| admin.toasts.csvTooLarge | CSV file exceeds the 2 MB limit. | ملف CSV يتجاوز حد 2 ميجابايت. |
+| admin.toasts.csvSelectFirst | Please select a CSV file first. | يرجى اختيار ملف CSV أولًا. |
+| admin.toasts.csvPreviewFailed | Failed to preview CSV | تعذر معاينة ملف CSV |
+| admin.toasts.csvImportFailed | Failed to commit CSV import | تعذر تنفيذ استيراد CSV |
+| admin.toasts.csvImported | Imported: {products} new products, {variants} new variants, {updated} updated variants | تم الاستيراد: {products} منتج جديد، {variants} متغير جديد، {updated} متغير محدّث |
+| admin.toasts.productNeedVariant | A product must have at least one size variant | يجب أن يحتوي المنتج على حجم واحد على الأقل |
+| admin.toasts.productNeedImage | Please provide at least one product image | يرجى إضافة صورة واحدة للمنتج على الأقل |
+| admin.toasts.bundleNeedComponents | A bundle must contain at least 2 distinct component products | يجب أن تحتوي الباقة على منتجين مختلفين على الأقل |
+| admin.toasts.bundleNeedPrice | Please enter a valid bundle price greater than 0 | يرجى إدخال سعر باقة أكبر من صفر |
+| admin.toasts.variantNeedName | All variant sizes must be named | يجب تسمية كل أحجام المتغيرات |
+| admin.toasts.variantNeedPrice | All variant prices must be greater than 0 | يجب أن يكون سعر كل متغير أكبر من صفر |
+| admin.toasts.productSaveFailed | Failed to save product | تعذر حفظ المنتج |
+| admin.toasts.productUpdated | Product updated | تم تحديث المنتج |
+| admin.toasts.productSavedDraft | Product saved as draft | حُفظ المنتج كمسودة |
+| admin.toasts.formCheckField | Check {field} | راجع الحقل {field} |
+| admin.toasts.uploadMaxImages | You can upload at most {count} images | يمكن رفع {count} صور كحد أقصى |
+| admin.toasts.uploadEmpty | The selected file is empty. | الملف المحدد فارغ. |
+| admin.toasts.uploadTooLarge | Image is too large ({size} MB). The maximum is {maximum}. | حجم الصورة كبير جدًا ({size} ميجابايت). الحد الأقصى {maximum}. |
+| admin.toasts.uploadLimitExceeded | Image exceeds the {maximum} upload limit. | تتجاوز الصورة الحد الأقصى للرفع وهو {maximum}. |
+| admin.toasts.uploadFailed | Upload failed | تعذر رفع الملف |
+| admin.toasts.uploadCount | Uploaded {count} image(s) | تم رفع {count} صورة |
+| admin.toasts.imageUploaded | Image uploaded | تم رفع الصورة |
+| admin.toasts.imageUploadFailed | Failed to upload image | تعذر رفع الصورة |
+| admin.toasts.orderCopied | Order number copied | تم نسخ رقم الطلب |
+| admin.toasts.addressCopied | Address copied | تم نسخ العنوان |
+| admin.toasts.orderStatusChanged | Order status changed to {status} | تغيرت حالة الطلب إلى {status} |
+| admin.toasts.updateFailed | Update failed | تعذر التحديث |
+| admin.toasts.deliveryFeeUpdated | Delivery fee updated | تم تحديث رسوم التوصيل |
+| admin.toasts.feeUpdateFailed | Fee update failed | تعذر تحديث الرسوم |
+| admin.toasts.orderConfirmedPhone | Order confirmed with customer | تم تأكيد الطلب مع العميل |
+| admin.toasts.confirmationFailed | Confirmation failed | تعذر التأكيد |
+| admin.toasts.noteSaved | Note saved | تم حفظ الملاحظة |
+| admin.toasts.noteFailed | Note failed | تعذر حفظ الملاحظة |
+| admin.toasts.callLogged | Call result logged | تم تسجيل نتيجة المكالمة |
+| admin.toasts.logFailed | Log failed | تعذر التسجيل |
+| admin.toasts.paymentCollected | Payment marked collected | تم تسجيل تحصيل المبلغ |
+| admin.toasts.paymentUpdateFailed | Payment update failed | تعذر تحديث الدفع |
+| admin.toasts.emailResent | Email resent successfully | أُعيد إرسال البريد |
+| admin.toasts.resendFailed | Resend failed | تعذر إعادة الإرسال |
+| admin.toasts.enterValidPrice | Enter a valid price first | أدخل سعرًا صحيحًا أولًا |
+| admin.toasts.selectGovernorates | Select at least one governorate first | اختر محافظة واحدة على الأقل أولًا |
+| admin.toasts.enterEveryPrice | Please enter a price for every active governorate or switch it off. | أدخل سعرًا لكل محافظة مفعّلة أو أوقفها. |
+| admin.toasts.shippingSaved | Shipping prices saved | تم حفظ أسعار الشحن |
+| admin.toasts.bulkFailed | Bulk action failed | تعذر تنفيذ الإجراء الجماعي |
+| admin.toasts.bulkComplete | Bulk {action} complete | اكتمل الإجراء الجماعي: {action} |
+| admin.toasts.statusUpdateFailed | Failed to update status | تعذر تحديث الحالة |
+| admin.toasts.publishedNamed | Published "{name}" | نُشر "{name}" |
+| admin.toasts.draftNamed | Moved "{name}" to Draft (hidden) | نُقل "{name}" إلى المسودة (مخفي) |
+| admin.toasts.duplicateFailed | Duplicate failed | تعذر النسخ |
+| admin.toasts.duplicatedNamed | Duplicated "{name}" | تم نسخ "{name}" |
+| admin.toasts.deleteFailed | Delete failed | تعذر الحذف |
+| admin.toasts.deletedNamed | Deleted "{name}" | تم حذف "{name}" |
+| admin.toasts.quickEditInvalid | Enter a valid positive price and non-negative integer stock. | أدخل سعرًا موجبًا ومخزونًا صحيحًا غير سالب. |
+| admin.toasts.quickEditFailed | Quick edit failed | تعذر التعديل السريع |
+| admin.toasts.variantUpdated | Variant updated | تم تحديث المتغير |
+| admin.toasts.messageStatus | Marked as {status} | عُلّمت كـ {status} |
+| admin.toasts.messageUpdateFailed | Failed to update message | تعذر تحديث الرسالة |
+| admin.toasts.messageDeleted | Message deleted | تم حذف الرسالة |
+| admin.toasts.messageDeleteFailed | Failed to delete message | تعذر حذف الرسالة |
+| admin.toasts.contactSent | Your message has been sent. | تم إرسال رسالتك. |
+| admin.toasts.contactFailed | We could not send your message. Please try again. | تعذر إرسال الرسالة. يرجى المحاولة مرة أخرى. |
+| admin.toasts.locationCopied | Location link copied to clipboard | تم نسخ رابط الموقع |
+| admin.toasts.locationCopyFailed | Could not copy link | تعذر نسخ الرابط |
+| admin.toasts.cartSyncFailed | We couldn't refresh your cart. Prices and availability are confirmed when you place the order. | تعذر تحديث السلة. تُؤكد الأسعار والتوفر عند إرسال الطلب. |
+| admin.toasts.cartMoreChanges | {count, plural, one {…and # more change to your cart.} other {…and # more changes to your cart.}} | {count, plural, zero {لا توجد تغييرات إضافية في السلة.} one {…وتغيير إضافي واحد في السلة.} two {…وتغييران إضافيان في السلة.} few {…و# تغييرات إضافية في السلة.} many {…و# تغييرًا إضافيًا في السلة.} other {…و# تغيير إضافي في السلة.}} |
+
+### emails
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
 | emails.orderConfirmedSubject | Your POTION order #{orderNumber} is received | تم استلام طلبك من POTION رقم #{orderNumber} |
 | emails.orderStatusSubject | Update on your POTION order #{orderNumber} | تحديث بخصوص طلبك من POTION رقم #{orderNumber} |
 
-## Inline Arabic strings by screen
-
-All source lines containing inline Arabic literals are listed below. English source is read from the bilingual expression or the closest English sibling literal in the same component (including adjacent FAQ question and answer fields).
-
-### Shared storefront
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/error.tsx:29</code> | Something went wrong | حدث خطأ ما |
-| <code>app/(store)/[locale]/error.tsx:32</code> | We couldn | تعذر تحميل الصفحة حاليًا. يرجى المحاولة مرة أخرى أو التواصل مع دعم ${BRAND_NAME} إذا استمرت المشكلة. |
-| <code>app/(store)/[locale]/error.tsx:39</code> | Try again | حاول مرة أخرى |
-| <code>app/(store)/[locale]/layout.tsx:52</code> | Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide. | عطور فاخرة ومنتجات عناية وباقات مختارة تُصنع في مصر، مع الدفع عند الاستلام والتوصيل إلى جميع المحافظات. |
-| <code>app/(store)/[locale]/not-found.tsx:14</code> | Page Not Found | الصفحة غير موجودة |
-| <code>app/(store)/[locale]/not-found.tsx:18</code> | The page you are looking for does not exist or may have been moved. | الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. |
-| <code>app/(store)/[locale]/not-found.tsx:22</code> | Return Home | العودة للرئيسية |
-| <code>components/store/BestSellersSection.tsx:254</code> | Curated Picks | اختيارات مختارة |
-| <code>components/store/BestSellersSection.tsx:260</code> | Featured product collections | مجموعات المنتجات المميزة |
-| <code>components/store/BestSellersSection.tsx:274</code> | Best Sellers | الأكثر مبيعًا |
-| <code>components/store/BestSellersSection.tsx:288</code> | New Arrivals | وصل حديثًا |
-| <code>components/store/BestSellersSection.tsx:293</code> | Discover the pieces worth adding to your collection. | اكتشف المنتجات التي تستحق إضافتها إلى مجموعتك. |
-| <code>components/store/BestSellersSection.tsx:310</code> | Best Sellers products | المنتجات الأكثر مبيعًا |
-| <code>components/store/BestSellersSection.tsx:311</code> | New Arrivals products | المنتجات الجديدة |
-| <code>components/store/BestSellersSection.tsx:351</code> | Previous products | المنتجات السابقة |
-| <code>components/store/BestSellersSection.tsx:368</code> | Next products | المنتجات التالية |
-| <code>components/store/BestSellersSection.tsx:399</code> | View All Products | عرض كل المنتجات |
-| <code>components/store/Breadcrumbs.tsx:20.1</code> | , Products: | الرئيسية |
-| <code>components/store/Breadcrumbs.tsx:20.2</code> | , Bundles: | المنتجات |
-| <code>components/store/Breadcrumbs.tsx:20.3</code> | , Brands: | الباقات |
-| <code>components/store/Breadcrumbs.tsx:20.4</code> | , About: | العلامات التجارية |
-| <code>components/store/Breadcrumbs.tsx:20.5</code> | , Products: | عن بوتشن |
-| <code>components/store/Breadcrumbs.tsx:23</code> | Breadcrumbs | مسار التنقل |
-| <code>components/store/Breadcrumbs.tsx:31</code> | sr-only | الرئيسية |
-| <code>components/store/CartDrawer.tsx:109</code> | Remove item | إزالة المنتج |
-| <code>components/store/CartDrawer.tsx:138</code> | Decrease quantity | تقليل الكمية |
-| <code>components/store/CartDrawer.tsx:147</code> | Increase quantity | زيادة الكمية |
-| <code>components/store/CartIcon.tsx:27</code> | View Shopping Cart | عرض سلة التسوق |
-| <code>components/store/CategorySection.tsx:44</code> | text-xs uppercase tracking-[0.3em] text-primary/70 | تصفح المنتجات |
-| <code>components/store/CategorySection.tsx:45</code> | mt-3 font-sans text-primary text-3xl md:text-5xl | المجموعات |
-| <code>components/store/CategorySection.tsx:76</code> | : cat._count.products === 1 ? | منتج |
-| <code>components/store/CategorySection.tsx:121</code> | : cat._count.products === 1 ? | منتج |
-| <code>components/store/CategorySection.tsx:140</code> | Previous categories | الفئات السابقة |
-| <code>components/store/CategorySection.tsx:151</code> | Page | صفحة |
-| <code>components/store/CategorySection.tsx:167</code> | Next categories | الفئات التالية |
-| <code>components/store/FaqSection.tsx:18</code> | How does Cash on Delivery (COD) work? | كيف يعمل الدفع عند الاستلام؟ |
-| <code>components/store/FaqSection.tsx:22</code> | All orders on POTION are paid exclusively via Cash on Delivery. You do not enter any credit card or online payment details. Simply enter your delivery address and mobile number at checkout; you inspect your package and pay the exact order total in cash directly to the courier upon delivery. | جميع الطلبات في بوتشن تُدفع حصريًا عند الاستلام دون الحاجة لبطاقة ائتمان. أدخل عنوانك ورقم هاتفك عند إتمام الطلب، وافحص طردك وادفع الإجمالي نقدًا لمندوب التوصيل. |
-| <code>components/store/FaqSection.tsx:26</code> | How is the delivery fee calculated? | كيف تُحتسب رسوم الشحن؟ |
-| <code>components/store/FaqSection.tsx:30</code> | Delivery fees are set transparently per Egyptian governorate and added directly to your order summary at checkout. Shipping is never hidden and never free; Cairo & Giza typically deliver within 24–48 hours, while Alexandria, Delta and Upper Egypt arrive within 2–4 business days. | تُحدد رسوم الشحن بشفافية حسب كل محافظة في مصر وتُضاف مباشرة إلى ملخص الطلب. تصل طلبات القاهرة والجيزة عادةً خلال 24-48 ساعة، والإسكندرية والدلتا والصعيد خلال 2-4 أيام عمل. |
-| <code>components/store/FaqSection.tsx:34</code> | Are your partner-brand perfumes 100% original? | هل عطور العلامات الشريكة أصلية 100%؟ |
-| <code>components/store/FaqSection.tsx:38</code> | Yes, absolutely. POTION carries authentic, factory-sealed perfumes from esteemed original houses (including Musal Assaf, Abraq, and others). We never sell counterfeit, replica, or tester grades. Every bottle arrives with its genuine batch codes and original manufacturer packaging. | نعم بالتأكيد. توفر بوتشن عطورًا أصلية مختومة من المصنع من أرقى الدور العالمية والمحلية، ولا نبيع أي تقليد أو تستر، وتصل كل زجاجة برقم التشغيلة الأصلي. |
-| <code>components/store/FaqSection.tsx:42</code> | What is the POTION House Line? | ما هو خط إنتاج بوتشن الخاص؟ |
-| <code>components/store/FaqSection.tsx:46</code> | POTION manufactures its own exclusive line of perfumes, advanced skincare, and hair & body elixirs right here in Egypt. We formulate with premium imported fragrance oils and skin-tested active ingredients to provide world-class luxury at honest Egyptian prices. | تصنع بوتشن خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة. |
-| <code>components/store/FaqSection.tsx:50</code> | How do Bundles work and what are the savings? | كيف تعمل الباقات وما نسبة التوفير؟ |
-| <code>components/store/FaqSection.tsx:54</code> | Bundles are curated multi-product sets (combining complementary perfumes or complete care routines). When buying a bundle, each item inside is discounted proportionally, guaranteeing that the total price is strictly lower than purchasing each item separately. | المجموعات هي باقات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا. |
-| <code>components/store/FaqSection.tsx:58</code> | Can I inspect my order before paying? | هل يمكنني معاينة الطلب قبل الدفع؟ |
-| <code>components/store/FaqSection.tsx:62</code> | Yes. The courier will hand you the package upon arrival. If the parcel appears damaged or does not match what you ordered, you can refuse the shipment immediately without paying anything. | نعم، يمكنك معاينة الطرد عند الاستلام، وإذا ظهر أي تلف أو عدم مطابقة يمكنك رفض الشحنة فورًا دون دفع أي مبلغ. |
-| <code>components/store/FaqSection.tsx:91</code> | Quality Promise & FAQ | ضمان الجودة والأسئلة الشائعة |
-| <code>components/store/FaqSection.tsx:95</code> | A Few Things | إجابات عن أمور |
-| <code>components/store/FaqSection.tsx:97</code> | Worth Knowing | تود معرفتها |
-| <code>components/store/FaqSection.tsx:109</code> | Everything you need to know about shopping, authenticity, Egyptian delivery, and payment on delivery. | كل ما تحتاج إلى معرفته عن التسوق وأصالة المنتجات والتوصيل في مصر والدفع عند الاستلام. |
-| <code>components/store/FaqSection.tsx:228</code> | Your experience matters to us. | تجربتك تهمنا. |
-| <code>components/store/FaqSection.tsx:232</code> | POTION — Beauty, thoughtfully curated. | بوتشن — جمال مختار بعناية. |
-| <code>components/store/FeaturedBundlesSection.tsx:272</code> | Special Value Sets | باقات توفر مميز |
-| <code>components/store/FeaturedBundlesSection.tsx:276</code> | Featured Bundles | باقات مختارة |
-| <code>components/store/FeaturedBundlesSection.tsx:278</code> | &amp; Gift Sets | ومجموعات هدايا |
-| <code>components/store/FeaturedBundlesSection.tsx:283</code> | Thoughtfully curated collections, bringing your favorites together at exceptional value. | مجموعات مختارة بعناية تجمع منتجاتك المفضلة بقيمة مميزة. |
-| <code>components/store/FeaturedBundlesSection.tsx:292</code> | Explore All Bundles | اكتشف كل الباقات |
-| <code>components/store/FeaturedBundlesSection.tsx:308</code> | Featured bundles | الباقات المختارة |
-| <code>components/store/FeaturedBundlesSection.tsx:354</code> | Bundle | باقة |
-| <code>components/store/FeaturedBundlesSection.tsx:359</code> | Save | وفّر |
-| <code>components/store/FeaturedBundlesSection.tsx:369</code> | Included Products | منتجات مشمولة |
-| <code>components/store/FeaturedBundlesSection.tsx:395</code> | description | مجموعة فاخرة مختارة بعناية لتمنحك عطورًا متناسقة وقيمة أفضل. |
-| <code>components/store/FeaturedBundlesSection.tsx:406</code> | Inside This Set | محتويات المجموعة |
-| <code>components/store/FeaturedBundlesSection.tsx:410</code> | Items | عناصر |
-| <code>components/store/FeaturedBundlesSection.tsx:438</code> | Qty: | الكمية: |
-| <code>components/store/FeaturedBundlesSection.tsx:458</code> | Bundle Price | سعر الباقة |
-| <code>components/store/FeaturedBundlesSection.tsx:476</code> | Cash on delivery | الدفع عند الاستلام |
-| <code>components/store/FeaturedBundlesSection.tsx:483</code> | , locale)} | عرض ${localized(bundle, |
-| <code>components/store/FeaturedBundlesSection.tsx:486</code> | View Set | عرض المجموعة |
-| <code>components/store/FeaturedBundlesSection.tsx:512</code> | Previous bundles | الباقات السابقة |
-| <code>components/store/FeaturedBundlesSection.tsx:529</code> | Next bundles | الباقات التالية |
-| <code>components/store/FeaturedBundlesSection.tsx:556</code> | Discover All Bundles | اكتشف جميع الباقات |
-| <code>components/store/FilterSidebar.tsx:135</code> | Product Type | نوع المنتج |
-| <code>components/store/FilterSidebar.tsx:151.1</code> | , SKINCARE: | العطور |
-| <code>components/store/FilterSidebar.tsx:151.2</code> | , HAIRCARE: | العناية بالبشرة |
-| <code>components/store/FilterSidebar.tsx:151.3</code> | , BODYCARE: | العناية بالشعر |
-| <code>components/store/FilterSidebar.tsx:151.4</code> | , BUNDLE: | العناية بالجسم |
-| <code>components/store/FilterSidebar.tsx:151.5</code> | , SKINCARE: | الباقات |
-| <code>components/store/FilterSidebar.tsx:163</code> | Brand | العلامة التجارية |
-| <code>components/store/FilterSidebar.tsx:185</code> | House | العلامة الخاصة |
-| <code>components/store/FilterSidebar.tsx:199</code> | Category | الفئة |
-| <code>components/store/FilterSidebar.tsx:227</code> | Price (EGP) | السعر (جنيه مصري) |
-| <code>components/store/FilterSidebar.tsx:244</code> | ltr | ج.م |
-| <code>components/store/FilterSidebar.tsx:245</code> | ltr | ج.م |
-| <code>components/store/FilterSidebar.tsx:252</code> | Gender | الجنس |
-| <code>components/store/FilterSidebar.tsx:266</code> | All | الكل |
-| <code>components/store/FilterSidebar.tsx:286</code> | In Stock Only | المتوفر فقط |
-| <code>components/store/FilterSidebar.tsx:294</code> | Sort By | ترتيب حسب |
-| <code>components/store/FilterSidebar.tsx:297</code> | Sort products | ترتيب المنتجات |
-| <code>components/store/FilterSidebar.tsx:301</code> | featured | الأبرز أولًا |
-| <code>components/store/FilterSidebar.tsx:302</code> | newest | أحدث المنتجات |
-| <code>components/store/FilterSidebar.tsx:303</code> | price-asc | السعر: من الأقل للأعلى |
-| <code>components/store/FilterSidebar.tsx:304</code> | price-desc | السعر: من الأعلى للأقل |
-| <code>components/store/FilterSidebar.tsx:315</code> | Reset Filters | إعادة ضبط الفلاتر |
-| <code>components/store/FilterSidebar.tsx:329</code> | Filters | تصفية |
-| <code>components/store/FilterSidebar.tsx:331</code> | text-xs text-stone-500 | اضغط لتحديد النتائج |
-| <code>components/store/FilterSidebar.tsx:344</code> | Filter products | تصفية المنتجات |
-| <code>components/store/FilterSidebar.tsx:348</code> | Filter Products | تصفية المنتجات |
-| <code>components/store/FilterSidebar.tsx:354</code> | Close filters | إغلاق الفلاتر |
-| <code>components/store/FilterSidebar.tsx:364</code> | Show Results | عرض النتائج |
-| <code>components/store/FragranceNotes.tsx:12</code> | Top Notes | مقدمة العطر |
-| <code>components/store/FragranceNotes.tsx:14</code> | Heart Notes | قلب العطر |
-| <code>components/store/FragranceNotes.tsx:15</code> | Base Notes | قاعدة العطر |
-| <code>components/store/FragranceNotes.tsx:20</code> | font-body text-xl | مكونات العطر |
-| <code>components/store/HeroSection.tsx:25</code> | Shop Products | تسوق المنتجات |
-| <code>components/store/HeroSection.tsx:28</code> | View Bundles | اكتشف الباقات |
-| <code>components/store/HeroSection.tsx:32</code> | Luxury Perfumes, Care & Curated Bundles | عطور فاخرة وعناية وباقات مختارة |
-| <code>components/store/HeroSection.tsx:35</code> | Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery. | اكتشف منتجات الجمال المصرية المصنوعة بحرفية والعطور العالمية الأصلية من أرقى العلامات. مجموعات بقيمة استثنائية وتوصيل إلى باب منزلك مع الدفع عند الاستلام. |
-| <code>components/store/HeroSection.tsx:68</code> | ${storeName} Egyptian House & Original Brands | ${storeName} — عطور مصرية وعلامات عالمية أصلية |
-| <code>components/store/HeroSection.tsx:92</code> | The Art of Beauty & Fragrance | فن الجمال والعطور |
-| <code>components/store/HeroSection.tsx:194</code> | Authentic Fragrances & Egyptian Care | عطور أصلية وعناية مصرية |
-| <code>components/store/HeroSection.tsx:211</code> | Beauty, Crafted with Purpose | جمال صُنع بعناية |
-| <code>components/store/LanguageSwitcher.tsx:17</code> | English | العربية |
-| <code>components/store/OrderTimeline.tsx:27</code> | mx-auto mt-10 max-w-lg text-center text-sm text-red-600 | تم إلغاء الطلب |
-| <code>components/store/OrderTimeline.tsx:54.1</code> | , Confirmed: | تم الاستلام |
-| <code>components/store/OrderTimeline.tsx:54.2</code> | , Processing: | تم التأكيد |
-| <code>components/store/OrderTimeline.tsx:54.3</code> | , Shipped: | قيد التجهيز |
-| <code>components/store/OrderTimeline.tsx:54.4</code> | , Delivered: | تم الشحن |
-| <code>components/store/OrderTimeline.tsx:54.5</code> | , Confirmed: | تم التسليم |
-| <code>components/store/PartnerBrandsSection.tsx:30</code> | Partner brands are managed dynamically through the Admin Brands section. | تُدار العلامات التجارية الشريكة من لوحة إدارة العلامات. |
-| <code>components/store/PartnerBrandsSection.tsx:47</code> | Discover Our Selection | اكتشف اختياراتنا |
-| <code>components/store/PartnerBrandsSection.tsx:51</code> | Partner Brands | العلامات الشريكة |
-| <code>components/store/PartnerBrandsSection.tsx:55</code> | Explore our exclusive collection of premium brands. | اكتشف مجموعتنا المختارة من العلامات المميزة. |
-| <code>components/store/PartnerBrandsSection.tsx:63</code> | View All Brands | عرض كل العلامات |
-| <code>components/store/PartnerBrandsSection.tsx:77</code> | , locale)} | تسوق منتجات ${localized(brand, |
-| <code>components/store/PartnerBrandsSection.tsx:187</code> | Explore All Brands | اكتشف كل العلامات التجارية |
-| <code>components/store/PolicyNote.tsx:27</code> | font-semibold | الدفع نقدًا عند الاستلام فقط. |
-| <code>components/store/PolicyNote.tsx:29.1</code> | font-semibold | تم احتساب رسوم التوصيل ضمن إجمالي طلبك. |
-| <code>components/store/PolicyNote.tsx:29.2</code> | font-semibold | تُحدد رسوم التوصيل حسب المحافظة، وستظهر بوضوح قبل تأكيد الطلب. |
-| <code>components/store/PotionLineSection.tsx:38</code> | Crafted in Egypt with Global Standards | صناعة مصرية بمعايير عالمية |
-| <code>components/store/PotionLineSection.tsx:42</code> | POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world | تأسست بوتشن برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية. |
-| <code>components/store/PotionLineSection.tsx:48</code> | 100% Egyptian Made | صناعة مصرية ١٠٠٪ |
-| <code>components/store/PotionLineSection.tsx:49</code> | Formulated and bottled in Cairo, Egypt | تركيبات وتعبئة في القاهرة، مصر |
-| <code>components/store/PotionLineSection.tsx:53</code> | Premium Ingredients | مكونات مميزة |
-| <code>components/store/PotionLineSection.tsx:54</code> | High concentration oils & gentle formulas | زيوت عالية التركيز وتركيبات لطيفة |
-| <code>components/store/PotionLineSection.tsx:58</code> | Authentic Quality | جودة موثوقة |
-| <code>components/store/PotionLineSection.tsx:59</code> | Tested for performance & longevity | مختبرة للأداء والثبات |
-| <code>components/store/PotionLineSection.tsx:153</code> | The POTION House Line | مجموعة بوتشن |
-| <code>components/store/PotionLineSection.tsx:165</code> | Made with purpose. Crafted with care. | صُنعت بهدف وبعناية |
-| <code>components/store/PotionLineSection.tsx:178</code> | Explore House Collection | اكتشف مجموعة بوتشن |
-| <code>components/store/PotionLineSection.tsx:184</code> | The Art of Egyptian Beauty | فن الجمال المصري |
-| <code>components/store/PotionLineSection.tsx:202</code> | Our Standards | معاييرنا |
-| <code>components/store/PotionLineSection.tsx:206</code> | The POTION Difference | ما يميز بوتشن |
-| <code>components/store/PotionLineSection.tsx:256</code> | Proudly Made in Egypt | صُنع بفخر في مصر |
-| <code>components/store/PotionLineSection.tsx:274</code> | House Products | منتجات بوتشن |
-| <code>components/store/PotionLineSection.tsx:278</code> | Handcrafted by POTION | صناعة بوتشن بحرفية |
-| <code>components/store/PotionLineSection.tsx:282</code> | Discover the signature collection from our house line. | اكتشف المجموعة المميزة من خط بوتشن. |
-| <code>components/store/PotionLineSection.tsx:294</code> | Scroll products right | تصفح المنتجات التالية |
-| <code>components/store/PotionLineSection.tsx:306</code> | Scroll products left | تصفح المنتجات السابقة |
-| <code>components/store/PotionLineSection.tsx:344</code> | View All Products | عرض كل المنتجات |
-| <code>components/store/ProductCard.tsx:97</code> | Added to cart | أُضيف المنتج إلى السلة |
-| <code>components/store/ProductCard.tsx:137</code> | /> {locale === | باقة |
-| <code>components/store/ProductCard.tsx:142</code> | Save | وفّر |
-| <code>components/store/ProductCard.tsx:150</code> | /> {locale === | الأكثر مبيعًا |
-| <code>components/store/ProductCard.tsx:155</code> | /> {locale === | جديد |
-| <code>components/store/ProductCard.tsx:169.1</code> | , locale)).join( | غير متوفر (${product.outOfStockComponents.map((c) => localized(c, |
-| <code>components/store/ProductCard.tsx:169.2</code> | , locale)).join( | ، |
-| <code>components/store/ProductCarousel.tsx:71</code> | Previous items | العناصر السابقة |
-| <code>components/store/ProductCarousel.tsx:93</code> | Next items | العناصر التالية |
-| <code>components/store/ProductGrid.tsx:17</code> | Try adjusting your filters or | حاول تعديل عوامل التصفية أو |
-| <code>components/store/ProductGrid.tsx:19</code> | reset filters | إعادة ضبط عوامل التصفية |
-| <code>components/store/QuickShopModal.tsx:133</code> | View product page | عرض صفحة المنتج |
-| <code>components/store/ShopByTypeSection.tsx:293</code> | Categories | الفئات |
-| <code>components/store/ShopByTypeSection.tsx:297</code> | Shop by Product Type | تسوق حسب نوع المنتج |
-| <code>components/store/ShopByTypeSection.tsx:301</code> | Explore our collections and discover what suits you best. | اكتشف مجموعاتنا واختر ما يناسبك. |
-| <code>components/store/ShopByTypeSection.tsx:314</code> | Shop by product category | تسوق حسب فئة المنتج |
-| <code>components/store/ShopByTypeSection.tsx:347.1</code> | , SKINCARE: | عطور |
-| <code>components/store/ShopByTypeSection.tsx:347.2</code> | , HAIRCARE: | عناية بالبشرة |
-| <code>components/store/ShopByTypeSection.tsx:347.3</code> | , BODYCARE: | عناية بالشعر |
-| <code>components/store/ShopByTypeSection.tsx:347.4</code> | , BUNDLE: | عناية بالجسم |
-| <code>components/store/ShopByTypeSection.tsx:347.5</code> | , SKINCARE: | باقات |
-| <code>components/store/ShopByTypeSection.tsx:360</code> | mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm | وفر حتى ٣٠٪ |
-| <code>components/store/ShopByTypeSection.tsx:366.1</code> | , SKINCARE: | العطور |
-| <code>components/store/ShopByTypeSection.tsx:366.2</code> | , HAIRCARE: | العناية بالبشرة |
-| <code>components/store/ShopByTypeSection.tsx:366.3</code> | , BODYCARE: | العناية بالشعر |
-| <code>components/store/ShopByTypeSection.tsx:366.4</code> | , BUNDLE: | العناية بالجسم |
-| <code>components/store/ShopByTypeSection.tsx:366.5</code> | , SKINCARE: | باقات مميزة |
-| <code>components/store/ShopByTypeSection.tsx:371.1</code> | , SKINCARE: | ابتكارات بوتشن وعطور أصلية مختارة |
-| <code>components/store/ShopByTypeSection.tsx:371.2</code> | , HAIRCARE: | منظفات وتونر وسيروم فعال |
-| <code>components/store/ShopByTypeSection.tsx:371.3</code> | , BODYCARE: | زيوت نباتية وأقنعة ترميمية |
-| <code>components/store/ShopByTypeSection.tsx:371.4</code> | , BUNDLE: | لوشن وغسول للجسم |
-| <code>components/store/ShopByTypeSection.tsx:371.5</code> | , SKINCARE: | مجموعات مختارة مع توفير مضمون |
-| <code>components/store/ShopByTypeSection.tsx:381</code> | ${count} ${ar ? | منتج |
-| <code>components/store/ShopByTypeSection.tsx:382</code> | Explore Collection | اكتشف المجموعة |
-| <code>components/store/ShopByTypeSection.tsx:409</code> | Previous categories | الفئات السابقة |
-| <code>components/store/ShopByTypeSection.tsx:426</code> | Next categories | الفئات التالية |
-| <code>components/store/ShopByTypeSection.tsx:452</code> | View All Products | عرض كل المنتجات |
-| <code>components/store/SwipeRow.tsx:83</code> | Previous items | العناصر السابقة |
-| <code>components/store/SwipeRow.tsx:121</code> | Next items | العناصر التالية |
-| <code>components/store/TrustStripSection.tsx:51.1</code> | , description: | الدفع عند الاستلام |
-| <code>components/store/TrustStripSection.tsx:51.2</code> | , description: | ادفع نقدًا بأمان عند وصول طلبك إلى باب منزلك. |
-| <code>components/store/TrustStripSection.tsx:52.1</code> | , description: | علامات أصلية ١٠٠٪ |
-| <code>components/store/TrustStripSection.tsx:52.2</code> | , description: | نضمن أصالة عطور شركائنا ومنتجات بوتشن. |
-| <code>components/store/TrustStripSection.tsx:53.1</code> | , description: | حرفية بوتشن المصرية |
-| <code>components/store/TrustStripSection.tsx:53.2</code> | , description: | عطور ومنتجات عناية مصنوعة بحرفية في مصر. |
-| <code>components/store/TrustStripSection.tsx:54.1</code> | , description: | توصيل لجميع المحافظات |
-| <code>components/store/TrustStripSection.tsx:54.2</code> | , description: | توصيل سريع برسوم واضحة وتتبع مباشر لطلبك. |
-| <code>components/store/WishlistIcon.tsx:23</code> | View Wishlist | عرض قائمة المفضلة |
-| <code>app/not-found.tsx:15</code> | mt-4 font-sans text-4xl font-bold tracking-tight md:text-5xl | الصفحة غير موجودة |
-| <code>app/not-found.tsx:16</code> | mt-4 max-w-md text-base text-muted | الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. |
-| <code>app/not-found.tsx:18</code> | Return Home | العودة للرئيسية |
-| <code>lib/store-copy.ts:2.1</code> | Home | الرئيسية |
-| <code>lib/store-copy.ts:2.2</code> | ], products: [ | المنتجات |
-| <code>lib/store-copy.ts:2.3</code> | ], brands: [ | العلامات التجارية |
-| <code>lib/store-copy.ts:3.1</code> | Bundles | الباقات |
-| <code>lib/store-copy.ts:3.2</code> | ], about: [ | عن بوتشن |
-| <code>lib/store-copy.ts:3.3</code> | ], wishlist: [ | المفضلة |
-| <code>lib/store-copy.ts:4.1</code> | Cart | السلة |
-| <code>lib/store-copy.ts:4.2</code> | ], trackOrder: [ | تتبع الطلب |
-| <code>lib/store-copy.ts:4.3</code> | ], search: [ | بحث |
-| <code>lib/store-copy.ts:5</code> | Search products, brands, or notes... | ابحث عن المنتجات أو العلامات أو المكونات... |
-| <code>lib/store-copy.ts:6.1</code> | Close | إغلاق |
-| <code>lib/store-copy.ts:6.2</code> | ], viewAll: [ | عرض الكل |
-| <code>lib/store-copy.ts:7.1</code> | Browse Products | تصفح المنتجات |
-| <code>lib/store-copy.ts:7.2</code> | ], browseAllProducts: [ | تصفح كل المنتجات |
-| <code>lib/store-copy.ts:8.1</code> | Your Cart | سلة التسوق |
-| <code>lib/store-copy.ts:8.2</code> | ], emptyCart: [ | سلتك فارغة |
-| <code>lib/store-copy.ts:9.1</code> | Continue Shopping | مواصلة التسوق |
-| <code>lib/store-copy.ts:9.2</code> | ], proceedToCart: [ | الذهاب إلى السلة |
-| <code>lib/store-copy.ts:10.1</code> | Checkout | إتمام الطلب |
-| <code>lib/store-copy.ts:10.2</code> | ], proceedCheckout: [ | إتمام الشراء |
-| <code>lib/store-copy.ts:11.1</code> | Order Summary | ملخص الطلب |
-| <code>lib/store-copy.ts:11.2</code> | ], subtotal: [ | المجموع الفرعي |
-| <code>lib/store-copy.ts:12.1</code> | Delivery | التوصيل |
-| <code>lib/store-copy.ts:12.2</code> | ], deliveryFee: [ | رسوم التوصيل |
-| <code>lib/store-copy.ts:12.3</code> | ], total: [ | الإجمالي |
-| <code>lib/store-copy.ts:13.1</code> | Your Wishlist | قائمة المفضلة |
-| <code>lib/store-copy.ts:13.2</code> | ], emptyWishlist: [ | قائمة المفضلة فارغة. |
-| <code>lib/store-copy.ts:14.1</code> | Recently Viewed | شاهدتها مؤخرًا |
-| <code>lib/store-copy.ts:14.2</code> | ], noProducts: [ | لم يتم العثور على منتجات |
-| <code>lib/store-copy.ts:15</code> | Your cart is empty. | سلتك فارغة. |
-| <code>lib/store-copy.ts:16.1</code> | Featured | مختارة |
-| <code>lib/store-copy.ts:16.2</code> | ], finestSelections: [ | أفضل اختياراتنا |
-| <code>lib/store-copy.ts:17</code> | View All Products | عرض كل المنتجات |
-| <code>lib/store-copy.ts:18</code> | Shop Collection | تسوق المجموعة |
-| <code>lib/store-copy.ts:19</code> | Loading... | جارٍ التحميل... |
-| <code>lib/store-copy.ts:20</code> | Unable to load brand collection | تعذر تحميل مجموعة العلامة التجارية |
-| <code>lib/store-copy.ts:21</code> | We encountered an issue loading this brand. Please try again. | واجهتنا مشكلة أثناء تحميل هذه العلامة التجارية. يُرجى المحاولة مرة أخرى. |
-| <code>lib/store-copy.ts:22.1</code> | Try Again | حاول مرة أخرى |
-| <code>lib/store-copy.ts:22.2</code> | ], viewAllBrands: [ | عرض كل العلامات التجارية |
-| <code>lib/store-copy.ts:23.1</code> | Quick Shop | تسوق سريع |
-| <code>lib/store-copy.ts:23.2</code> | ], addToBag: [ | أضف إلى الحقيبة |
-| <code>lib/store-copy.ts:24.1</code> | You just added to your bag | أضفت المنتج إلى حقيبتك |
-| <code>lib/store-copy.ts:24.2</code> | ], bagSubtotal: [ | مجموع الحقيبة |
-| <code>lib/store-copy.ts:25.1</code> | Go to Checkout | إتمام الطلب |
-| <code>lib/store-copy.ts:25.2</code> | ], sale: [ | تخفيض |
-| <code>lib/store-copy.ts:25.3</code> | ], outOfStock: [ | نفد المخزون |
-| <code>lib/store-copy.ts:26.1</code> | Product Details | تفاصيل المنتج |
-| <code>lib/store-copy.ts:26.2</code> | ], fragranceProfile: [ | ملف العطر |
-| <code>lib/store-copy.ts:27.1</code> | Care Guide & Formulation | دليل الاستخدام والتركيبة |
-| <code>lib/store-copy.ts:27.2</code> | ], shippingCod: [ | الشحن والدفع عند الاستلام |
-| <code>lib/store-copy.ts:28.1</code> | Concentration | تركيز العطر |
-| <code>lib/store-copy.ts:28.2</code> | ], fragranceFamily: [ | العائلة العطرية |
-| <code>lib/store-copy.ts:29.1</code> | Quantity | الكمية |
-| <code>lib/store-copy.ts:29.2</code> | ], selectSize: [ | اختر الحجم |
-| <code>lib/store-copy.ts:30.1</code> | Add to Cart | أضف إلى السلة |
-| <code>lib/store-copy.ts:30.2</code> | ], cashOnly: [ | الدفع نقدًا عند الاستلام فقط |
-| <code>lib/store-copy.ts:31</code> | 2–4 days delivery in Egypt | التوصيل خلال ٢–٤ أيام داخل مصر |
-| <code>lib/store-copy.ts:32.1</code> | Track Your Order | تتبع طلبك |
-| <code>lib/store-copy.ts:32.2</code> | ], orderNumber: [ | رقم الطلب |
-| <code>lib/store-copy.ts:33.1</code> | Items total | إجمالي المنتجات |
-| <code>lib/store-copy.ts:33.2</code> | ], browseBundles: [ | تصفح الباقات |
-| <code>lib/store-copy.ts:34</code> | Checkout | إتمام الطلب |
-| <code>lib/store-copy.ts:35</code> | Complete your details to place your Cash on Delivery order. | أدخل بياناتك لإتمام طلب الدفع عند الاستلام. |
-| <code>lib/store-copy.ts:36.1</code> | Contact Information | بيانات التواصل |
-| <code>lib/store-copy.ts:36.2</code> | ], notYouClear: [ | لست أنت؟ امسح البيانات |
-| <code>lib/store-copy.ts:37.1</code> | First Name | الاسم الأول |
-| <code>lib/store-copy.ts:37.2</code> | ], lastName: [ | اسم العائلة |
-| <code>lib/store-copy.ts:38.1</code> | Mobile Phone | رقم الهاتف المحمول |
-| <code>lib/store-copy.ts:38.2</code> | ], callConfirm: [ | سنتصل بهذا الرقم لتأكيد التوصيل. |
-| <code>lib/store-copy.ts:39.1</code> | Email Address | البريد الإلكتروني |
-| <code>lib/store-copy.ts:39.2</code> | ], receiptStatus: [ | مطلوب لإرسال إيصال الطلب ورابط متابعة حالته. |
-| <code>lib/store-copy.ts:40.1</code> | Delivery Address | عنوان التوصيل |
-| <code>lib/store-copy.ts:40.2</code> | ], governorate: [ | المحافظة |
-| <code>lib/store-copy.ts:41.1</code> | Select your governorate... | اختر المحافظة... |
-| <code>lib/store-copy.ts:41.2</code> | ], cityArea: [ | المدينة أو الحي أو المنطقة |
-| <code>lib/store-copy.ts:42</code> | Street Address & Building Details | الشارع ورقم المبنى وتفاصيل العنوان |
-| <code>lib/store-copy.ts:43.1</code> | Delivery Notes (Optional) | ملاحظات التوصيل (اختياري) |
-| <code>lib/store-copy.ts:43.2</code> | ], paymentMethod: [ | طريقة الدفع |
-| <code>lib/store-copy.ts:44.1</code> | Cash on Delivery (COD) | الدفع نقدًا عند الاستلام |
-| <code>lib/store-copy.ts:44.2</code> | ], payOnReceive: [ | ادفع نقدًا عند استلام طلبك. |
-| <code>lib/store-copy.ts:45.1</code> | Selected | محدد |
-| <code>lib/store-copy.ts:45.2</code> | ], unableOrder: [ | تعذر إتمام الطلب: |
-| <code>lib/store-copy.ts:46</code> | Delivery is currently unavailable for | التوصيل غير متاح حاليًا إلى |
-| <code>lib/store-copy.ts:47.1</code> | Total Due | الإجمالي المستحق |
-| <code>lib/store-copy.ts:47.2</code> | ], placingOrder: [ | جارٍ تسجيل الطلب... |
-| <code>lib/store-copy.ts:48.1</code> | Place Cash on Delivery Order | تأكيد الطلب والدفع عند الاستلام |
-| <code>lib/store-copy.ts:48.2</code> | ], placeOrderShort: [ | تأكيد الطلب |
-| <code>lib/store-copy.ts:49.1</code> | Pay only when your package arrives | ادفع عند وصول طلبك فقط |
-| <code>lib/store-copy.ts:49.2</code> | ], authenticProducts: [ | منتجات بوتشن أصلية ١٠٠٪ |
-| <code>lib/store-copy.ts:50.1</code> | Select governorate | اختر المحافظة |
-| <code>lib/store-copy.ts:50.2</code> | ], firstNameExample: [ | مثال: أحمد |
-| <code>lib/store-copy.ts:51.1</code> | e.g. Fathi | مثال: فتحي |
-| <code>lib/store-copy.ts:51.2</code> | ], cityExample: [ | مثال: مدينة نصر، المعادي، الدقي |
-| <code>lib/store-copy.ts:52</code> | Building number, street name, apartment / floor details | رقم المبنى والشارع والشقة أو الطابق |
-| <code>lib/store-copy.ts:53</code> | e.g. nearby landmark, best call time | مثال: علامة مميزة أو وقت مناسب للاتصال |
-| <code>lib/store-copy.ts:64</code> | First name is required | الاسم الأول مطلوب |
-| <code>lib/store-copy.ts:65</code> | Last name is required | اسم العائلة مطلوب |
-| <code>lib/store-copy.ts:66</code> | Invalid email address | يرجى إدخال بريد إلكتروني صحيح |
-| <code>lib/store-copy.ts:67</code> | Phone must be 11 digits starting with 01 | يجب أن يتكون رقم الهاتف من ١١ رقمًا ويبدأ بـ 01 |
-| <code>lib/store-copy.ts:68</code> | Address is required | العنوان مطلوب |
-| <code>lib/store-copy.ts:69</code> | City is required | المدينة مطلوبة |
-| <code>lib/store-copy.ts:70</code> | Governorate is required | المحافظة مطلوبة |
-| <code>lib/store-copy.ts:71</code> | We could not find that order. | لم نعثر على هذا الطلب. |
-| <code>lib/store-copy.ts:72</code> | Order not found | لم يتم العثور على الطلب. |
-| <code>lib/store-copy.ts:73</code> | Order number required | رقم الطلب مطلوب. |
-| <code>lib/store-copy.ts:74</code> | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
-| <code>lib/store-copy.ts:75</code> | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
-| <code>lib/store-copy.ts:76</code> | The delivery fee changed. Please review the updated total. | تغيرت رسوم التوصيل. يرجى مراجعة الإجمالي الجديد. |
-| <code>lib/store-copy.ts:77</code> | The delivery fee for your governorate has changed. Please review the new total and confirm again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وتأكيد الطلب مرة أخرى. |
-| <code>lib/store-copy.ts:78</code> | Some items in your cart are no longer available | بعض المنتجات في سلتك لم تعد متاحة. |
-| <code>lib/store-copy.ts:79</code> | Some items in your cart changed. Please review and try again. | تغيرت بعض المنتجات في سلتك. يرجى مراجعتها والمحاولة مرة أخرى. |
-| <code>lib/store-copy.ts:80</code> | The server is temporarily busy. Your information is safe — please click | الخادم مشغول مؤقتًا. بياناتك محفوظة، يرجى الضغط على تأكيد الطلب مرة أخرى. |
-| <code>lib/store-copy.ts:81</code> | The server is busy for a moment. Please try placing your order again. | الخادم مشغول مؤقتًا. يرجى المحاولة مرة أخرى. |
-| <code>lib/store-copy.ts:82</code> | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى مراجعة بياناتك. |
-| <code>lib/store-copy.ts:83</code> | Failed to create order | تعذر إنشاء الطلب. |
-| <code>lib/store-copy.ts:84</code> | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
-| <code>lib/store-copy.ts:89</code> | ? VALIDATION_ERRORS_AR[message] ?? | تعذر إتمام الطلب. يرجى التحقق من بياناتك والمحاولة مرة أخرى. |
-| <code>lib/i18n-content.ts:2</code> | Port Said | القاهرة |
-| <code>lib/i18n-content.ts:3</code> | Port Said | الجيزة |
-| <code>lib/i18n-content.ts:4</code> | Port Said | الإسكندرية |
-| <code>lib/i18n-content.ts:5</code> | Port Said | القليوبية |
-| <code>lib/i18n-content.ts:6</code> | Port Said | بورسعيد |
-| <code>lib/i18n-content.ts:7</code> | Port Said | السويس |
-| <code>lib/i18n-content.ts:8</code> | Port Said | الأقصر |
-| <code>lib/i18n-content.ts:9</code> | Port Said | أسوان |
-| <code>lib/i18n-content.ts:10</code> | Beni Suef | أسيوط |
-| <code>lib/i18n-content.ts:11</code> | Beni Suef | البحيرة |
-| <code>lib/i18n-content.ts:12</code> | Beni Suef | بني سويف |
-| <code>lib/i18n-content.ts:13</code> | Beni Suef | الدقهلية |
-| <code>lib/i18n-content.ts:14</code> | Beni Suef | دمياط |
-| <code>lib/i18n-content.ts:15</code> | Beni Suef | الفيوم |
-| <code>lib/i18n-content.ts:16</code> | Kafr El Sheikh | الغربية |
-| <code>lib/i18n-content.ts:17</code> | Kafr El Sheikh | الإسماعيلية |
-| <code>lib/i18n-content.ts:18</code> | Kafr El Sheikh | كفر الشيخ |
-| <code>lib/i18n-content.ts:19</code> | Kafr El Sheikh | مطروح |
-| <code>lib/i18n-content.ts:20</code> | Kafr El Sheikh | المنيا |
-| <code>lib/i18n-content.ts:21</code> | New Valley | المنوفية |
-| <code>lib/i18n-content.ts:22</code> | New Valley | الوادي الجديد |
-| <code>lib/i18n-content.ts:23</code> | North Sinai | شمال سيناء |
-| <code>lib/i18n-content.ts:24</code> | North Sinai | قنا |
-| <code>lib/i18n-content.ts:25</code> | Red Sea | البحر الأحمر |
-| <code>lib/i18n-content.ts:26</code> | Red Sea | الشرقية |
-| <code>lib/i18n-content.ts:27</code> | South Sinai | سوهاج |
-| <code>lib/i18n-content.ts:28</code> | South Sinai | جنوب سيناء |
-| <code>lib/i18n-content.ts:83</code> | Unisex | للجنسين |
-| <code>lib/i18n-content.ts:84</code> | Men | رجالي |
-| <code>lib/i18n-content.ts:85</code> | Women | نسائي |
-| <code>lib/i18n-content.ts:97</code> | Eau de Parfum | أو دو بارفان |
-| <code>lib/i18n-content.ts:98</code> | Extrait de Parfum | خلاصة العطر (إكستريت) |
-| <code>lib/i18n-content.ts:99</code> | Extrait de Parfum | خلاصة العطر (إكستريت) |
-| <code>lib/i18n-content.ts:100</code> | Eau de Toilette | أو دو تواليت |
-| <code>lib/i18n-content.ts:101</code> | Eau de Cologne | أو دو كولونيا |
-| <code>lib/i18n-content.ts:102</code> | Eau de Cologne | بارفان |
-| <code>lib/i18n-content.ts:103</code> | Body Mist | معطر جسم |
-| <code>lib/i18n-content.ts:104</code> | Body Mist | زيت عطري |
-
-### Home
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/page.tsx:32</code> | ${tagline \|\| | عطور فاخرة ومنتجات عناية |
-| <code>app/(store)/[locale]/page.tsx:34</code> | Shop ${name} online. Handcrafted Egyptian care, original international perfumes, and value bundles delivered across Egypt. | تسوق العطور الأصلية ومنتجات العناية والباقات المختارة من بوتشن، مع التوصيل إلى جميع أنحاء مصر. |
-
-### About
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:260</code> | Our Story &amp; Philosophy | قصتنا وفلسفتنا |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:292</code> | Our Story | قصتنا |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:296</code> | Our story is coming soon. | قصتنا قريبًا. |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:400</code> | Follow Our Journey | تابع رحلتنا |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:404</code> | A Glimpse Into Our World | لمحة عن عالمنا |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:408</code> | mx-auto mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base | اكتشف اللحظات والتفاصيل والتجارب التي تميز ${storeName}. |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:422</code> | Previous | السابق |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:431</code> | Next | التالي |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:487</code> | Follow on Instagram | تابعنا على إنستغرام |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:721</code> | Send Us a Message | أرسل لنا رسالة |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:725</code> | How Can We Help? | كيف يمكننا مساعدتك؟ |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:729</code> | Fill in the form below and our team will get back to you. | املأ النموذج وسيتواصل معك فريقنا. |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:745</code> | Name | الاسم |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:751</code> | Your full name | اسمك بالكامل |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:769</code> | Email | البريد الإلكتروني |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:794</code> | Message | الرسالة |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:801</code> | How can we help you? | كيف يمكننا مساعدتك؟ |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:820</code> | Sending... | جارٍ الإرسال... |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:823</code> | Send Message | إرسال الرسالة |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:833</code> | Your message is handled with care. | نتعامل مع رسالتك بكل اهتمام. |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:856</code> | Find Us | زورونا |
-| <code>app/(store)/[locale]/about/AboutContent.tsx:860</code> | Our Locations | مواقعنا |
-| <code>app/(store)/[locale]/about/page.tsx:14</code> | About Us | عن بوتشن |
-| <code>app/(store)/[locale]/about/page.tsx:16.1</code> | Learn about ${settings.storeName} and the story behind the brand. | تعرف على ${localized(settings, |
-| <code>app/(store)/[locale]/about/page.tsx:16.2</code> | Learn about ${settings.storeName} and the story behind the brand. | بوتشن |
-
-### Brands
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/brands/error.tsx:24</code> | font-sans font-bold text-2xl text-ink | تعذر تحميل العلامات التجارية |
-| <code>app/(store)/[locale]/brands/error.tsx:26</code> | We encountered an issue loading our brand directory. Please try again. | واجهنا مشكلة أثناء تحميل دليل العلامات التجارية. يرجى المحاولة مرة أخرى. |
-| <code>app/(store)/[locale]/brands/error.tsx:33</code> | Try Again | حاول مرة أخرى |
-| <code>app/(store)/[locale]/brands/error.tsx:37</code> | Return Home | العودة للرئيسية |
-| <code>app/(store)/[locale]/brands/page.tsx:26</code> | Brands | العلامات التجارية |
-| <code>app/(store)/[locale]/brands/page.tsx:27</code> | Explore ${BRAND_NAME} house collections and our authorized original partner fragrance houses. | اكتشف مجموعات بوتشن وعلامات العطور الأصلية المعتمدة. |
-| <code>app/(store)/[locale]/brands/page.tsx:90</code> | The Potion Brand Directory | دليل علامات بوتشن |
-| <code>app/(store)/[locale]/brands/page.tsx:94</code> | Discover | اكتشف |
-| <code>app/(store)/[locale]/brands/page.tsx:97</code> | Exceptional Brands. | علامات استثنائية. |
-| <code>app/(store)/[locale]/brands/page.tsx:102</code> | Explore our signature house collection alongside a carefully curated selection of prestigious international and regional fragrance houses. | اكتشف مجموعة بوتشن المميزة إلى جانب علامات العطور العالمية والإقليمية المختارة بعناية. |
-| <code>app/(store)/[locale]/brands/page.tsx:109</code> | Carefully Curated Collections | مجموعات مختارة بعناية |
-| <code>app/(store)/[locale]/brands/page.tsx:116</code> | A World of Beauty | عالم من الجمال |
-| <code>app/(store)/[locale]/brands/page.tsx:136</code> | Featured Houses | علامات مميزة |
-| <code>app/(store)/[locale]/brands/page.tsx:158</code> | The Signature Collection | المجموعة المميزة |
-| <code>app/(store)/[locale]/brands/page.tsx:162</code> | Our House Brand | علامة بوتشن |
-| <code>app/(store)/[locale]/brands/page.tsx:167</code> | Exclusive to ${BRAND_NAME} | حصرية لدى ${BRAND_NAME} |
-| <code>app/(store)/[locale]/brands/page.tsx:200</code> | Our Signature House Line | مجموعة بوتشن المميزة |
-| <code>app/(store)/[locale]/brands/page.tsx:206</code> | Signature Collection | المجموعة المميزة |
-| <code>app/(store)/[locale]/brands/page.tsx:212</code> | Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship. | عطور مصنوعة بحرفية، وسيروم فعال للعناية بالبشرة، وتركيبات مغذية للشعر والجسم، صُممت وعُبئت بخبرة مصرية. |
-| <code>app/(store)/[locale]/brands/page.tsx:220</code> | In-House Collection | مجموعة بوتشن |
-| <code>app/(store)/[locale]/brands/page.tsx:225</code> | Products | منتج |
-| <code>app/(store)/[locale]/brands/page.tsx:237</code> | , params.locale)} | اكتشف ${localized(ownBrand, |
-| <code>app/(store)/[locale]/brands/page.tsx:282</code> | Signature Atelier | مشغل بوتشن |
-| <code>app/(store)/[locale]/brands/page.tsx:297</code> | Available Products | منتجات متاحة |
-| <code>app/(store)/[locale]/brands/page.tsx:323</code> | The Brands We Curate | علامات نختارها بعناية |
-| <code>app/(store)/[locale]/brands/page.tsx:327</code> | Meet Our Partners | تعرّف على شركائنا |
-| <code>app/(store)/[locale]/brands/page.tsx:331</code> | A carefully curated collection of exceptional fragrance and beauty houses, each bringing its own distinctive identity. | مجموعة مختارة بعناية من علامات العطور والجمال، لكل منها هويتها الخاصة. |
-| <code>app/(store)/[locale]/brands/page.tsx:355</code> | Partner Houses Coming Soon | قريبًا: علاماتنا الشريكة |
-| <code>app/(store)/[locale]/brands/page.tsx:359</code> | We are currently onboarding new fragrance and beauty partners. | نعمل حاليًا على إضافة شركاء جدد في العطور والجمال. |
-| <code>app/(store)/[locale]/brands/page.tsx:419</code> | Products | منتج |
-| <code>app/(store)/[locale]/brands/page.tsx:433</code> | Discover the distinctive collection and signature creations of this carefully selected brand. | اكتشف المجموعة المميزة والابتكارات الخاصة بهذه العلامة المختارة بعناية. |
-| <code>app/(store)/[locale]/brands/page.tsx:443</code> | Explore Collection | اكتشف المجموعة |
-| <code>app/(store)/[locale]/brands/page.tsx:475</code> | The Potion Experience | تجربة بوتشن |
-| <code>app/(store)/[locale]/brands/page.tsx:479</code> | Your Next Favorite Collection Awaits. | مجموعتك المفضلة التالية بانتظارك. |
-| <code>app/(store)/[locale]/brands/page.tsx:483</code> | Discover fragrances and beauty essentials from the brands selected to be part of the Potion experience. | اكتشف العطور ومنتجات الجمال الأساسية من العلامات التي اخترناها لتكون جزءًا من تجربة بوتشن. |
-| <code>app/(store)/[locale]/brands/page.tsx:490</code> | Explore Products | اكتشف المنتجات |
-
-### Brand page
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/brands/[slug]/page.tsx:43</code> | , params.locale)} | مجموعة ${localized(brand, |
-| <code>app/(store)/[locale]/brands/[slug]/page.tsx:46.1</code> | Shop the full collection of original ${brand.name} products with cash on delivery across Egypt. | تسوق منتجات ${localized(brand, |
-| <code>app/(store)/[locale]/brands/[slug]/page.tsx:46.2</code> | Shop the full collection of original ${brand.name} products with cash on delivery across Egypt. | , params.locale)} الأصلية مع التوصيل إلى جميع أنحاء مصر. |
-| <code>app/(store)/[locale]/brands/[slug]/page.tsx:176</code> | Shop Collection | تسوق المجموعة |
-
-### Bundles
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/bundles/error.tsx:24</code> | font-sans font-bold text-2xl text-ink | تعذر تحميل الباقات |
-| <code>app/(store)/[locale]/bundles/error.tsx:26</code> | Something went wrong while retrieving our curated sets. Please try again. | حدث خطأ أثناء تحميل المجموعات المختارة. يرجى المحاولة مرة أخرى. |
-| <code>app/(store)/[locale]/bundles/error.tsx:33</code> | Try Again | حاول مرة أخرى |
-| <code>app/(store)/[locale]/bundles/error.tsx:37</code> | Explore Products | تصفح المنتجات |
-| <code>app/(store)/[locale]/bundles/page.tsx:25</code> | Bundles & Value Sets | الباقات ومجموعات القيمة |
-| <code>app/(store)/[locale]/bundles/page.tsx:26</code> | Curated luxury sets where every item costs less than buying it alone. Discover POTION house bundles and partner gift sets. | باقات فاخرة مختارة بسعر أقل من شراء كل منتج على حدة. اكتشف باقات بوتشن ومجموعات الهدايا. |
-| <code>app/(store)/[locale]/bundles/page.tsx:42</code> | Bundles | الباقات |
-| <code>app/(store)/[locale]/bundles/page.tsx:64</code> | The POTION Collection | مجموعة بوتشن |
-| <code>app/(store)/[locale]/bundles/page.tsx:69</code> | More to love. | المزيد لتحبه. |
-| <code>app/(store)/[locale]/bundles/page.tsx:72</code> | More value. | قيمة أكبر. |
-| <code>app/(store)/[locale]/bundles/page.tsx:77</code> | Curated luxury sets, thoughtfully brought together. Enjoy your favorite products at a better combined value than purchasing them individually. | مجموعات فاخرة مختارة بعناية. استمتع بمنتجاتك المفضلة بقيمة أفضل من شرائها بشكل منفصل. |
-| <code>app/(store)/[locale]/bundles/page.tsx:86</code> | Explore Bundles | اكتشف الباقات |
-| <code>app/(store)/[locale]/bundles/page.tsx:92</code> | Curated exclusively for you | مختارة خصيصاً لك |
-| <code>app/(store)/[locale]/bundles/page.tsx:104</code> | The Bundle Experience | تجربة الباقات |
-| <code>app/(store)/[locale]/bundles/page.tsx:119</code> | Exclusive Bundle Value | قيمة حصرية للباقات |
-| <code>app/(store)/[locale]/bundles/page.tsx:122</code> | Transparent pricing with proportional savings on included products. | أسعار واضحة وتوفير مناسب على المنتجات المشمولة. |
-| <code>app/(store)/[locale]/bundles/page.tsx:136</code> | Cash on Delivery | الدفع عند الاستلام |
-| <code>app/(store)/[locale]/bundles/page.tsx:139</code> | A convenient payment experience for your bundle orders. | طريقة دفع مريحة لطلبات الباقات. |
-| <code>app/(store)/[locale]/bundles/page.tsx:153</code> | Live Stock Updates | تحديث المخزون مباشرة |
-| <code>app/(store)/[locale]/bundles/page.tsx:156</code> | Bundle availability reflects the stock of its components. | يعكس توفر الباقة مخزون المنتجات المكونة لها. |
-| <code>app/(store)/[locale]/bundles/page.tsx:180</code> | Curated For You | مختارة لك |
-| <code>app/(store)/[locale]/bundles/page.tsx:184</code> | Available Bundles | الباقات المتاحة |
-| <code>app/(store)/[locale]/bundles/page.tsx:188</code> | Discover thoughtfully selected sets at exceptional value. | اكتشف مجموعات مختارة بعناية وقيمة استثنائية. |
-| <code>app/(store)/[locale]/bundles/page.tsx:196</code> | : bundles.length === 1 ? | مجموعة |
-| <code>app/(store)/[locale]/bundles/page.tsx:200</code> | Available | متاحة |
-| <code>app/(store)/[locale]/bundles/page.tsx:215</code> | Coming Soon | قريباً |
-| <code>app/(store)/[locale]/bundles/page.tsx:219</code> | Something Special Is on Its Way | شيء مميز في الطريق |
-| <code>app/(store)/[locale]/bundles/page.tsx:223</code> | Our perfumers and curators are preparing new luxury sets. In the meantime, explore our individual products. | يعمل خبراؤنا على إعداد مجموعات فاخرة جديدة. في هذه الأثناء، اكتشف منتجاتنا المنفردة. |
-| <code>app/(store)/[locale]/bundles/page.tsx:231</code> | Browse All Products | تصفح كل المنتجات |
-| <code>app/(store)/[locale]/bundles/page.tsx:277</code> | Bundle | باقة |
-| <code>app/(store)/[locale]/bundles/page.tsx:282</code> | Save | وفّر |
-| <code>app/(store)/[locale]/bundles/page.tsx:291</code> | Included Products | منتج مشمول |
-| <code>app/(store)/[locale]/bundles/page.tsx:323</code> | description | مجموعة فاخرة متكاملة مختارة بعناية لتمنحك قيمة أفضل وتناسقًا مميزًا. |
-| <code>app/(store)/[locale]/bundles/page.tsx:333</code> | Inside This Set | محتويات المجموعة |
-| <code>app/(store)/[locale]/bundles/page.tsx:337</code> | Items | عناصر |
-| <code>app/(store)/[locale]/bundles/page.tsx:394</code> | Bundle Price | سعر الباقة |
-| <code>app/(store)/[locale]/bundles/page.tsx:412</code> | Cash on delivery | الدفع عند الاستلام |
-| <code>app/(store)/[locale]/bundles/page.tsx:420</code> | , params.locale)} | عرض ${localized(bundle, |
-
-### Cart and cart drawer
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/cart/CartClient.tsx:103</code> | Remove item | إزالة المنتج |
-| <code>app/(store)/[locale]/cart/CartClient.tsx:142</code> | Decrease quantity | تقليل الكمية |
-| <code>app/(store)/[locale]/cart/CartClient.tsx:152</code> | Increase quantity | زيادة الكمية |
-| <code>app/(store)/[locale]/cart/page.tsx:9</code> | Shopping Cart \| POTION | سلة التسوق \| بوتشن |
-| <code>app/(store)/[locale]/cart/page.tsx:10</code> | Review your selected products and continue to checkout. | راجع منتجاتك المختارة وتابع إلى إتمام الطلب. |
-
-### Checkout
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.1</code> | potion_checkout_customer | ٠ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.2</code> | potion_checkout_customer | ١ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.3</code> | potion_checkout_customer | ٢ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.4</code> | potion_checkout_customer | ٣ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.5</code> | potion_checkout_customer | ٤ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.6</code> | potion_checkout_customer | ٥ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.7</code> | potion_checkout_customer | ٦ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.8</code> | potion_checkout_customer | ٧ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.9</code> | potion_checkout_customer | ٨ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:44.10</code> | potion_checkout_customer | ٩ |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:155</code> | Saved details cleared. | تم مسح البيانات المحفوظة. |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:193</code> | mt-2 text-sm text-muted | أضف منتجات إلى سلتك قبل إتمام الطلب. |
-| <code>app/(store)/[locale]/checkout/CheckoutClient.tsx:489</code> | Delivery fee for ${getGovernorateLabel(formData.governorate, locale)}: | رسوم التوصيل إلى ${getGovernorateLabel(formData.governorate, locale)}: |
-| <code>app/(store)/[locale]/checkout/page.tsx:9</code> | Checkout \| POTION | إتمام الطلب \| بوتشن |
-| <code>app/(store)/[locale]/checkout/page.tsx:10</code> | Enter your delivery details to place your cash on delivery order. | أدخل بيانات التوصيل لتأكيد طلبك والدفع عند الاستلام. |
-
-### Order tracking
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:107</code> | mt-4 text-black/60 | أدخل رقم طلبك لمتابعة أحدث حالة له. |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:123</code> | Loading... | جارٍ التحميل... |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:142</code> | mt-1 text-muted | تحقق من رقم الطلب أو راجع رسالة تأكيد الطلب. |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:158</code> | font-semibold text-primary | شركة الشحن والتتبع |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:161</code> | text-muted | شركة الشحن: |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:166</code> | text-muted font-sans | رقم التتبع: |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:171</code> | Shipped: | تاريخ الشحن: |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:190</code> | Bundle | باقة |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:218</code> | Saved: | وفرت: |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:239.1</code> | Pay on delivery | المبلغ عند الاستلام |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:239.2</code> | Pay on delivery (excl. delivery) | المبلغ عند الاستلام (دون رسوم التوصيل) |
-| <code>app/(store)/[locale]/order-status/OrderStatusClient.tsx:247</code> | text-sm text-muted | هل ترغب في التسوق قبل تتبع طلب؟ |
-| <code>app/(store)/[locale]/order-status/page.tsx:11</code> | Order Status | تتبع الطلب |
-| <code>app/(store)/[locale]/order-status/page.tsx:12</code> | Track your order status and shipping details. | تابع حالة طلبك ومعلومات الشحن. |
-
-### Order success
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:97</code> | Hello, I placed order ${orderNumber}. I | مرحبًا، لدي طلب رقم ${orderNumber} وأرغب في متابعة التوصيل. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:126</code> | Order Received! | تم استلام طلبك! |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:138</code> | Copy order number | نسخ رقم الطلب |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:139</code> | Copy order number | نسخ رقم الطلب |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:149</code> | We will call you shortly to confirm your order and delivery details. | سنتصل بك قريبًا لتأكيد طلبك وتفاصيل التوصيل. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:152</code> | Our team prepares each order with care. Please keep your phone nearby so we can reach you. | يجهز فريقنا كل طلب بعناية. يرجى إبقاء هاتفك قريبًا ليتسنى لنا التواصل معك. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:159</code> | What happens next? | ماذا سيحدث بعد ذلك؟ |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:169</code> | Phone Confirmation | تأكيد هاتفي |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:172</code> | We call to verify your address and confirm your selected items. | نتصل بك للتحقق من عنوانك وتأكيد المنتجات التي اخترتها. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:184</code> | Preparation &amp; Dispatch | التجهيز والشحن |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:187</code> | Your order is packaged in our luxury boxes and handed to our trusted courier. | نجهز طلبك في عبواتنا المميزة ونسلمه إلى شركة الشحن. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:199</code> | Pay on Delivery | الدفع عند الاستلام |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:202</code> | Inspect your package and pay the exact amount in cash directly to the courier. | عاين طلبك وادفع المبلغ نقدًا لمندوب التوصيل عند الاستلام. |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:222.1</code> | text-xs text-muted | الوجهة: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:222.2</code> | Destination: | القاهرة |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:222.3</code> | , Giza: | الجيزة |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:222.4</code> | , Alexandria: | الإسكندرية |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:227</code> | font-semibold text-primary | شركة الشحن والتتبع |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:228</code> | Courier: | شركة الشحن: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:231</code> | Tracking: | رقم التتبع: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:272</code> | Discount: | الخصم: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:279</code> | Confirmed on call | يتم التأكيد هاتفيًا |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:284</code> | Estimated Delivery: | موعد التوصيل المتوقع: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:289</code> | Total to Pay on Delivery: | الإجمالي المستحق عند الاستلام: |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:301</code> | Track My Order | تتبع طلبي |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:309</code> | WhatsApp Shop | تواصل عبر واتساب |
-| <code>app/(store)/[locale]/order-success/OrderSuccessClient.tsx:324</code> | Cash on delivery guaranteed. Inspect before you pay. | الدفع عند الاستلام. عاين طلبك قبل الدفع. |
-| <code>app/(store)/[locale]/order-success/page.tsx:11</code> | Order Received \| POTION | تم استلام الطلب \| بوتشن |
-| <code>app/(store)/[locale]/order-success/page.tsx:12</code> | Your order has been received. Use your order number to track delivery. | تم استلام طلبك. استخدم رقم الطلب لمتابعة حالة التوصيل. |
-| <code>app/(store)/[locale]/order-success/page.tsx:32</code> | py-24 text-center | جارٍ تحميل تفاصيل الطلب... |
-
-### Catalog and filters
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/products/error.tsx:24</code> | font-sans font-bold text-2xl text-ink | تعذر تحميل المنتجات |
-| <code>app/(store)/[locale]/products/error.tsx:26</code> | Something went wrong while retrieving our catalog. Please try again. | حدث خطأ أثناء تحميل الكتالوج. يرجى المحاولة مرة أخرى. |
-| <code>app/(store)/[locale]/products/error.tsx:33</code> | Try Again | حاول مرة أخرى |
-| <code>app/(store)/[locale]/products/error.tsx:37</code> | Return Home | العودة للرئيسية |
-| <code>app/(store)/[locale]/products/page.tsx:15</code> | Products | المنتجات |
-| <code>app/(store)/[locale]/products/page.tsx:17</code> | Explore the full collection of POTION perfumes, skincare, haircare, body care, partner brands, and curated bundles. | اكتشف مجموعة بوتشن من العطور ومنتجات العناية بالبشرة والشعر والجسم والباقات المختارة. |
-| <code>app/(store)/[locale]/products/page.tsx:99</code> | Search results for | نتائج البحث عن |
-| <code>app/(store)/[locale]/products/page.tsx:103.1</code> | Showing | عرض |
-| <code>app/(store)/[locale]/products/page.tsx:103.2</code> | : products.length === 1 ? | منتج |
-| <code>app/(store)/[locale]/products/page.tsx:124</code> | All Products | كل المنتجات |
-| <code>app/(store)/[locale]/products/page.tsx:127</code> | Discover our house-formulated care and fragrances, authentic original partner brands, and luxury value bundles. | اكتشف عطورنا ومنتجات العناية التي نصنعها، وعلاماتنا الشريكة الأصلية، وباقاتنا الفاخرة. |
-
-### Product
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/products/[slug]/error.tsx:24</code> | font-sans font-bold text-2xl text-ink | تعذر تحميل المنتج |
-| <code>app/(store)/[locale]/products/[slug]/error.tsx:26</code> | We encountered an issue displaying this product. Please try again. | واجهنا مشكلة أثناء عرض هذا المنتج. يرجى المحاولة مرة أخرى. |
-| <code>app/(store)/[locale]/products/[slug]/error.tsx:33</code> | Try Again | حاول مرة أخرى |
-| <code>app/(store)/[locale]/products/[slug]/error.tsx:37</code> | Back to Products | العودة إلى المنتجات |
-| <code>app/(store)/[locale]/products/[slug]/not-found.tsx:11</code> | font-sans text-3xl font-bold text-ink | المنتج غير موجود |
-| <code>app/(store)/[locale]/products/[slug]/not-found.tsx:13</code> | This product may no longer be available. | قد لا يكون هذا المنتج متاحًا بعد الآن. |
-| <code>app/(store)/[locale]/products/[slug]/not-found.tsx:16</code> | /products | تصفح كل المنتجات |
-| <code>app/(store)/[locale]/products/[slug]/page.tsx:41.1</code> | Shop ${product.name} online with cash on delivery across Egypt from ${BRAND_NAME}. | تسوق ${localized(product, |
-| <code>app/(store)/[locale]/products/[slug]/page.tsx:41.2</code> | Shop ${product.name} online with cash on delivery across Egypt from ${BRAND_NAME}. | , params.locale)} من ${BRAND_NAME} مع التوصيل إلى جميع أنحاء مصر. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:130</code> | Out of Stock | نفد المخزون |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:132</code> | Only ${effectiveStock} left | متبقي ${effectiveStock} فقط |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:133</code> | In Stock | متوفر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:137</code> | This item is currently out of stock | هذا المنتج غير متوفر حاليًا |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:144</code> | Unable to add bundle to cart | تعذر إضافة الباقة إلى السلة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:173</code> | Bundle added to cart | أُضيفت الباقة إلى السلة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:178</code> | Selected size is out of stock | الحجم المحدد غير متوفر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:195</code> | Added to cart | أُضيف المنتج إلى السلة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:208</code> | Link copied to clipboard | تم نسخ الرابط |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:218</code> | Bundles | الباقات |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:219</code> | Products | المنتجات |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:256</code> | Curated Bundle | باقة مختارة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:261</code> | Save | وفّر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:266</code> | Sale | تخفيض |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:271</code> | Bestseller | الأكثر مبيعًا |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:321</code> | Perfume | عطور |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:323</code> | Skincare | العناية بالبشرة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:325</code> | Haircare | العناية بالشعر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:327</code> | Body Care | العناية بالجسم |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:329</code> | Luxury Bundle | باقة فاخرة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:330</code> | Product | منتج |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:352</code> | Complete Luxury Collection | مجموعة فاخرة متكاملة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:353</code> | Signature Formulation | تركيبة مميزة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:374</code> | Save | وفر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:394</code> | h-4 w-4 text-primary | محتويات هذه الباقة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:396</code> | text-[11px] text-stone-500 | تم تطبيق الخصم بالتناسب |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:422</code> | Individual: | سعر القطعة: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:433</code> | Bundle Price | سعر الباقة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:445</code> | Every product in this bundle costs less than buying it alone. | سعر كل منتج في هذه الباقة أقل من شرائه منفردًا. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:460</code> | Selected: | المحدد: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:494</code> | Decrease quantity | تقليل الكمية |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:508</code> | Increase quantity | زيادة الكمية |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:528</code> | Add Bundle to Cart | أضف الباقة إلى السلة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:553</code> | /> {locale === | نسخ الرابط |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:561</code> | /> {locale === | مشاركة عبر واتساب |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:570</code> | h-4 w-4 text-primary | اختر باقة ووفر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:573</code> | Better Value | قيمة أفضل |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:577</code> | This product is also part of curated value sets where each item costs less than purchasing alone: | هذا المنتج متوفر أيضًا ضمن باقات مختارة بسعر أقل من شراء المنتجات منفردة: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:605</code> | Save | وفر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:615</code> | View Bundle | عرض الباقة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:642</code> | Application & Ingredients | طريقة الاستخدام والمكونات |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:651</code> | font-sans text-xl text-primary mb-3 | عن ${displayName} |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:653</code> | Crafted with refined precision and verified authenticity. | صُنع بعناية فائقة مع ضمان الأصالة. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:659</code> | font-sans text-xl text-primary mb-4 | تركيبة العطر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:693</code> | Target Skin / Hair Type | نوع البشرة أو الشعر |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:701</code> | Key Active Ingredients | المكونات الفعالة |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:709</code> | How to Use | طريقة الاستخدام |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:720</code> | font-sans text-xl text-primary mb-3 | سياسة التوصيل والدفع |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:723.1</code> | Cash on Delivery (COD) Only: | الدفع نقدًا عند الاستلام فقط: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:723.2</code> | You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier. | ادفع عند استلام طلبك، ويمكنك معاينة الطرد قبل الدفع لمندوب التوصيل. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:726.1</code> | Egypt-Wide Shipping: | التوصيل إلى جميع أنحاء مصر: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:726.2</code> | Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout. | تُشحن الطلبات من مركزنا في القاهرة وتصل خلال ٢–٤ أيام عمل. تُحسب رسوم الشحن حسب المحافظة عند إتمام الطلب. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:729.1</code> | Authenticity Guarantee: | ضمان الأصالة: |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:729.2</code> | Every item sold at ${BRAND_NAME} is 100% authentic, sealed, and handled in climate-controlled conditions. | كل منتج من ${BRAND_NAME} أصلي ومختوم ومحفوظ بعناية. |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:741</code> | You May Also Like | قد يعجبك أيضًا |
-| <code>app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:789</code> | Add Bundle | أضف الباقة |
-
-### Wishlist
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>app/(store)/[locale]/wishlist/page.tsx:9</code> | Wishlist | المفضلة |
-
-### Footer
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>components/store/Footer.tsx:37</code> | font-medium | الدفع عند الاستلام في جميع محافظات مصر |
-| <code>components/store/Footer.tsx:41</code> | font-medium | عطور أصلية ١٠٠٪ وحرفية متقنة |
-| <code>components/store/Footer.tsx:61</code> | Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION. | عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من بوتشن. |
-| <code>components/store/Footer.tsx:65</code> | Made with pride in Egypt | صُنع بفخر في مصر |
-| <code>components/store/Footer.tsx:67</code> | Delivered nationwide | توصيل إلى جميع المحافظات |
-| <code>components/store/Footer.tsx:74</code> | Shop Products | تسوق المنتجات |
-| <code>components/store/Footer.tsx:79</code> | Perfumes | العطور |
-| <code>components/store/Footer.tsx:84</code> | Skincare | العناية بالبشرة |
-| <code>components/store/Footer.tsx:89</code> | Haircare | العناية بالشعر |
-| <code>components/store/Footer.tsx:94</code> | Body Care | العناية بالجسم |
-| <code>components/store/Footer.tsx:99</code> | Value Bundles | باقات مميزة |
-| <code>components/store/Footer.tsx:104</code> | All Products | كل المنتجات |
-| <code>components/store/Footer.tsx:113</code> | Brands | العلامات التجارية |
-| <code>components/store/Footer.tsx:118</code> | POTION House Line | مجموعة بوتشن |
-| <code>components/store/Footer.tsx:123</code> | Partner Brands Directory | دليل العلامات الشريكة |
-| <code>components/store/Footer.tsx:128</code> | Track Your Order | تتبع طلبك |
-| <code>components/store/Footer.tsx:133</code> | Our Story & Craft | قصتنا وحرفيتنا |
-| <code>components/store/Footer.tsx:142</code> | Customer Care | خدمة العملاء |
-| <code>components/store/Footer.tsx:145</code> | Phone: | الهاتف: |
-| <code>components/store/Footer.tsx:146</code> | Email: | البريد: |
-| <code>components/store/Footer.tsx:147</code> | Location: | العنوان: |
-| <code>components/store/Footer.tsx:155.1</code> | , returns: | سياسة الشحن |
-| <code>components/store/Footer.tsx:155.2</code> | , privacy: | الاسترجاع والاستبدال |
-| <code>components/store/Footer.tsx:155.3</code> | , terms: | سياسة الخصوصية |
-| <code>components/store/Footer.tsx:155.4</code> | , returns: | الشروط والأحكام |
-| <code>components/store/Footer.tsx:190</code> | WhatsApp Support | دعم واتساب |
-| <code>components/store/Footer.tsx:199</code> | All rights reserved. | جميع الحقوق محفوظة. |
-| <code>components/store/Footer.tsx:202</code> | Crafted with | صُنع بـ |
-| <code>components/store/Footer.tsx:204</code> | in Egypt | في مصر |
-
-### Header and mega menu
-
-| Key | English source | Arabic string |
-| --- | --- | --- |
-| <code>components/store/Navbar.tsx:205.1</code> | , SKINCARE: | العطور |
-| <code>components/store/Navbar.tsx:205.2</code> | , HAIRCARE: | العناية بالبشرة |
-| <code>components/store/Navbar.tsx:205.3</code> | , BODYCARE: | العناية بالشعر |
-| <code>components/store/Navbar.tsx:205.4</code> | , SKINCARE: | العناية بالجسم |
-| <code>components/store/Navbar.tsx:315</code> | Open search dialog | فتح البحث |
-| <code>components/store/Navbar.tsx:331</code> | Open navigation menu | فتح قائمة التنقل |
-| <code>components/store/Navbar.tsx:362</code> | OUR BRANDS — ${activeBrandCount}+ AND COUNTING | ${activeBrandCount}+ علامة تجارية |
-| <code>components/store/Navbar.tsx:508</code> | ALL BRANDS | كل العلامات |
-| <code>components/store/Navbar.tsx:561.1</code> | text-[11px] text-muted mt-0.5 line-clamp-1 | عطور أصلية وتركيبات بوتشن |
-| <code>components/store/Navbar.tsx:561.2</code> | ? ({ PERFUME: | سيروم وعلاجات مغذية |
-| <code>components/store/Navbar.tsx:561.3</code> | , SKINCARE: | زيوت ومنتجات عناية بالشعر |
-| <code>components/store/Navbar.tsx:561.4</code> | , HAIRCARE: | لوشن ومقشرات نباتية |
-| <code>components/store/Navbar.tsx:571</code> | All ${pt.label} | كل ${typeLabel(pt.type)} |
-| <code>components/store/Navbar.tsx:598</code> | Curated Offers | عروض مختارة |
-| <code>components/store/Navbar.tsx:602</code> | Explore Value Bundles & Gift Sets | اكتشف الباقات ومجموعات الهدايا |
-| <code>components/store/Navbar.tsx:665</code> | Clear | مسح |
-| <code>components/store/Navbar.tsx:682</code> | Searching catalog... | جارٍ البحث في المتجر... |
-| <code>components/store/Navbar.tsx:688</code> | text-sm text-ink | لا توجد نتائج عن |
-| <code>components/store/Navbar.tsx:689</code> | text-xs text-muted mt-1 | جرّب البحث حسب نوع المنتج أو العلامة التجارية. |
-| <code>components/store/Navbar.tsx:710</code> | text-[10px] text-muted | منتج |
-| <code>components/store/Navbar.tsx:767</code> | text-[10px] uppercase tracking-wider font-bold text-muted mb-2 | تصفح سريع |
-| <code>components/store/Navbar.tsx:818</code> | Mobile Navigation | قائمة التنقل |
-| <code>components/store/Navbar.tsx:855</code> | Search products, brands... | ابحث عن المنتجات والعلامات... |
-| <code>components/store/Navbar.tsx:884</code> | Brands & Bundles | العلامات والباقات |
-| <code>components/store/Navbar.tsx:894</code> | POTION House Line | مجموعة بوتشن |
-| <code>components/store/Navbar.tsx:904</code> | Original Partner Brands | علامات تجارية أصلية |
-| <code>components/store/Navbar.tsx:927</code> | About POTION | عن بوتشن |
-| <code>components/store/Navbar.tsx:934</code> | Track Your Order | تتبع طلبك |
-
-**Inventory totals:** 156 message keys; 660 inline Arabic string literals across 54 storefront files.
-
-## Product SEO fallbacks
-
-These Arabic metadata values are used when the corresponding database fields are empty; the product name remains an exact proper name until `nameAr` is supplied.
-
-| Screen key | English source | Arabic |
-| --- | --- | --- |
-| productMetadata.type.PERFUME | authentic perfume | عطر أصلي |
-| productMetadata.type.SKINCARE | skincare product | منتج عناية بالبشرة |
-| productMetadata.type.HAIRCARE | haircare product | منتج عناية بالشعر |
-| productMetadata.type.BODYCARE | body care product | منتج عناية بالجسم |
-| productMetadata.type.BUNDLE | beauty and fragrance bundle | باقة عناية وعطور |
-| productMetadata.descriptionFallback | Discover [product name], an original [product type] from POTION, delivered across Egypt. | اكتشف [اسم المنتج]، [نوع المنتج] من POTION، مع التوصيل إلى جميع أنحاء مصر. |
-
-## Phase 8–9 admin and communication review
-
-### nav.dashboard
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.dashboard | Dashboard | لوحة التحكم |
-
-### nav.orders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.orders | Orders | الطلبات |
-
-### nav.products
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.products | Products | المنتجات |
-
-### nav.brands
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.brands | Brands | الماركات |
-
-### nav.categories
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.categories | Categories | الفئات |
-
-### nav.shipping
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.shipping | Shipping | الشحن |
-
-### nav.messages
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.messages | Messages | الرسائل |
-
-### nav.settings
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.settings | Settings | الإعدادات |
-
-### nav.users
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.users | Admin Users | حسابات الإدارة |
-
-### nav.activity
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.activity | Activity Log | سجل النشاط |
-
-### nav.profile
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.profile | Profile | الملف الشخصي |
-
-### nav.logout
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| nav.logout | Sign out | تسجيل الخروج |
-
-### profile.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.title | My Profile | الملف الشخصي |
-
-### profile.subtitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.subtitle | Manage your password, dashboard language, and session security. | إدارة كلمة المرور، ولغة لوحة التحكم، وأمان الجلسات. |
-
-### profile.mustChangeBanner
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.mustChangeBanner | You are using a temporary password. Please change your password now. | أنت تستخدم كلمة مرور مؤقتة، يرجى تغيير كلمة المرور الآن. |
-
-### profile.accountInfo
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.accountInfo | Account Information | بيانات الحساب |
-
-### profile.email
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.email | Email | البريد الإلكتروني |
-
-### profile.role
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.role | Role | الصلاحية |
-
-### profile.lastLogin
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.lastLogin | Last Login | آخر تسجيل دخول |
-
-### profile.never
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.never | Never | لم يسجل بعد |
-
-### profile.languageTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.languageTitle | Dashboard Language | لغة لوحة التحكم |
-
-### profile.languageSaved
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.languageSaved | Dashboard language updated. | تم تحديث لغة لوحة التحكم. |
-
-### profile.saveLanguage
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.saveLanguage | Save Language | حفظ اللغة |
-
-### profile.passwordTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.passwordTitle | Change Password | تغيير كلمة المرور |
-
-### profile.currentPassword
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.currentPassword | Current Password | كلمة المرور الحالية |
-
-### profile.newPassword
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.newPassword | New Password (min 10 characters) | كلمة المرور الجديدة (10 أحرف على الأقل) |
-
-### profile.confirmPassword
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.confirmPassword | Confirm New Password | تأكيد كلمة المرور الجديدة |
-
-### profile.passwordMismatch
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.passwordMismatch | Passwords do not match. | كلمتا المرور غير متطابقتين. |
-
-### profile.passwordTooShort
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.passwordTooShort | New password must be at least 10 characters. | يجب أن تتكون كلمة المرور الجديدة من 10 أحرف على الأقل. |
-
-### profile.passwordChanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.passwordChanged | Password updated. Other active sessions have been signed out. | تم تحديث كلمة المرور، وتم تسجيل خروج الجلسات الأخرى. |
-
-### profile.changePassword
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| profile.changePassword | Update Password | تحديث كلمة المرور |
-
-### users.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.title | Admin Users | حسابات الإدارة |
-
-### users.subtitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.subtitle | Manage dashboard accounts and roles (Owner only). | إدارة حسابات لوحة التحكم والصلاحيات (للمالك فقط). |
-
-### users.addUser
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.addUser | Add Admin User | إضافة مشرف |
-
-### users.email
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.email | Email | البريد الإلكتروني |
-
-### users.role
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.role | Role | الصلاحية |
-
-### users.status
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.status | Status | الحالة |
-
-### users.lastLogin
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.lastLogin | Last Login | آخر دخول |
-
-### users.actions
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.actions | Actions | الإجراءات |
-
-### users.owner
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.owner | Owner | مالك |
-
-### users.staff
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.staff | Staff | موظف |
-
-### users.active
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.active | Active | نشط |
-
-### users.disabled
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.disabled | Disabled | معطل |
-
-### users.create
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.create | Create User | إنشاء الحساب |
-
-### users.tempPasswordTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.tempPasswordTitle | Temporary Password (shown once) | كلمة المرور المؤقتة (تظهر مرة واحدة) |
-
-### users.tempPasswordHint
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.tempPasswordHint | Copy this password now. The user will be asked to change it on first login. | انسخ كلمة المرور الآن، سيُطلب من المستخدم تغييرها عند أول دخول. |
-
-### users.enable
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.enable | Enable | تفعيل |
-
-### users.disable
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.disable | Disable | تعطيل |
-
-### users.makeOwner
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.makeOwner | Make Owner | ترقية لمالك |
-
-### users.makeStaff
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.makeStaff | Make Staff | تحويل لموظف |
-
-### users.createdToast
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.createdToast | Admin account created. | تم إنشاء حساب المشرف. |
-
-### users.updatedToast
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| users.updatedToast | Admin account updated. | تم تحديث حساب المشرف. |
-
-### activity.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.title | Activity Log | سجل النشاط |
-
-### activity.subtitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.subtitle | Audit trail of admin sign-ins and changes (Owner only). | سجل تسجيلات الدخول والتعديلات الإدارية (للمالك فقط). |
-
-### activity.filterActor
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.filterActor | Filter by email | بحث بالبريد الإلكتروني |
-
-### activity.filterEntity
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.filterEntity | All types | جميع الأنواع |
-
-### activity.from
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.from | From | من |
-
-### activity.to
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.to | To | إلى |
-
-### activity.apply
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.apply | Filter | تصفية |
-
-### activity.clear
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.clear | Clear | مسح |
-
-### activity.when
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.when | When | الوقت |
-
-### activity.actor
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.actor | Actor | المسؤول |
-
-### activity.action
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.action | Action | الإجراء |
-
-### activity.target
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.target | Target | العنصر |
-
-### activity.summary
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.summary | Summary | الملخص |
-
-### activity.empty
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.empty | No activity entries match your filters. | لا توجد سجلات تطابق البحث. |
-
-### activity.prev
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.prev | Previous | السابق |
-
-### activity.next
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.next | Next | التالي |
-
-### activity.pageOf
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.pageOf | Page {page} of {totalPages} | صفحة {page} من {totalPages} |
-
-### activity.entity
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| activity.entity.AdminUser | Admin user | مدير |
-| activity.entity.Product | Product | منتج |
-| activity.entity.Bundle | Bundle | باقة |
-| activity.entity.Brand | Brand | ماركة |
-| activity.entity.Category | Category | فئة |
-| activity.entity.Order | Order | طلب |
-| activity.entity.ShippingRate | Shipping rate | سعر شحن |
-| activity.entity.SiteSettings | Site settings | إعدادات المتجر |
-| activity.entity.ContactMessage | Contact message | رسالة عميل |
-
-### orders.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.title | Orders | الطلبات |
-
-### orders.status
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.status.PENDING | Pending | قيد الانتظار |
-| orders.status.CONFIRMED | Confirmed | تم التأكيد |
-| orders.status.PROCESSING | Processing | قيد التجهيز |
-| orders.status.SHIPPED | Shipped | تم الشحن |
-| orders.status.DELIVERED | Delivered | تم التسليم |
-| orders.status.CANCELLED | Cancelled | ملغي |
-
-### orders.amountDue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.amountDue | Amount due | المبلغ المستحق |
-
-### orders.phoneConfirmation
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.phoneConfirmation | Phone confirmation | التأكيد بالتليفون |
-
-### orders.courierName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.courierName | Courier Name | شركة الشحن |
-
-### orders.trackingNumber
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.trackingNumber | Tracking Number | رقم التتبع |
-
-### orders.deliverySheet
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.deliverySheet | Delivery Sheet | ورقة التوصيل |
-
-### orders.oldAmountDue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.oldAmountDue | Old amount due | المبلغ المستحق السابق |
-
-### orders.newAmountDue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.newAmountDue | New amount due | المبلغ المستحق الجديد |
-
-### orders.difference
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| orders.difference | Difference | الفرق |
-
-### settings.sendStatusEmails
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| settings.sendStatusEmails | Send status emails to customers | إرسال رسائل تحديث الحالة للعملاء |
-
-### settings.enableDeliverySheet
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| settings.enableDeliverySheet | Enable delivery sheet | تفعيل ورقة التوصيل |
-
-### settings.ownerNotificationEmail
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| settings.ownerNotificationEmail | Owner notification email | بريد إشعارات المالك |
-
-### settings.previewStore
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| settings.previewStore | Preview Store | معاينة المتجر |
-
-### settings.refreshed
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| settings.refreshed | Settings saved — public storefront cache refreshed. | تم حفظ الإعدادات وتحديث واجهة المتجر. |
-
-### policies.shipping
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| policies.shipping | Shipping Policy | سياسة الشحن |
-
-### policies.returns
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| policies.returns | Returns & Exchanges | سياسة الاسترجاع والاستبدال |
-
-### policies.privacy
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| policies.privacy | Privacy Policy | سياسة الخصوصية |
-
-### policies.terms
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| policies.terms | Terms & Conditions | الشروط والأحكام |
-
-### messages.new
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.new | NEW | جديد |
-
-### messages.replied
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.replied | REPLIED | تم الرد |
-
-### messages.archived
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.archived | ARCHIVED | مؤرشف |
-
-### messages.replyEmail
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.replyEmail | Reply Email | رد بالبريد |
-
-### messages.replyWhatsApp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.replyWhatsApp | WhatsApp | واتساب |
-
-### messages.archive
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| messages.archive | Archive | أرشفة |
-
-### products.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.title | Products | المنتجات |
-
-### products.draftHidden
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.draftHidden | Draft (hidden) | مسودة (مخفي) |
-
-### products.published
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.published | Published | منشور |
-
-### products.publish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.publish | Publish | نشر |
-
-### products.lowStockAlerts
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.lowStockAlerts | Low Stock Alerts | تنبيهات انخفاض المخزون |
-
-### products.stockHistory
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.stockHistory | Stock History | سجل حركة المخزون |
-
-### products.unsavedChanges
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.unsavedChanges | You have unsaved changes. Are you sure you want to leave this page? | لديك تغييرات غير محفوظة. هل أنت متأكد من مغادرة الصفحة؟ |
-
-### products.exportCsv
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.exportCsv | Export CSV | تصدير CSV |
-
-### products.importCsv
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.importCsv | Import CSV | استيراد CSV |
-
-### products.dryRunPreview
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.dryRunPreview | Dry-Run Preview | معاينة الاستيراد |
-
-### products.slugConflict
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.slugConflict | This slug is already in use. | هذا الرابط مستخدم بالفعل. |
-
-### products.bundleSchedule
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| products.bundleSchedule | Bundle Availability Schedule | فترة توفر الباقة |
-
-### topbar.portal
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.portal | Admin Portal | بوابة الإدارة |
-
-### topbar.notifications
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.notifications | Notifications | الإشعارات |
-
-### topbar.recentOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.recentOrders | Recent Orders | أحدث الطلبات |
-
-### topbar.noRecentOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.noRecentOrders | No recent orders | لا توجد طلبات حديثة |
-
-### topbar.pendingNotice
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.pendingNotice | {count, plural, one {# pending order requires action} other {# pending orders require action}} | {count, plural, zero {لا توجد طلبات معلقة} one {طلب واحد معلق يحتاج إلى إجراء} two {طلبان معلقان يحتاجان إلى إجراء} few {# طلبات معلقة تحتاج إلى إجراء} many {# طلبًا معلقًا يحتاج إلى إجراء} other {# طلب معلق يحتاج إلى إجراء}} |
-
-### topbar.switchArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.switchArabic | Switch dashboard to Arabic | التبديل إلى لوحة التحكم باللغة العربية |
-
-### topbar.switchEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.switchEnglish | Switch dashboard to English | التبديل إلى لوحة التحكم باللغة الإنجليزية |
-
-### topbar.languageError
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| topbar.languageError | Could not change dashboard language. | تعذر تغيير لغة لوحة التحكم. |
-
-### dashboard.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.title | Dashboard | لوحة التحكم |
-
-### dashboard.description
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.description | Overview of your store performance, revenue and recent orders. | نظرة عامة على أداء المتجر والطلبات والمنتجات. |
-
-### dashboard.ordersLast30
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
-
-### dashboard.ordersByStatus
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
-
-### dashboard.recentOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.recentOrders | Recent Orders | أحدث الطلبات |
-
-### dashboard.viewAll
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.viewAll | View all orders | عرض كل الطلبات |
-
-### dashboard.orderNumber
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.orderNumber | Order # | رقم الطلب |
-
-### dashboard.customer
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.customer | Customer | العميل |
-
-### dashboard.total
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.total | Total | الإجمالي |
-
-### dashboard.status
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.status | Status | الحالة |
-
-### dashboard.date
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.date | Date | التاريخ |
-
-### dashboard.noOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.noOrders | No recent orders. | لا توجد طلبات حتى الآن. |
-
-### dashboard.totalOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.totalOrders | Total Orders | إجمالي الطلبات |
-
-### dashboard.pendingOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.pendingOrders | Pending Orders | الطلبات قيد الانتظار |
-
-### dashboard.revenue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.revenue | Revenue | الإيرادات |
-
-### dashboard.activeProducts
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.activeProducts | Active Products | المنتجات النشطة |
-
-### dashboard.lowStock
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.lowStock | Low Stock | مخزون منخفض |
-
-### dashboard.manageProducts
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.manageProducts | Manage Products | إدارة المنتجات |
-
-### dashboard.viewOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.viewOrders | View Orders | عرض الطلبات |
-
-### dashboard.welcome
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.welcome | Welcome to your dashboard | مرحبًا بك في لوحة التحكم |
-
-### dashboard.emptyHint
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.emptyHint | Add products and start receiving orders to see your stats here. | ستظهر هنا ملخصات المتجر والطلبات بعد بدء استقبال الطلبات. |
-
-### dashboard.noOrdersYet
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.noOrdersYet | No orders yet | لا توجد طلبات بعد |
-
-### dashboard.view
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| dashboard.view | View | عرض |
-
-### common.cancel
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.cancel | Cancel | إلغاء |
-
-### common.save
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.save | Save | حفظ |
-
-### common.search
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.search | Search | بحث |
-
-### common.filter
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.filter | Filter | تصفية |
-
-### common.clear
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.clear | Clear | مسح |
-
-### common.loading
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.loading | Loading... | جارٍ التحميل... |
-
-### common.error
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.error | Something went wrong. | حدث خطأ. يرجى المحاولة مرة أخرى. |
-
-### common.confirm
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.confirm | Confirm | تأكيد |
-
-### common.delete
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.delete | Delete | حذف |
-
-### common.edit
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.edit | Edit | تعديل |
-
-### common.actions
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.actions | Actions | الإجراءات |
-
-### common.previous
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.previous | Previous | السابق |
-
-### common.next
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.next | Next | التالي |
-
-### common.pageOf
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.pageOf | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
-
-### common.yes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.yes | Yes | نعم |
-
-### common.no
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.no | No | لا |
-
-### common.close
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| common.close | Close | إغلاق |
-
-### sidebar.more
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| sidebar.more | More | المزيد |
-
-### sidebar.moreSections
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| sidebar.moreSections | More admin sections | أقسام إضافية |
-
-### login.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.title | Secure Administrator Sign In | تسجيل الدخول إلى لوحة التحكم |
-
-### login.email
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.email | Email Address | البريد الإلكتروني |
-
-### login.password
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.password | Password | كلمة المرور |
-
-### login.authenticating
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.authenticating | Authenticating... | جارٍ تسجيل الدخول... |
-
-### login.submit
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.submit | Enter Dashboard | تسجيل الدخول |
-
-### login.invalid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.invalid | Invalid email or password | البريد الإلكتروني أو كلمة المرور غير صحيحة. |
-
-### login.tooMany
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.tooMany | Too many failed attempts. Please try again in 15 minutes. | محاولات كثيرة. يرجى المحاولة بعد 15 دقيقة. |
-
-### login.network
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.network | Could not reach the server. Check your connection and try again. | تعذر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى. |
-
-### login.emailRequired
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.emailRequired | Email is required. | يرجى إدخال البريد الإلكتروني. |
-
-### login.emailInvalid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.emailInvalid | Enter a valid email address. | يرجى إدخال بريد إلكتروني صحيح. |
-
-### login.passwordRequired
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| login.passwordRequired | Password is required. | يرجى إدخال كلمة المرور. |
-
-### charts.ordersLast30
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| charts.ordersLast30 | Orders (Last 30 Days) | الطلبات خلال آخر 30 يومًا |
-
-### charts.ordersByStatus
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| charts.ordersByStatus | Orders by Status | الطلبات حسب الحالة |
-
-### events.statusChanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.statusChanged | Status changed from {from} to {to} | تغيرت حالة الطلب من {from} إلى {to} |
-
-### events.confirmedByPhone
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.confirmedByPhone | Order confirmed with customer | تم تأكيد الطلب عبر الهاتف |
-
-### events.paymentCollected
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.paymentCollected | Payment collected: {amount} EGP | تم تسجيل تحصيل {amount} جنيه |
-
-### events.paymentCollectedDelivery
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.paymentCollectedDelivery | Payment collected on delivery: {amount} EGP | تم تسجيل تحصيل {amount} جنيه عند التسليم |
-
-### events.deliveryFeeChanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.deliveryFeeChanged | Delivery fee updated to {amount} EGP | تم تحديث رسوم الشحن إلى {amount} جنيه |
-
-### events.deliveryFeeCleared
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.deliveryFeeCleared | Delivery fee cleared (pending) | تم حذف رسوم الشحن المخصصة |
-
-### events.shippedWithCourier
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.shippedWithCourier | Shipment details saved for {courier} | تم شحن الطلب عبر {courier} |
-
-### events.contactLogged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.contactLogged | Customer contact logged: {result} | تم تسجيل محاولة التواصل: {result} |
-
-### events.contactResult
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.contactResult.ANSWERED | Call answered | تم الرد |
-| events.contactResult.NO_ANSWER | No answer | لا يوجد رد |
-| events.contactResult.BUSY | Line busy | الخط مشغول |
-| events.contactResult.WRONG_NUMBER | Wrong number | رقم غير صحيح |
-
-### events.contactLoggedWithNote
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.contactLoggedWithNote | Customer contact logged: {result}. Note: {notes} | تم تسجيل محاولة التواصل: {result}، ملاحظة: {notes} |
-
-### events.shippedDetails
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| events.shippedDetails | Shipping details saved ? courier: {courier}, tracking: {trackingNumber} | تم شحن الطلب عبر {courier}، رقم التتبع: {trackingNumber} |
-
-### confirm.yes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| confirm.yes | Confirm | تأكيد |
-
-### confirm.no
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| confirm.no | Cancel | إلغاء |
-
-### crud.newBrand
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newBrand | newBrand | ماركة جديدة |
-
-### crud.brandNameEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandNameEnglish | Brand Name (English) * | اسم الماركة بالإنجليزية * |
-
-### crud.urlSlug
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.urlSlug | URL Slug * | معرّف الرابط * |
-
-### crud.descriptionEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.descriptionEnglish | Description (English) | الوصف بالإنجليزية |
-
-### crud.ownLine
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ownLine | POTION Own Line | من مجموعة POTION الخاصة |
-
-### crud.activeStatus
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.activeStatus | Active Status | حالة النشاط |
-
-### crud.order
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.order | Order | الترتيب |
-
-### crud.logo
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.logo | Logo | الشعار |
-
-### crud.brandName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandName | Brand Name | اسم الماركة |
-
-### crud.type
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.type | Type | النوع |
-
-### crud.products
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.products | Products | المنتجات |
-
-### crud.status
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.status | Status | الحالة |
-
-### crud.actions
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.actions | Actions | الإجراءات |
-
-### crud.storefrontPreview
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.storefrontPreview | Storefront Brands Dropdown Preview | معاينة الماركات النشطة في المتجر |
-
-### crud.activeBrandsOrder
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.activeBrandsOrder | Active brands in display order | الترتيب النشط حسب العرض |
-
-### crud.noActiveBrands
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noActiveBrands | No active brands. | لا توجد ماركات نشطة. |
-
-### crud.newCategory
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newCategory | New Category | فئة جديدة |
-
-### crud.nameEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.nameEnglish | Name (English) * | الاسم بالإنجليزية * |
-
-### crud.name
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.name | Name | الاسم |
-
-### crud.slug
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.slug | Slug | معرّف الرابط |
-
-### crud.image
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.image | Image | الصورة |
-
-### crud.uploaded
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.uploaded | Uploaded | تم الرفع |
-
-### crud.none
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.none | None | لا يوجد |
-
-### crud.save
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.save | Save | حفظ |
-
-### crud.cancel
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.cancel | Cancel | إلغاء |
-
-### crud.customerMessages
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerMessages | Customer Messages | رسائل العملاء |
-
-### crud.shippingTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.shippingTitle | Shipping prices & delivery windows | إعداد أسعار الشحن حسب المحافظة |
-
-### crud.noMatch
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noMatch | No match | لا توجد نتائج |
-
-### crud.settingsTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.settingsTitle | Store Settings & Homepage Control | إعدادات محتوى المتجر والهوية |
-
-### crud.visible
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.visible | Visible | ظاهر |
-
-### crud.heroHeadline
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.heroHeadline | Hero Headline (English) | العنوان الرئيسي بالإنجليزية |
-
-### crud.heroSubtitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.heroSubtitle | Hero Subtitle / Description (English) | العنوان الفرعي بالإنجليزية |
-
-### crud.primaryButton
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.primaryButton | Primary Button Text (English) | نص الزر الرئيسي بالإنجليزية |
-
-### crud.primaryLink
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.primaryLink | Primary Button Link | رابط الزر الرئيسي |
-
-### crud.secondaryButton
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.secondaryButton | Secondary Button Text | نص الزر الثانوي |
-
-### crud.secondaryLink
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.secondaryLink | Secondary Button Link | رابط الزر الثانوي |
-
-### crud.title
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.title | Title | العنوان |
-
-### crud.description
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.description | Description | الوصف |
-
-### crud.brandStory
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandStory | POTION Brand Story Section | قصة POTION |
-
-### crud.brandStoryHeading
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandStoryHeading | Brand Story Heading (English) | عنوان القصة بالإنجليزية |
-
-### crud.brandStoryProse
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandStoryProse | Brand Story Prose (English) | نص القصة بالإنجليزية |
-
-### crud.lightSurface
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.lightSurface | Light Surface / Header | خلفية فاتحة / بيضاء |
-
-### crud.footerBackground
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.footerBackground | Burgundy Footer Background | خلفية التذييل الوردية |
-
-### crud.identity
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.identity | Store Identity & Contact | هوية العلامة التجارية |
-
-### crud.storeName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.storeName | Store Name (English) | اسم المتجر بالإنجليزية |
-
-### crud.tagline
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.tagline | Tagline | الشعار المختصر |
-
-### crud.contactPhone
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.contactPhone | Contact Phone | هاتف التواصل |
-
-### crud.contactEmail
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.contactEmail | Contact Email | بريد التواصل |
-
-### crud.whatsappNumber
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.whatsappNumber | WhatsApp Number (digits with country code) | رقم واتساب مع رمز الدولة |
-
-### crud.unsavedChanges
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.unsavedChanges | You have unsaved changes | لديك تغييرات غير محفوظة |
-
-### crud.ordersEmpty
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ordersEmpty | No orders found | لا توجد طلبات حتى الآن |
-
-### crud.ordersFilterEmpty
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ordersFilterEmpty | No orders match the current filter criteria. Try clearing your search or status tabs. | لا توجد طلبات تطابق عوامل التصفية. جرّب تعديل البحث أو عوامل التصفية. |
-
-### crud.orderTime
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.orderTime | Order & Time | وقت الطلب |
-
-### crud.destination
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.destination | Destination | وجهة الشحن |
-
-### crud.items
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.items | Items | المنتجات |
-
-### crud.amountCollect
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.amountCollect | Amount to Collect | المبلغ المستحق عند التسليم |
-
-### crud.view
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.view | View | عرض |
-
-### crud.copied
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.copied | Copied {orderNumber} | تم نسخ {orderNumber} |
-
-### crud.confirmed
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.confirmed | Confirmed | تم التأكيد |
-
-### crud.toCollect
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.toCollect | To collect: | المبلغ للتحصيل: |
-
-### crud.previous
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.previous | Previous | السابق |
-
-### crud.next
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.next | Next | التالي |
-
-### crud.page
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.page | Page {page} of {totalPages} | الصفحة {page} من {totalPages} |
-
-### crud.searchOrders
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.searchOrders | Search by order #, customer, phone... | ابحث بالاسم أو الهاتف أو رقم الطلب... |
-
-### crud.allGovernorates
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.allGovernorates | All Governorates | كل المحافظات |
-
-### crud.allTypes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.allTypes | All Types | كل الأنواع |
-
-### crud.perfumes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.perfumes | Perfumes | العطور |
-
-### crud.skincare
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.skincare | Skincare | العناية بالبشرة |
-
-### crud.bodyCare
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bodyCare | Body Care | العناية بالجسم |
-
-### crud.giftSets
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.giftSets | Gift Sets | مجموعات الهدايا |
-
-### crud.bundles
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bundles | Bundles | الباقات |
-
-### crud.allBrands
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.allBrands | All Brands | كل الماركات |
-
-### crud.allCategories
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.allCategories | All Categories | كل الفئات |
-
-### crud.allStatuses
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.allStatuses | All Statuses | كل الحالات |
-
-### crud.published
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.published | Published | منشور |
-
-### crud.draftHidden
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.draftHidden | Draft (hidden) | مسودة (مخفي) |
-
-### crud.product
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.product | Product | المنتج |
-
-### crud.typeBrand
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.typeBrand | Type / Brand | النوع / الماركة |
-
-### crud.priceStock
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.priceStock | Price & Stock | السعر والمخزون |
-
-### crud.visibility
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.visibility | Visibility | الظهور |
-
-### crud.newItem
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newItem | New | جديد |
-
-### crud.changed
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.changed | Changed | تم التعديل |
-
-### crud.unchanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.unchanged | Unchanged | بلا تغيير |
-
-### crud.invalid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.invalid | Invalid | غير صالح |
-
-### crud.row
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.row | Row | صف |
-
-### crud.slugSize
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.slugSize | Slug / Size | المعرّف / الحجم |
-
-### crud.details
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.details | Details | التفاصيل |
-
-### crud.startsAt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.startsAt | Starts At | يبدأ في |
-
-### crud.endsAt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.endsAt | Ends At | ينتهي في |
-
-### crud.lowStockThreshold
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.lowStockThreshold | Low-Stock Alert Threshold | حد تنبيه المخزون المنخفض |
-
-### crud.concentration
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.concentration | Concentration | التركيز |
-
-### crud.gender
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.gender | Gender | الجنس |
-
-### crud.unisex
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.unisex | Unisex | للجنسين |
-
-### crud.men
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.men | Men | للرجال |
-
-### crud.women
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.women | Women | للنساء |
-
-### crud.fragranceFamily
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragranceFamily | Fragrance Family (English) | عائلة العطر بالإنجليزية |
-
-### crud.fragranceNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragranceNotes | Fragrance Pyramid Notes | نفحات العطر |
-
-### crud.topNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.topNotes | Top Notes ? English | النفحات العليا بالإنجليزية |
-
-### crud.heartNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.heartNotes | Heart Notes ? English | النفحات الوسطى بالإنجليزية |
-
-### crud.baseNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.baseNotes | Base Notes ? English | النفحات الأساسية بالإنجليزية |
-
-### crud.skinHair
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.skinHair | Target Skin / Hair Type (English) | نوع البشرة / الشعر بالإنجليزية |
-
-### crud.ingredients
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ingredients | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
-
-### crud.howToUse
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.howToUse | How To Use (English) | طريقة الاستخدام بالإنجليزية |
-
-### crud.recommendedImage
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.recommendedImage | Recommended image size & aspect ratio | ارفع صورًا مربعة واضحة للمنتج |
-
-### crud.coverAlt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.coverAlt | Cover Image Alt Text (English) | النص البديل للغلاف بالإنجليزية |
-
-### crud.coverAltAr
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.coverAltAr | Cover Image Alt Text (Arabic) | النص البديل للغلاف بالعربية |
-
-### crud.stockHistory
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.stockHistory | Stock History | سجل تغييرات المخزون |
-
-### crud.whenEgypt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.whenEgypt | When (Egypt) | موعد مصر (القاهرة) |
-
-### crud.variant
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.variant | Variant | المتغير |
-
-### crud.change
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.change | Change | التغيير |
-
-### crud.reason
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reason | Reason | السبب |
-
-### crud.actorOrder
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.actorOrder | Actor / Order | المستخدم / الترتيب |
-
-### crud.confirmedPhone
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.confirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
-
-### crud.attentionItems
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.attentionItems | Order Attention Items: | عناصر تحتاج إلى مراجعة: |
-
-### crud.feeMissing
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.feeMissing | Delivery fee has not been recorded yet. | لم يُضبط سعر الشحن بعد. |
-
-### crud.customerName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerName | Customer Name | اسم العميل |
-
-### crud.phoneNumber
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.phoneNumber | Phone Number | رقم الهاتف |
-
-### crud.emailAddress
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.emailAddress | Email Address | البريد الإلكتروني |
-
-### crud.shippingAddress
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.shippingAddress | Shipping Address | عنوان الشحن |
-
-### crud.customerNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerNotes | Customer Order Notes | ملاحظات العميل للطلب |
-
-### crud.courier
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.courier | Courier: | شركة الشحن: |
-
-### crud.tracking
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.tracking | Tracking: | رقم التتبع: |
-
-### crud.subtotalProducts
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.subtotalProducts | Products Subtotal | إجمالي المنتجات |
-
-### crud.discount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.discount | Discount | الخصم |
-
-### crud.deliveryFee
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliveryFee | Delivery Fee | رسوم الشحن |
-
-### crud.oldAmount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.oldAmount | Old amount due: | المبلغ السابق: |
-
-### crud.newAmount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newAmount | New amount due: | المبلغ الجديد: |
-
-### crud.difference
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.difference | Difference: | الفرق: |
-
-### crud.cashDue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.cashDue | Total Cash Due on Delivery | المبلغ النقدي المستحق عند التسليم |
-
-### crud.cancelConfirm
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.cancelConfirm | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
-
-### crud.amountEGP
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.amountEGP | Amount in EGP | المبلغ بالجنيه المصري |
-
-### crud.courierOptional
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.courierOptional | Courier Name (optional) | اسم شركة الشحن (اختياري) |
-
-### crud.trackingOptional
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.trackingOptional | Tracking Number (optional) | رقم التتبع (اختياري) |
-
-### crud.filter
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.filter | Filter | تصفية |
-
-### crud.updating
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.updating | Updating... | جارٍ التحديث... |
-
-### crud.newest
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newest | Newest First | الأحدث أولًا |
-
-### crud.oldest
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.oldest | Oldest First | الأقدم أولًا |
-
-### crud.highest
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.highest | Highest Amount | الأعلى سعرًا |
-
-### crud.lowest
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.lowest | Lowest Amount | الأقل سعرًا |
-
-### crud.addNewProduct
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.addNewProduct | Add New Product | إضافة منتج جديد |
-
-### crud.editProduct
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.editProduct | Edit Product | تعديل المنتج |
-
-### crud.deliverySheet
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliverySheet | Printable A5 Delivery Sheet | نموذج تسليم قابل للطباعة بحجم A5 |
-
-### crud.deliveryNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliveryNotes | Delivery Notes | ملاحظات التوصيل |
-
-### crud.failedBrands
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.failedBrands | Failed to load brands | تعذر تحميل الماركات |
-
-### crud.bodyCareType
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bodyCareType | Body Care | العناية بالجسم |
-
-### crud.bestSeller
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bestSeller | Best Seller | الأكثر مبيعًا |
-
-### crud.bestSellerHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bestSellerHelp | Top seller badge | شارة المنتج الأكثر مبيعًا |
-
-### crud.newArrival
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newArrival | New Arrival | وصل حديثًا |
-
-### crud.newArrivalHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.newArrivalHelp | New badge | شارة منتج جديد |
-
-### crud.primaryButtonLink
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.primaryButtonLink | Primary Button Link | رابط الزر الرئيسي |
-
-### crud.secondaryButtonText
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.secondaryButtonText | Secondary Button Text | نص الزر الثانوي |
-
-### crud.secondaryButtonLink
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.secondaryButtonLink | Secondary Button Link | رابط الزر الثانوي |
-
-### crud.brandStorySection
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandStorySection | POTION Brand Story Section | قسم قصة POTION |
-
-### crud.burgundyFooter
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.burgundyFooter | Burgundy Footer Background | خلفية التذييل باللون العنابي |
-
-### crud.sendStatusEmails
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.sendStatusEmails | Send status emails to customers | إرسال رسائل الحالة إلى العملاء |
-
-### crud.enableDeliverySheet
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.enableDeliverySheet | Enable delivery sheet | تفعيل نموذج التسليم |
-
-### crud.fragrancePyramid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragrancePyramid | Fragrance Pyramid Notes | نفحات العطر |
-
-### crud.recentEvents
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.recentEvents | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
-
-### crud.noStockEvents
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noStockEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
-
-### crud.reasonManual
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reasonManual | Manual Edit | تعديل يدوي |
-
-### crud.reasonReserved
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reasonReserved | Order Reserved | حجز طلب |
-
-### crud.reasonCancelled
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reasonCancelled | Order Cancelled | إلغاء طلب |
-
-### crud.reasonReopened
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reasonReopened | Order Reopened | إعادة فتح طلب |
-
-### crud.reasonCsv
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.reasonCsv | CSV Import | استيراد CSV |
-
-### crud.potionOwnLine
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.potionOwnLine | POTION Own Line | منتجات POTION الخاصة |
-
-### crud.potionOwnLineHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.potionOwnLineHelp | Bundle products manufactured by POTION | باقات من منتجات تصنعها POTION |
-
-### crud.partnerBrand
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.partnerBrand | Original Partner Brand | ماركة شريكة |
-
-### crud.partnerBrandHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.partnerBrandHelp | Bundle products from one selected partner brand | باقة من منتجات ماركة شريكة واحدة |
-
-### crud.selectPartner
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.selectPartner | Select Partner Brand * | اختر ماركة شريكة * |
-
-### crud.choosePartner
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.choosePartner | Choose a partner brand… | اختر ماركة شريكة… |
-
-### crud.addComponents
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.addComponents | Add Component Products | إضافة منتجات إلى الباقة |
-
-### crud.pickVariants
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.pickVariants | Pick variants from {brand} | اختر الأحجام من {brand} |
-
-### crud.selectedLines
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.selectedLines | {count, plural, one {# component line selected} other {# component lines selected}} | {count, plural, zero {لم تُحدد منتجات} one {منتج واحد محدد} two {منتجان محددان} few {# منتجات محددة} many {# منتجًا محددًا} other {# منتج محدد}} |
-
-### crud.selectProductSize
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.selectProductSize | Select Product & Size | اختر المنتج والحجم |
-
-### crud.chooseVariant
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.chooseVariant | Choose a product variant… | اختر حجم المنتج… |
-
-### crud.noMatchingProducts
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noMatchingProducts | No matching products available for this side. | لا توجد منتجات متاحة لهذا الاختيار. |
-
-### crud.qtyBundle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.qtyBundle | Qty per Bundle | الكمية في الباقة |
-
-### crud.add
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.add | Add | إضافة |
-
-### crud.breakdown
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.breakdown | {count, plural, one {Bundle Component Breakdown (# line)} other {Bundle Component Breakdown (# lines)}} | {count, plural, zero {تفاصيل منتجات الباقة: لا توجد منتجات} one {تفاصيل منتج واحد في الباقة} two {تفاصيل منتجين في الباقة} few {تفاصيل # منتجات في الباقة} many {تفاصيل # منتجًا في الباقة} other {تفاصيل # منتج في الباقة}} |
-
-### crud.derivedStock
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.derivedStock | Derived Available Stock: | المخزون المتاح حسب المكونات: |
-
-### crud.bundleCount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.bundleCount | {count, plural, one {# bundle} other {# bundles}} | {count, plural, zero {لا توجد باقات} one {باقة واحدة} two {باقتان} few {# باقات} many {# باقة} other {# باقة}} |
-
-### crud.regularPriceLine
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.regularPriceLine | Regular: {price} EGP × {quantity} = {total} EGP | السعر الأصلي: {price} جنيه × {quantity} = {total} جنيه |
-
-### crud.effectivePrice
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.effectivePrice | Effective: {price} EGP each | سعر الوحدة: {price} جنيه |
-
-### crud.lineTotal
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.lineTotal | Line Total: {total} EGP | إجمالي المنتج: {total} جنيه |
-
-### crud.removeBundle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.removeBundle | Remove from bundle | إزالة من الباقة |
-
-### crud.singleBundlePrice
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.singleBundlePrice | Single Bundle Price (EGP) * | سعر الباقة (بالجنيه) * |
-
-### crud.examplePrice
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.examplePrice | e.g. 799 | مثال: 799 |
-
-### crud.wholeBundlePrice
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.wholeBundlePrice | One price for the whole bundle. Stored on the default variant. | سعر واحد للباقة كاملة. يُحفظ في الحجم الافتراضي. |
-
-### crud.regularComponentTotal
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.regularComponentTotal | Regular Component Total | إجمالي الأسعار الأصلية |
-
-### crud.componentTotalHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.componentTotalHelp | Sum of components bought separately | مجموع أسعار المنتجات عند شرائها منفردة |
-
-### crud.customerSavings
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerSavings | Customer Savings | وفورات العميل |
-
-### crud.savePercent
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.savePercent | Save {percent}% | وفّر {percent}٪ |
-
-### crud.lowerThanRegular
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.lowerThanRegular | Guaranteed lower than regular purchase price | السعر أقل من سعر الشراء المنفرد |
-
-### crud.productStep
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.productStep | Step 4: Product Specifications ({type}) | الخطوة 4: مواصفات المنتج ({type}) |
-
-### crud.typeSpecific
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.typeSpecific | Type-specific attributes displayed on the storefront product page (English \| Arabic). | تظهر هذه المواصفات حسب نوع المنتج في صفحة المتجر (بالإنجليزية والعربية). |
-
-### crud.concentrationInput
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.concentrationInput | Concentration | التركيز |
-
-### crud.concentrationExample
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.concentrationExample | e.g. Eau de Parfum, Extrait | مثال: ماء عطر، عطر مركز |
-
-### crud.genderInput
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.genderInput | Gender | الفئة |
-
-### crud.fragranceFamilyEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragranceFamilyEnglish | Fragrance Family (English) | عائلة العطر بالإنجليزية |
-
-### crud.fragranceFamilyArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragranceFamilyArabic | Fragrance Family (Arabic) | عائلة العطر بالعربية |
-
-### crud.fragranceFamilyExample
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.fragranceFamilyExample | e.g. Oriental Woody, Citrus Floral | مثال: خشبي شرقي، زهري حمضي |
-
-### crud.topNotesEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.topNotesEnglish | Top Notes — English | النفحات العليا بالإنجليزية |
-
-### crud.topNotesArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.topNotesArabic | Top Notes — Arabic | النفحات العليا بالعربية |
-
-### crud.heartNotesEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.heartNotesEnglish | Heart Notes — English | النفحات الوسطى بالإنجليزية |
-
-### crud.heartNotesArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.heartNotesArabic | Heart Notes — Arabic | النفحات الوسطى بالعربية |
-
-### crud.baseNotesEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.baseNotesEnglish | Base Notes — English | النفحات الأساسية بالإنجليزية |
-
-### crud.baseNotesArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.baseNotesArabic | Base Notes — Arabic | النفحات الأساسية بالعربية |
-
-### crud.skinHairEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.skinHairEnglish | Target Skin / Hair Type (English) | نوع البشرة أو الشعر بالإنجليزية |
-
-### crud.skinHairArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.skinHairArabic | Target Skin / Hair Type (Arabic) | نوع البشرة أو الشعر بالعربية |
-
-### crud.ingredientsEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ingredientsEnglish | Key Ingredients (English) | المكونات الرئيسية بالإنجليزية |
-
-### crud.ingredientsArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.ingredientsArabic | Key Ingredients (Arabic) | المكونات الرئيسية بالعربية |
-
-### crud.howToUseEnglish
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.howToUseEnglish | How To Use (English) | طريقة الاستخدام بالإنجليزية |
-
-### crud.howToUseArabic
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.howToUseArabic | How To Use (Arabic) | طريقة الاستخدام بالعربية |
-
-### crud.stockEvents
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.stockEvents | Stock History | سجل تغييرات المخزون |
-
-### crud.noEvents
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noEvents | No stock events recorded for this product yet. | لم تُسجل تغييرات للمخزون لهذا المنتج بعد. |
-
-### crud.eventCount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.eventCount | {count, plural, one {# recent event} other {# recent events}} | {count, plural, zero {لا توجد أحداث حديثة} one {حدث حديث واحد} two {حدثان حديثان} few {# أحداث حديثة} many {# حدثًا حديثًا} other {# حدث حديث}} |
-
-### crud.when
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.when | When (Egypt) | التوقيت في مصر (القاهرة) |
-
-### crud.startDate
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.startDate | Starts At | يبدأ في |
-
-### crud.endDate
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.endDate | Ends At | ينتهي في |
-
-### crud.stockThreshold
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.stockThreshold | Low-Stock Alert Threshold | حد تنبيه انخفاض المخزون |
-
-### crud.orderConfirmedPhone
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.orderConfirmedPhone | Confirmed by Phone | تم التأكيد عبر الهاتف |
-
-### crud.customer
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customer | Customer | العميل |
-
-### crud.phone
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.phone | Phone Number | رقم الهاتف |
-
-### crud.email
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.email | Email Address | البريد الإلكتروني |
-
-### crud.shippingAddressLabel
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.shippingAddressLabel | Shipping Address | عنوان الشحن |
-
-### crud.customerOrderNotes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerOrderNotes | Customer Order Notes | ملاحظات العميل على الطلب |
-
-### crud.cancelOrderQuestion
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.cancelOrderQuestion | Are you sure you want to cancel this order? | هل تريد إلغاء هذا الطلب؟ |
-
-### crud.amountInEgp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.amountInEgp | Amount in EGP | المبلغ بالجنيه المصري |
-
-### crud.productsSubtotal
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.productsSubtotal | Products Subtotal | إجمالي المنتجات |
-
-### crud.deliveryFeeLabel
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliveryFeeLabel | Delivery Fee | رسوم التوصيل |
-
-### crud.totalCashDue
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.totalCashDue | Total Cash Due on Delivery | إجمالي المبلغ النقدي عند الاستلام |
-
-### crud.deliveryFeeNotRecorded
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliveryFeeNotRecorded | Delivery fee has not been recorded yet. | لم تُسجل رسوم التوصيل بعد. |
-
-### crud.customerDetails
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.customerDetails | Customer Details | بيانات العميل |
-
-### crud.scheduleOptional
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.scheduleOptional | Bundle Availability Schedule (Optional) | جدول إتاحة الباقة (اختياري) |
-
-### crud.scheduleHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.scheduleHelp | Outside this window, the bundle is hidden from the storefront and rejected at cart/checkout. | خارج هذه الفترة، لن تظهر الباقة في المتجر ولن يمكن إتمام شرائها. |
-
-### crud.variantsStep
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.variantsStep | Step 3: Sizes, Prices & Inventory | الخطوة 3: الأحجام والأسعار والمخزون |
-
-### crud.variantsHelp
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.variantsHelp | Configure volume/size options with independent pricing and inventory. | أضف خيارات الحجم مع سعر ومخزون مستقل لكل خيار. |
-
-### crud.addSize
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.addSize | Add Size | إضافة حجم |
-
-### crud.cancelOrderTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.cancelOrderTitle | Cancel Order #{orderNumber} | إلغاء الطلب رقم {orderNumber} |
-
-### crud.restoreInventory
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.restoreInventory | All reserved inventory will be automatically restored to stock. | ستُعاد كل الكميات المحجوزة إلى المخزون تلقائيًا. |
-
-### crud.markCancelled
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.markCancelled | The customer order will be marked CANCELLED. | ستتغير حالة الطلب إلى ملغي. |
-
-### crud.back
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.back | Back | رجوع |
-
-### crud.confirmCancellation
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.confirmCancellation | Confirm Cancellation | تأكيد الإلغاء |
-
-### crud.recordCash
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.recordCash | Record Cash Collected | تسجيل المبلغ المحصل |
-
-### crud.amountCollectedPrompt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.amountCollectedPrompt | Confirm the cash amount collected from the courier or customer: | أكد المبلغ الذي استلمته من مندوب الشحن أو العميل: |
-
-### crud.confirmCollected
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.confirmCollected | Confirm Collected | تأكيد التحصيل |
-
-### crud.shipOrderTitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.shipOrderTitle | Mark Order #{orderNumber} as Shipped | تغيير حالة الطلب {orderNumber} إلى تم الشحن |
-
-### crud.shipPrompt
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.shipPrompt | Optionally enter courier and tracking details. They will appear on the tracking page and shipped email. | أدخل بيانات شركة الشحن ورقم التتبع اختياريًا. ستظهر في صفحة التتبع ورسالة الشحن. |
-
-### crud.markShipped
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.markShipped | Mark as Shipped | تأكيد الشحن |
-
-### crud.courierName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.courierName | Courier Name (optional) | اسم شركة الشحن (اختياري) |
-
-### crud.trackingNumber
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.trackingNumber | Tracking Number (optional) | رقم التتبع (اختياري) |
-
-### crud.phoneConfirmation
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.phoneConfirmation | Phone Confirmation | التأكيد بالتليفون |
-
-### crud.timeline
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.timeline | Order Timeline | سجل الطلب |
-
-### crud.paymentInfo
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.paymentInfo | Payment Information | بيانات الدفع |
-
-### crud.paymentStatus
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.paymentStatus | Payment Status | حالة الدفع |
-
-### crud.paymentMethod
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.paymentMethod | Payment Method | طريقة الدفع |
-
-### crud.notes
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.notes | Notes | ملاحظات |
-
-### crud.contactLog
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.contactLog | Contact Log | سجل التواصل |
-
-### crud.saveNote
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.saveNote | Save Note | حفظ الملاحظة |
-
-### crud.addNote
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.addNote | Add an internal note... | أضف ملاحظة داخلية... |
-
-### crud.contactResult
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.contactResult | Contact Result | نتيجة التواصل |
-
-### crud.callCount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.callCount | Call attempts: {count} | عدد محاولات الاتصال: {count} |
-
-### crud.haircare
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.haircare | Haircare | العناية بالشعر |
-
-### crud.brandLoadError
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandLoadError | There was an error loading brand information. Please check your connection and try again. | حدث خطأ أثناء تحميل بيانات الماركات. تحقق من اتصالك وحاول مرة أخرى. |
-
-### crud.tryAgain
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.tryAgain | Try Again | حاول مرة أخرى |
-
-### crud.deliverySheetSubtitle
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliverySheetSubtitle | Cash on Delivery ? Delivery Sheet | الدفع عند الاستلام — نموذج التسليم |
-
-### crud.deliveryAddress
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.deliveryAddress | Delivery Address | عنوان التوصيل |
-
-### crud.itemsCount
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.itemsCount | {count, plural, one {# item} other {# items}} | {count, plural, zero {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}} |
-
-### crud.amountDueOnDelivery
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.amountDueOnDelivery | Amount Due on Delivery | المبلغ المستحق عند الاستلام |
-
-### crud.inStock
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.inStock | in stock | في المخزون |
-
-### crud.other
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.other | Other | أخرى |
-
-### crud.categoryName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.categoryName | Category | الفئة |
-
-### crud.featured
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.featured | Featured | مميز |
-
-### crud.homepageGrid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.homepageGrid | Homepage grid | شبكة الصفحة الرئيسية |
-
-### crud.csvChanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvChanged | Changed | تم التعديل |
-
-### crud.csvUnchanged
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvUnchanged | Unchanged | بلا تغيير |
-
-### crud.csvInvalid
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvInvalid | Invalid | غير صالح |
-
-### crud.csvStatus
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvStatus | Status | الحالة |
-
-### crud.csvDetails
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvDetails | Details | التفاصيل |
-
-### crud.csvRow
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.csvRow | Row | الصف |
-
-### crud.noChanges
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.noChanges | No changes | لا توجد تغييرات |
-
-### crud.brandFieldName
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandFieldName | Name | الاسم |
-
-### crud.brandFieldSlug
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.brandFieldSlug | Slug | معرّف الرابط |
-
-### crud.titleField
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.titleField | Title | العنوان |
-
-### crud.descriptionField
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.descriptionField | Description | الوصف |
-
-### crud.discountLabel
-
-| Key | English source | Arabic for review |
-| --- | --- | --- |
-| crud.discountLabel | Discount | الخصم |
-
-### Email and WhatsApp copy
+## Inline bilingual pairs
+
+Paired from the same expression (ternary, translation map, or `storeCopy` tuple). Object maps keep English keys with their own Arabic values.
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| app/(admin)/login/page.tsx:162 | All rights reserved. | جميع الحقوق محفوظة. |
+| app/(store)/[locale]/about/AboutContent.tsx:258 | Our Story & Philosophy | قصتنا وفلسفتنا |
+| app/(store)/[locale]/about/AboutContent.tsx:290 | Our Story | قصتنا |
+| app/(store)/[locale]/about/AboutContent.tsx:294 | Our story is coming soon. | قصتنا قريبًا. |
+| app/(store)/[locale]/about/AboutContent.tsx:398 | Follow Our Journey | تابع رحلتنا |
+| app/(store)/[locale]/about/AboutContent.tsx:402 | A Glimpse Into Our World | لمحة عن عالمنا |
+| app/(store)/[locale]/about/AboutContent.tsx:420 | Previous | السابق |
+| app/(store)/[locale]/about/AboutContent.tsx:429 | Next | التالي |
+| app/(store)/[locale]/about/AboutContent.tsx:485 | Follow on Instagram | تابعنا على إنستغرام |
+| app/(store)/[locale]/about/AboutContent.tsx:559 | Get in Touch | تواصل معنا |
+| app/(store)/[locale]/about/AboutContent.tsx:563 | We'd Love to Hear From You | يسعدنا سماعك |
+| app/(store)/[locale]/about/AboutContent.tsx:567 | Have a question, need assistance, or simply want to know more about our collection? Get in touch with us. | هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا. |
+| app/(store)/[locale]/about/AboutContent.tsx:720 | Send Us a Message | أرسل لنا رسالة |
+| app/(store)/[locale]/about/AboutContent.tsx:724 | How Can We Help? | كيف يمكننا مساعدتك؟ |
+| app/(store)/[locale]/about/AboutContent.tsx:728 | Fill in the form below and our team will get back to you. | املأ النموذج وسيتواصل معك فريقنا. |
+| app/(store)/[locale]/about/AboutContent.tsx:744 | Name | الاسم |
+| app/(store)/[locale]/about/AboutContent.tsx:750 | Your full name | اسمك بالكامل |
+| app/(store)/[locale]/about/AboutContent.tsx:768 | Email | البريد الإلكتروني |
+| app/(store)/[locale]/about/AboutContent.tsx:793 | Message | الرسالة |
+| app/(store)/[locale]/about/AboutContent.tsx:800 | How can we help you? | كيف يمكننا مساعدتك؟ |
+| app/(store)/[locale]/about/AboutContent.tsx:819 | Sending... | جارٍ الإرسال... |
+| app/(store)/[locale]/about/AboutContent.tsx:822 | Send Message | إرسال الرسالة |
+| app/(store)/[locale]/about/AboutContent.tsx:832 | Your message is handled with care. | نتعامل مع رسالتك بكل اهتمام. |
+| app/(store)/[locale]/about/AboutContent.tsx:855 | Find Us | زورونا |
+| app/(store)/[locale]/about/AboutContent.tsx:859 | Our Locations | مواقعنا |
+| app/(store)/[locale]/about/page.tsx:14 | About Us | عن POTION |
+| app/(store)/[locale]/brands/error.tsx:24 | Unable to load brands | تعذر تحميل العلامات التجارية |
+| app/(store)/[locale]/brands/error.tsx:26 | We encountered an issue loading our brand directory. Please try again. | واجهنا مشكلة أثناء تحميل دليل العلامات التجارية. يرجى المحاولة مرة أخرى. |
+| app/(store)/[locale]/brands/error.tsx:33 | Try Again | حاول مرة أخرى |
+| app/(store)/[locale]/brands/error.tsx:37 | Return Home | العودة للرئيسية |
+| app/(store)/[locale]/brands/page.tsx:26 | Brands | العلامات التجارية |
+| app/(store)/[locale]/brands/page.tsx:90 | The Potion Brand Directory | دليل علامات POTION |
+| app/(store)/[locale]/brands/page.tsx:94 | Discover | اكتشف |
+| app/(store)/[locale]/brands/page.tsx:97 | Exceptional Brands. | علامات استثنائية. |
+| app/(store)/[locale]/brands/page.tsx:102 | Explore our signature house collection alongside a carefully curated selection of prestigious international and regional fragrance houses. | اكتشف مجموعة POTION المميزة إلى جانب علامات العطور العالمية والإقليمية المختارة بعناية. |
+| app/(store)/[locale]/brands/page.tsx:109 | Carefully Curated Collections | مجموعات مختارة بعناية |
+| app/(store)/[locale]/brands/page.tsx:116 | A World of Beauty | عالم من الجمال |
+| app/(store)/[locale]/brands/page.tsx:136 | Featured Houses | علامات مميزة |
+| app/(store)/[locale]/brands/page.tsx:158 | The Signature Collection | المجموعة المميزة |
+| app/(store)/[locale]/brands/page.tsx:162 | Our House Brand | علامة POTION |
+| app/(store)/[locale]/brands/page.tsx:200 | Our Signature House Line | مجموعة POTION المميزة |
+| app/(store)/[locale]/brands/page.tsx:206 | Signature Collection | المجموعة المميزة |
+| app/(store)/[locale]/brands/page.tsx:212 | Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship. | عطور مصنوعة بحرفية، وسيروم فعال للعناية بالبشرة، وتركيبات مغذية للشعر والجسم، صُممت وعُبئت بخبرة مصرية. |
+| app/(store)/[locale]/brands/page.tsx:220 | In-House Collection | مجموعة POTION |
+| app/(store)/[locale]/brands/page.tsx:225 | Products | منتج |
+| app/(store)/[locale]/brands/page.tsx:282 | Signature Atelier | مشغل POTION |
+| app/(store)/[locale]/brands/page.tsx:297 | Available Products | منتجات متاحة |
+| app/(store)/[locale]/brands/page.tsx:323 | The Brands We Curate | علامات نختارها بعناية |
+| app/(store)/[locale]/brands/page.tsx:327 | Meet Our Partners | تعرّف على شركائنا |
+| app/(store)/[locale]/brands/page.tsx:331 | A carefully curated collection of exceptional fragrance and beauty houses, each bringing its own distinctive identity. | مجموعة مختارة بعناية من علامات العطور والجمال، لكل منها هويتها الخاصة. |
+| app/(store)/[locale]/brands/page.tsx:355 | Partner Houses Coming Soon | قريبًا: علاماتنا الشريكة |
+| app/(store)/[locale]/brands/page.tsx:359 | We are currently onboarding new fragrance and beauty partners. | نعمل حاليًا على إضافة شركاء جدد في العطور والجمال. |
+| app/(store)/[locale]/brands/page.tsx:419 | Products | منتج |
+| app/(store)/[locale]/brands/page.tsx:433 | Discover the distinctive collection and signature creations of this carefully selected brand. | اكتشف المجموعة المميزة والابتكارات الخاصة بهذه العلامة المختارة بعناية. |
+| app/(store)/[locale]/brands/page.tsx:443 | Explore Collection | اكتشف المجموعة |
+| app/(store)/[locale]/brands/page.tsx:475 | The Potion Experience | تجربة POTION |
+| app/(store)/[locale]/brands/page.tsx:479 | Your Next Favorite Collection Awaits. | مجموعتك المفضلة التالية بانتظارك. |
+| app/(store)/[locale]/brands/page.tsx:483 | Discover fragrances and beauty essentials from the brands selected to be part of the Potion experience. | اكتشف العطور ومنتجات الجمال الأساسية من العلامات التي اخترناها لتكون جزءًا من تجربة POTION. |
+| app/(store)/[locale]/brands/page.tsx:490 | Explore Products | اكتشف المنتجات |
+| app/(store)/[locale]/brands/[slug]/page.tsx:176 | Shop Collection | تسوق المجموعة |
+| app/(store)/[locale]/bundles/error.tsx:24 | Unable to load bundles | تعذر تحميل الباقات |
+| app/(store)/[locale]/bundles/error.tsx:26 | Something went wrong while retrieving our curated sets. Please try again. | حدث خطأ أثناء تحميل المجموعات المختارة. يرجى المحاولة مرة أخرى. |
+| app/(store)/[locale]/bundles/error.tsx:33 | Try Again | حاول مرة أخرى |
+| app/(store)/[locale]/bundles/error.tsx:37 | Explore Products | تصفح المنتجات |
+| app/(store)/[locale]/bundles/page.tsx:25 | Bundles & Value Sets | الباقات ومجموعات القيمة |
+| app/(store)/[locale]/bundles/page.tsx:26 | Curated luxury sets where every item costs less than buying it alone. Discover POTION house bundles and partner gift sets. | باقات فاخرة مختارة بسعر أقل من شراء كل منتج على حدة. اكتشف باقات POTION ومجموعات الهدايا. |
+| app/(store)/[locale]/bundles/page.tsx:42 | Bundles | الباقات |
+| app/(store)/[locale]/bundles/page.tsx:64 | The POTION Collection | مجموعة POTION |
+| app/(store)/[locale]/bundles/page.tsx:69 | More to love. | المزيد لتحبه. |
+| app/(store)/[locale]/bundles/page.tsx:72 | More value. | قيمة أكبر. |
+| app/(store)/[locale]/bundles/page.tsx:77 | Curated luxury sets, thoughtfully brought together. Enjoy your favorite products at a better combined value than purchasing them individually. | مجموعات فاخرة مختارة بعناية. استمتع بمنتجاتك المفضلة بقيمة أفضل من شرائها بشكل منفصل. |
+| app/(store)/[locale]/bundles/page.tsx:86 | Explore Bundles | اكتشف الباقات |
+| app/(store)/[locale]/bundles/page.tsx:92 | Curated exclusively for you | مختارة خصيصاً لك |
+| app/(store)/[locale]/bundles/page.tsx:104 | The Bundle Experience | تجربة الباقات |
+| app/(store)/[locale]/bundles/page.tsx:119 | Exclusive Bundle Value | قيمة حصرية للباقات |
+| app/(store)/[locale]/bundles/page.tsx:122 | Transparent pricing with proportional savings on included products. | أسعار واضحة وتوفير مناسب على المنتجات المشمولة. |
+| app/(store)/[locale]/bundles/page.tsx:136 | Cash on Delivery | الدفع عند الاستلام |
+| app/(store)/[locale]/bundles/page.tsx:139 | A convenient payment experience for your bundle orders. | طريقة دفع مريحة لطلبات الباقات. |
+| app/(store)/[locale]/bundles/page.tsx:153 | Live Stock Updates | تحديث المخزون مباشرة |
+| app/(store)/[locale]/bundles/page.tsx:156 | Bundle availability reflects the stock of its components. | يعكس توفر الباقة مخزون المنتجات المكونة لها. |
+| app/(store)/[locale]/bundles/page.tsx:180 | Curated For You | مختارة لك |
+| app/(store)/[locale]/bundles/page.tsx:184 | Available Bundles | الباقات المتاحة |
+| app/(store)/[locale]/bundles/page.tsx:188 | Discover thoughtfully selected sets at exceptional value. | اكتشف مجموعات مختارة بعناية وقيمة استثنائية. |
+| app/(store)/[locale]/bundles/page.tsx:200 | Available | متاحة |
+| app/(store)/[locale]/bundles/page.tsx:215 | Coming Soon | قريباً |
+| app/(store)/[locale]/bundles/page.tsx:219 | Something Special Is on Its Way | شيء مميز في الطريق |
+| app/(store)/[locale]/bundles/page.tsx:223 | Our perfumers and curators are preparing new luxury sets. In the meantime, explore our individual products. | يعمل خبراؤنا على إعداد مجموعات فاخرة جديدة. في هذه الأثناء، اكتشف منتجاتنا المنفردة. |
+| app/(store)/[locale]/bundles/page.tsx:231 | Browse All Products | تصفح كل المنتجات |
+| app/(store)/[locale]/bundles/page.tsx:277 | Bundle | باقة |
+| app/(store)/[locale]/bundles/page.tsx:282 | Save | وفّر |
+| app/(store)/[locale]/bundles/page.tsx:291 | Included Products | منتج مشمول |
+| app/(store)/[locale]/bundles/page.tsx:322 | A complete luxury set curated for maximum value and complementary notes. | مجموعة فاخرة متكاملة مختارة بعناية لتمنحك قيمة أفضل وتناسقًا مميزًا. |
+| app/(store)/[locale]/bundles/page.tsx:333 | Inside This Set | محتويات المجموعة |
+| app/(store)/[locale]/bundles/page.tsx:337 | Items | عناصر |
+| app/(store)/[locale]/bundles/page.tsx:394 | Bundle Price | سعر الباقة |
+| app/(store)/[locale]/bundles/page.tsx:412 | Cash on delivery | الدفع عند الاستلام |
+| app/(store)/[locale]/cart/CartClient.tsx:103 | Remove item | إزالة المنتج |
+| app/(store)/[locale]/cart/CartClient.tsx:142 | Decrease quantity | تقليل الكمية |
+| app/(store)/[locale]/cart/CartClient.tsx:152 | Increase quantity | زيادة الكمية |
+| app/(store)/[locale]/cart/page.tsx:9 | Shopping Cart \| POTION | سلة التسوق \| POTION |
+| app/(store)/[locale]/cart/page.tsx:10 | Review your selected products and continue to checkout. | راجع منتجاتك المختارة وتابع إلى إتمام الطلب. |
+| app/(store)/[locale]/checkout/CheckoutClient.tsx:154 | Saved details cleared. | تم مسح البيانات المحفوظة. |
+| app/(store)/[locale]/checkout/CheckoutClient.tsx:192 | Add some products before proceeding to checkout. | أضف منتجات إلى سلتك قبل إتمام الطلب. |
+| app/(store)/[locale]/checkout/page.tsx:9 | Checkout \| POTION | إتمام الطلب \| POTION |
+| app/(store)/[locale]/checkout/page.tsx:10 | Enter your delivery details to place your cash on delivery order. | أدخل بيانات التوصيل لتأكيد طلبك والدفع عند الاستلام. |
+| app/(store)/[locale]/error.tsx:29 | Something went wrong | حدث خطأ ما |
+| app/(store)/[locale]/error.tsx:39 | Try again | حاول مرة أخرى |
+| app/(store)/[locale]/layout.tsx:52 | Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide. | عطور فاخرة ومنتجات عناية وباقات مختارة تُصنع في مصر، مع الدفع عند الاستلام والتوصيل إلى جميع المحافظات. |
+| app/(store)/[locale]/not-found.tsx:14 | Page Not Found | الصفحة غير موجودة |
+| app/(store)/[locale]/not-found.tsx:17 | The page you are looking for does not exist or may have been moved. | الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. |
+| app/(store)/[locale]/not-found.tsx:22 | Return Home | العودة للرئيسية |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:107 | Enter your order number to check the latest status. | أدخل رقم طلبك لمتابعة أحدث حالة له. |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:123 | Loading... | جارٍ التحميل... |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:142 | Double-check the order number or check your confirmation email. | تحقق من رقم الطلب أو راجع رسالة تأكيد الطلب. |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:158 | Courier & Tracking | شركة الشحن والتتبع |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:161 | Courier: | شركة الشحن: |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:166 | Tracking Number: | رقم التتبع: |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:171 | Shipped: | تاريخ الشحن: |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:190 | Bundle | باقة |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:218 | Saved: | وفرت: |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:239 | Pay on delivery | المبلغ عند الاستلام |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:239 | Pay on delivery (excl. delivery) | المبلغ عند الاستلام (دون رسوم التوصيل) |
+| app/(store)/[locale]/order-status/OrderStatusClient.tsx:247 | Not ready to track an order yet? | هل ترغب في التسوق قبل تتبع طلب؟ |
+| app/(store)/[locale]/order-status/page.tsx:11 | Order Status | تتبع الطلب |
+| app/(store)/[locale]/order-status/page.tsx:12 | Track your order status and shipping details. | تابع حالة طلبك ومعلومات الشحن. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:map.Cairo | Cairo | القاهرة |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:map.Giza | Giza | الجيزة |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:map.Alexandria | Alexandria | الإسكندرية |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:126 | Order Received! | تم استلام طلبك! |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:138 | Copy order number | نسخ رقم الطلب |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:139 | Copy order number | نسخ رقم الطلب |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:149 | We will call you shortly to confirm your order and delivery details. | سنتصل بك قريبًا لتأكيد طلبك وتفاصيل التوصيل. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:152 | Our team prepares each order with care. Please keep your phone nearby so we can reach you. | يجهز فريقنا كل طلب بعناية. يرجى إبقاء هاتفك قريبًا ليتسنى لنا التواصل معك. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:159 | What happens next? | ماذا سيحدث بعد ذلك؟ |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:169 | Phone Confirmation | تأكيد هاتفي |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:172 | We call to verify your address and confirm your selected items. | نتصل بك للتحقق من عنوانك وتأكيد المنتجات التي اخترتها. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:184 | Preparation & Dispatch | التجهيز والشحن |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:187 | Your order is packaged in our luxury boxes and handed to our trusted courier. | نجهز طلبك في عبواتنا المميزة ونسلمه إلى شركة الشحن. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:199 | Pay on Delivery | الدفع عند الاستلام |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:202 | Inspect your package and pay the exact amount in cash directly to the courier. | عاين طلبك وادفع المبلغ نقدًا لمندوب التوصيل عند الاستلام. |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:222 | Destination: | الوجهة: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:227 | Courier & Tracking | شركة الشحن والتتبع |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:228 | Courier: | شركة الشحن: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:231 | Tracking: | رقم التتبع: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:272 | Discount: | الخصم: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:279 | Confirmed on call | يتم التأكيد هاتفيًا |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:284 | Estimated Delivery: | موعد التوصيل المتوقع: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:289 | Total to Pay on Delivery: | الإجمالي المستحق عند الاستلام: |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:301 | Track My Order | تتبع طلبي |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:309 | WhatsApp Shop | تواصل عبر واتساب |
+| app/(store)/[locale]/order-success/OrderSuccessClient.tsx:324 | Cash on delivery guaranteed. Inspect before you pay. | الدفع عند الاستلام. عاين طلبك قبل الدفع. |
+| app/(store)/[locale]/order-success/page.tsx:11 | Order Received \| POTION | تم استلام الطلب \| POTION |
+| app/(store)/[locale]/order-success/page.tsx:12 | Your order has been received. Use your order number to track delivery. | تم استلام طلبك. استخدم رقم الطلب لمتابعة حالة التوصيل. |
+| app/(store)/[locale]/order-success/page.tsx:32 | Loading order details... | جارٍ تحميل تفاصيل الطلب... |
+| app/(store)/[locale]/products/error.tsx:24 | Unable to load products | تعذر تحميل المنتجات |
+| app/(store)/[locale]/products/error.tsx:26 | Something went wrong while retrieving our catalog. Please try again. | حدث خطأ أثناء تحميل الكتالوج. يرجى المحاولة مرة أخرى. |
+| app/(store)/[locale]/products/error.tsx:33 | Try Again | حاول مرة أخرى |
+| app/(store)/[locale]/products/error.tsx:37 | Return Home | العودة للرئيسية |
+| app/(store)/[locale]/products/page.tsx:15 | Products | المنتجات |
+| app/(store)/[locale]/products/page.tsx:16 | Explore the full collection of POTION perfumes, skincare, haircare, body care, partner brands, and curated bundles. | اكتشف مجموعة POTION من العطور ومنتجات العناية بالبشرة والشعر والجسم والباقات المختارة. |
+| app/(store)/[locale]/products/page.tsx:99 | Search results for | نتائج البحث عن |
+| app/(store)/[locale]/products/page.tsx:103 | Showing | عرض |
+| app/(store)/[locale]/products/page.tsx:124 | All Products | كل المنتجات |
+| app/(store)/[locale]/products/page.tsx:127 | Discover our house-formulated care and fragrances, authentic original partner brands, and luxury value bundles. | اكتشف عطورنا ومنتجات العناية التي نصنعها، وعلاماتنا الشريكة الأصلية، وباقاتنا الفاخرة. |
+| app/(store)/[locale]/products/[slug]/error.tsx:24 | Unable to load product | تعذر تحميل المنتج |
+| app/(store)/[locale]/products/[slug]/error.tsx:26 | We encountered an issue displaying this product. Please try again. | واجهنا مشكلة أثناء عرض هذا المنتج. يرجى المحاولة مرة أخرى. |
+| app/(store)/[locale]/products/[slug]/error.tsx:33 | Try Again | حاول مرة أخرى |
+| app/(store)/[locale]/products/[slug]/error.tsx:37 | Back to Products | العودة إلى المنتجات |
+| app/(store)/[locale]/products/[slug]/not-found.tsx:11 | Product Not Found | المنتج غير موجود |
+| app/(store)/[locale]/products/[slug]/not-found.tsx:13 | This product may no longer be available. | قد لا يكون هذا المنتج متاحًا بعد الآن. |
+| app/(store)/[locale]/products/[slug]/not-found.tsx:16 | Browse all products | تصفح كل المنتجات |
+| app/(store)/[locale]/products/[slug]/page.tsx:map.PERFUME | PERFUME | عطر أصلي |
+| app/(store)/[locale]/products/[slug]/page.tsx:map.SKINCARE | SKINCARE | منتج عناية بالبشرة |
+| app/(store)/[locale]/products/[slug]/page.tsx:map.HAIRCARE | HAIRCARE | منتج عناية بالشعر |
+| app/(store)/[locale]/products/[slug]/page.tsx:map.BODYCARE | BODYCARE | منتج عناية بالجسم |
+| app/(store)/[locale]/products/[slug]/page.tsx:map.BUNDLE | BUNDLE | باقة عناية وعطور |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:130 | Out of Stock | نفد المخزون |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:133 | In Stock | متوفر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:137 | This item is currently out of stock | هذا المنتج غير متوفر حاليًا |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:144 | Unable to add bundle to cart | تعذر إضافة الباقة إلى السلة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:173 | Bundle added to cart | أُضيفت الباقة إلى السلة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:178 | Selected size is out of stock | الحجم المحدد غير متوفر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:195 | Added to cart | أُضيف المنتج إلى السلة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:208 | Link copied to clipboard | تم نسخ الرابط |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:218 | Bundles | الباقات |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:219 | Products | المنتجات |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:256 | Curated Bundle | باقة مختارة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:261 | Save | وفّر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:266 | Sale | تخفيض |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:271 | Bestseller | الأكثر مبيعًا |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:321 | Perfume | عطور |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:323 | Skincare | العناية بالبشرة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:325 | Haircare | العناية بالشعر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:327 | Body Care | العناية بالجسم |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:329 | Luxury Bundle | باقة فاخرة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:330 | Product | منتج |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:352 | Complete Luxury Collection | مجموعة فاخرة متكاملة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:353 | Signature Formulation | تركيبة مميزة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:374 | Save | وفر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:394 | Included in This Bundle | محتويات هذه الباقة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:396 | Proportional Discount Applied | تم تطبيق الخصم بالتناسب |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:422 | Individual: | سعر القطعة: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:433 | Bundle Price | سعر الباقة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:445 | Every product in this bundle costs less than buying it alone. | سعر كل منتج في هذه الباقة أقل من شرائه منفردًا. |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:460 | Selected: | المحدد: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:494 | Decrease quantity | تقليل الكمية |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:508 | Increase quantity | زيادة الكمية |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:528 | Add Bundle to Cart | أضف الباقة إلى السلة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:553 | Copy Link | نسخ الرابط |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:561 | Share via WhatsApp | مشاركة عبر واتساب |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:570 | Upgrade to a Bundle & Save | اختر باقة ووفر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:573 | Better Value | قيمة أفضل |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:577 | This product is also part of curated value sets where each item costs less than purchasing alone: | هذا المنتج متوفر أيضًا ضمن باقات مختارة بسعر أقل من شراء المنتجات منفردة: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:605 | Save | وفر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:615 | View Bundle | عرض الباقة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:642 | Application & Ingredients | طريقة الاستخدام والمكونات |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:653 | Crafted with refined precision and verified authenticity. | صُنع بعناية فائقة مع ضمان الأصالة. |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:659 | Fragrance Architecture | تركيبة العطر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:693 | Target Skin / Hair Type | نوع البشرة أو الشعر |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:701 | Key Active Ingredients | المكونات الفعالة |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:709 | How to Use | طريقة الاستخدام |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:720 | Delivery & Payment Policy | سياسة التوصيل والدفع |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:723 | Cash on Delivery (COD) Only: | الدفع نقدًا عند الاستلام فقط: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:723 | You only pay upon receipt at your doorstep. Inspect your package before handing payment to the courier. | ادفع عند استلام طلبك، ويمكنك معاينة الطرد قبل الدفع لمندوب التوصيل. |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:726 | Egypt-Wide Shipping: | التوصيل إلى جميع أنحاء مصر: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:726 | Orders are dispatched directly from our Cairo hub and arrive within 2–4 business days. Shipping rates are calculated per governorate at checkout. | تُشحن الطلبات من مركزنا في القاهرة وتصل خلال 2–4 أيام عمل. تُحسب رسوم الشحن حسب المحافظة عند إتمام الطلب. |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:729 | Authenticity Guarantee: | ضمان الأصالة: |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:741 | You May Also Like | قد يعجبك أيضًا |
+| app/(store)/[locale]/products/[slug]/ProductDetailClient.tsx:789 | Add Bundle | أضف الباقة |
+| app/(store)/[locale]/wishlist/page.tsx:9 | Wishlist | المفضلة |
+| app/error.tsx:27 | Something went wrong | حدث خطأ |
+| app/error.tsx:30 | We couldn&apos;t load this page right now. Please try again in a moment. | تعذر تحميل الصفحة الآن، يرجى المحاولة مرة أخرى بعد قليل |
+| app/error.tsx:37 | Try again | حاول مرة أخرى |
+| app/error.tsx:44 | Return Home | العودة إلى الرئيسية |
+| app/global-error.tsx:27 | Something went wrong | حدث خطأ |
+| app/global-error.tsx:29 | Please try again in a moment. | يرجى المحاولة مرة أخرى بعد قليل |
+| app/global-error.tsx:46 | Try again | حاول مرة أخرى |
+| app/not-found.tsx:15 | Page Not Found | الصفحة غير موجودة |
+| app/not-found.tsx:16 | The page you are looking for does not exist or may have been moved. | الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. |
+| app/not-found.tsx:18 | Return Home | العودة للرئيسية |
+| components/admin/dashboard/LowStockCard.tsx:29 | All products are above their low-stock thresholds. | مخزون جميع المنتجات أعلى من الحد المحدد للتنبيه. |
+| components/admin/dashboard/LowStockCard.tsx:60 | Threshold | حد التنبيه |
+| components/admin/messages/MessagesClient.tsx:95 | Messages submitted from the contact form. | الرسائل الواردة من نموذج التواصل. |
+| components/admin/messages/MessagesClient.tsx:112 | All | الكل |
+| components/admin/messages/MessagesClient.tsx:122 | Search name, email, message... | ابحث بالاسم أو البريد أو الرسالة... |
+| components/admin/messages/MessagesClient.tsx:130 | No messages match the current filters. | لا توجد رسائل تطابق عوامل التصفية. |
+| components/admin/orders/detail/OrderTimelineCard.tsx:30 | By | بواسطة |
+| components/admin/orders/OrderFilters.tsx:184 | Sort by | ترتيب حسب |
+| components/admin/orders/OrderFilters.tsx:203 | Reset | إعادة ضبط |
+| components/admin/orders/OrderFilters.tsx:221 | Export CSV | تصدير CSV |
+| components/admin/orders/OrdersTable.tsx:239 | Fee pending | رسوم التوصيل معلّقة |
+| components/admin/orders/OrdersTable.tsx:239 | Includes delivery | تشمل التوصيل |
+| components/admin/OrderStatusBadge.tsx:map.PENDING | PENDING | قيد الانتظار |
+| components/admin/OrderStatusBadge.tsx:map.CONFIRMED | CONFIRMED | تم التأكيد |
+| components/admin/OrderStatusBadge.tsx:map.PROCESSING | PROCESSING | قيد التجهيز |
+| components/admin/OrderStatusBadge.tsx:map.SHIPPED | SHIPPED | تم الشحن |
+| components/admin/OrderStatusBadge.tsx:map.DELIVERED | DELIVERED | تم التسليم |
+| components/admin/OrderStatusBadge.tsx:map.CANCELLED | CANCELLED | ملغي |
+| components/admin/settings/SettingsClient.tsx:386 | Control brand identity, homepage layout, hero banners, curated collections, and store policy. | تحكم في هوية المتجر وتخطيط الصفحة الرئيسية واللافتات والمجموعات والسياسات. |
+| components/admin/settings/SettingsClient.tsx:409 | Brand | الماركة |
+| components/admin/settings/SettingsClient.tsx:410 | Contact | التواصل |
+| components/admin/settings/SettingsClient.tsx:411 | Homepage | الصفحة الرئيسية |
+| components/admin/settings/SettingsClient.tsx:412 | Emails | البريد الإلكتروني |
+| components/admin/settings/SettingsClient.tsx:413 | Policies | السياسات |
+| components/admin/settings/SettingsEmailsTab.tsx:32 | Orders & Emails | الطلبات والبريد الإلكتروني |
+| components/admin/settings/SettingsEmailsTab.tsx:35 | Configure order notifications, customer status emails, and delivery slips. | إعداد إشعارات الطلب ورسائل تحديث الحالة وأوراق التوصيل. |
+| components/admin/settings/SettingsEmailsTab.tsx:49 | New order alerts are sent to this address when set. | تُرسل تنبيهات الطلبات الجديدة إلى هذا البريد عند تحديده. |
+| components/admin/settings/SettingsEmailsTab.tsx:57 | Automatically email customers on Confirmed, Shipped, Delivered, and Cancelled. | إرسال رسالة تلقائيًا عند التأكيد والشحن والتسليم والإلغاء. |
+| components/admin/settings/SettingsEmailsTab.tsx:70 | Show a printable A5 delivery sheet on order detail pages. | إظهار ورقة توصيل قابلة للطباعة بمقاس A5 في صفحة تفاصيل الطلب. |
+| components/admin/settings/SettingsPoliciesTab.tsx:84 | Policy Pages (Markdown, Sanitised) | صفحات السياسات (Markdown، منقّح) |
+| components/admin/settings/SettingsPoliciesTab.tsx:87 | Raw HTML is stripped/escaped automatically. Seeded content is a draft for you to review. | تُزال وسوم HTML تلقائيًا، والمحتوى الأولي مسودة لمراجعتها. |
+| components/admin/settings/SettingsPoliciesTab.tsx:112 | Draft (Unpublished): | مسودة (غير منشورة): |
+| components/admin/settings/SettingsPoliciesTab.tsx:112 | This policy page is currently hidden from the footer and returns 404 to visitors until you publish it. Seeded text is a draft for you to review first. | هذه الصفحة مخفية من التذييل وتعرض 404 للزوار حتى نشرها. يرجى مراجعة النص الأولي قبل النشر. |
+| components/admin/settings/SettingsPoliciesTab.tsx:118 | Public URLs: | روابط الصفحة: |
+| components/admin/settings/SettingsPoliciesTab.tsx:145 | Published on storefront | منشورة في المتجر |
+| components/admin/settings/SettingsPoliciesTab.tsx:151 | English Title | العنوان بالإنجليزية |
+| components/admin/settings/SettingsPoliciesTab.tsx:158 | Arabic Title | العنوان بالعربية |
+| components/admin/settings/SettingsPoliciesTab.tsx:169 | English Body (Markdown) | النص بالإنجليزية (Markdown) |
+| components/admin/settings/SettingsPoliciesTab.tsx:178 | Arabic Body (Markdown) | النص بالعربية (Markdown) |
+| components/admin/settings/SettingsPoliciesTab.tsx:192 | Saving... | جارٍ الحفظ... |
+| components/admin/shipping/ShippingClient.tsx:189 | Set the delivery fee and optional estimated delivery days (min–max) for each governorate. | حدد رسوم التوصيل والمدة المتوقعة بالأيام لكل محافظة. |
+| components/admin/shipping/ShippingClient.tsx:201 | Enter a price or turn them off before saving. | أدخل الرسوم أو عطّل المحافظة قبل الحفظ. |
+| components/admin/shipping/ShippingClient.tsx:210 | Apply same price to governorates (EGP) | تطبيق السعر نفسه على المحافظات (جنيه) |
+| components/admin/shipping/ShippingClient.tsx:225 | Fill empty ones | ملء الرسوم الفارغة |
+| components/admin/shipping/ShippingClient.tsx:228 | Apply to all | تطبيق على الكل |
+| components/admin/shipping/ShippingClient.tsx:235 | Search governorate | ابحث عن محافظة |
+| components/admin/shipping/ShippingClient.tsx:265 | edited | معدّل |
+| components/admin/shipping/ShippingClient.tsx:271 | Active with no price — enter a price | نشطة بلا رسوم، أدخل رسوم التوصيل |
+| components/admin/shipping/ShippingClient.tsx:273 | No price — unavailable at checkout | بلا رسوم، غير متاحة عند إتمام الطلب |
+| components/admin/shipping/ShippingClient.tsx:275 | Shown to customers | ظاهرة للعملاء |
+| components/admin/shipping/ShippingClient.tsx:276 | Hidden | مخفية |
+| components/admin/shipping/ShippingClient.tsx:284 | Min | الأدنى |
+| components/admin/shipping/ShippingClient.tsx:293 | Max | الأقصى |
+| components/admin/shipping/ShippingClient.tsx:297 | days | أيام |
+| components/store/BestSellersSection.tsx:254 | Curated Picks | اختيارات مختارة |
+| components/store/BestSellersSection.tsx:260 | Featured product collections | مجموعات المنتجات المميزة |
+| components/store/BestSellersSection.tsx:274 | Best Sellers | الأكثر مبيعًا |
+| components/store/BestSellersSection.tsx:288 | New Arrivals | وصل حديثًا |
+| components/store/BestSellersSection.tsx:293 | Discover the pieces worth adding to your collection. | اكتشف المنتجات التي تستحق إضافتها إلى مجموعتك. |
+| components/store/BestSellersSection.tsx:310 | Best Sellers products | المنتجات الأكثر مبيعًا |
+| components/store/BestSellersSection.tsx:311 | New Arrivals products | المنتجات الجديدة |
+| components/store/BestSellersSection.tsx:351 | Previous products | المنتجات السابقة |
+| components/store/BestSellersSection.tsx:368 | Next products | المنتجات التالية |
+| components/store/BestSellersSection.tsx:399 | View All Products | عرض كل المنتجات |
+| components/store/Breadcrumbs.tsx:map.Home | Home | الرئيسية |
+| components/store/Breadcrumbs.tsx:map.Products | Products | المنتجات |
+| components/store/Breadcrumbs.tsx:map.Bundles | Bundles | الباقات |
+| components/store/Breadcrumbs.tsx:map.Brands | Brands | العلامات التجارية |
+| components/store/Breadcrumbs.tsx:map.About | About | عن POTION |
+| components/store/Breadcrumbs.tsx:23 | Breadcrumbs | مسار التنقل |
+| components/store/Breadcrumbs.tsx:31 | Home | الرئيسية |
+| components/store/CartDrawer.tsx:109 | Remove item | إزالة المنتج |
+| components/store/CartDrawer.tsx:138 | Decrease quantity | تقليل الكمية |
+| components/store/CartDrawer.tsx:147 | Increase quantity | زيادة الكمية |
+| components/store/CartIcon.tsx:27 | View Shopping Cart | عرض سلة التسوق |
+| components/store/CategorySection.tsx:44 | Browse Products | تصفح المنتجات |
+| components/store/CategorySection.tsx:45 | Collections | المجموعات |
+| components/store/CategorySection.tsx:140 | Previous categories | الفئات السابقة |
+| components/store/CategorySection.tsx:151 | Page | صفحة |
+| components/store/CategorySection.tsx:167 | Next categories | الفئات التالية |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | كيف يعمل الدفع عند الاستلام؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | جميع الطلبات في POTION تُدفع حصريًا عند الاستلام دون الحاجة لبطاقة ائتمان. أدخل عنوانك ورقم هاتفك عند إتمام الطلب، وافحص طردك وادفع الإجمالي نقدًا لمندوب التوصيل. |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | كيف تُحتسب رسوم الشحن؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | تُحدد رسوم الشحن بشفافية حسب كل محافظة في مصر وتُضاف مباشرة إلى ملخص الطلب. تصل طلبات القاهرة والجيزة عادةً خلال 24-48 ساعة، والإسكندرية والدلتا والصعيد خلال 2-4 أيام عمل. |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | هل عطور العلامات الشريكة أصلية 100%؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | نعم بالتأكيد. توفر POTION عطورًا أصلية مختومة من المصنع من أرقى الدور العالمية والمحلية، ولا نبيع أي تقليد أو عبوات تجريبية مفتوحة، وتصل كل زجاجة برقم التشغيلة الأصلي. |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | ما هو خط إنتاج POTION الخاص؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | تصنع POTION خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة. |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | كيف تعمل الباقات وما نسبة التوفير؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | المجموعات هي باقات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا. |
+| components/store/FaqSection.tsx:map.questionAr | questionAr | هل يمكنني معاينة الطلب قبل الدفع؟ |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | نعم، يمكنك معاينة الطرد عند الاستلام، وإذا ظهر أي تلف أو عدم مطابقة يمكنك رفض الشحنة فورًا دون دفع أي مبلغ. |
+| components/store/FaqSection.tsx:91 | Quality Promise & FAQ | ضمان الجودة والأسئلة الشائعة |
+| components/store/FaqSection.tsx:95 | A Few Things | إجابات عن أمور |
+| components/store/FaqSection.tsx:97 | Worth Knowing | تود معرفتها |
+| components/store/FaqSection.tsx:108 | Everything you need to know about shopping, authenticity, Egyptian delivery, and payment on delivery. | كل ما تحتاج إلى معرفته عن التسوق وأصالة المنتجات والتوصيل في مصر والدفع عند الاستلام. |
+| components/store/FaqSection.tsx:228 | Your experience matters to us. | تجربتك تهمنا. |
+| components/store/FaqSection.tsx:232 | POTION — Beauty, thoughtfully curated. | POTION — جمال مختار بعناية. |
+| components/store/FeaturedBundlesSection.tsx:272 | Special Value Sets | باقات توفر مميز |
+| components/store/FeaturedBundlesSection.tsx:276 | Featured Bundles | باقات مختارة |
+| components/store/FeaturedBundlesSection.tsx:278 | & Gift Sets | وباقات هدايا |
+| components/store/FeaturedBundlesSection.tsx:283 | Thoughtfully curated collections, bringing your favorites together at exceptional value. | مجموعات مختارة بعناية تجمع منتجاتك المفضلة بقيمة مميزة. |
+| components/store/FeaturedBundlesSection.tsx:292 | Explore All Bundles | اكتشف كل الباقات |
+| components/store/FeaturedBundlesSection.tsx:308 | Featured bundles | الباقات المختارة |
+| components/store/FeaturedBundlesSection.tsx:354 | Bundle | باقة |
+| components/store/FeaturedBundlesSection.tsx:359 | Save | وفّر |
+| components/store/FeaturedBundlesSection.tsx:369 | Included Products | منتجات مشمولة |
+| components/store/FeaturedBundlesSection.tsx:394 | A complete luxury set curated for maximum fragrance performance and value. | مجموعة فاخرة مختارة بعناية لتمنحك عطورًا متناسقة وقيمة أفضل. |
+| components/store/FeaturedBundlesSection.tsx:406 | Inside This Set | محتويات المجموعة |
+| components/store/FeaturedBundlesSection.tsx:410 | Items | عناصر |
+| components/store/FeaturedBundlesSection.tsx:438 | Qty: | الكمية: |
+| components/store/FeaturedBundlesSection.tsx:458 | Bundle Price | سعر الباقة |
+| components/store/FeaturedBundlesSection.tsx:476 | Cash on delivery | الدفع عند الاستلام |
+| components/store/FeaturedBundlesSection.tsx:486 | View Set | عرض المجموعة |
+| components/store/FeaturedBundlesSection.tsx:512 | Previous bundles | الباقات السابقة |
+| components/store/FeaturedBundlesSection.tsx:529 | Next bundles | الباقات التالية |
+| components/store/FeaturedBundlesSection.tsx:556 | Discover All Bundles | اكتشف جميع الباقات |
+| components/store/FilterSidebar.tsx:map.PERFUME | Perfumes | العطور |
+| components/store/FilterSidebar.tsx:map.SKINCARE | Skincare | العناية بالبشرة |
+| components/store/FilterSidebar.tsx:map.HAIRCARE | Haircare | العناية بالشعر |
+| components/store/FilterSidebar.tsx:map.BODYCARE | Body Care | العناية بالجسم |
+| components/store/FilterSidebar.tsx:map.BUNDLE | Bundles | الباقات |
+| components/store/FilterSidebar.tsx:135 | Product Type | نوع المنتج |
+| components/store/FilterSidebar.tsx:163 | Brand | العلامة التجارية |
+| components/store/FilterSidebar.tsx:185 | House | العلامة الخاصة |
+| components/store/FilterSidebar.tsx:199 | Category | الفئة |
+| components/store/FilterSidebar.tsx:227 | Price (EGP) | السعر (جنيه مصري) |
+| components/store/FilterSidebar.tsx:244 | EGP | ج.م |
+| components/store/FilterSidebar.tsx:245 | EGP | ج.م |
+| components/store/FilterSidebar.tsx:252 | Gender | الجنس |
+| components/store/FilterSidebar.tsx:286 | In Stock Only | المتوفر فقط |
+| components/store/FilterSidebar.tsx:294 | Sort By | ترتيب حسب |
+| components/store/FilterSidebar.tsx:297 | Sort products | ترتيب المنتجات |
+| components/store/FilterSidebar.tsx:301 | Featured First | الأبرز أولًا |
+| components/store/FilterSidebar.tsx:302 | Newest Arrivals | أحدث المنتجات |
+| components/store/FilterSidebar.tsx:303 | Price: Low to High | السعر: من الأقل للأعلى |
+| components/store/FilterSidebar.tsx:304 | Price: High to Low | السعر: من الأعلى للأقل |
+| components/store/FilterSidebar.tsx:315 | Reset Filters | إعادة ضبط الفلاتر |
+| components/store/FilterSidebar.tsx:329 | Filters | تصفية |
+| components/store/FilterSidebar.tsx:331 | Tap to refine | اضغط لتحديد النتائج |
+| components/store/FilterSidebar.tsx:344 | Filter products | تصفية المنتجات |
+| components/store/FilterSidebar.tsx:348 | Filter Products | تصفية المنتجات |
+| components/store/FilterSidebar.tsx:354 | Close filters | إغلاق الفلاتر |
+| components/store/FilterSidebar.tsx:364 | Show Results | عرض النتائج |
+| components/store/Footer.tsx:map.shipping | shipping | سياسة الشحن |
+| components/store/Footer.tsx:map.returns | returns | الاسترجاع والاستبدال |
+| components/store/Footer.tsx:map.privacy | privacy | سياسة الخصوصية |
+| components/store/Footer.tsx:map.terms | terms | الشروط والأحكام |
+| components/store/Footer.tsx:37 | Cash on delivery only across all Egyptian governorates | الدفع عند الاستلام في جميع محافظات مصر |
+| components/store/Footer.tsx:41 | 100% Genuine Partner Fragrances & Artisanal Craftsmanship | عطور أصلية 100% وحرفية متقنة |
+| components/store/Footer.tsx:61 | Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION. | عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من POTION. |
+| components/store/Footer.tsx:65 | Made with pride in Egypt | صُنع بفخر في مصر |
+| components/store/Footer.tsx:67 | Delivered nationwide | توصيل إلى جميع المحافظات |
+| components/store/Footer.tsx:74 | Shop Products | تسوق المنتجات |
+| components/store/Footer.tsx:79 | Perfumes | العطور |
+| components/store/Footer.tsx:84 | Skincare | العناية بالبشرة |
+| components/store/Footer.tsx:89 | Haircare | العناية بالشعر |
+| components/store/Footer.tsx:94 | Body Care | العناية بالجسم |
+| components/store/Footer.tsx:99 | Value Bundles | باقات مميزة |
+| components/store/Footer.tsx:104 | All Products | كل المنتجات |
+| components/store/Footer.tsx:113 | Brands | العلامات التجارية |
+| components/store/Footer.tsx:118 | POTION House Line | مجموعة POTION |
+| components/store/Footer.tsx:123 | Partner Brands Directory | دليل العلامات الشريكة |
+| components/store/Footer.tsx:128 | Track Your Order | تتبع طلبك |
+| components/store/Footer.tsx:133 | Our Story & Craft | قصتنا وحرفيتنا |
+| components/store/Footer.tsx:142 | Customer Care | خدمة العملاء |
+| components/store/Footer.tsx:145 | Phone: | الهاتف: |
+| components/store/Footer.tsx:146 | Email: | البريد: |
+| components/store/Footer.tsx:147 | Location: | العنوان: |
+| components/store/Footer.tsx:190 | WhatsApp Support | دعم واتساب |
+| components/store/Footer.tsx:199 | All rights reserved. | جميع الحقوق محفوظة. |
+| components/store/Footer.tsx:202 | Crafted with | صُنع بـ |
+| components/store/Footer.tsx:204 | in Egypt | في مصر |
+| components/store/FragranceNotes.tsx:12 | Top Notes | مقدمة العطر |
+| components/store/FragranceNotes.tsx:14 | Heart Notes | قلب العطر |
+| components/store/FragranceNotes.tsx:15 | Base Notes | قاعدة العطر |
+| components/store/FragranceNotes.tsx:20 | Product Notes | مكونات العطر |
+| components/store/HeroSection.tsx:25 | Shop Products | تسوق المنتجات |
+| components/store/HeroSection.tsx:28 | View Bundles | اكتشف الباقات |
+| components/store/HeroSection.tsx:32 | Luxury Perfumes, Care & Curated Bundles | عطور فاخرة وعناية وباقات مختارة |
+| components/store/HeroSection.tsx:34 | Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery. | اكتشف منتجات الجمال المصرية المصنوعة بحرفية والعطور العالمية الأصلية من أرقى العلامات. مجموعات بقيمة استثنائية وتوصيل إلى باب منزلك مع الدفع عند الاستلام. |
+| components/store/HeroSection.tsx:92 | The Art of Beauty & Fragrance | فن الجمال والعطور |
+| components/store/HeroSection.tsx:194 | Authentic Fragrances & Egyptian Care | عطور أصلية وعناية مصرية |
+| components/store/HeroSection.tsx:211 | Beauty, Crafted with Purpose | جمال صُنع بعناية |
+| components/store/Navbar.tsx:map.PERFUME | PERFUME | العطور |
+| components/store/Navbar.tsx:map.SKINCARE | SKINCARE | العناية بالبشرة |
+| components/store/Navbar.tsx:map.HAIRCARE | HAIRCARE | العناية بالشعر |
+| components/store/Navbar.tsx:map.BODYCARE | BODYCARE | العناية بالجسم |
+| components/store/Navbar.tsx:map.PERFUME | PERFUME | عطور أصلية وتركيبات POTION |
+| components/store/Navbar.tsx:map.SKINCARE | SKINCARE | سيروم وعلاجات مغذية |
+| components/store/Navbar.tsx:map.HAIRCARE | HAIRCARE | زيوت ومنتجات عناية بالشعر |
+| components/store/Navbar.tsx:map.BODYCARE | BODYCARE | لوشن ومقشرات نباتية |
+| components/store/Navbar.tsx:315 | Open search dialog | فتح البحث |
+| components/store/Navbar.tsx:331 | Open navigation menu | فتح قائمة التنقل |
+| components/store/Navbar.tsx:508 | ALL BRANDS | كل العلامات |
+| components/store/Navbar.tsx:598 | Curated Offers | عروض مختارة |
+| components/store/Navbar.tsx:602 | Explore Value Bundles & Gift Sets | اكتشف الباقات ومجموعات الهدايا |
+| components/store/Navbar.tsx:665 | Clear | مسح |
+| components/store/Navbar.tsx:682 | Searching catalog... | جارٍ البحث في المتجر... |
+| components/store/Navbar.tsx:689 | Try searching by category or brand name. | جرّب البحث حسب نوع المنتج أو العلامة التجارية. |
+| components/store/Navbar.tsx:710 | products | منتج |
+| components/store/Navbar.tsx:767 | Quick Browse | تصفح سريع |
+| components/store/Navbar.tsx:818 | Mobile Navigation | قائمة التنقل |
+| components/store/Navbar.tsx:855 | Search products, brands... | ابحث عن المنتجات والعلامات... |
+| components/store/Navbar.tsx:865 | Shop Categories | تسوق حسب النوع |
+| components/store/Navbar.tsx:884 | Brands & Bundles | العلامات والباقات |
+| components/store/Navbar.tsx:894 | POTION House Line | مجموعة POTION |
+| components/store/Navbar.tsx:904 | Original Partner Brands | علامات تجارية أصلية |
+| components/store/Navbar.tsx:927 | About POTION | عن POTION |
+| components/store/Navbar.tsx:934 | Track Your Order | تتبع طلبك |
+| components/store/OrderTimeline.tsx:map.Placed | Placed | تم الاستلام |
+| components/store/OrderTimeline.tsx:map.Confirmed | Confirmed | تم التأكيد |
+| components/store/OrderTimeline.tsx:map.Processing | Processing | قيد التجهيز |
+| components/store/OrderTimeline.tsx:map.Shipped | Shipped | تم الشحن |
+| components/store/OrderTimeline.tsx:map.Delivered | Delivered | تم التسليم |
+| components/store/OrderTimeline.tsx:27 | Cancelled | تم إلغاء الطلب |
+| components/store/PartnerBrandsSection.tsx:30 | Partner brands are managed dynamically through the Admin Brands section. | تُدار العلامات التجارية الشريكة من لوحة إدارة العلامات. |
+| components/store/PartnerBrandsSection.tsx:47 | Discover Our Selection | اكتشف اختياراتنا |
+| components/store/PartnerBrandsSection.tsx:51 | Partner Brands | العلامات الشريكة |
+| components/store/PartnerBrandsSection.tsx:55 | Explore our exclusive collection of premium brands. | اكتشف مجموعتنا المختارة من العلامات المميزة. |
+| components/store/PartnerBrandsSection.tsx:63 | View All Brands | عرض كل العلامات |
+| components/store/PartnerBrandsSection.tsx:187 | Explore All Brands | اكتشف كل العلامات التجارية |
+| components/store/PotionLineSection.tsx:41 | POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils. | تأسست POTION برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية. |
+| components/store/PotionLineSection.tsx:48 | 100% Egyptian Made | صناعة مصرية 100% |
+| components/store/PotionLineSection.tsx:49 | Formulated and bottled in Cairo, Egypt | تركيبات وتعبئة في القاهرة، مصر |
+| components/store/PotionLineSection.tsx:53 | Premium Ingredients | مكونات مميزة |
+| components/store/PotionLineSection.tsx:54 | High concentration oils & gentle formulas | زيوت عالية التركيز وتركيبات لطيفة |
+| components/store/PotionLineSection.tsx:58 | Authentic Quality | جودة موثوقة |
+| components/store/PotionLineSection.tsx:59 | Tested for performance & longevity | مختبرة للأداء والثبات |
+| components/store/PotionLineSection.tsx:153 | The POTION House Line | مجموعة POTION |
+| components/store/PotionLineSection.tsx:165 | Made with purpose. Crafted with care. | صُنعت بهدف وبعناية |
+| components/store/PotionLineSection.tsx:178 | Explore House Collection | اكتشف مجموعة POTION |
+| components/store/PotionLineSection.tsx:184 | The Art of Egyptian Beauty | فن الجمال المصري |
+| components/store/PotionLineSection.tsx:202 | Our Standards | معاييرنا |
+| components/store/PotionLineSection.tsx:206 | The POTION Difference | ما يميز POTION |
+| components/store/PotionLineSection.tsx:256 | Proudly Made in Egypt | صُنع بفخر في مصر |
+| components/store/PotionLineSection.tsx:274 | House Products | منتجات POTION |
+| components/store/PotionLineSection.tsx:278 | Handcrafted by POTION | صناعة POTION بحرفية |
+| components/store/PotionLineSection.tsx:282 | Discover the signature collection from our house line. | اكتشف المجموعة المميزة من خط POTION. |
+| components/store/PotionLineSection.tsx:294 | Scroll products right | تصفح المنتجات التالية |
+| components/store/PotionLineSection.tsx:306 | Scroll products left | تصفح المنتجات السابقة |
+| components/store/PotionLineSection.tsx:344 | View All Products | عرض كل المنتجات |
+| components/store/ProductCard.tsx:97 | Added to cart | أُضيف المنتج إلى السلة |
+| components/store/ProductCard.tsx:137 | Bundle | باقة |
+| components/store/ProductCard.tsx:142 | Save | وفّر |
+| components/store/ProductCard.tsx:150 | Best Seller | الأكثر مبيعًا |
+| components/store/ProductCard.tsx:155 | New | جديد |
+| components/store/ProductCarousel.tsx:71 | Previous items | العناصر السابقة |
+| components/store/ProductCarousel.tsx:93 | Next items | العناصر التالية |
+| components/store/ProductGrid.tsx:17 | Try adjusting your filters or  | حاول تعديل عوامل التصفية أو  |
+| components/store/ProductGrid.tsx:19 | reset filters | إعادة ضبط عوامل التصفية |
+| components/store/QuickShopModal.tsx:133 | View product page | عرض صفحة المنتج |
+| components/store/ShopByTypeSection.tsx:map.PERFUME | PERFUME | عطور |
+| components/store/ShopByTypeSection.tsx:map.SKINCARE | SKINCARE | عناية بالبشرة |
+| components/store/ShopByTypeSection.tsx:map.HAIRCARE | HAIRCARE | عناية بالشعر |
+| components/store/ShopByTypeSection.tsx:map.BODYCARE | BODYCARE | عناية بالجسم |
+| components/store/ShopByTypeSection.tsx:map.BUNDLE | BUNDLE | باقات |
+| components/store/ShopByTypeSection.tsx:map.PERFUME | Perfumes | العطور |
+| components/store/ShopByTypeSection.tsx:map.SKINCARE | Skincare | العناية بالبشرة |
+| components/store/ShopByTypeSection.tsx:map.HAIRCARE | Haircare | العناية بالشعر |
+| components/store/ShopByTypeSection.tsx:map.BODYCARE | Body Care | العناية بالجسم |
+| components/store/ShopByTypeSection.tsx:map.BUNDLE | Value Bundles | باقات مميزة |
+| components/store/ShopByTypeSection.tsx:map.PERFUME | House creations & curated originals | ابتكارات POTION وعطور أصلية مختارة |
+| components/store/ShopByTypeSection.tsx:map.SKINCARE | Cleansers, toners & active serums | منظفات وتونر وسيروم فعال |
+| components/store/ShopByTypeSection.tsx:map.HAIRCARE | Botanical oils & restorative masks | زيوت نباتية وأقنعة ترميمية |
+| components/store/ShopByTypeSection.tsx:map.BODYCARE | Velvet body lotions & washes | لوشن وغسول للجسم |
+| components/store/ShopByTypeSection.tsx:map.BUNDLE | Curated sets with built-in savings | مجموعات مختارة مع توفير مضمون |
+| components/store/ShopByTypeSection.tsx:293 | Categories | الفئات |
+| components/store/ShopByTypeSection.tsx:297 | Shop by Product Type | تسوق حسب نوع المنتج |
+| components/store/ShopByTypeSection.tsx:301 | Explore our collections and discover what suits you best. | اكتشف مجموعاتنا واختر ما يناسبك. |
+| components/store/ShopByTypeSection.tsx:314 | Shop by product category | تسوق حسب فئة المنتج |
+| components/store/ShopByTypeSection.tsx:381 | items | منتج |
+| components/store/ShopByTypeSection.tsx:382 | Explore Collection | اكتشف المجموعة |
+| components/store/ShopByTypeSection.tsx:409 | Previous categories | الفئات السابقة |
+| components/store/ShopByTypeSection.tsx:426 | Next categories | الفئات التالية |
+| components/store/ShopByTypeSection.tsx:452 | View All Products | عرض كل المنتجات |
+| components/store/SwipeRow.tsx:83 | Previous items | العناصر السابقة |
+| components/store/SwipeRow.tsx:121 | Next items | العناصر التالية |
+| components/store/WishlistIcon.tsx:23 | View Wishlist | عرض قائمة المفضلة |
+| lib/i18n-content.ts:map.Cairo | Cairo | القاهرة |
+| lib/i18n-content.ts:map.Giza | Giza | الجيزة |
+| lib/i18n-content.ts:map.Alexandria | Alexandria | الإسكندرية |
+| lib/i18n-content.ts:map.Qalyubia | Qalyubia | القليوبية |
+| lib/i18n-content.ts:map.Port Said | Port Said | بورسعيد |
+| lib/i18n-content.ts:map.Suez | Suez | السويس |
+| lib/i18n-content.ts:map.Luxor | Luxor | الأقصر |
+| lib/i18n-content.ts:map.Aswan | Aswan | أسوان |
+| lib/i18n-content.ts:map.Asyut | Asyut | أسيوط |
+| lib/i18n-content.ts:map.Beheira | Beheira | البحيرة |
+| lib/i18n-content.ts:map.Beni Suef | Beni Suef | بني سويف |
+| lib/i18n-content.ts:map.Dakahlia | Dakahlia | الدقهلية |
+| lib/i18n-content.ts:map.Damietta | Damietta | دمياط |
+| lib/i18n-content.ts:map.Faiyum | Faiyum | الفيوم |
+| lib/i18n-content.ts:map.Gharbia | Gharbia | الغربية |
+| lib/i18n-content.ts:map.Ismailia | Ismailia | الإسماعيلية |
+| lib/i18n-content.ts:map.Kafr El Sheikh | Kafr El Sheikh | كفر الشيخ |
+| lib/i18n-content.ts:map.Matrouh | Matrouh | مطروح |
+| lib/i18n-content.ts:map.Minya | Minya | المنيا |
+| lib/i18n-content.ts:map.Monufia | Monufia | المنوفية |
+| lib/i18n-content.ts:map.New Valley | New Valley | الوادي الجديد |
+| lib/i18n-content.ts:map.North Sinai | North Sinai | شمال سيناء |
+| lib/i18n-content.ts:map.Qena | Qena | قنا |
+| lib/i18n-content.ts:map.Red Sea | Red Sea | البحر الأحمر |
+| lib/i18n-content.ts:map.Sharqia | Sharqia | الشرقية |
+| lib/i18n-content.ts:map.Sohag | Sohag | سوهاج |
+| lib/i18n-content.ts:map.South Sinai | South Sinai | جنوب سيناء |
+| lib/i18n-content.ts:map.Unisex | Unisex | للجنسين |
+| lib/i18n-content.ts:map.Men | Men | رجالي |
+| lib/i18n-content.ts:map.Women | Women | نسائي |
+| lib/i18n-content.ts:map.Eau de Parfum | Eau de Parfum | أو دو بارفان |
+| lib/i18n-content.ts:map.Extrait de Parfum | Extrait de Parfum | خلاصة العطر (إكستريت) |
+| lib/i18n-content.ts:map.Extrait | Extrait | خلاصة العطر (إكستريت) |
+| lib/i18n-content.ts:map.Eau de Toilette | Eau de Toilette | أو دو تواليت |
+| lib/i18n-content.ts:map.Eau de Cologne | Eau de Cologne | أو دو كولونيا |
+| lib/i18n-content.ts:map.Parfum | Parfum | بارفان |
+| lib/i18n-content.ts:map.Body Mist | Body Mist | معطر جسم |
+| lib/i18n-content.ts:map.Oil | Oil | زيت عطري |
+| lib/store-copy.ts:map.First name is required | First name is required | الاسم الأول مطلوب |
+| lib/store-copy.ts:map.Last name is required | Last name is required | اسم العائلة مطلوب |
+| lib/store-copy.ts:map.Invalid email address | Invalid email address | يرجى إدخال بريد إلكتروني صحيح |
+| lib/store-copy.ts:map.Phone must be 11 digits starting with 01 | Phone must be 11 digits starting with 01 | يجب أن يتكون رقم الهاتف من 11 رقمًا ويبدأ بـ 01 |
+| lib/store-copy.ts:map.Address is required | Address is required | العنوان مطلوب |
+| lib/store-copy.ts:map.City is required | City is required | المدينة مطلوبة |
+| lib/store-copy.ts:map.Governorate is required | Governorate is required | المحافظة مطلوبة |
+| lib/store-copy.ts:map.We could not find that order. | We could not find that order. | لم نعثر على هذا الطلب. |
+| lib/store-copy.ts:map.Order not found | Order not found | لم يتم العثور على الطلب. |
+| lib/store-copy.ts:map.Order number required | Order number required | رقم الطلب مطلوب. |
+| lib/store-copy.ts:map.Too many requests. Please wait a moment. | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
+| lib/store-copy.ts:map.Something went wrong. Please try again. | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
+| lib/store-copy.ts:map.The delivery fee changed. Please review the updated total. | The delivery fee changed. Please review the updated total. | تغيرت رسوم التوصيل. يرجى مراجعة الإجمالي الجديد. |
+| lib/store-copy.ts:map.The delivery fee for your governorate has changed. Please review the new total and confirm again. | The delivery fee for your governorate has changed. Please review the new total and confirm again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وتأكيد الطلب مرة أخرى. |
+| lib/store-copy.ts:map.Some items in your cart are no longer available | Some items in your cart are no longer available | بعض المنتجات في سلتك لم تعد متاحة. |
+| lib/store-copy.ts:map.Some items in your cart changed. Please review and try again. | Some items in your cart changed. Please review and try again. | تغيرت بعض المنتجات في سلتك. يرجى مراجعتها والمحاولة مرة أخرى. |
+| lib/store-copy.ts:map.The server is temporarily busy. Your information is safe — please click 'Place Order' again. | The server is temporarily busy. Your information is safe — please click 'Place Order' again. | الخادم مشغول مؤقتًا. بياناتك محفوظة، يرجى الضغط على تأكيد الطلب مرة أخرى. |
+| lib/store-copy.ts:map.The server is busy for a moment. Please try placing your order again. | The server is busy for a moment. Please try placing your order again. | الخادم مشغول مؤقتًا. يرجى المحاولة مرة أخرى. |
+| lib/store-copy.ts:map.Failed to place order. Please check your information. | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى مراجعة بياناتك. |
+| lib/store-copy.ts:map.Failed to create order | Failed to create order | تعذر إنشاء الطلب. |
+| lib/store-copy.ts:map.A network error occurred. Please try again. | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
+| lib/store-copy.ts:storeCopy.home | Home | الرئيسية |
+| lib/store-copy.ts:storeCopy.products | Products | المنتجات |
+| lib/store-copy.ts:storeCopy.brands | Brands | العلامات التجارية |
+| lib/store-copy.ts:storeCopy.bundles | Bundles | الباقات |
+| lib/store-copy.ts:storeCopy.about | About | عن POTION |
+| lib/store-copy.ts:storeCopy.wishlist | Wishlist | المفضلة |
+| lib/store-copy.ts:storeCopy.cart | Cart | السلة |
+| lib/store-copy.ts:storeCopy.trackOrder | Track Order | تتبع الطلب |
+| lib/store-copy.ts:storeCopy.search | Search | بحث |
+| lib/store-copy.ts:storeCopy.searchPlaceholder | Search products, brands, or notes... | ابحث عن المنتجات أو العلامات أو المكونات... |
+| lib/store-copy.ts:storeCopy.close | Close | إغلاق |
+| lib/store-copy.ts:storeCopy.viewAll | View All | عرض الكل |
+| lib/store-copy.ts:storeCopy.browseProducts | Browse Products | تصفح المنتجات |
+| lib/store-copy.ts:storeCopy.browseAllProducts | Browse all products | تصفح كل المنتجات |
+| lib/store-copy.ts:storeCopy.yourCart | Your Cart | سلة التسوق |
+| lib/store-copy.ts:storeCopy.emptyCart | Your cart is empty | سلتك فارغة |
+| lib/store-copy.ts:storeCopy.continueShopping | Continue Shopping | مواصلة التسوق |
+| lib/store-copy.ts:storeCopy.proceedToCart | Proceed to Cart | الذهاب إلى السلة |
+| lib/store-copy.ts:storeCopy.checkout | Checkout | إتمام الطلب |
+| lib/store-copy.ts:storeCopy.proceedCheckout | Proceed to Checkout | إتمام الطلب |
+| lib/store-copy.ts:storeCopy.orderSummary | Order Summary | ملخص الطلب |
+| lib/store-copy.ts:storeCopy.subtotal | Subtotal | المجموع الفرعي |
+| lib/store-copy.ts:storeCopy.delivery | Delivery | التوصيل |
+| lib/store-copy.ts:storeCopy.deliveryFee | Delivery Fee | رسوم التوصيل |
+| lib/store-copy.ts:storeCopy.total | Total | الإجمالي |
+| lib/store-copy.ts:storeCopy.yourWishlist | Your Wishlist | قائمة المفضلة |
+| lib/store-copy.ts:storeCopy.emptyWishlist | Your wishlist is empty. | قائمة المفضلة فارغة. |
+| lib/store-copy.ts:storeCopy.recentlyViewed | Recently Viewed | شاهدتها مؤخرًا |
+| lib/store-copy.ts:storeCopy.noProducts | No products found | لم يتم العثور على منتجات |
+| lib/store-copy.ts:storeCopy.emptyCartMessage | Your cart is empty. | سلتك فارغة. |
+| lib/store-copy.ts:storeCopy.featured | Featured | مختارة |
+| lib/store-copy.ts:storeCopy.finestSelections | Our Finest Selections | أفضل اختياراتنا |
+| lib/store-copy.ts:storeCopy.viewAllProducts | View All Products | عرض كل المنتجات |
+| lib/store-copy.ts:storeCopy.shopCollection | Shop Collection | تسوق المجموعة |
+| lib/store-copy.ts:storeCopy.loading | Loading... | جارٍ التحميل... |
+| lib/store-copy.ts:storeCopy.unableBrandCollection | Unable to load brand collection | تعذر تحميل مجموعة العلامة التجارية |
+| lib/store-copy.ts:storeCopy.brandLoadError | We encountered an issue loading this brand. Please try again. | واجهتنا مشكلة أثناء تحميل هذه العلامة التجارية. يُرجى المحاولة مرة أخرى. |
+| lib/store-copy.ts:storeCopy.tryAgain | Try Again | حاول مرة أخرى |
+| lib/store-copy.ts:storeCopy.viewAllBrands | View All Brands | عرض كل العلامات التجارية |
+| lib/store-copy.ts:storeCopy.quickShop | Quick Shop | تسوق سريع |
+| lib/store-copy.ts:storeCopy.addToBag | Add to Bag | أضف إلى السلة |
+| lib/store-copy.ts:storeCopy.addedToBag | You just added to your bag | أضفت المنتج إلى السلة |
+| lib/store-copy.ts:storeCopy.bagSubtotal | Bag Subtotal | مجموع السلة |
+| lib/store-copy.ts:storeCopy.goToCheckout | Go to Checkout | إتمام الطلب |
+| lib/store-copy.ts:storeCopy.sale | Sale | تخفيض |
+| lib/store-copy.ts:storeCopy.outOfStock | Out of stock | نفد المخزون |
+| lib/store-copy.ts:storeCopy.productDetails | Product Details | تفاصيل المنتج |
+| lib/store-copy.ts:storeCopy.fragranceProfile | Fragrance Profile | ملف العطر |
+| lib/store-copy.ts:storeCopy.careGuide | Care Guide & Formulation | دليل الاستخدام والتركيبة |
+| lib/store-copy.ts:storeCopy.shippingCod | Shipping & COD | الشحن والدفع عند الاستلام |
+| lib/store-copy.ts:storeCopy.concentration | Concentration | تركيز العطر |
+| lib/store-copy.ts:storeCopy.fragranceFamily | Fragrance Family | العائلة العطرية |
+| lib/store-copy.ts:storeCopy.quantity | Quantity | الكمية |
+| lib/store-copy.ts:storeCopy.selectSize | Select Size / Volume | اختر الحجم |
+| lib/store-copy.ts:storeCopy.addToCart | Add to Cart | أضف إلى السلة |
+| lib/store-copy.ts:storeCopy.cashOnly | Cash on delivery only | الدفع نقدًا عند الاستلام فقط |
+| lib/store-copy.ts:storeCopy.deliveryEgypt | 2–4 days delivery in Egypt | التوصيل خلال 2–4 أيام داخل مصر |
+| lib/store-copy.ts:storeCopy.trackYourOrder | Track Your Order | تتبع طلبك |
+| lib/store-copy.ts:storeCopy.orderNumber | Order Number | رقم الطلب |
+| lib/store-copy.ts:storeCopy.itemsTotal | Items total | إجمالي المنتجات |
+| lib/store-copy.ts:storeCopy.browseBundles | Browse Bundles | تصفح الباقات |
+| lib/store-copy.ts:storeCopy.checkoutTitle | Checkout | إتمام الطلب |
+| lib/store-copy.ts:storeCopy.completeDetails | Complete your details to place your Cash on Delivery order. | أدخل بياناتك لإتمام طلب الدفع عند الاستلام. |
+| lib/store-copy.ts:storeCopy.contactInformation | Contact Information | بيانات التواصل |
+| lib/store-copy.ts:storeCopy.notYouClear | Not you? Clear | لست أنت؟ امسح البيانات |
+| lib/store-copy.ts:storeCopy.firstName | First Name | الاسم الأول |
+| lib/store-copy.ts:storeCopy.lastName | Last Name | اسم العائلة |
+| lib/store-copy.ts:storeCopy.mobilePhone | Mobile Phone | رقم الهاتف المحمول |
+| lib/store-copy.ts:storeCopy.callConfirm | We will call this number to confirm delivery. | سنتصل بهذا الرقم لتأكيد التوصيل. |
+| lib/store-copy.ts:storeCopy.emailAddress | Email Address | البريد الإلكتروني |
+| lib/store-copy.ts:storeCopy.receiptStatus | Required for your order receipt & status link. | مطلوب لإرسال إيصال الطلب ورابط متابعة حالته. |
+| lib/store-copy.ts:storeCopy.deliveryAddress | Delivery Address | عنوان التوصيل |
+| lib/store-copy.ts:storeCopy.governorate | Governorate | المحافظة |
+| lib/store-copy.ts:storeCopy.selectGovernorate | Select your governorate... | اختر المحافظة... |
+| lib/store-copy.ts:storeCopy.cityArea | City / District / Area | المدينة أو الحي أو المنطقة |
+| lib/store-copy.ts:storeCopy.streetAddress | Street Address & Building Details | الشارع ورقم المبنى وتفاصيل العنوان |
+| lib/store-copy.ts:storeCopy.deliveryNotes | Delivery Notes (Optional) | ملاحظات التوصيل (اختياري) |
+| lib/store-copy.ts:storeCopy.paymentMethod | Payment Method | طريقة الدفع |
+| lib/store-copy.ts:storeCopy.cod | Cash on Delivery (COD) | الدفع نقدًا عند الاستلام |
+| lib/store-copy.ts:storeCopy.payOnReceive | Pay in cash when you receive your order. | ادفع نقدًا عند استلام طلبك. |
+| lib/store-copy.ts:storeCopy.selected | Selected | محدد |
+| lib/store-copy.ts:storeCopy.unableOrder | Unable to place order: | تعذر إتمام الطلب: |
+| lib/store-copy.ts:storeCopy.deliveryUnavailable | Delivery is currently unavailable for | التوصيل غير متاح حاليًا إلى |
+| lib/store-copy.ts:storeCopy.totalDue | Total Due | الإجمالي المستحق |
+| lib/store-copy.ts:storeCopy.placingOrder | Placing Order... | جارٍ تسجيل الطلب... |
+| lib/store-copy.ts:storeCopy.placeOrder | Place Cash on Delivery Order | إرسال الطلب |
+| lib/store-copy.ts:storeCopy.placeOrderShort | Place Order (COD) | إرسال الطلب |
+| lib/store-copy.ts:storeCopy.payWhenArrives | Pay only when your package arrives | ادفع عند وصول طلبك فقط |
+| lib/store-copy.ts:storeCopy.authenticProducts | 100% Authentic POTION Products | منتجات POTION أصلية 100% |
+| lib/store-copy.ts:storeCopy.selectDeliveryArea | Select governorate | اختر المحافظة |
+| lib/store-copy.ts:storeCopy.firstNameExample | e.g. Ahmed | مثال: أحمد |
+| lib/store-copy.ts:storeCopy.lastNameExample | e.g. Fathi | مثال: فتحي |
+| lib/store-copy.ts:storeCopy.cityExample | e.g. Nasr City, Maadi, Dokki | مثال: مدينة نصر، المعادي، الدقي |
+| lib/store-copy.ts:storeCopy.addressExample | Building number, street name, apartment / floor details | رقم المبنى والشارع والشقة أو الطابق |
+| lib/store-copy.ts:storeCopy.notesExample | e.g. nearby landmark, best call time | مثال: علامة مميزة أو وقت مناسب للاتصال |
+| lib/email/copy.ts:map.CONFIRMED | CONFIRMED | تم التأكيد |
+| lib/email/copy.ts:map.PROCESSING | PROCESSING | قيد التجهيز |
+| lib/email/copy.ts:map.SHIPPED | SHIPPED | تم الشحن |
+| lib/email/copy.ts:map.DELIVERED | DELIVERED | تم التسليم |
+| lib/email/copy.ts:map.CANCELLED | CANCELLED | ملغي |
+
+## Email and WhatsApp copy
 
 The `email.*` keys are the shared source used by customer and owner email templates and the WhatsApp message builder.
 
@@ -3809,7 +1522,7 @@ The `email.*` keys are the shared source used by customer and owner email templa
 | email.inspect | Please inspect your items upon delivery before paying the courier. | يرجى فحص المنتجات عند استلامها قبل الدفع لمندوب التوصيل. |
 | email.deliveryEta | Delivery estimate | موعد التوصيل المتوقع |
 | email.status.CONFIRMED | Confirmed | تم التأكيد |
-| email.status.PROCESSING | Processing | قيد التجهيز |
+| email.status.PROCESSING | Being prepared | قيد التجهيز |
 | email.status.SHIPPED | Shipped | تم الشحن |
 | email.status.DELIVERED | Delivered | تم التسليم |
 | email.status.CANCELLED | Cancelled | ملغي |
