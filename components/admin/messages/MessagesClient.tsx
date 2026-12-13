@@ -49,10 +49,10 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
       setMessages((prev) =>
         prev.map((m) => (m.id === id ? { ...m, status, isRead: status !== "NEW" } : m))
       );
-      toast.success(`Marked as ${status}`);
+      toast.success(t("admin.toasts.messageStatus", { status }));
       router.refresh();
     } else {
-      toast.error("Failed to update message");
+      toast.error(t("admin.toasts.messageUpdateFailed"));
     }
   };
 
@@ -67,10 +67,10 @@ export function MessagesClient({ initialMessages }: MessagesClientProps) {
 
     if (res.ok) {
       setMessages((prev) => prev.filter((m) => m.id !== id));
-      toast.success("Message deleted");
+      toast.success(t("admin.toasts.messageDeleted"));
       router.refresh();
     } else {
-      toast.error("Failed to delete message");
+      toast.error(t("admin.toasts.messageDeleteFailed"));
     }
   };
 

@@ -15,6 +15,7 @@ import { OrderConfirmationCard } from "./detail/OrderConfirmationCard";
 import { OrderNotesCard } from "./detail/OrderNotesCard";
 import { OrderDetailDialogs } from "./detail/OrderDetailDialogs";
 import type { OrderDetail } from "./detail/types";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export type { OrderDetail, OrderDetailItem, OrderEvent } from "./detail/types";
 
@@ -26,6 +27,7 @@ export function OrderDetailClient({
   enableDeliverySheet?: boolean;
 }) {
   const router = useRouter();
+  const { t } = useAdminLocale();
   const orderId = initialOrder.id;
 
   const [order, setOrder] = useState<OrderDetail>(initialOrder);
@@ -66,11 +68,11 @@ export function OrderDetailClient({
     navigator.clipboard.writeText(text);
     if (type === "number") {
       setCopiedNumber(true);
-      toast.success("Order number copied");
+      toast.success(t("admin.toasts.orderCopied"));
       setTimeout(() => setCopiedNumber(false), 2000);
     } else {
       setCopiedAddress(true);
-      toast.success("Address copied");
+      toast.success(t("admin.toasts.addressCopied"));
       setTimeout(() => setCopiedAddress(false), 2000);
     }
   };
@@ -98,13 +100,13 @@ export function OrderDetailClient({
       if (!res.ok) {
         throw new Error(data.error || "Failed to update status");
       }
-      toast.success(`Order status changed to ${nextStatus}`);
+      toast.success(t("admin.toasts.orderStatusChanged", { status: nextStatus }));
       setCancelDialogOpen(false);
       setShipDialogOpen(false);
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Update failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.updateFailed"));
     } finally {
       setActionLoading(false);
     }
@@ -136,12 +138,12 @@ export function OrderDetailClient({
       if (!res.ok) {
         throw new Error(data.error || "Failed to save delivery fee");
       }
-      toast.success("Delivery fee updated");
+      toast.success(t("admin.toasts.deliveryFeeUpdated"));
       setIsEditingFee(false);
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Fee update failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.feeUpdateFailed"));
     } finally {
       setSavingFee(false);
     }
@@ -153,11 +155,11 @@ export function OrderDetailClient({
       const res = await fetch(`/api/admin/orders/${orderId}/confirm`, { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to confirm order");
-      toast.success("Order confirmed with customer!");
+      toast.success(t("admin.toasts.orderConfirmedPhone"));
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Confirmation failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.confirmationFailed"));
     } finally {
       setActionLoading(false);
     }
@@ -175,12 +177,12 @@ export function OrderDetailClient({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to add note");
-      toast.success("Note saved");
+      toast.success(t("admin.toasts.noteSaved"));
       setNoteText("");
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Note failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.noteFailed"));
     } finally {
       setSavingNote(false);
     }
@@ -198,11 +200,11 @@ export function OrderDetailClient({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to log contact");
-      toast.success("Call result logged");
+      toast.success(t("admin.toasts.callLogged"));
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Log failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.logFailed"));
     } finally {
       setActionLoading(false);
     }
@@ -219,12 +221,12 @@ export function OrderDetailClient({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to record payment");
-      toast.success("Payment marked collected!");
+      toast.success(t("admin.toasts.paymentCollected"));
       setPaymentDialogOpen(false);
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Payment update failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.paymentUpdateFailed"));
     } finally {
       setActionLoading(false);
     }
@@ -236,11 +238,11 @@ export function OrderDetailClient({
       const res = await fetch(`/api/admin/orders/${orderId}/resend-email`, { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to resend email");
-      toast.success("Email resent successfully!");
+      toast.success(t("admin.toasts.emailResent"));
       loadOrder();
       router.refresh();
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Resend failed");
+      toast.error(err instanceof Error ? err.message : t("admin.toasts.resendFailed"));
     } finally {
       setActionLoading(false);
     }

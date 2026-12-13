@@ -30,7 +30,7 @@ export function SettingsPoliciesTab() {
       .then((rows) => {
         if (Array.isArray(rows)) setPolicies(rows);
       })
-      .catch(() => toast.error("Failed to load policies"))
+      .catch(() => toast.error(t("admin.toasts.policiesLoadFailed")))
       .finally(() => setLoading(false));
   }, []);
 
@@ -60,12 +60,12 @@ export function SettingsPoliciesTab() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        toast.error(json.error || "Failed to save policy");
+        toast.error(json.error || t("admin.toasts.policySaveFailed"));
         return;
       }
-      toast.success(`Saved ${SLUG_LABELS[current.slug]} and refreshed public page`);
+      toast.success(t("admin.toasts.policySaved", { name: SLUG_LABELS[current.slug] }));
     } catch {
-      toast.error("Failed to save policy");
+      toast.error(t("admin.toasts.policySaveFailed"));
     } finally {
       setSaving(false);
     }

@@ -292,7 +292,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
 
   const removeVariant = (index: number) => {
     if (variants.length <= 1) {
-      toast.error("A product must have at least one size variant");
+      toast.error(t("admin.toasts.productNeedVariant"));
       return;
     }
     const next = variants.filter((_, i) => i !== index);
@@ -314,7 +314,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
 
     const allImages = [coverImage, ...galleryImages].filter(Boolean);
     if (allImages.length === 0) {
-      toast.error("Please provide at least one product image");
+      toast.error(t("admin.toasts.productNeedImage"));
       setCurrentStep(2);
       return;
     }
@@ -324,12 +324,12 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
 
     if (productType === "BUNDLE") {
       if (bundleItems.length < 2) {
-        toast.error("A bundle must contain at least 2 distinct component products");
+        toast.error(t("admin.toasts.bundleNeedComponents"));
         setCurrentStep(3);
         return;
       }
       if (!bundlePrice || bundlePrice <= 0) {
-        toast.error("Please enter a valid bundle price greater than 0");
+        toast.error(t("admin.toasts.bundleNeedPrice"));
         setCurrentStep(3);
         return;
       }
@@ -338,12 +338,12 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
     } else {
       for (const v of variants) {
         if (!v.size.trim()) {
-          toast.error("All variant sizes must be named");
+          toast.error(t("admin.toasts.variantNeedName"));
           setCurrentStep(3);
           return;
         }
         if (v.price <= 0) {
-          toast.error("All variant prices must be greater than 0");
+          toast.error(t("admin.toasts.variantNeedPrice"));
           setCurrentStep(3);
           return;
         }
@@ -425,16 +425,16 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           });
           setCurrentStep(1);
         }
-        toast.error(json.error || "Failed to save product");
+        toast.error(json.error || t("admin.toasts.productSaveFailed"));
         return;
       }
 
       setIsDirty(false);
-      toast.success(initialData?.id ? "Product updated" : "Product saved as draft");
+      toast.success(initialData?.id ? t("admin.toasts.productUpdated") : t("admin.toasts.productSavedDraft"));
       router.push("/admin/products");
       router.refresh();
     } catch (err: unknown) {
-      toast.error((err as Error).message || "Failed to save product");
+      toast.error((err as Error).message || t("admin.toasts.productSaveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -444,7 +444,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
     const keys = Object.keys(formErrors);
     if (keys.length === 0) return;
     const firstKey = keys[0];
-    toast.error(formErrors[firstKey as keyof ProductFormData]?.message || `Check ${firstKey}`);
+    toast.error(formErrors[firstKey as keyof ProductFormData]?.message || t("admin.toasts.formCheckField", { field: firstKey }));
     if (["name", "slug", "description", "comparePrice"].includes(firstKey)) setCurrentStep(1);
     else if (["imageUrl", "images"].includes(firstKey)) setCurrentStep(2);
     else if (["variants", "bundleItems"].includes(firstKey)) setCurrentStep(3);

@@ -122,10 +122,10 @@ export function ProductsTableClient({
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Bulk action failed");
+      toast.error(data.error || t("admin.toasts.bulkFailed"));
       return;
     }
-    toast.success(`Bulk ${action} complete`);
+    toast.success(t("admin.toasts.bulkComplete", { action }));
     setSelectedIds(new Set());
     router.refresh();
   };
@@ -138,10 +138,10 @@ export function ProductsTableClient({
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Failed to update status");
+      toast.error(data.error || t("admin.toasts.statusUpdateFailed"));
       return;
     }
-    toast.success(nextActive ? `Published "${product.name}"` : `Moved "${product.name}" to Draft (hidden)`);
+    toast.success(nextActive ? t("admin.toasts.publishedNamed", { name: product.name }) : t("admin.toasts.draftNamed", { name: product.name }));
     router.refresh();
   };
 
@@ -151,10 +151,10 @@ export function ProductsTableClient({
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Duplicate failed");
+      toast.error(data.error || t("admin.toasts.duplicateFailed"));
       return;
     }
-    toast.success(`Duplicated "${product.name}"`);
+    toast.success(t("admin.toasts.duplicatedNamed", { name: product.name }));
     router.refresh();
   };
 
@@ -165,10 +165,10 @@ export function ProductsTableClient({
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Delete failed");
+      toast.error(data.error || t("admin.toasts.deleteFailed"));
       return;
     }
-    toast.success(`Deleted "${product.name}"`);
+    toast.success(t("admin.toasts.deletedNamed", { name: product.name }));
     router.refresh();
   };
 
@@ -182,7 +182,7 @@ export function ProductsTableClient({
     const price = Number(quickPrice);
     const stock = Number(quickStock);
     if (!Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0) {
-      toast.error("Enter a valid positive price and non-negative integer stock.");
+      toast.error(t("admin.toasts.quickEditInvalid"));
       return;
     }
     setSavingQuickEdit(true);
@@ -194,10 +194,10 @@ export function ProductsTableClient({
     const data = await res.json().catch(() => ({}));
     setSavingQuickEdit(false);
     if (!res.ok) {
-      toast.error(data.error || "Quick edit failed");
+      toast.error(data.error || t("admin.toasts.quickEditFailed"));
       return;
     }
-    toast.success("Variant updated");
+    toast.success(t("admin.toasts.variantUpdated"));
     setQuickEditingVariantId(null);
     router.refresh();
   };

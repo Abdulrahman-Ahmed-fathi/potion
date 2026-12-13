@@ -98,7 +98,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
   const addBrand = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      toast.error("Brand name is required");
+      toast.error(t("admin.toasts.brandNameRequired"));
       return;
     }
     setSaving(true);
@@ -123,7 +123,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
         },
         "Failed to create brand"
       );
-      toast.success("Brand created successfully");
+      toast.success(t("admin.toasts.brandCreated"));
       setName("");
       setSlug("");
       setLogoUrl("");
@@ -157,7 +157,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
   const saveEdit = async (id: string) => {
     if (!editName.trim()) {
-      toast.error("Brand name is required");
+      toast.error(t("admin.toasts.brandNameRequired"));
       return;
     }
     setSaving(true);
@@ -181,7 +181,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
         },
         "Failed to update brand"
       );
-      toast.success("Brand updated successfully");
+      toast.success(t("admin.toasts.brandUpdated"));
       setEditingId(null);
       reload();
     } catch (err) {
@@ -205,7 +205,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
       setBrands((prev) =>
         prev.map((b) => (b.id === brand.id ? { ...b, isActive: !b.isActive } : b))
       );
-      toast.success(brand.isActive ? "Brand deactivated" : "Brand activated");
+      toast.success(brand.isActive ? t("admin.toasts.brandDeactivated") : t("admin.toasts.brandActivated"));
       router.refresh();
     } catch (err) {
       toast.error((err as Error).message);
@@ -229,10 +229,10 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
       return;
     }
     if (!res.ok) {
-      toast.error(data.error || "Failed to delete brand");
+      toast.error(data.error || t("admin.toasts.brandDeleteFailed"));
       return;
     }
-    toast.success("Brand deleted");
+    toast.success(t("admin.toasts.brandDeleted"));
     reload();
   };
 
@@ -244,10 +244,10 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
     );
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Failed to move products and delete brand");
+      toast.error(data.error || t("admin.toasts.brandMoveDeleteFailed"));
       return;
     }
-    toast.success(`Moved ${data.movedProducts ?? 0} product(s) and deleted brand`);
+    toast.success(t("admin.toasts.brandMovedDeleted", { count: data.movedProducts ?? 0 }));
     setMoveDeleteTarget(null);
     reload();
   };

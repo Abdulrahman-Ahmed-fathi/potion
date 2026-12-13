@@ -115,11 +115,11 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
   const applyBulk = (mode: "empty" | "all" | "selected") => {
     const fee = parseFee(bulk);
     if (fee === undefined || fee === null) {
-      toast.error("Enter a valid price first");
+      toast.error(t("admin.toasts.enterValidPrice"));
       return;
     }
     if (mode === "selected" && selectedGovs.size === 0) {
-      toast.error("Select at least one governorate first");
+      toast.error(t("admin.toasts.selectGovernorates"));
       return;
     }
     setDrafts((prev) =>
@@ -141,7 +141,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
   const save = async () => {
     if (saving || invalid.length > 0) return;
     if (activeWithoutPrice.length > 0) {
-      toast.error("Please enter a price for every active governorate or switch it off.");
+      toast.error(t("admin.toasts.enterEveryPrice"));
       return;
     }
     setSaving(true);
@@ -168,7 +168,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
         },
         "Failed to save shipping prices"
       );
-      toast.success("Shipping prices saved");
+      toast.success(t("admin.toasts.shippingSaved"));
       reload();
     } catch (err) {
       toast.error((err as Error).message);

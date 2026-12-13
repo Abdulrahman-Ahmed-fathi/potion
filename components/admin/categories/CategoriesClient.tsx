@@ -77,7 +77,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
         },
         "Failed to create category"
       );
-      toast.success("Category created");
+      toast.success(t("admin.toasts.categoryCreated"));
       setName("");
       setNameAr("");
       setNewImageUrl("");
@@ -102,7 +102,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
         },
         "Failed to update category"
       );
-      toast.success("Category updated");
+      toast.success(t("admin.toasts.categoryUpdated"));
       setEditingId(null);
       reload();
     } catch (err) {
@@ -125,10 +125,10 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
       return;
     }
     if (!res.ok) {
-      toast.error(data.error || "Failed to delete");
+      toast.error(data.error || t("admin.toasts.categoryDeleteFailed"));
       return;
     }
-    toast.success("Category deleted");
+    toast.success(t("admin.toasts.categoryDeleted"));
     reload();
   };
 
@@ -140,10 +140,10 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
     );
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      toast.error(data.error || "Failed to move & delete");
+      toast.error(data.error || t("admin.toasts.categoryMoveDeleteFailed"));
       return;
     }
-    toast.success(`Moved ${data.movedProducts ?? 0} product(s) and deleted category`);
+    toast.success(t("admin.toasts.categoryMovedDeleted", { count: data.movedProducts ?? 0 }));
     setMoveDeleteTarget(null);
     reload();
   };

@@ -7,6 +7,7 @@ import { Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { readJson, apiErrorMessage } from "@/lib/api-client";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import {
   MAX_UPLOAD_LABEL,
   UPLOAD_ACCEPT,
@@ -36,13 +37,16 @@ export function ImageUpload({
   helperText,
   accept = UPLOAD_ACCEPT,
 }: ImageUploadProps) {
+  const { t } = useAdminLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
 
   const upload = async (file: File) => {
     const invalid = validateUploadFile(file);
     if (invalid) {
-      toast.error(invalid);
+      toast.error(invalid.code === "empty"
+        ? t("admin.toasts.uploadEmpty")
+        : t("admin.toasts.uploadTooLarge", { size: invalid.size ?? "0", maximum: MAX_UPLOAD_LABEL }));
       if (inputRef.current) inputRef.current.value = "";
       return;
     }
@@ -79,8 +83,8 @@ export function ImageUpload({
       if (!res.ok || !data.path) {
         toast.error(
           res.status === 413
-            ? `Image is too large. The maximum is ${MAX_UPLOAD_LABEL}.`
-            : apiErrorMessage(data, "Failed to upload image")
+            ? t("admin.toasts.uploadLimitExceeded", { maximum: MAX_UPLOAD_LABEL })
+            : apiErrorMessage(data, t("admin.toasts.imageUploadFailed"))
         );
         return;
       }
@@ -90,9 +94,9 @@ export function ImageUpload({
         width: data.width || clientWidth,
         height: data.height || clientHeight,
       });
-      toast.success("Image uploaded");
+      toast.success(t("admin.toasts.imageUploaded"));
     } catch {
-      toast.error("Failed to upload image");
+      toast.error(t("admin.toasts.imageUploadFailed"));
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";

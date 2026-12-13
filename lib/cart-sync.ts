@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 import { useCartStore, type CartItem } from "@/lib/cart";
 import { formatPrice } from "@/lib/utils";
 import type { CartValidationResult } from "@/app/api/cart/validate/route";
@@ -109,19 +110,23 @@ export async function syncCartWithServer(): Promise<CartSyncResult> {
 }
 
 /** Shows what changed (at most a few toasts) after a sync. */
+function cartTranslator() {
+  const locale =
+    typeof document !== "undefined" && document.documentElement.lang === "ar" ? "ar" : "en";
+  return getAdminTranslator(locale);
+}
+
 export function notifyCartSync(result: CartSyncResult): void {
+  const t = cartTranslator();
   if (result.failed) {
-    toast(
-      "We couldn't refresh your cart. Prices and availability are confirmed when you place the order.",
-      { duration: 5000 }
-    );
+    toast(t("admin.toasts.cartSyncFailed"), { duration: 5000 });
     return;
   }
   const shown = result.messages.slice(0, 3);
   shown.forEach((m) => toast.error(m, { duration: 7000 }));
   const rest = result.messages.length - shown.length;
   if (rest > 0) {
-    toast.error(`…and ${rest} more change${rest > 1 ? "s" : ""} to your cart.`, {
+    toast.error(t("admin.toasts.cartMoreChanges", { count: rest }), {
       duration: 7000,
     });
   }

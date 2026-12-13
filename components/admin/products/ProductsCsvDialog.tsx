@@ -46,7 +46,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-      toast.error("CSV file exceeds the 2 MB limit.");
+      toast.error(t("admin.toasts.csvTooLarge"));
       return;
     }
     const text = await file.text();
@@ -57,7 +57,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
 
   const handlePreview = async () => {
     if (!csvText.trim()) {
-      toast.error("Please select a CSV file first.");
+      toast.error(t("admin.toasts.csvSelectFirst"));
       return;
     }
     setLoading(true);
@@ -69,12 +69,12 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Preview failed");
+        toast.error(data.error || t("admin.toasts.csvPreviewFailed"));
         return;
       }
       setPreview(data);
     } catch {
-      toast.error("Failed to preview CSV");
+      toast.error(t("admin.toasts.csvPreviewFailed"));
     } finally {
       setLoading(false);
     }
@@ -91,11 +91,15 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Import failed");
+        toast.error(data.error || t("admin.toasts.csvImportFailed"));
         return;
       }
       toast.success(
-        `Imported: ${data.createdProducts ?? 0} new products, ${data.createdVariants ?? 0} new variants, ${data.updatedVariants ?? 0} updated variants`
+        t("admin.toasts.csvImported", {
+          products: data.createdProducts ?? 0,
+          variants: data.createdVariants ?? 0,
+          updated: data.updatedVariants ?? 0,
+        })
       );
       setOpen(false);
       setCsvText("");
@@ -103,7 +107,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
       setPreview(null);
       router.refresh();
     } catch {
-      toast.error("Failed to commit CSV import");
+      toast.error(t("admin.toasts.csvImportFailed"));
     } finally {
       setCommitting(false);
     }

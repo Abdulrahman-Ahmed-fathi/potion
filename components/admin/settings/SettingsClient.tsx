@@ -352,11 +352,11 @@ export default function AdminSettingsPage() {
         },
         "Failed to save settings"
       );
-      toast.success("Settings saved successfully");
+      toast.success(t("admin.toasts.settingsSaved"));
       setIsDirty(false);
       setSavedBanner(true);
     } catch (err: unknown) {
-      toast.error((err as Error).message || "Failed to save settings");
+      toast.error((err as Error).message || t("admin.toasts.settingsSaveFailed"));
     } finally {
       setSaving(false);
     }
