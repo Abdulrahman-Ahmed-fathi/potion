@@ -72,7 +72,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
 
           {/* Shop by Type */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+            <h4 className="mb-4 text-xs font-semibold text-blush text-eyebrow">
               {t("shopProducts")}
             </h4>
             <ul className="space-y-2.5 text-xs text-white/80">
@@ -111,7 +111,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
 
           {/* Brands */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+            <h4 className="mb-4 text-xs font-semibold text-blush text-eyebrow">
               {t("brands")}
             </h4>
             <ul className="space-y-2.5 text-xs text-white/80">
@@ -140,7 +140,7 @@ export async function Footer({ settings, publishedPolicySlugs = [] }: FooterProp
 
           {/* Contact */}
           <div>
-            <h4 className="mb-4 text-xs uppercase font-semibold tracking-[0.14em] text-blush">
+            <h4 className="mb-4 text-xs font-semibold text-blush text-eyebrow">
               {t("customerCare")}
             </h4>
             <ul className="space-y-2 text-xs text-white/80">

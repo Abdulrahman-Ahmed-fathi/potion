@@ -62,7 +62,7 @@ export function BrandLogo({
 
   const renderWordmark = () => (
     <span
-      className={`font-sans font-semibold tracking-wide select-none ${
+      className={`font-sans font-semibold select-none ${
         size === "sm"
           ? "text-lg"
           : size === "lg"

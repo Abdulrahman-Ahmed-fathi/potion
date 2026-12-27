@@ -39,7 +39,7 @@ export function OrderConfirmationCard({
               Confirm with Customer
             </Button>
 
-            <p className="text-[11px] text-muted text-center">
+            <p className="text-muted text-center text-caption">
               Log an unsuccessful phone call attempt:
             </p>
             <div className="grid grid-cols-3 gap-2">

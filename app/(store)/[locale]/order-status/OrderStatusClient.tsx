@@ -187,7 +187,7 @@ export default function OrderStatusClient() {
                       {localized(item, "name", locale)}
                       {item.size && ` (${item.size})`} × {item.quantity}
                       {snapshot && (
-                        <span className="ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
+                        <span className="ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 font-bold text-primary text-badge">
                           {tStatus("bundleBadge")}
                         </span>
                       )}
@@ -204,7 +204,7 @@ export default function OrderStatusClient() {
                     return (
                       <div className="mt-1.5 rounded-lg bg-canvas/40 p-2 text-xs text-black/70 space-y-0.5">
                         {snapshot.map((comp, cIdx) => (
-                          <div key={cIdx} className="flex justify-between ps-2 border-s border-line text-[11px]">
+                          <div key={cIdx} className="flex justify-between ps-2 border-s border-line text-caption">
                             <span>
                               {comp.quantity * item.quantity}× {comp.name}
                               {comp.size ? ` (${comp.size})` : ""}
@@ -215,7 +215,7 @@ export default function OrderStatusClient() {
                           </div>
                         ))}
                         {savingsAmount > 0 && (
-                          <div className="text-[11px] text-green-700 font-medium pt-0.5">
+                          <div className="text-green-700 font-medium pt-0.5 text-caption">
                             {tStatus("savedLabel")} {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}%)
                           </div>
                         )}

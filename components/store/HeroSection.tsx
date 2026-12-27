@@ -65,7 +65,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             >
               <Sparkles className="h-3.5 w-3.5 text-primary" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]">
+              <span className="font-bold text-burgundy text-eyebrow">
                 {t("subtitle", { storeName })}
               </span>
             </motion.div>
@@ -75,7 +75,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
               animate={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
+              className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] text-heading-tight"
             >
               {heroTitle}
             </motion.h1>
@@ -89,7 +89,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             >
               <span className="h-[2px] w-12 bg-burgundy" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+              <span className="font-semibold text-primary text-eyebrow">
                 {t("badge")}
               </span>
             </motion.div>
@@ -113,7 +113,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             >
               <Button
                 size="lg"
-                className="group h-auto rounded-full bg-burgundy px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-luxury transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-xl sm:px-8 sm:text-xs"
+                className="group h-auto rounded-full bg-burgundy px-7 py-6 font-bold text-white shadow-luxury transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-xl sm:px-8 sm:text-xs text-eyebrow"
                 asChild
               >
                 <Link href={primaryLink}>
@@ -126,7 +126,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <Button
                 size="lg"
                 variant="outline"
-                className="group h-auto rounded-full border border-primary/20 bg-white/60 px-7 py-6 text-[11px] font-bold uppercase tracking-[0.12em] text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white sm:px-8 sm:text-xs"
+                className="group h-auto rounded-full border border-primary/20 bg-white/60 px-7 py-6 font-bold text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white sm:px-8 sm:text-xs text-eyebrow"
                 asChild
               >
                 <Link href={secondaryLink}>
@@ -191,7 +191,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                           {storeName}
                         </p>
 
-                        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+                        <p className="mt-3 font-semibold text-muted text-eyebrow">
                           {t("cardTag")}
                         </p>
                       </div>
@@ -207,7 +207,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             </div>
 
             {/* Bottom Decorative Label */}
-            <div className="relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]">
+            <div className="relative z-10 mt-5 flex items-center justify-center gap-3 font-bold text-muted text-eyebrow">
               <span className="h-px w-8 bg-primary/40" />
               <span>{t("cardCaption")}</span>
               <span className="h-px w-8 bg-primary/40" />

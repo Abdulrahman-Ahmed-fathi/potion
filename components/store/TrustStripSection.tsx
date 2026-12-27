@@ -79,7 +79,7 @@ export async function TrustStripSection({
                     {item.title}
                   </h3>
 
-                  <p className="mt-1.5 text-[11px] leading-[1.7] text-muted sm:text-xs">
+                  <p className="mt-1.5 leading-[1.7] text-muted sm:text-xs text-caption">
                     {item.description}
                   </p>
                 </div>

@@ -698,7 +698,7 @@ export default function AdminSettingsPage() {
 
         <div className="space-y-4">
           <div>
-            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+            <Label className="text-xs font-bold text-black text-eyebrow">
               Featured Bundles ({form.featuredBundleIds.length} selected)
             </Label>
             <p className="text-xs text-black/50 mb-2">
@@ -741,7 +741,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div>
-            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+            <Label className="text-xs font-bold text-black text-eyebrow">
               Featured Partner Brands ({form.featuredBrandIds.length} selected)
             </Label>
             <p className="text-xs text-black/50 mb-2">
@@ -876,13 +876,13 @@ export default function AdminSettingsPage() {
 
         {/* Live Previews */}
         <div className="border-t border-line pt-4 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-xs font-semibold text-muted text-eyebrow">
             Live Logo Previews
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* White surface preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted block">Light Surface / Header</span>
+              <span className="font-medium text-muted block text-caption">Light Surface / Header</span>
               <div className="h-16 flex items-center justify-center bg-white rounded-lg border border-line/50 px-3">
                 <BrandLogo
                   logoUrl={form.logoUrl}
@@ -896,7 +896,7 @@ export default function AdminSettingsPage() {
 
             {/* Burgundy background preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted block">{t("admin.crud.burgundyFooter")}</span>
+              <span className="font-medium text-muted block text-caption">{t("admin.crud.burgundyFooter")}</span>
               <div className="h-16 flex items-center justify-center bg-burgundy rounded-lg px-3">
                 <BrandLogo
                   variant="footer"
@@ -912,7 +912,7 @@ export default function AdminSettingsPage() {
 
             {/* Mobile Header Preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted flex items-center justify-center gap-1">
+              <span className="font-medium text-muted flex items-center justify-center gap-1 text-caption">
                 <Smartphone className="h-3.5 w-3.5" /> Mobile Header (~390px)
               </span>
               <div className="h-16 flex items-center justify-between bg-canvas rounded-lg border border-line px-3 shadow-xs">
@@ -929,7 +929,7 @@ export default function AdminSettingsPage() {
                   size="header"
                 />
                 <div className="relative">
-                  <div className="w-5 h-5 rounded-full border border-ink flex items-center justify-center text-[10px] font-bold">
+                  <div className="w-5 h-5 rounded-full border border-ink flex items-center justify-center font-bold text-caption">
                     0
                   </div>
                 </div>

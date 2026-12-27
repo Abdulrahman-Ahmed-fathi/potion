@@ -247,7 +247,7 @@ export function BestSellersSection({
         <div className="mb-9 flex flex-col gap-5 border-b border-line/70 pb-6 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
               <Sparkles className="h-3.5 w-3.5" />
               {t("eyebrow")}
             </span>
@@ -380,7 +380,7 @@ export function BestSellersSection({
           {/* View All Button */}
           <Link
             href="/products"
-            className="group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
+            className="group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md text-eyebrow"
           >
             <span>{t("viewAll")}</span>
 

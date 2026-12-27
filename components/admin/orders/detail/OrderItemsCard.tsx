@@ -60,7 +60,7 @@ export function OrderItemsCard({ items }: { items: OrderDetailItem[] }) {
 
               {bundleSnapshot && (
                 <div className="ms-17 rounded-xl bg-canvas p-3 border border-line/60 space-y-1.5 text-xs">
-                  <p className="font-semibold text-primary text-[11px] uppercase tracking-wider">
+                  <p className="font-semibold text-primary text-eyebrow">
                     Bundle Components:
                   </p>
                   <div className="space-y-1">

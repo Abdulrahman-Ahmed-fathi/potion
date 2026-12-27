@@ -634,20 +634,20 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div>
                 <p className="text-xs font-semibold text-black">{watch("isActive") ? "Published" : "Draft (hidden)"}</p>
-                <p className="text-[11px] text-black/50">{watch("isActive") ? "Visible in shop" : "Hidden until published"}</p>
+                <p className="text-black/50 text-caption">{watch("isActive") ? "Visible in shop" : "Hidden until published"}</p>
               </div>
               <Switch checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-[11px] text-black/50">{t("admin.crud.homepageGrid")}</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-black/50 text-caption">{t("admin.crud.homepageGrid")}</p></div>
               <Switch checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-[11px] text-black/50">{t("admin.crud.bestSellerHelp")}</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-black/50 text-caption">{t("admin.crud.bestSellerHelp")}</p></div>
               <Switch checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-[11px] text-black/50">{t("admin.crud.newArrivalHelp")}</p></div>
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-black/50 text-caption">{t("admin.crud.newArrivalHelp")}</p></div>
               <Switch checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
             </div>
           </div>
@@ -729,7 +729,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
               {t("admin.ui.productForm.stepOf", { step: currentStep, label: STEPS[currentStep - 1].label })}
             </span>
             {isDirty && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full text-caption">
                 {t("admin.ui.productForm.unsavedChanges")}
               </span>
             )}

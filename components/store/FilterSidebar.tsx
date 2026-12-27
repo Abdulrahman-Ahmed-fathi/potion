@@ -132,7 +132,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
     <div className="space-y-7">
       {/* Product Type Filter */}
       <div>
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
           {tFilter("productType")}
         </h3>
         <div className="space-y-2.5">
@@ -160,7 +160,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       {/* Brand Filter */}
       {brands.length > 0 && (
         <div className="border-t border-line/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
             {tFilter("brand")}
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
@@ -182,7 +182,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                     </Label>
                   </div>
                   {b.isOwn && (
-                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-caption">
                       {tFilter("house")}
                     </span>
                   )}
@@ -196,7 +196,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       {/* Categories Filter */}
       {categories.length > 0 && (
         <div className="border-t border-line/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
             {tFilter("category")}
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
@@ -224,7 +224,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Price Range Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
           {tFilter("priceLabel")}
         </h3>
         <Slider
@@ -249,7 +249,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Gender Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
           {tFilter("gender")}
         </h3>
         <div className="grid grid-cols-2 gap-1.5">
@@ -291,7 +291,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Sort By Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
           {tFilter("sortBy")}
         </h3>
         <Select value={currentSort} onValueChange={(v) => updateParams({ sort: v })}>
@@ -326,7 +326,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
         className="mb-4 flex w-full items-center justify-between rounded-xl border border-line bg-canvas p-4 md:hidden shadow-sm"
         onClick={() => setOpen(true)}
       >
-        <span className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary">
+        <span className="flex items-center gap-2 text-sm font-medium text-primary text-eyebrow">
           <SlidersHorizontal className="h-4 w-4" /> {tFilter("filtersBtn")} {hasActiveFilters && "•"}
         </span>
         <span className="text-xs text-stone-500">{tFilter("tapToRefine")}</span>
@@ -345,7 +345,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
             aria-label={tFilter("filterProductsAria")}
           >
             <div className="mb-6 flex items-center justify-between border-b border-line/60 pb-3">
-              <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+              <span className="text-sm font-semibold text-primary text-eyebrow">
                 {tFilter("filterProducts")}
               </span>
               <button

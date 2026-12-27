@@ -227,7 +227,7 @@ export function AboutContent({
             >
               <Sparkles className="h-3.5 w-3.5 text-burgundy" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-[11px]">
+              <span className="font-bold text-burgundy text-eyebrow">
                 Discover {storeName}
               </span>
             </motion.div>
@@ -239,7 +239,7 @@ export function AboutContent({
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
-                  className="max-w-2xl font-serif text-4xl font-semibold leading-[1.16] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+                  className="max-w-2xl font-serif text-4xl font-semibold leading-[1.16] text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem] text-heading-tight"
                 >
                   {paragraphs[0]}
                 </motion.h1>
@@ -253,7 +253,7 @@ export function AboutContent({
                 >
                   <span className="h-[2px] w-12 bg-burgundy" />
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">
+                  <span className="font-semibold text-primary text-eyebrow">
                     {tAbout("storyEyebrow")}
                   </span>
                 </motion.div>
@@ -284,7 +284,7 @@ export function AboutContent({
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
-                  className="mt-2 font-serif text-5xl font-semibold leading-tight tracking-tight text-ink sm:text-6xl lg:text-7xl"
+                  className="mt-2 font-serif text-5xl font-semibold leading-tight text-ink sm:text-6xl lg:text-7xl text-heading-tight"
                 >
                   {tAbout("ourStory")}
                 </motion.h1>
@@ -301,7 +301,7 @@ export function AboutContent({
             <div className="mt-10 flex items-center gap-3">
               <span className="h-px w-8 bg-primary/30" />
 
-              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span className="font-semibold text-muted text-eyebrow">
                 The POTION Experience
               </span>
             </div>
@@ -348,7 +348,7 @@ export function AboutContent({
                         {storeName}
                       </p>
 
-                      <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
+                      <p className="mt-3 font-semibold text-muted text-eyebrow">
                         Beauty & Fragrance
                       </p>
                     </div>
@@ -360,7 +360,7 @@ export function AboutContent({
             </div>
 
             {/* Image Label */}
-            <div className="relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
+            <div className="relative z-10 mt-5 flex items-center justify-center gap-3 font-semibold text-muted text-eyebrow">
               <span className="h-px w-7 bg-primary/40" />
               A World of Beauty
               <span className="h-px w-7 bg-primary/40" />
@@ -392,7 +392,7 @@ export function AboutContent({
               className="mx-auto max-w-2xl text-center"
             >
 
-              <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+              <span className="inline-flex items-center gap-2 font-bold text-burgundy text-eyebrow">
                 <Sparkles className="h-3.5 w-3.5" />
                 {tAbout("journeyEyebrow")}
               </span>
@@ -444,7 +444,7 @@ export function AboutContent({
                 <Button
                   asChild
                   size="lg"
-                  className="group h-auto rounded-full bg-burgundy px-7 py-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg sm:px-9"
+                  className="group h-auto rounded-full bg-burgundy px-7 py-5 font-bold text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:shadow-lg sm:px-9 text-eyebrow"
                 >
                   <a
                     href={instagramUrl}
@@ -513,7 +513,7 @@ export function AboutContent({
             className="mb-10 text-center sm:mb-14"
           >
 
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+            <span className="inline-flex items-center gap-2 font-bold text-burgundy text-eyebrow">
               <Mail className="h-3.5 w-3.5" />
               We Are Here for You
             </span>
@@ -554,7 +554,7 @@ export function AboutContent({
                   <Mail className="h-6 w-6 text-blush" />
                 </div>
 
-                <span className="mt-8 block text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
+                <span className="mt-8 block font-bold text-blush text-eyebrow">
                   {tAbout("getInTouch")}
                 </span>
 
@@ -621,7 +621,7 @@ export function AboutContent({
               {(instagramUrl || facebookUrl || whatsappUrl) && (
                 <div className="relative z-10 mt-9 border-t border-white/15 pt-7">
 
-                  <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.2em] text-blush">
+                  <p className="mb-4 font-bold text-blush text-eyebrow">
                     Connect With Us
                   </p>
 
@@ -715,7 +715,7 @@ export function AboutContent({
 
               <div className="mb-7">
 
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                <span className="font-bold text-primary text-eyebrow">
                   {tAbout("sendMessageEyebrow")}
                 </span>
 
@@ -738,7 +738,7 @@ export function AboutContent({
                 <div>
                   <Label
                     htmlFor="name"
-                    className="text-[11px] font-semibold text-ink"
+                    className="font-semibold text-ink text-caption"
                   >
                     {tAbout("nameLabel")} *
                   </Label>
@@ -762,7 +762,7 @@ export function AboutContent({
                 <div>
                   <Label
                     htmlFor="email"
-                    className="text-[11px] font-semibold text-ink"
+                    className="font-semibold text-ink text-caption"
                   >
                     {tAbout("emailLabel")} *
                   </Label>
@@ -787,7 +787,7 @@ export function AboutContent({
                 <div>
                   <Label
                     htmlFor="message"
-                    className="text-[11px] font-semibold text-ink"
+                    className="font-semibold text-ink text-caption"
                   >
                     {tAbout("messageLabel")} *
                   </Label>
@@ -812,7 +812,7 @@ export function AboutContent({
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="group h-12 w-full rounded-full bg-burgundy text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group h-12 w-full rounded-full bg-burgundy font-bold text-white shadow-luxury-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60 text-eyebrow"
                 >
                   {loading ? (
                     tAbout("sending")
@@ -826,7 +826,7 @@ export function AboutContent({
                 </Button>
 
                 {/* Privacy Note */}
-                <div className="flex items-center justify-center gap-2 pt-1 text-[10px] text-muted">
+                <div className="flex items-center justify-center gap-2 pt-1 text-muted text-caption">
                   <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                   {tAbout("handledWithCare")}
                 </div>
@@ -849,7 +849,7 @@ export function AboutContent({
 
               <div className="mb-7 text-center">
 
-                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">
+                <span className="inline-flex items-center gap-2 font-bold text-burgundy text-eyebrow">
                   <MapPin className="h-3.5 w-3.5" />
                   {tAbout("findUs")}
                 </span>

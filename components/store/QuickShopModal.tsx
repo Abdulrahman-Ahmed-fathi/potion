@@ -83,7 +83,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
               </div>
               <div>
                 {product.category && (
-                  <p className="text-xs uppercase tracking-widest text-primary">
+                  <p className="text-xs text-primary text-eyebrow">
                     {displayCategory}
                   </p>
                 )}

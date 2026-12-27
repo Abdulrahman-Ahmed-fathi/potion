@@ -109,7 +109,7 @@ export default function CartPage() {
 
                           {item.isBundle ? (
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <span className="inline-flex items-center gap-1 rounded bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary uppercase">
+                              <span className="inline-flex items-center gap-1 rounded bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary text-badge">
                                 <Sparkles className="h-3 w-3 text-primary" />
                                 Bundle
                               </span>
@@ -173,12 +173,12 @@ export default function CartPage() {
                     {/* Expandable bundle components */}
                     {item.isBundle && isExpanded && item.components && (
                       <div className="mt-4 rounded-xl border border-line/30 bg-primary/5 p-3.5 text-xs space-y-2">
-                        <p className="font-bold text-primary uppercase tracking-wider text-[11px]">
+                        <p className="font-bold text-primary text-eyebrow">
                           Bundle Component Breakdown:
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {item.components.map((c, cIdx) => (
-                            <div key={cIdx} className="flex justify-between ps-2.5 border-s-2 border-line text-[11px] bg-white/60 p-1.5 rounded">
+                            <div key={cIdx} className="flex justify-between ps-2.5 border-s-2 border-line bg-white/60 p-1.5 rounded text-caption">
                               <span className="text-black/80 font-medium">
                                 {c.quantity * item.quantity}× {c.productName}
                                 {c.variantSize ? ` (${c.variantSize})` : ""}

@@ -25,7 +25,7 @@ export function FragranceNotes({ notes }: FragranceNotesProps) {
             className="border-s-2 border-brown ps-4"
             style={{ marginLeft: `${i * 12}px` }}
           >
-            <p className="text-xs uppercase tracking-wider text-muted">{layer.label}</p>
+            <p className="text-xs text-muted text-eyebrow">{layer.label}</p>
             <p className="text-sm">{layer.items.join(", ") || "—"}</p>
           </div>
         ))}

@@ -253,7 +253,7 @@ export function ProductDetailClient({
             {/* Overlaid Badges */}
             <div className="absolute top-4 start-4 flex flex-col gap-2">
               {isBundle ? (
-                <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
+                <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary shadow-sm text-eyebrow">
                   {tDetail("curatedBundle")}
                 </span>
               ) : null}
@@ -309,7 +309,7 @@ export function ProductDetailClient({
             {product.brand && (
               <Link
                 href={`/brands/${product.brand.slug}`}
-                className="text-xs font-bold uppercase tracking-widest text-primary hover:text-primary transition-colors"
+                className="text-xs font-bold text-primary hover:text-primary transition-colors text-eyebrow"
               >
                 {displayBrand}
               </Link>
@@ -317,7 +317,7 @@ export function ProductDetailClient({
             {product.type && (
               <>
                 <span className="text-stone-300">•</span>
-                <span className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                <span className="text-xs font-medium text-stone-500 text-eyebrow">
                   {tDetail(`types.${["PERFUME", "SKINCARE", "HAIRCARE", "BODYCARE", "BUNDLE"].includes(product.type) ? product.type : "DEFAULT"}`)}
                 </span>
               </>
@@ -331,7 +331,7 @@ export function ProductDetailClient({
           </div>
 
           {/* Title */}
-          <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight">
+          <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-primary text-heading-tight">
             {displayName}
           </h1>
 
@@ -381,10 +381,10 @@ export function ProductDetailClient({
           {isBundle && product.bundleItems && product.bundleItems.length > 0 && (
             <div className="mt-8 rounded-2xl border border-line/30 bg-canvas/60 p-5">
               <div className="flex items-center justify-between mb-3 border-b border-line/60 pb-2">
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-primary text-eyebrow">
                   <Package className="h-4 w-4 text-primary" /> {tDetail("includedInBundle")} ({product.bundleItems.length})
                 </span>
-                <span className="text-[11px] text-stone-500">{tDetail("proportionalDiscount")}</span>
+                <span className="text-stone-500 text-caption">{tDetail("proportionalDiscount")}</span>
               </div>
 
               <div className="space-y-3">
@@ -420,7 +420,7 @@ export function ProductDetailClient({
                           <span className="block text-xs font-bold text-primary">
                             {formatPrice(compEffectivePrice)}
                           </span>
-                          <span className="block text-[10px] text-green-700 font-medium">
+                          <span className="block text-green-700 font-medium text-caption">
                             {tDetail("bundlePrice")}
                           </span>
                         </div>
@@ -443,7 +443,7 @@ export function ProductDetailClient({
           {!isBundle && product.variants.length > 0 && (
             <div className="mt-8">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="text-xs font-bold text-primary text-eyebrow">
                   {t("selectSize")}
                 </span>
                 {selectedVariant && (
@@ -473,7 +473,7 @@ export function ProductDetailClient({
           <div className="mt-8 pt-6 border-t border-line/60">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                <span className="text-xs font-bold text-stone-600 text-eyebrow">
                   {t("quantity")}
                 </span>
                 <div dir="ltr" className="flex items-center rounded-xl border border-line bg-canvas">
@@ -557,10 +557,10 @@ export function ProductDetailClient({
           {bundlesContaining.length > 0 && (
             <div className="mt-8 rounded-2xl border border-line bg-gradient-to-br from-cream via-cream to-gold/10 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary text-eyebrow">
                   <Sparkles className="h-4 w-4 text-primary" /> {tDetail("upgradeTitle")}
                 </span>
-                <span className="text-[11px] font-medium text-green-700">
+                <span className="font-medium text-green-700 text-caption">
                   {tDetail("betterValue")}
                 </span>
               </div>
@@ -592,7 +592,7 @@ export function ProductDetailClient({
                             {localized(bundle, "name", locale)}
                           </Link>
                           {bPricing?.savingsAmount && bPricing.savingsAmount > 0 && (
-                            <span className="text-[11px] text-green-700 font-medium">
+                            <span className="text-green-700 font-medium text-caption">
                               {tDetail("savePrefix")} {formatPrice(bPricing.savingsAmount)} ({bPricing.savingsPercent}%)
                             </span>
                           )}
@@ -651,7 +651,7 @@ export function ProductDetailClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 {product.concentration && (
                   <div className="rounded-xl bg-blush/30 p-3">
-                    <span className="block text-xs uppercase tracking-wider text-stone-500">
+                    <span className="block text-xs text-stone-500 text-eyebrow">
                       {t("concentration")}
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
@@ -661,7 +661,7 @@ export function ProductDetailClient({
                 )}
                 {displayFragranceFamily && (
                   <div className="rounded-xl bg-blush/30 p-3">
-                    <span className="block text-xs uppercase tracking-wider text-stone-500">
+                    <span className="block text-xs text-stone-500 text-eyebrow">
                       {t("fragranceFamily")}
                     </span>
                     <span className="font-semibold text-primary mt-0.5 block">
@@ -680,7 +680,7 @@ export function ProductDetailClient({
               <h3 className="font-sans text-xl text-primary">{t("careGuide")}</h3>
               {displaySkinType && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                  <h4 className="text-xs font-bold text-primary text-eyebrow">
                     {tDetail("targetType")}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{displaySkinType}</p>
@@ -688,7 +688,7 @@ export function ProductDetailClient({
               )}
               {displayKeyIngredients && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                  <h4 className="text-xs font-bold text-primary text-eyebrow">
                     {tDetail("keyIngredients")}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700">{displayKeyIngredients}</p>
@@ -696,7 +696,7 @@ export function ProductDetailClient({
               )}
               {displayHowToUse && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                  <h4 className="text-xs font-bold text-primary text-eyebrow">
                     {tDetail("howToUse")}
                   </h4>
                   <p className="mt-1 text-sm text-stone-700 leading-relaxed whitespace-pre-line">
@@ -733,7 +733,7 @@ export function ProductDetailClient({
             </h2>
             <Link
               href="/products"
-              className="text-xs font-bold uppercase tracking-wider text-primary hover:text-primary transition-colors flex items-center gap-1"
+              className="text-xs font-bold text-primary hover:text-primary transition-colors flex items-center gap-1 text-eyebrow"
             >
               <span>{t("viewAll")}</span>
               <DirectionalArrow variant="next" className="h-3.5 w-3.5" />

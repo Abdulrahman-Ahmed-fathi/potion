@@ -261,7 +261,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                 <p className="truncate text-sm font-medium text-ink">
                   {getGovernorateLabel(d.governorate, locale)}
                   {isDirty(d) && (
-                    <span className="ms-2 text-[10px] font-semibold uppercase text-primary">
+                    <span className="ms-2 font-semibold text-primary text-badge">
                       {t("admin.shipping.edited")}
                     </span>
                   )}

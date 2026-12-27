@@ -360,20 +360,20 @@ export function ProductsTableClient({
                           >
                             {product.name}
                           </Link>
-                          <p className="truncate font-mono text-[11px] text-black/50">
+                          <p className="truncate font-mono text-black/50 text-caption">
                             /{product.slug}
                           </p>
                           {(() => {
                             const missing = getMissingTranslationLanguage(product);
                             if (!missing) return null;
                             return (
-                              <span className="mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                              <span className="mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700 text-caption">
                                 {missing === "ar" ? "Missing AR" : "Missing EN"}
                               </span>
                             );
                           })()}
                           {isBundle && product.bundlePricing?.needsReview && (
-                            <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                            <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800 text-caption">
                               <AlertTriangle className="h-3 w-3" />
                               Component price changed — review bundle price
                             </p>
@@ -381,7 +381,7 @@ export function ProductsTableClient({
                           {isBundle &&
                             product.outOfStockComponents &&
                             product.outOfStockComponents.length > 0 && (
-                              <p className="mt-1 text-[11px] font-medium text-red-600">
+                              <p className="mt-1 font-medium text-red-600 text-caption">
                                 Unavailable — out of stock:{" "}
                                 {product.outOfStockComponents
                                   .map((c) =>
@@ -458,7 +458,7 @@ export function ProductsTableClient({
                             )}
                           </div>
                           {isBundle && product.bundlePricing && (
-                            <p className="text-[11px] text-emerald-700">
+                            <p className="text-emerald-700 text-caption">
                               Save {formatPrice(product.bundlePricing.savingsAmount)} (
                               {product.bundlePricing.savingsPercent}%)
                             </p>
@@ -484,19 +484,19 @@ export function ProductsTableClient({
                           onCheckedChange={(checked) => handleToggleActive(product, checked)}
                         />
                         {product.isActive ? (
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800 text-caption">
                             Published
                           </span>
                         ) : (
                           <div className="flex items-center gap-1.5">
-                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-800 text-caption">
                               Draft (hidden)
                             </span>
                             <Button
                               type="button"
                               size="sm"
                               variant="outline"
-                              className="h-6 px-2 text-[11px]"
+                              className="h-6 px-2 text-caption"
                               onClick={() => handleToggleActive(product, true)}
                             >
                               Publish

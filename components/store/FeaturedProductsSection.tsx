@@ -31,7 +31,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
           <div className="text-center md:text-start">
-            <p className="text-xs uppercase tracking-[0.3em] text-primary/70">{storeCopy(locale, "featured")}</p>
+            <p className="text-xs text-primary/70 text-eyebrow">{storeCopy(locale, "featured")}</p>
             <h2 className="mt-3 font-sans text-3xl text-primary md:text-5xl">{storeCopy(locale, "finestSelections")}</h2>
           </div>
           <Button variant="outline" asChild className="shrink-0">

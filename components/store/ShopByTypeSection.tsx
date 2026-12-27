@@ -286,12 +286,12 @@ export function ShopByTypeSection({
         {/* ================================================== */}
         <div className="mb-9 border-b border-line/70 pb-6">
 
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+          <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
             <Sparkles className="h-3.5 w-3.5" />
             {t("eyebrow")}
           </span>
 
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl text-heading-tight">
             {t("title")}
           </h2>
 
@@ -341,7 +341,7 @@ export function ShopByTypeSection({
 
                     <div className="mb-5 flex items-center justify-between">
 
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90">
+                      <span className="font-bold text-blush/90 text-eyebrow">
                       {t(`tiles.${tile.type}.tag`)}
                       </span>
 
@@ -353,14 +353,14 @@ export function ShopByTypeSection({
 
                     {/* Special Badge */}
                     {tile.badge && (
-                      <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-bold text-white shadow-sm text-eyebrow">
                         <Sparkles className="h-3 w-3" />
                         {t("saveUpTo30")}
                       </span>
                     )}
 
                     {/* Title */}
-                    <h3 className="font-serif text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-semibold text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl text-heading-tight">
                       {t(`tiles.${tile.type}.title`)}
                     </h3>
 
@@ -433,7 +433,7 @@ export function ShopByTypeSection({
 
           <Link
             href="/products"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md text-eyebrow"
           >
             <span>{t("viewAll")}</span>
 

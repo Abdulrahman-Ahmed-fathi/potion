@@ -134,7 +134,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             <div className="absolute start-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:start-3 sm:top-3">
               {isBundle ? (
-                <Badge className="bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1">
+                <Badge className="bg-primary/15 text-primary font-bold shadow-sm flex items-center gap-1 text-badge">
                   <Sparkles className="h-3 w-3" /> {tCard("bundle")}
                 </Badge>
               ) : null}
@@ -164,7 +164,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             />
 
             {outOfStock && (
-              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white">
+              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-white text-badge">
                 {isBundle && product.outOfStockComponents && product.outOfStockComponents.length > 0
                   ? locale === "ar"
                     ? `غير متوفر (${product.outOfStockComponents.map((c) => localized(c, "productName", locale)).join("، ")})`
@@ -186,7 +186,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 <button
                   type="button"
                   onClick={handleDesktopAdd}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium text-white transition-colors hover:bg-primary-hover text-eyebrow"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" /> {isBundle ? "Add Bundle to Bag" : "Add to Bag"}
                 </button>
@@ -195,7 +195,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
 
           <div className="mt-4 flex flex-1 flex-col px-1 min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate">
+            <div className="flex items-center gap-1.5 text-muted truncate text-eyebrow">
               {product.brand && (
                 <span className="font-semibold text-primary truncate">
                   {displayBrand}

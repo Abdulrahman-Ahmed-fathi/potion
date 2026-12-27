@@ -158,7 +158,7 @@ export function OrdersTable({
                       <div className="flex items-center gap-1.5 font-semibold text-primary">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="hover:underline font-mono text-sm tracking-tight"
+                          className="hover:underline font-mono text-sm text-heading-tight"
                         >
                           {order.orderNumber}
                         </Link>
@@ -183,7 +183,7 @@ export function OrdersTable({
                         <Clock className="h-3 w-3 text-muted/70" />
                         <span>{relativeTime}</span>
                         {order.isPendingLong && (
-                          <span className="ms-1 inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">
+                          <span className="ms-1 inline-flex items-center font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded text-caption">
                             &gt;30m
                           </span>
                         )}
@@ -235,7 +235,7 @@ export function OrdersTable({
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-muted">
+                      <span className="text-muted text-caption">
                         {order.shippingFeeMissing ? t("admin.orders.feePending") : t("admin.orders.includesDelivery")}
                       </span>
                     </TableCell>
@@ -245,7 +245,7 @@ export function OrdersTable({
                       <div className="space-y-1">
                         <OrderStatusBadge status={order.status} locale={locale} />
                         {order.confirmationStatus === "CONFIRMED" && (
-                          <div className="flex items-center gap-1 text-[11px] font-medium text-green-700">
+                          <div className="flex items-center gap-1 font-medium text-green-700 text-caption">
                             <CheckCircle2 className="h-3 w-3" />
                             <span>{t("admin.crud.confirmed")}</span>
                           </div>
@@ -357,7 +357,7 @@ export function OrdersTable({
                   <span className="text-xs text-muted block">{t("admin.crud.toCollect")}</span>
                   <span className="text-base font-bold text-ink">{formatPrice(order.amountDue)}</span>
                   {order.shippingFeeMissing && (
-                    <span className="text-[11px] text-amber-600 ms-1.5 font-medium">(Fee pending)</span>
+                    <span className="text-amber-600 ms-1.5 font-medium text-caption">(Fee pending)</span>
                   )}
                 </div>
 

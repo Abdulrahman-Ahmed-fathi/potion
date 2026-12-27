@@ -9,8 +9,8 @@ export default function StoreNotFound() {
 
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center bg-canvas px-4 text-center text-ink">
-      <p className="text-sm font-bold uppercase tracking-widest text-primary">404</p>
-      <h1 className="mt-4 font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      <p className="text-sm font-bold text-primary text-eyebrow">404</p>
+      <h1 className="mt-4 font-sans text-4xl font-bold md:text-5xl text-heading-tight">
         {t("notFoundTitle")}
       </h1>
       <p className="mt-4 max-w-md text-base text-muted">

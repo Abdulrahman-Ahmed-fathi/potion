@@ -22,12 +22,12 @@ export function OrderTimelineCard({ events }: { events: OrderEvent[] }) {
             <span className="absolute -start-6 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-surface bg-primary" />
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-semibold text-ink">{localizeAdminEvent(evt, locale)}</span>
-              <span className="text-[11px] text-muted font-mono">
+              <span className="text-muted font-mono text-caption">
                 {formatStoreDateTime(evt.createdAt)}
               </span>
             </div>
             {evt.actorEmail && (
-              <p className="text-[11px] text-muted mt-0.5">{t("admin.orders.byActor")} <bdi dir="ltr">{evt.actorEmail}</bdi></p>
+              <p className="text-muted mt-0.5 text-caption">{t("admin.orders.byActor")} <bdi dir="ltr">{evt.actorEmail}</bdi></p>
             )}
           </div>
         ))}

@@ -130,7 +130,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       {/* Order Number with Copy Button */}
       {orderNumber && (
         <div className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-2 shadow-luxury-sm">
-          <span className="text-xs uppercase tracking-wider text-muted font-medium">{t("orderNumber")}:</span>
+          <span className="text-xs text-muted font-medium text-eyebrow">{t("orderNumber")}:</span>
           <span className="font-mono text-base font-bold text-primary" dir="ltr">{orderNumber}</span>
           <button
             type="button"

@@ -25,7 +25,7 @@ export default function ErrorPage({
     <html lang={locale === "ar" ? "ar" : "en"} dir={locale === "ar" ? "rtl" : "ltr"} className={FONT_VARIABLES}>
       <body className="font-sans bg-canvas text-ink antialiased">
         <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-          <h1 className="font-sans text-3xl md:text-4xl font-bold text-ink tracking-tight">
+          <h1 className="font-sans text-3xl md:text-4xl font-bold text-ink text-heading-tight">
             {t("store.errors.genericTitle")}
           </h1>
           <p className="mt-4 max-w-md text-muted text-base">

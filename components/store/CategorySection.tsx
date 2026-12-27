@@ -41,7 +41,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
     <section className="section-padding bg-canvas overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary/70">{t("eyebrow")}</p>
+          <p className="text-xs text-primary/70 text-eyebrow">{t("eyebrow")}</p>
           <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">{t("title")}</h2>
         </div>
 
@@ -72,7 +72,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     {localized(cat, "name", locale)}
                   </h3>
                   {cat._count !== undefined && (
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
+                    <p className="mt-1 text-xs text-black/45 text-eyebrow">
                       {t("piecesCount", { count: cat._count.products })}
                     </p>
                   )}
@@ -117,7 +117,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                         {localized(cat, "name", locale)}
                       </h3>
                       {cat._count !== undefined && (
-                        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
+                        <p className="mt-1 text-xs text-black/45 text-eyebrow">
                           {t("piecesCount", { count: cat._count.products })}
                         </p>
                       )}

@@ -264,7 +264,7 @@ export function FeaturedBundlesSection({
         <div className="mb-9 flex flex-col gap-5 border-b border-line/70 pb-6 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 font-bold text-primary text-eyebrow">
               <Sparkles className="h-3.5 w-3.5" />
               {t("eyebrow")}
             </span>
@@ -284,7 +284,7 @@ export function FeaturedBundlesSection({
           {/* Explore All */}
           <Link
             href="/bundles"
-            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 font-bold text-white transition-all duration-300 hover:bg-primary text-eyebrow"
           >
             <span>{t("exploreAll")}</span>
 
@@ -346,13 +346,13 @@ export function FeaturedBundlesSection({
                     {/* Badges */}
                     <div className="absolute start-3 top-3 flex flex-wrap gap-2">
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-bold text-burgundy shadow-sm text-eyebrow">
                         <Package className="h-3 w-3" />
                         {t("bundleBadge")}
                       </span>
 
                       {savingsAmount > 0 && (
-                        <span className="rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                        <span className="rounded-full bg-burgundy px-3 py-1.5 font-bold text-white shadow-sm text-eyebrow">
                           {t("savePrefix")} {savingsPercent}%
                         </span>
                       )}
@@ -362,7 +362,7 @@ export function FeaturedBundlesSection({
                     {/* Included Products Count */}
                     {bundle.bundleItems &&
                       bundle.bundleItems.length > 0 && (
-                        <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                        <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 font-semibold text-white backdrop-blur-md text-caption">
                           {t("includedCount", { count: bundle.bundleItems.length })}
                         </div>
                       )}
@@ -374,7 +374,7 @@ export function FeaturedBundlesSection({
 
                     {/* Brand */}
                     {bundle.brand && (
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary">
+                      <p className="mb-2 font-bold text-primary text-eyebrow">
                         {localized(bundle.brand, "name", locale)}
                       </p>
                     )}
@@ -397,11 +397,11 @@ export function FeaturedBundlesSection({
                         <div className="mt-4 border-t border-line/70 pt-4">
 
                           <div className="mb-3 flex items-center justify-between">
-                            <h4 className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+                            <h4 className="font-bold text-ink text-eyebrow">
                               {t("insideSet")}
                             </h4>
 
-                            <span className="text-[10px] text-muted">
+                            <span className="text-muted text-caption">
                               {t("itemsCount", { count: bundle.bundleItems.length })}
                             </span>
                           </div>
@@ -422,14 +422,14 @@ export function FeaturedBundlesSection({
                                   </span>
 
                                   {item.variant.size && (
-                                    <span className="shrink-0 text-[10px] text-muted">
+                                    <span className="shrink-0 text-muted text-caption">
                                       ({item.variant.size})
                                     </span>
                                   )}
 
                                 </div>
 
-                                <span className="shrink-0 text-[10px] font-medium tabular-nums text-muted">
+                                <span className="shrink-0 font-medium tabular-nums text-muted text-caption">
                                   {t("qtyLabel")} {item.quantity}
                                 </span>
 
@@ -449,7 +449,7 @@ export function FeaturedBundlesSection({
 
                         <div className="min-w-0">
 
-                          <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
+                          <span className="mb-1 block font-semibold text-muted text-eyebrow">
                             {t("bundlePrice")}
                           </span>
 
@@ -467,7 +467,7 @@ export function FeaturedBundlesSection({
 
                           </div>
 
-                          <span className="mt-1 block text-[10px] text-muted">
+                          <span className="mt-1 block text-muted text-caption">
                             {t("cod")}
                           </span>
 
@@ -476,7 +476,7 @@ export function FeaturedBundlesSection({
                         <Link
                           href={`/products/${bundle.slug}`}
                           aria-label={t("viewAria", { name: localized(bundle, "name", locale) })}
-                          className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5"
+                          className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 font-bold text-white transition-all duration-300 hover:bg-primary sm:px-5 text-eyebrow"
                         >
                           {t("viewSet")}
 
@@ -534,7 +534,7 @@ export function FeaturedBundlesSection({
 
           <Link
             href="/bundles"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md text-eyebrow"
           >
             <span>{t("discoverAll")}</span>
 

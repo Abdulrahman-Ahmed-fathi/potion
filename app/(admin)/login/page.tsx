@@ -72,7 +72,7 @@ export default function LoginPage() {
         {/* Logo/Header */}
         <div className="mb-8 text-center flex flex-col items-center">
           <BrandLogo size="lg" asLink={false} className="mb-3" />
-          <p className="font-sans text-xs uppercase tracking-widest text-muted font-semibold">
+          <p className="font-sans text-xs text-muted font-semibold text-eyebrow">
             {t("admin.login.title")}
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Email Field */}
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-ink font-medium text-xs uppercase tracking-wider">
+              <Label htmlFor="email" className="text-ink font-medium text-xs text-eyebrow">
                 {t("admin.login.email")}
               </Label>
               <div className="relative rounded-xl shadow-xs">
@@ -105,7 +105,7 @@ export default function LoginPage() {
             {/* Password Field */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-ink font-medium text-xs uppercase tracking-wider">
+                <Label htmlFor="password" className="text-ink font-medium text-xs text-eyebrow">
                   {t("admin.login.password")}
                 </Label>
               </div>
@@ -140,7 +140,7 @@ export default function LoginPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold tracking-wide shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl"
+              className="mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl text-badge"
               disabled={loading}
             >
               {loading ? (

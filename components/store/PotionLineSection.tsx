@@ -145,19 +145,19 @@ export function PotionLineSection({
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
 
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                <span className="font-bold text-primary text-eyebrow">
                   {t("eyebrow")}
                 </span>
               </div>
 
-              <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] text-ink sm:text-4xl lg:text-5xl text-heading-tight">
                 {displayTitle}
               </h2>
 
               <div className="mt-5 flex items-center gap-3">
                 <span className="h-[2px] w-10 bg-primary" />
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                <span className="font-semibold text-primary text-eyebrow">
                   {t("motto")}
                 </span>
               </div>
@@ -169,14 +169,14 @@ export function PotionLineSection({
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Link
                   href="/brands/potion"
-                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md"
+                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md text-eyebrow"
                 >
                   <span>{t("exploreHouse")}</span>
 
                   <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
                 </Link>
 
-                <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
+                <span className="font-medium text-muted text-eyebrow">
                   {t("badge")}
                 </span>
               </div>
@@ -194,7 +194,7 @@ export function PotionLineSection({
 
                 <div className="relative z-10 mb-7 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
+                    <span className="font-bold text-blush text-eyebrow">
                       {t("standardsEyebrow")}
                     </span>
 
@@ -247,7 +247,7 @@ export function PotionLineSection({
               </div>
 
               {/* Small Editorial Label */}
-              <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <div className="mt-4 flex items-center justify-center gap-2 font-semibold text-muted text-eyebrow">
                 <span className="h-px w-6 bg-primary/50" />
                 {t("proudlyMade")}
                 <span className="h-px w-6 bg-primary/50" />
@@ -265,7 +265,7 @@ export function PotionLineSection({
 
           {/* Products Header */}
           <div className="border-b border-line/70 pb-5">
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
               <Sparkles className="h-3.5 w-3.5" />
               {t("houseProductsEyebrow")}
             </span>
@@ -333,7 +333,7 @@ export function PotionLineSection({
 
             <Link
               href="/brands/potion"
-              className="group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs"
+              className="group inline-flex shrink-0 items-center gap-2 font-bold text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs text-eyebrow"
             >
               <span>{t("viewAll")}</span>
 

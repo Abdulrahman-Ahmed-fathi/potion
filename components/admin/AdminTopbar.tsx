@@ -93,7 +93,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
           <span className="text-line">•</span>
           <span>{t("admin.topbar.portal")}</span>
         </div>
-        <h1 className="font-sans text-xl font-bold tracking-tight text-ink md:text-2xl">{localizedTitle}</h1>
+        <h1 className="font-sans text-xl font-bold text-ink md:text-2xl text-heading-tight">{localizedTitle}</h1>
         {pendingCount > 0 && (
           <p className="text-xs font-semibold text-primary mt-0.5">
             {t("admin.topbar.pendingNotice", { count: pendingCount })}
@@ -125,7 +125,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
               {/* Overlay back-click handler */}
               <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
               <div className="absolute end-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-line bg-surface p-2 shadow-luxury">
-                <div className="border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">
+                <div className="border-b border-line/60 px-4 py-3 text-xs font-bold text-muted text-eyebrow">
                   {t("admin.topbar.recentOrders")}
                 </div>
                 <div className="max-h-72 overflow-y-auto">

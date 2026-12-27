@@ -346,7 +346,7 @@ export function BundleBuilder({
       {items.length > 0 && (
         <div className="rounded-2xl border border-line bg-white overflow-hidden shadow-luxury-sm">
           <div className="p-4 bg-canvas/30 border-b border-line flex items-center justify-between">
-            <span className="text-xs font-bold text-black uppercase tracking-wider">
+            <span className="text-xs font-bold text-black text-eyebrow">
               {t("admin.crud.breakdown", { count: items.length })}
             </span>
             <div className="flex items-center gap-2">
@@ -383,7 +383,7 @@ export function BundleBuilder({
                       <p className="text-xs font-bold text-primary">
                         {t("admin.crud.effectivePrice", { price: line.effectiveUnitPrice })}
                       </p>
-                      <p className="text-[11px] text-black/50">
+                      <p className="text-black/50 text-caption">
                         {t("admin.crud.lineTotal", { total: line.effectiveLineTotal })}
                       </p>
                     </div>

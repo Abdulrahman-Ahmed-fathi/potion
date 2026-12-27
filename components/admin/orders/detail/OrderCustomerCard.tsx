@@ -93,14 +93,14 @@ export function OrderCustomerCard({
               variant="outline"
               onClick={onResendEmail}
               disabled={actionLoading}
-              className="h-6 px-2 text-[10px] rounded border-line"
+              className="h-6 px-2 rounded border-line text-caption"
               title={t("admin.ui.resendEmailTitle")}
             >
               Resend
             </Button>
           </div>
           {order.lastEmailStatus && (
-            <p className="text-[11px] text-muted mt-1">
+            <p className="text-muted mt-1 text-caption">
               Last email status: <span className="font-medium">{order.lastEmailStatus}</span>
             </p>
           )}

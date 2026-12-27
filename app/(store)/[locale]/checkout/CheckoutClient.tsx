@@ -424,7 +424,7 @@ export default function CheckoutPage() {
                     })}
                     className={cn("mt-1 rounded-xl border-line font-mono", errors.phone && "border-red-500")}
                   />
-                  <p className="mt-1 text-[11px] text-muted">{t("callConfirm")}</p>
+                  <p className="mt-1 text-muted text-caption">{t("callConfirm")}</p>
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
                   )}
@@ -442,7 +442,7 @@ export default function CheckoutPage() {
                     {...register("email")}
                     className={cn("mt-1 rounded-xl border-line", errors.email && "border-red-500")}
                   />
-                  <p className="mt-1 text-[11px] text-muted">{t("receiptStatus")}</p>
+                  <p className="mt-1 text-muted text-caption">{t("receiptStatus")}</p>
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
                   )}
@@ -569,7 +569,7 @@ export default function CheckoutPage() {
                       <p className="text-xs text-muted">{t("payOnReceive")}</p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
+                  <span className="rounded-full bg-primary px-2.5 py-1 font-bold text-white text-eyebrow">
                     {t("selected")}
                   </span>
                 </div>
@@ -678,7 +678,7 @@ export default function CheckoutPage() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur-md p-3 lg:hidden shadow-luxury">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] text-muted block uppercase tracking-wider">{t("total")}</span>
+              <span className="text-muted block text-eyebrow">{t("total")}</span>
               <span className="text-base font-bold text-primary">{formatPrice(total)}</span>
             </div>
             <Button

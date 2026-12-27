@@ -151,7 +151,7 @@ export function ProductVariantsStep({
                 onLowStockThresholdChange(Math.max(0, parseInt(e.target.value, 10) || 0))
               }
             />
-            <p className="text-[11px] text-black/50">
+            <p className="text-black/50 text-caption">
               Products at or under this count appear in the Dashboard Low Stock Alerts card (default: 3).
             </p>
           </div>

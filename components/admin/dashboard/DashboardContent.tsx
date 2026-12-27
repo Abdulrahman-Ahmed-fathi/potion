@@ -192,7 +192,7 @@ export async function DashboardContent({ locale = "en" }: { locale?: AppLocale }
 
       <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-luxury-sm">
         <div className="border-b border-line px-6 py-4 bg-surface">
-          <h2 className="font-sans text-base font-semibold tracking-wide text-primary">{t("admin.dashboard.recentOrders")}</h2>
+          <h2 className="font-sans text-base font-semibold text-primary text-badge">{t("admin.dashboard.recentOrders")}</h2>
         </div>
         <div className="overflow-x-auto">
           <Table>

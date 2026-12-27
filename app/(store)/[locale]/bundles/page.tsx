@@ -62,12 +62,12 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2">
                 <Sparkles className="h-3.5 w-3.5 text-blush" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blush">
+                <span className="font-semibold text-blush text-eyebrow">
                   {t("eyebrow")}
                 </span>
               </div>
 
-              <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] text-white sm:text-5xl lg:text-6xl text-heading-tight">
                 {t("heroTitleStart")}
                 <br />
                 <span className="font-normal italic text-blush">
@@ -83,7 +83,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                 <a
                   href="#available-bundles"
-                  className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-burgundy transition-all duration-300 hover:bg-blush"
+                  className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold text-burgundy transition-all duration-300 hover:bg-blush text-eyebrow"
                 >
                   {t("exploreBundles")}
 
@@ -102,7 +102,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
               <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm sm:p-8">
 
                 <div className="mb-6 flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
+                  <span className="font-bold text-blush text-eyebrow">
                     {t("bundleExperience")}
                   </span>
 
@@ -178,7 +178,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
           <div className="mb-8 flex flex-col gap-4 border-b border-line/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="font-bold text-primary text-eyebrow">
                 {t("curatedForYou")}
               </span>
 
@@ -213,7 +213,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                 <Tag className="h-8 w-8 text-primary" />
               </div>
 
-              <span className="mt-6 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="mt-6 block font-bold text-primary text-eyebrow">
                 {t("comingSoonEyebrow")}
               </span>
 
@@ -228,7 +228,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
               <div className="mt-7">
                 <Link
                   href="/products"
-                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-primary"
+                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold text-white transition-all hover:bg-primary text-eyebrow"
                 >
                   {t("browseAllProducts")}
 
@@ -274,13 +274,13 @@ export default async function BundlesPage({ params }: { params: { locale: string
                       {/* Badges */}
                       <div className="absolute start-4 top-4 flex flex-wrap items-center gap-2">
 
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-bold text-burgundy shadow-sm text-eyebrow">
                           <Sparkles className="h-3 w-3" />
                           {t("bundleBadge")}
                         </span>
 
                         {savingsAmount > 0 && (
-                          <span className="rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                          <span className="rounded-full bg-burgundy px-3 py-1.5 font-bold text-white shadow-sm text-eyebrow">
                             {t("savePrefix")} {formatPrice(savingsAmount)} · {savingsPercent}%
                           </span>
                         )}
@@ -289,7 +289,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                       {/* Product Count Indicator */}
                       {bundle.bundleItems && bundle.bundleItems.length > 0 && (
-                        <div className="absolute bottom-4 end-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                        <div className="absolute bottom-4 end-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 font-semibold text-white backdrop-blur-md text-caption">
                           {t("includedCount", { count: bundle.bundleItems.length })}
                         </div>
                       )}
@@ -306,7 +306,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                         <div className="mb-2 flex items-center gap-2">
                           <span className="h-px w-5 bg-primary" />
 
-                          <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-primary">
+                          <p className="font-bold text-primary text-eyebrow">
                             {localized(bundle.brand, "name", params.locale)}
                           </p>
                         </div>
@@ -331,11 +331,11 @@ export default async function BundlesPage({ params }: { params: { locale: string
                         <div className="mt-5 border-t border-line/70 pt-4">
 
                           <div className="mb-3 flex items-center justify-between">
-                            <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink">
+                            <h4 className="font-bold text-ink text-eyebrow">
                               {t("insideSet")}
                             </h4>
 
-                            <span className="text-[10px] font-medium text-muted">
+                            <span className="font-medium text-muted text-caption">
                               {t("itemsCount", { count: bundle.bundleItems.length })}
                             </span>
                           </div>
@@ -367,7 +367,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                                   </div>
 
                                   {compEffectivePrice != null && (
-                                    <span className="shrink-0 text-[11px] font-medium tabular-nums text-muted">
+                                    <span className="shrink-0 font-medium tabular-nums text-muted text-caption">
                                       {formatPrice(compEffectivePrice)}
                                     </span>
                                   )}
@@ -392,7 +392,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                           {/* Price */}
                           <div className="min-w-0">
 
-                            <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                            <span className="mb-1 block font-semibold text-muted text-eyebrow">
                               {t("bundlePrice")}
                             </span>
 
@@ -410,7 +410,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                             </div>
 
-                            <span className="mt-1 block text-[10px] text-muted">
+                            <span className="mt-1 block text-muted text-caption">
                               {t("cod")}
                             </span>
 
@@ -420,7 +420,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                           <Link
                             href={`/products/${bundle.slug}`}
                             aria-label={t("viewBundleAria", { name: localized(bundle, "name", params.locale) })}
-                            className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px-5"
+                            className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 font-bold text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px-5 text-eyebrow"
                           >
                             {t("viewBundle")}
 
@@ -461,7 +461,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
             <Link
               href="/products"
-              className="group mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-hover"
+              className="group mt-4 inline-flex items-center gap-2 font-bold text-primary transition-colors hover:text-primary-hover text-eyebrow"
             >
               {t("exploreFullCatalog")}
 

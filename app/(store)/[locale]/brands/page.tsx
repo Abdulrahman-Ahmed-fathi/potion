@@ -86,12 +86,12 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             {/* Hero Text */}
             <div className="max-w-3xl">
 
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 font-bold text-primary text-eyebrow">
                 <Gem className="h-3.5 w-3.5" />
                 {t("eyebrow")}
               </div>
 
-              <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+              <h1 className="font-serif text-4xl font-bold leading-[1.1] text-ink sm:text-5xl lg:text-7xl text-heading-tight">
                 {t("heroTitleStart")}
                 <br />
                 <span className="text-primary">
@@ -133,7 +133,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                   {partnerBrands.length + 1}
                 </span>
 
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
+                <span className="font-bold text-muted text-eyebrow">
                   {t("featuredHouses")}
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="font-bold text-primary text-eyebrow">
                 {t("signatureCollection")}
               </span>
 
@@ -164,7 +164,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               </h2>
             </div>
 
-            <span className="rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted">
+            <span className="rounded-full border border-line bg-surface px-4 py-2 font-bold text-muted text-eyebrow">
               {t("exclusiveTo", { brand: BRAND_NAME })}
             </span>
 
@@ -196,7 +196,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               {/* Signature Content */}
               <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
 
-                <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90">
+                <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 font-bold text-white/90 text-eyebrow">
                   <Sparkles className="h-3.5 w-3.5" />
                   {t("houseLineTitle")}
                 </div>
@@ -215,12 +215,12 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                 {/* Features */}
                 <div className="mt-7 flex flex-wrap gap-3">
 
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 font-medium text-white/90 text-caption">
                     <ShieldCheck className="h-4 w-4 text-white/80" />
                     {t("inHouseCollection")}
                   </span>
 
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 font-medium text-white/90 text-caption">
                     <Package className="h-4 w-4 text-white/80" />
                     {t("productsCount", { count: ownBrand._count.products })}
                   </span>
@@ -274,11 +274,11 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     </div>
                   ) : (
                     <div className="text-center">
-                      <span className="font-serif text-4xl font-bold tracking-wide text-primary sm:text-5xl">
+                      <span className="font-serif text-4xl font-bold text-primary sm:text-5xl text-badge">
                         {BRAND_NAME}
                       </span>
 
-                      <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted">
+                      <span className="mt-3 block font-bold text-muted text-eyebrow">
                         {t("signatureAtelier")}
                       </span>
                     </div>
@@ -293,7 +293,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     {ownBrand._count.products}
                   </span>
 
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-white/65">
+                  <span className="font-bold text-white/65 text-eyebrow">
                     {t("availableProducts")}
                   </span>
 
@@ -319,11 +319,11 @@ export default async function BrandsPage({ params }: { params: { locale: string 
   <div className="mb-9 flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
 
     <div>
-      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+      <span className="font-bold text-primary text-eyebrow">
         {t("curateEyebrow")}
       </span>
 
-      <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+      <h2 className="mt-3 font-serif text-3xl font-bold text-ink sm:text-4xl lg:text-5xl text-heading-tight">
         {t("meetPartners")}
       </h2>
 
@@ -337,7 +337,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
         {partnerBrands.length.toString().padStart(2, "0")}
       </span>
 
-      <span className="text-[10px] font-bold uppercase leading-relaxed tracking-widest text-muted">
+      <span className="font-bold leading-relaxed text-muted text-eyebrow">
         {ar ? <>علامات<br />شريكة مختارة</> : <>Curated<br />Partner Houses</>}
       </span>
     </div>
@@ -415,7 +415,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               <div className="flex flex-wrap items-center justify-between gap-2">
 
                 
-              <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]">
+              <span className="font-bold text-primary text-eyebrow">
                  {t("productsCount", { count: brand._count.products })}
                 </span>
                
@@ -428,7 +428,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
               </h3>
 
               {/* Brand Description */}
-              <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-muted sm:text-xs sm:leading-6">
+              <p className="mt-2 line-clamp-2 leading-5 text-muted sm:text-xs sm:leading-6 text-caption">
                 {localized(brand, "description", params.locale) || t("partnerFallbackDesc")}
               </p>
 
@@ -438,7 +438,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             {/* Bottom Action */}
             <div className="mt-5 flex items-center justify-between border-t border-line/80 pt-3 sm:mt-6 sm:pt-4">
 
-              <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]">
+              <span className="font-bold text-primary text-eyebrow">
                 {t("exploreCollection")}
               </span>
 
@@ -469,7 +469,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
         <section className="mt-16 overflow-hidden rounded-[24px] border border-line bg-blush/30 px-6 py-9 text-center sm:mt-20 sm:px-12 sm:py-12">
 
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+          <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
             <Sparkles className="h-4 w-4" />
             {t("experienceEyebrow")}
           </span>
@@ -484,7 +484,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
           <Link
             href="/products"
-            className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
+            className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg text-eyebrow"
           >
             <span>{t("exploreProducts")}</span>
             <DirectionalArrow variant="next" className="h-4 w-4" />

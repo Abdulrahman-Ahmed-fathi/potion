@@ -43,7 +43,7 @@ export function PartnerBrandsSection({
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="font-bold text-primary text-eyebrow">
               {t("eyebrow")}
             </span>
 
@@ -58,7 +58,7 @@ export function PartnerBrandsSection({
 
           <Link
             href="/brands"
-            className="group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary-hover"
+            className="group inline-flex w-fit items-center gap-2 text-xs font-bold text-primary transition-colors hover:text-primary-hover text-eyebrow"
           >
             <span>{t("viewAll")}</span>
 
@@ -167,7 +167,7 @@ export function PartnerBrandsSection({
                 </h3>
 
                 {/* Product Count */}
-                <p className="mt-1.5 text-[10px] text-muted sm:text-xs">
+                <p className="mt-1.5 text-muted sm:text-xs text-caption">
                   {brand._count.products} Products
                 </p>
 
@@ -182,7 +182,7 @@ export function PartnerBrandsSection({
         <div className="mt-10 flex justify-center border-t border-line pt-6">
           <Link
             href="/brands"
-            className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
+            className="group inline-flex items-center gap-2 text-xs font-bold text-primary transition-colors hover:text-primary-hover text-eyebrow"
           >
             {t("exploreAll")}
 

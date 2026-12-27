@@ -61,7 +61,7 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="font-sans text-2xl font-bold tracking-tight text-ink md:text-3xl">
+        <h1 className="font-sans text-2xl font-bold text-ink md:text-3xl text-heading-tight">
           {title}
         </h1>
         {description && <p className="text-sm text-muted">{description}</p>}

@@ -285,7 +285,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
     <div className="space-y-6 pb-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-ink font-sans tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-ink font-sans flex items-center gap-2 text-heading-tight">
             <Sparkles className="h-6 w-6 text-primary" />
             Brands
           </h1>
@@ -637,7 +637,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                         <div className="font-medium text-ink flex items-center gap-2">
                           {b.name}
                           {b.isOwn && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary uppercase">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-primary/15 text-primary text-badge">
                               <ShieldCheck className="h-3 w-3" /> Own Line
                             </span>
                           )}
@@ -723,7 +723,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                   className="flex items-center justify-between rounded-lg px-3 py-1.5 text-xs text-ink hover:bg-blush/20"
                 >
                   <span className="font-medium">{b.name}</span>
-                  <span className="text-[10px] text-muted">
+                  <span className="text-muted text-caption">
                     {b.isOwn ? "POTION" : "Partner"}
                   </span>
                 </div>

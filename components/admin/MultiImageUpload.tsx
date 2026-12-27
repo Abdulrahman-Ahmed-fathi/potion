@@ -104,7 +104,7 @@ export function MultiImageUpload({
 
               {/* Cover badge */}
               {isCover && (
-                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
+                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-primary text-primary shadow-sm text-caption">
                   <Star className="h-3 w-3 fill-brown" /> Cover Photo
                 </span>
               )}
@@ -153,7 +153,7 @@ export function MultiImageUpload({
             <span className="text-xs font-semibold">
               {uploading ? t("admin.ui.uploading") : t("admin.ui.addImages")}
             </span>
-            <span className="text-[10px] text-black/40">{t("admin.ui.upToLimit", { limit: MAX_UPLOAD_LABEL })}</span>
+            <span className="text-black/40 text-caption">{t("admin.ui.upToLimit", { limit: MAX_UPLOAD_LABEL })}</span>
             <input
               ref={inputRef}
               type="file"

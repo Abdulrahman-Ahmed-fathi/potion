@@ -135,7 +135,7 @@ export function UsersClient({ currentUserId, initialUsers, uiLocale }: UsersClie
 
       <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full text-sm">
-          <thead className="border-b border-line bg-canvas/60 text-xs uppercase text-muted">
+          <thead className="border-b border-line bg-canvas/60 text-xs text-muted text-badge">
             <tr>
               <th className="px-4 py-3 text-start">{t("admin.users.email")}</th>
               <th className="px-4 py-3 text-start">{t("admin.users.role")}</th>

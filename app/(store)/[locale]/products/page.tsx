@@ -120,7 +120,7 @@ export default async function ProductsPage({ searchParams, params }: ProductsPag
         <Breadcrumbs items={[{ label: "Products" }]} />
       </div>
       <div className="mb-8 md:mb-10">
-        <h1 className="font-sans text-3xl md:text-4xl lg:text-5xl text-primary tracking-tight">
+        <h1 className="font-sans text-3xl md:text-4xl lg:text-5xl text-primary text-heading-tight">
           {t("allProducts")}
         </h1>
         <p className="mt-2 max-w-2xl text-sm md:text-base text-stone-600">

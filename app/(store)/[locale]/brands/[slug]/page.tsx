@@ -135,7 +135,7 @@ export default async function BrandDetailPage({
             <div className="order-2 lg:order-1">
 
               {/* Brand Type */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 font-bold text-primary text-eyebrow">
 
                 {isOwnBrand ? (
                   <>
@@ -152,7 +152,7 @@ export default async function BrandDetailPage({
               </div>
 
               {/* Brand Name */}
-              <h1 className="max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] tracking-tight text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px]">
+              <h1 className="max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px] text-heading-tight">
                 {brandName}
               </h1>
 
@@ -256,11 +256,11 @@ export default async function BrandDetailPage({
         <div className="mb-8 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="font-bold text-primary text-eyebrow">
               The Collection
             </span>
 
-            <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl lg:text-5xl text-heading-tight">
               Shop Products
             </h2>
           </div>
@@ -277,7 +277,7 @@ export default async function BrandDetailPage({
                 {productCount}
               </span>
 
-              <span className="mt-1 block text-[9px] font-bold uppercase tracking-widest text-muted">
+              <span className="mt-1 block font-bold text-muted text-eyebrow">
                 {productCount === 1 ? "Product" : "Products"}
               </span>
             </div>
