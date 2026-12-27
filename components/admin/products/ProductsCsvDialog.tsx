@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
+import { apiErrorMessage } from "@/lib/api-client";
 
 interface CsvPreviewRow {
   rowNumber: number;
@@ -69,7 +70,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || t("admin.toasts.csvPreviewFailed"));
+        toast.error(apiErrorMessage(data.error, t("admin.toasts.csvPreviewFailed")));
         return;
       }
       setPreview(data);
@@ -91,7 +92,7 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || t("admin.toasts.csvImportFailed"));
+        toast.error(apiErrorMessage(data.error, t("admin.toasts.csvImportFailed")));
         return;
       }
       toast.success(
@@ -218,7 +219,9 @@ export function ProductsCsvControls({ isOwner }: { isOwner: boolean }) {
                             )}
                           </td>
                           <td className="p-2 text-muted">
-                            {r.reason || r.changes?.join(", ") || t("admin.crud.noChanges")}
+                            {r.reason
+                              ? apiErrorMessage(r.reason, r.reason)
+                              : r.changes?.join(", ") || t("admin.crud.noChanges")}
                           </td>
                         </tr>
                       ))}

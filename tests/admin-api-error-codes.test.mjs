@@ -20,6 +20,7 @@ test("every app/api/admin/** route returns stable UPPER_SNAKE_CASE error codes (
     ...walkTs(path.join(ROOT, "app/api/admin")),
     path.join(ROOT, "lib/admin-auth.ts"),
     path.join(ROOT, "lib/admin-users.ts"),
+    path.join(ROOT, "lib/products-csv.ts"),
   ];
   const en = JSON.parse(fs.readFileSync(path.join(ROOT, "messages/en.json"), "utf8"));
   const ar = JSON.parse(fs.readFileSync(path.join(ROOT, "messages/ar.json"), "utf8"));
@@ -47,7 +48,7 @@ test("every app/api/admin/** route returns stable UPPER_SNAKE_CASE error codes (
         // Ignore type annotations like `error?: unknown;`
         if (rhs === "unknown" || rhs === "string") continue;
         // Allow `validation.error` or `error.message` when it's a known code-returning helper
-        if (rhs === "validation.error" || rhs === "error.message") continue;
+        if (rhs === "validation.error" || rhs === "preview.error" || rhs === "error.message") continue;
         const strMatch = /^"([A-Z0-9_]+)"$/.exec(rhs);
         if (strMatch) {
           usedCodes.add(strMatch[1]);

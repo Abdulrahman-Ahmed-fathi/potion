@@ -1779,6 +1779,22 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | admin.apiErrors.USER_UPDATE_FAILED | Failed to update admin user | تعذر تحديث حساب الإدارة |
 | admin.apiErrors.CANNOT_DISABLE_SELF | You cannot disable your own account. | لا يمكنك تعطيل حسابك الخاص. |
 | admin.apiErrors.CANNOT_DEMOTE_LAST_OWNER | Cannot disable or demote the last active OWNER. | لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط. |
+| admin.apiErrors.CSV_FILE_TOO_LARGE | CSV file exceeds the 2 MB limit. | يتجاوز ملف CSV الحد الأقصى البالغ 2 ميجابايت. |
+| admin.apiErrors.CSV_NO_DATA_ROWS | CSV must include a header row and at least one data row. | يجب أن يحتوي ملف CSV على صف عناوين وصف بيانات واحد على الأقل. |
+| admin.apiErrors.CSV_TOO_MANY_ROWS | CSV exceeds the maximum allowed rows. | يتجاوز ملف CSV الحد الأقصى لعدد الصفوف المسموح به. |
+| admin.apiErrors.CSV_MISSING_HEADERS | Missing required CSV headers: productSlug, productName. | عناوين CSV المطلوبة مفقودة: productSlug و productName. |
+| admin.apiErrors.CSV_MISSING_SLUG | Missing productSlug | حقل productSlug مفقود |
+| admin.apiErrors.CSV_MISSING_NAME | Missing productName | حقل productName مفقود |
+| admin.apiErrors.CSV_BUNDLES_UNSUPPORTED | Bundles are not imported via CSV | لا يتم استيراد الباقات عبر CSV |
+| admin.apiErrors.CSV_UNSUPPORTED_TYPE | Unsupported product type | نوع المنتج غير مدعوم |
+| admin.apiErrors.CSV_DUPLICATE_KEY | Duplicate matching key in CSV | مفتاح متكرر في ملف CSV |
+| admin.apiErrors.CSV_UNKNOWN_BRAND | Unknown brandSlug | معرّف العلامة التجارية (brandSlug) غير معروف |
+| admin.apiErrors.CSV_UNKNOWN_CATEGORY | Unknown categorySlug | معرّف القسم (categorySlug) غير معروف |
+| admin.apiErrors.CSV_INVALID_PRICE | Price and variantPrice must be positive numbers | يجب أن يكون السعر وسعر الحجم أرقامًا موجبة |
+| admin.apiErrors.CSV_INVALID_COMPARE_PRICE | comparePrice must be a valid non-negative number | يجب أن يكون سعر المقارنة رقمًا غير سالب |
+| admin.apiErrors.CSV_INVALID_THRESHOLD | lowStockThreshold must be a non-negative integer | يجب أن يكون حد التنبيه عددًا صحيحًا غير سالب |
+| admin.apiErrors.CSV_INVALID_STOCK | variantStock must be a non-negative integer | يجب أن يكون المخزون عددًا صحيحًا غير سالب |
+| admin.apiErrors.CSV_INVALID_IMAGE_URL | imageUrl must be a valid https:// URL | يجب أن يكون رابط الصورة https:// صالحًا |
 
 ### emails
 

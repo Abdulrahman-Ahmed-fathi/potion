@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (preview.error) {
-      return NextResponse.json({ error: "INVALID_CSV", details: { formErrors: [preview.error] } }, { status: 400 });
+      return NextResponse.json({ error: preview.error }, { status: 400 });
     }
 
     if (parsed.data.mode === "preview") {

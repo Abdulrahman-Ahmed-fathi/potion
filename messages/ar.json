@@ -1614,7 +1614,23 @@
       "USER_CREATE_FAILED": "تعذر إنشاء حساب الإدارة",
       "USER_UPDATE_FAILED": "تعذر تحديث حساب الإدارة",
       "CANNOT_DISABLE_SELF": "لا يمكنك تعطيل حسابك الخاص.",
-      "CANNOT_DEMOTE_LAST_OWNER": "لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط."
+      "CANNOT_DEMOTE_LAST_OWNER": "لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط.",
+      "CSV_FILE_TOO_LARGE": "يتجاوز ملف CSV الحد الأقصى البالغ 2 ميجابايت.",
+      "CSV_NO_DATA_ROWS": "يجب أن يحتوي ملف CSV على صف عناوين وصف بيانات واحد على الأقل.",
+      "CSV_TOO_MANY_ROWS": "يتجاوز ملف CSV الحد الأقصى لعدد الصفوف المسموح به.",
+      "CSV_MISSING_HEADERS": "عناوين CSV المطلوبة مفقودة: productSlug و productName.",
+      "CSV_MISSING_SLUG": "حقل productSlug مفقود",
+      "CSV_MISSING_NAME": "حقل productName مفقود",
+      "CSV_BUNDLES_UNSUPPORTED": "لا يتم استيراد الباقات عبر CSV",
+      "CSV_UNSUPPORTED_TYPE": "نوع المنتج غير مدعوم",
+      "CSV_DUPLICATE_KEY": "مفتاح متكرر في ملف CSV",
+      "CSV_UNKNOWN_BRAND": "معرّف العلامة التجارية (brandSlug) غير معروف",
+      "CSV_UNKNOWN_CATEGORY": "معرّف القسم (categorySlug) غير معروف",
+      "CSV_INVALID_PRICE": "يجب أن يكون السعر وسعر الحجم أرقامًا موجبة",
+      "CSV_INVALID_COMPARE_PRICE": "يجب أن يكون سعر المقارنة رقمًا غير سالب",
+      "CSV_INVALID_THRESHOLD": "يجب أن يكون حد التنبيه عددًا صحيحًا غير سالب",
+      "CSV_INVALID_STOCK": "يجب أن يكون المخزون عددًا صحيحًا غير سالب",
+      "CSV_INVALID_IMAGE_URL": "يجب أن يكون رابط الصورة https:// صالحًا"
     }
   },
   "emails": {

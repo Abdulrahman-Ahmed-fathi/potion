@@ -235,7 +235,7 @@ export function previewProductsCsvImport(
   const byteSize = Buffer.byteLength(csvText, "utf8");
   if (byteSize > PRODUCT_CSV_MAX_BYTES) {
     return {
-      error: `CSV file exceeds the 2 MB limit (${(byteSize / (1024 * 1024)).toFixed(2)} MB).`,
+      error: "CSV_FILE_TOO_LARGE",
       rows: [],
       summary: { new: 0, changed: 0, unchanged: 0, invalid: 0 },
     };
@@ -244,7 +244,7 @@ export function previewProductsCsvImport(
   const matrix = parseCsvMatrix(csvText);
   if (matrix.length < 2) {
     return {
-      error: "CSV must include a header row and at least one data row.",
+      error: "CSV_NO_DATA_ROWS",
       rows: [],
       summary: { new: 0, changed: 0, unchanged: 0, invalid: 0 },
     };
@@ -254,7 +254,7 @@ export function previewProductsCsvImport(
   const dataRows = matrix.slice(1);
   if (dataRows.length > PRODUCT_CSV_MAX_ROWS) {
     return {
-      error: `CSV exceeds the maximum of ${PRODUCT_CSV_MAX_ROWS} rows (found ${dataRows.length}).`,
+      error: "CSV_TOO_MANY_ROWS",
       rows: [],
       summary: { new: 0, changed: 0, unchanged: 0, invalid: 0 },
     };
@@ -265,7 +265,7 @@ export function previewProductsCsvImport(
 
   if (!idx.has("productSlug") || !idx.has("productName")) {
     return {
-      error: "Missing required CSV headers: productSlug, productName.",
+      error: "CSV_MISSING_HEADERS",
       rows: [],
       summary: { new: 0, changed: 0, unchanged: 0, invalid: 0 },
     };
@@ -301,7 +301,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "Missing productSlug",
+        reason: "CSV_MISSING_SLUG",
       });
       continue;
     }
@@ -313,7 +313,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "Missing productName",
+        reason: "CSV_MISSING_NAME",
       });
       continue;
     }
@@ -325,7 +325,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "Bundles are not imported via CSV",
+        reason: "CSV_BUNDLES_UNSUPPORTED",
       });
       continue;
     }
@@ -337,7 +337,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: `Unsupported product type "${type}"`,
+        reason: "CSV_UNSUPPORTED_TYPE",
       });
       continue;
     }
@@ -349,7 +349,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: `Duplicate matching key (${productSlug} + ${variantSize}) in CSV`,
+        reason: "CSV_DUPLICATE_KEY",
       });
       continue;
     }
@@ -363,7 +363,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "Bundles are not imported via CSV",
+        reason: "CSV_BUNDLES_UNSUPPORTED",
       });
       continue;
     }
@@ -376,7 +376,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: `Unknown brandSlug "${brandSlug}"`,
+        reason: "CSV_UNKNOWN_BRAND",
       });
       continue;
     }
@@ -389,7 +389,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: `Unknown categorySlug "${categorySlug}"`,
+        reason: "CSV_UNKNOWN_CATEGORY",
       });
       continue;
     }
@@ -403,7 +403,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "Price and variantPrice must be positive numbers",
+        reason: "CSV_INVALID_PRICE",
       });
       continue;
     }
@@ -417,7 +417,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "comparePrice must be a valid non-negative number",
+        reason: "CSV_INVALID_COMPARE_PRICE",
       });
       continue;
     }
@@ -431,7 +431,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "lowStockThreshold must be a non-negative integer",
+        reason: "CSV_INVALID_THRESHOLD",
       });
       continue;
     }
@@ -445,7 +445,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "variantStock must be a non-negative integer",
+        reason: "CSV_INVALID_STOCK",
       });
       continue;
     }
@@ -467,7 +467,7 @@ export function previewProductsCsvImport(
         variantSize,
         productName,
         status: "invalid",
-        reason: "imageUrl must be a valid https:// URL",
+        reason: "CSV_INVALID_IMAGE_URL",
       });
       continue;
     }

@@ -275,10 +275,10 @@ test("CSV export neutralizes formula injection and CSV dry-run enforces rules", 
   assert.equal(preview.error, undefined);
   assert.deepEqual(preview.summary, { new: 1, changed: 1, unchanged: 0, invalid: 5 });
   assert.equal(preview.rows[1].parsed?.isActive, false, "New imported products must default to Draft (isActive=false)");
-  assert.equal(preview.rows[2].reason, "Bundles are not imported via CSV");
-  assert.equal(preview.rows[4].reason, "imageUrl must be a valid https:// URL");
-  assert.equal(preview.rows[5].reason, "variantStock must be a non-negative integer");
-  assert.equal(preview.rows[6].reason, "Price and variantPrice must be positive numbers");
+  assert.equal(preview.rows[2].reason, "CSV_BUNDLES_UNSUPPORTED");
+  assert.equal(preview.rows[4].reason, "CSV_INVALID_IMAGE_URL");
+  assert.equal(preview.rows[5].reason, "CSV_INVALID_STOCK");
+  assert.equal(preview.rows[6].reason, "CSV_INVALID_PRICE");
 
   const importRouteSrc = fs.readFileSync(path.join(ROOT, "app/api/admin/products/import/route.ts"), "utf8");
   assert.ok(
@@ -292,7 +292,7 @@ test("CSV export neutralizes formula injection and CSV dry-run enforces rules", 
     ...Array.from({ length: PRODUCT_CSV_MAX_ROWS + 1 }, (_, i) => `slug-${i},Prod ${i},100,100,https://example.com/a.jpg`),
   ].join("\n");
   const overLimit = previewProductsCsvImport(tooManyRows, [], new Set(), new Set());
-  assert.ok(overLimit.error && overLimit.error.includes("500"));
+  assert.equal(overLimit.error, "CSV_TOO_MANY_ROWS");
 });
 
 test("new product form schema defaults isActive to false (Draft)", () => {

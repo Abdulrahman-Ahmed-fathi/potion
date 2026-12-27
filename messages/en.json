@@ -1614,7 +1614,23 @@
       "USER_CREATE_FAILED": "Failed to create admin user",
       "USER_UPDATE_FAILED": "Failed to update admin user",
       "CANNOT_DISABLE_SELF": "You cannot disable your own account.",
-      "CANNOT_DEMOTE_LAST_OWNER": "Cannot disable or demote the last active OWNER."
+      "CANNOT_DEMOTE_LAST_OWNER": "Cannot disable or demote the last active OWNER.",
+      "CSV_FILE_TOO_LARGE": "CSV file exceeds the 2 MB limit.",
+      "CSV_NO_DATA_ROWS": "CSV must include a header row and at least one data row.",
+      "CSV_TOO_MANY_ROWS": "CSV exceeds the maximum allowed rows.",
+      "CSV_MISSING_HEADERS": "Missing required CSV headers: productSlug, productName.",
+      "CSV_MISSING_SLUG": "Missing productSlug",
+      "CSV_MISSING_NAME": "Missing productName",
+      "CSV_BUNDLES_UNSUPPORTED": "Bundles are not imported via CSV",
+      "CSV_UNSUPPORTED_TYPE": "Unsupported product type",
+      "CSV_DUPLICATE_KEY": "Duplicate matching key in CSV",
+      "CSV_UNKNOWN_BRAND": "Unknown brandSlug",
+      "CSV_UNKNOWN_CATEGORY": "Unknown categorySlug",
+      "CSV_INVALID_PRICE": "Price and variantPrice must be positive numbers",
+      "CSV_INVALID_COMPARE_PRICE": "comparePrice must be a valid non-negative number",
+      "CSV_INVALID_THRESHOLD": "lowStockThreshold must be a non-negative integer",
+      "CSV_INVALID_STOCK": "variantStock must be a non-negative integer",
+      "CSV_INVALID_IMAGE_URL": "imageUrl must be a valid https:// URL"
     }
   },
   "emails": {
