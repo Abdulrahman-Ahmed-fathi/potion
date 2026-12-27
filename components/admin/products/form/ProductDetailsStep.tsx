@@ -110,7 +110,7 @@ export function ProductDetailsStep({
             <div className="space-y-1.5">
               <Label>{t("admin.crud.genderInput")}</Label>
               <Select value={gender} onValueChange={onGenderChange}>
-                <SelectTrigger className="bg-white">
+                <SelectTrigger aria-label={t("admin.crud.genderInput")} className="bg-white">
                   <SelectValue placeholder={t("admin.crud.genderInput")} />
                 </SelectTrigger>
                 <SelectContent>

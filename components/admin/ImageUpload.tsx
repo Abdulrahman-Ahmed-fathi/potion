@@ -156,7 +156,7 @@ export function ImageUpload({
           <span className="text-sm text-stone-600">
             {uploading ? "Uploading..." : "Click to upload image"}
           </span>
-          <span className="text-xs text-stone-400">JPEG, PNG, WebP, GIF — max {MAX_UPLOAD_LABEL}</span>
+          <span className="text-xs text-stone-600">JPEG, PNG, WebP, GIF — max {MAX_UPLOAD_LABEL}</span>
         </button>
       )}
     </div>

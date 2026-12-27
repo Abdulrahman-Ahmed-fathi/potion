@@ -222,7 +222,7 @@ export function ProductsTableClient({
         </form>
 
         <Select value={selectedType} onValueChange={(v) => updateParams({ type: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allTypes")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allTypes")}><SelectValue placeholder={t("admin.crud.allTypes")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allTypes")}</SelectItem>
             <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
@@ -234,7 +234,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedBrand} onValueChange={(v) => updateParams({ brandId: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allBrands")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allBrands")}><SelectValue placeholder={t("admin.crud.allBrands")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allBrands")}</SelectItem>
             {brands.map((b) => (
@@ -246,7 +246,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedCategory} onValueChange={(v) => updateParams({ categoryId: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allCategories")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allCategories")}><SelectValue placeholder={t("admin.crud.allCategories")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allCategories")}</SelectItem>
             {categories.map((c) => (
@@ -258,7 +258,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedStatus} onValueChange={(v) => updateParams({ status: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allStatuses")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allStatuses")}><SelectValue placeholder={t("admin.crud.allStatuses")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allStatuses")}</SelectItem>
             <SelectItem value="active">{t("admin.crud.published")}</SelectItem>
@@ -360,7 +360,7 @@ export function ProductsTableClient({
                           >
                             {product.name}
                           </Link>
-                          <p className="truncate font-mono text-black/50 text-caption">
+                          <p className="truncate font-mono text-black/70 text-caption">
                             /{product.slug}
                           </p>
                           {(() => {
@@ -480,6 +480,7 @@ export function ProductsTableClient({
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <Switch
+                          aria-label={product.name}
                           checked={product.isActive}
                           onCheckedChange={(checked) => handleToggleActive(product, checked)}
                         />

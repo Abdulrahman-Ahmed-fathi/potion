@@ -75,6 +75,7 @@ export function ActivityClient({
           dir="ltr"
         />
         <select
+          aria-label={t("admin.activity.filterEntity")}
           value={entityType}
           onChange={(e) => setEntityType(e.target.value)}
           className="rounded-xl border border-line bg-canvas px-3 py-2 text-sm text-ink"
@@ -91,8 +92,8 @@ export function ActivityClient({
           <option value="ContactMessage">{t("admin.activity.entity.ContactMessage")}</option>
         </select>
         <div className="flex items-center gap-2">
-          <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" />
-          <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-40" />
+          <Input type="date" aria-label={t("admin.activity.fromDate")} value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" />
+          <Input type="date" aria-label={t("admin.activity.toDate")} value={to} onChange={(e) => setTo(e.target.value)} className="w-40" />
         </div>
         <Button onClick={() => fetchPage(1)} disabled={loading}>
           {t("admin.activity.apply")}
@@ -112,7 +113,7 @@ export function ActivityClient({
         </Button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+      <div tabIndex={0} role="region" aria-label={t("admin.activity.title")} className="overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full text-sm">
           <thead className="border-b border-line bg-canvas/60 text-xs text-muted text-badge">
             <tr>

@@ -89,7 +89,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             >
               <span className="h-[2px] w-12 bg-burgundy" />
 
-              <span className="font-semibold text-primary text-eyebrow">
+              <span className="font-semibold text-burgundy text-eyebrow">
                 {t("badge")}
               </span>
             </motion.div>

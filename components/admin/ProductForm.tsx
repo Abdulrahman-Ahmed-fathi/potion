@@ -553,7 +553,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>Product Type *</Label>
             <Select value={productType} onValueChange={(val: ProductType) => { setProductType(val); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.allTypes")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
                 <SelectItem value="SKINCARE">{t("admin.crud.skincare")}</SelectItem>
@@ -568,7 +568,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>{t("admin.crud.brandName")}</Label>
             <Select value={brandId || NONE} onValueChange={(v) => { setBrandId(v); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.brandName")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={NONE}>— No Brand —</SelectItem>
                 {brands.map((b) => (
@@ -583,7 +583,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>{t("admin.crud.categoryName")}</Label>
             <Select value={categoryId || NONE} onValueChange={(v) => { setCategoryId(v); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.categoryName")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={NONE}>— None —</SelectItem>
                 {categories.map((c) => (<SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>))}
@@ -636,19 +636,19 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 <p className="text-xs font-semibold text-black">{watch("isActive") ? "Published" : "Draft (hidden)"}</p>
                 <p className="text-black/50 text-caption">{watch("isActive") ? "Visible in shop" : "Hidden until published"}</p>
               </div>
-              <Switch checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
+              <Switch aria-label={t("admin.crud.published")} checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-black/50 text-caption">{t("admin.crud.homepageGrid")}</p></div>
-              <Switch checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
+              <Switch aria-label={t("admin.crud.featured")} checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-black/50 text-caption">{t("admin.crud.bestSellerHelp")}</p></div>
-              <Switch checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
+              <Switch aria-label={t("admin.crud.bestSeller")} checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-black/50 text-caption">{t("admin.crud.newArrivalHelp")}</p></div>
-              <Switch checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
+              <Switch aria-label={t("admin.crud.newArrival")} checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
             </div>
           </div>
         </div>

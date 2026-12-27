@@ -36,7 +36,7 @@ export function StatsCard({ title, value, prefix, suffix, accent = "default" }: 
           : "border-line/60 bg-white"
       }`}
     >
-      <p className={`text-eyebrow font-semibold ${accent === "amber" ? "text-amber-800" : "text-stone-400"}`}>
+      <p className={`text-eyebrow font-semibold ${accent === "amber" ? "text-amber-800" : "text-stone-600"}`}>
         {title}
       </p>
       <p className={`mt-3 font-body text-4xl font-light text-heading-tight ${accent === "amber" ? "text-amber-950" : "text-primary"}`}>

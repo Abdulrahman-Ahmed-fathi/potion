@@ -106,6 +106,7 @@ export function AdminSidebar({
     return (
       <Link
         href={item.href}
+        aria-label={t(item.labelKey)}
         onMouseEnter={() => router.prefetch(item.href)}
         className={cn(
           "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 mx-3 my-0.5",
@@ -160,6 +161,7 @@ export function AdminSidebar({
         </nav>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
+          aria-label={t("admin.nav.logout")}
           className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-5 w-5 text-white/60 rtl:-scale-x-100" />

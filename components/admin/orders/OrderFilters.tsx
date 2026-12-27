@@ -165,7 +165,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
 
           {/* Governorate select */}
           <Select value={currentGov} onValueChange={handleGovChange}>
-            <SelectTrigger className="w-full sm:w-44 h-10 rounded-xl border-line bg-surface">
+            <SelectTrigger aria-label={t("admin.crud.allGovernorates")} className="w-full sm:w-44 h-10 rounded-xl border-line bg-surface">
               <SelectValue placeholder={t("admin.crud.allGovernorates")} />
             </SelectTrigger>
             <SelectContent className="max-h-60 rounded-xl border-line bg-surface">
@@ -180,7 +180,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
 
           {/* Sort select */}
           <Select value={currentSort} onValueChange={handleSortChange}>
-            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl border-line bg-surface">
+            <SelectTrigger aria-label={t("admin.orders.sortBy")} className="w-full sm:w-40 h-10 rounded-xl border-line bg-surface">
               <SelectValue placeholder={t("admin.orders.sortBy")} />
             </SelectTrigger>
             <SelectContent className="rounded-xl border-line bg-surface">

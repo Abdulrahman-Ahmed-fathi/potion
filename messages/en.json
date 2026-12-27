@@ -633,6 +633,8 @@
       "title": "Activity Log",
       "subtitle": "Audit trail of admin sign-ins and changes (Owner only).",
       "filterActor": "Filter by email",
+      "fromDate": "From date",
+      "toDate": "To date",
       "filterEntity": "All types",
       "from": "From",
       "to": "To",

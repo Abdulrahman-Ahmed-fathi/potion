@@ -736,6 +736,8 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | admin.activity.title | Activity Log | سجل النشاط |
 | admin.activity.subtitle | Audit trail of admin sign-ins and changes (Owner only). | سجل تسجيلات الدخول والتعديلات الإدارية (للمالك فقط). |
 | admin.activity.filterActor | Filter by email | بحث بالبريد الإلكتروني |
+| admin.activity.fromDate | From date | من تاريخ |
+| admin.activity.toDate | To date | إلى تاريخ |
 | admin.activity.filterEntity | All types | جميع الأنواع |
 | admin.activity.from | From | من |
 | admin.activity.to | To | إلى |
