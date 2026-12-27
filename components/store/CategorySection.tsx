@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "next-intl";
 import { localized } from "@/lib/i18n-content";
@@ -63,7 +63,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 />
                 <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
                 <div className="absolute end-3 top-3 flex h-9 w-9 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <ArrowUpRight className="h-4 w-4" />
+                  <DirectionalArrow variant="up-right" className="h-4 w-4" />
                 </div>
               </div>
               <div className="mt-4 flex items-start justify-between gap-3 px-1">
@@ -107,7 +107,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     <div className="absolute  inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
 
                     <div className="absolute end-4 top-4 flex h-10 w-10 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <ArrowUpRight className="h-4 w-4  " />
+                      <DirectionalArrow variant="up-right" className="h-4 w-4" />
                     </div>
                   </div>
 
@@ -139,7 +139,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 onClick={() => setPage((p) => p - 1)}
                 aria-label={ar ? "الفئات السابقة" : "Previous categories"}
               >
-                <ChevronLeft className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
               </Button>
               <div className="flex">
                 {Array.from({ length: totalPages }).map((_, i) => (
@@ -166,7 +166,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 onClick={() => setPage((p) => p + 1)}
                 aria-label={ar ? "الفئات التالية" : "Next categories"}
               >
-                <ChevronRight className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
               </Button>
             </div>
           )}

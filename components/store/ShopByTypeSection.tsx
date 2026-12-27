@@ -9,7 +9,8 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Link } from "@/i18n/routing";
-import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { useLocale } from "next-intl";
 
 interface TypeTile {
@@ -79,7 +80,6 @@ export function ShopByTypeSection({
   const ar = locale === "ar";
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isRTL, setIsRTL] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -113,7 +113,6 @@ export function ShopByTypeSection({
         Math.max(0, currentScroll)
       );
 
-      setIsRTL(rtl);
       setCanScrollPrevious(position > 4);
       setCanScrollNext(position < maxScroll - 4);
     };
@@ -382,8 +381,8 @@ export function ShopByTypeSection({
                         : (ar ? "اكتشف المجموعة" : "Explore Collection")}
                     </span>
 
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:text-burgundy">
-                      <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:bg-white group-hover:text-burgundy">
+                      <DirectionalArrow variant="next" className="h-4 w-4" />
                     </span>
 
                   </div>
@@ -407,15 +406,9 @@ export function ShopByTypeSection({
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
               aria-label={ar ? "الفئات السابقة" : "Previous categories"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-end-4" : "-start-4"
-              }`}
+              className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              ) : (
-                <ArrowLeft className="h-5 w-5" />
-              )}
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
             </button>
 
             {/* Next */}
@@ -424,15 +417,9 @@ export function ShopByTypeSection({
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
               aria-label={ar ? "الفئات التالية" : "Next categories"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-start-4" : "-end-4"
-              }`}
+              className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowLeft className="h-5 w-5" />
-              ) : (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              )}
+              <DirectionalArrow variant="next" className="h-5 w-5" />
             </button>
 
           </div>
@@ -451,7 +438,7 @@ export function ShopByTypeSection({
           >
             <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

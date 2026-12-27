@@ -10,13 +10,12 @@ import { absoluteUrl } from "@/lib/site-url";
 import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import {
   Sparkles,
-  ArrowRight,
   ShieldCheck,
   Building2,
   Gem,
   Package,
-  MoveUpRight,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -237,7 +236,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     <span>{ar ? `اكتشف ${localized(ownBrand, "name", params.locale)}` : `Explore ${localized(ownBrand, "name", params.locale)}`}</span>
 
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy/10 transition-all duration-300 group-hover/button:bg-burgundy group-hover/button:text-white">
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5 rtl:rotate-180" />
+                      <DirectionalArrow variant="next" hoverShift="group-button" className="h-4 w-4" />
                     </span>
                   </Link>
 
@@ -445,7 +444,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-canvas text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:h-9 sm:w-9">
 
-                <MoveUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <DirectionalArrow variant="move-up-right" hoverShift="up-end" className="h-4 w-4" />
 
               </span>
 
@@ -488,7 +487,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
           >
             <span>{ar ? "اكتشف المنتجات" : "Explore Products"}</span>
-            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            <DirectionalArrow variant="next" className="h-4 w-4" />
           </Link>
 
         </section>

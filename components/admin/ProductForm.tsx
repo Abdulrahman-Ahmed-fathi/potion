@@ -11,10 +11,9 @@ import {
   Layers,
   FileText,
   Check,
-  ArrowRight,
-  ArrowLeft,
   Save,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { productFormSchema, type ProductFormData, type ProductType } from "@/lib/validations";
 import { slugOrFallback } from "@/lib/utils";
 import { fetchList } from "@/lib/api-client";
@@ -738,12 +737,12 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="flex items-center gap-2">
             {currentStep > 1 && (
               <Button type="button" variant="outline" size="sm" onClick={() => setCurrentStep(currentStep - 1)} className="gap-1">
-                <ArrowLeft className="h-3.5 w-3.5" /> Back
+                <DirectionalArrow variant="prev" className="h-3.5 w-3.5" /> Back
               </Button>
             )}
             {currentStep < 4 && (
               <Button type="button" size="sm" onClick={() => setCurrentStep(currentStep + 1)} className="gap-1 bg-black text-white hover:bg-primary">
-                Next <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                Next <DirectionalArrow variant="next" className="h-3.5 w-3.5" />
               </Button>
             )}
             <Button type="submit" size="sm" disabled={isSubmitting} className="gap-1.5 bg-primary text-white font-bold hover:bg-primary-hover shadow-luxury-sm">

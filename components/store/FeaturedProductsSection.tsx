@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Button } from "@/components/ui/button";
 import type { ProductWithCategory } from "@/lib/products";
@@ -61,7 +61,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
                 onClick={() => setPage((p) => p - 1)}
                 aria-label="Previous products"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
               </Button>
               <div className="flex">
                 {Array.from({ length: totalPages }).map((_, i) => (
@@ -88,7 +88,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
                 onClick={() => setPage((p) => p + 1)}
                 aria-label="Next products"
               >
-                <ChevronRight className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
               </Button>
             </div>
           )}

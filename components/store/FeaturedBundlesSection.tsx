@@ -11,11 +11,10 @@ import {
 import { Link } from "@/i18n/routing";
 import {
   Sparkles,
-  ArrowRight,
-  ArrowLeft,
   Check,
   Package,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { formatPrice } from "@/lib/utils";
 import { localized } from "@/lib/i18n-content";
 import { SafeImage } from "@/components/store/SafeImage";
@@ -41,7 +40,6 @@ export function FeaturedBundlesSection({
   const ar = locale === "ar";
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isRTL, setIsRTL] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -79,7 +77,6 @@ export function FeaturedBundlesSection({
         Math.max(0, currentScroll)
       );
 
-      setIsRTL(rtl);
       setCanScrollPrevious(position > 4);
       setCanScrollNext(position < maxScroll - 4);
     };
@@ -291,7 +288,7 @@ export function FeaturedBundlesSection({
           >
             <span>{ar ? "اكتشف كل الباقات" : "Explore All Bundles"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
         </div>
@@ -485,7 +482,7 @@ export function FeaturedBundlesSection({
                         >
                           {ar ? "عرض المجموعة" : "View Set"}
 
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:rotate-180" />
+                          <DirectionalArrow variant="next" hoverShift="group-btn" className="h-3.5 w-3.5" />
                         </Link>
 
                       </div>
@@ -510,15 +507,9 @@ export function FeaturedBundlesSection({
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
               aria-label={ar ? "الباقات السابقة" : "Previous bundles"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-end-4" : "-start-4"
-              }`}
+              className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              ) : (
-                <ArrowLeft className="h-5 w-5" />
-              )}
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
             </button>
 
             {/* Next */}
@@ -527,15 +518,9 @@ export function FeaturedBundlesSection({
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
               aria-label={ar ? "الباقات التالية" : "Next bundles"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-start-4" : "-end-4"
-              }`}
+              className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowLeft className="h-5 w-5" />
-              ) : (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              )}
+              <DirectionalArrow variant="next" className="h-5 w-5" />
             </button>
 
           </div>
@@ -555,7 +540,7 @@ export function FeaturedBundlesSection({
           >
             <span>{ar ? "اكتشف جميع الباقات" : "Discover All Bundles"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

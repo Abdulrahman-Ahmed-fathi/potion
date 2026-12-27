@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { cn } from "@/lib/utils";
 import { useLocale } from "next-intl";
 
@@ -70,7 +70,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
         disabled={!showPreviousArrow}
         aria-label={ar ? "العناصر السابقة" : "Previous items"}
       >
-        <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+        <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
       </button>
 
       {/* Carousel Scroll Area */}
@@ -92,7 +92,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
         disabled={!showNextArrow}
         aria-label={ar ? "العناصر التالية" : "Next items"}
       >
-        <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+        <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
       </button>
     </div>
   );

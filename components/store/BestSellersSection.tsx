@@ -9,7 +9,8 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Link } from "@/i18n/routing";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductCard } from "./ProductCard";
 import { useLocale } from "next-intl";
 import type { ProductWithCategory } from "@/lib/products";
@@ -39,7 +40,6 @@ export function BestSellersSection({
 
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isRTL, setIsRTL] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -84,7 +84,6 @@ export function BestSellersSection({
         Math.max(0, currentScroll)
       );
 
-      setIsRTL(rtl);
       setCanScrollPrevious(position > 4);
       setCanScrollNext(position < maxScroll - 4);
     };
@@ -349,15 +348,9 @@ export function BestSellersSection({
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
               aria-label={ar ? "المنتجات السابقة" : "Previous products"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-end-4" : "-start-4"
-              }`}
+              className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              ) : (
-                <ArrowLeft className="h-5 w-5" />
-              )}
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
             </button>
 
             {/* Next */}
@@ -366,15 +359,9 @@ export function BestSellersSection({
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
               aria-label={ar ? "المنتجات التالية" : "Next products"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-start-4" : "-end-4"
-              }`}
+              className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowLeft className="h-5 w-5" />
-              ) : (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              )}
+              <DirectionalArrow variant="next" className="h-5 w-5" />
             </button>
 
           </div>
@@ -398,7 +385,7 @@ export function BestSellersSection({
           >
             <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
         </div>

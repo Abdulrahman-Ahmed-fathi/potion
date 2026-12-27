@@ -11,16 +11,14 @@ import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import {
   Mail,
-  ChevronLeft,
-  ChevronRight,
   Phone,
   MapPin,
   MessageCircle,
   Sparkles,
-  ArrowRight,
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 import { SafeImage } from "@/components/store/SafeImage";
 import { contactSchema } from "@/lib/validations";
@@ -419,7 +417,7 @@ export function AboutContent({
                 className="about-gallery-prev absolute -start-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-start-5"
                 aria-label={ar ? "السابق" : "Previous"}
               >
-                <ChevronLeft className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
               </button>
 
               {/* Next */}
@@ -428,7 +426,7 @@ export function AboutContent({
                 className="about-gallery-next absolute -end-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-burgundy shadow-md transition-all duration-300 hover:scale-105 hover:border-burgundy hover:bg-burgundy hover:text-white md:flex lg:-end-5"
                 aria-label={ar ? "التالي" : "Next"}
               >
-                <ChevronRight className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
               </button>
 
               <AboutGallery
@@ -484,7 +482,7 @@ export function AboutContent({
 
                     {ar ? "تابعنا على إنستغرام" : "Follow on Instagram"}
 
-                    <ArrowRight className="ms-2 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+                    <DirectionalArrow variant="next" hoverShift="group" className="ms-2 h-3.5 w-3.5" />
                   </a>
                 </Button>
 

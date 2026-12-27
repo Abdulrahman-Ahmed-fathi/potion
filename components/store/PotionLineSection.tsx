@@ -5,13 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/routing";
 import {
   Sparkles,
-  ArrowRight,
-  ArrowLeft,
   Award,
   FlaskConical,
   MapPin,
   Check,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductCard } from "@/components/store/ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
 import { useLocale } from "next-intl";
@@ -30,8 +29,8 @@ export function PotionLineSection({
   const ar = useLocale() === "ar";
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [canScrollPrevious, setCanScrollPrevious] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const featuredProducts = products.slice(0, 8);
   const displayTitle = ar && title === "Crafted in Egypt with Global Standards"
@@ -74,17 +73,13 @@ export function PotionLineSection({
 
     const hasOverflow = maxScroll > 2;
 
-    setCanScrollLeft(
-      hasOverflow && (isRTL ? position < maxScroll - 2 : position > 2)
-    );
+    setCanScrollPrevious(hasOverflow && position > 2);
 
-    setCanScrollRight(
-      hasOverflow && (isRTL ? position > 2 : position < maxScroll - 2)
-    );
+    setCanScrollNext(hasOverflow && position < maxScroll - 2);
   }, []);
 
   // Move exactly one product card per click.
-  const scrollCarousel = useCallback((direction: "left" | "right") => {
+  const scrollCarousel = useCallback((direction: "previous" | "next") => {
     const carousel = carouselRef.current;
     if (!carousel) return;
 
@@ -94,11 +89,13 @@ export function PotionLineSection({
     const cardWidth = firstCard.getBoundingClientRect().width;
     const styles = getComputedStyle(carousel);
     const gap = parseFloat(styles.columnGap) || 0;
+    const rtl = styles.direction === "rtl";
 
     const distance = cardWidth + gap;
+    const multiplier = rtl ? -1 : 1;
 
     carousel.scrollBy({
-      left: direction === "left" ? -distance : distance,
+      left: direction === "next" ? distance * multiplier : -distance * multiplier,
       behavior: "smooth",
     });
   }, []);
@@ -177,7 +174,7 @@ export function PotionLineSection({
                 >
                   <span>{ar ? "اكتشف مجموعة POTION" : "Explore House Collection"}</span>
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
                 </Link>
 
                 <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
@@ -286,29 +283,27 @@ export function PotionLineSection({
           {/* Products Carousel */}
           <div className="relative">
 
-            {/* Desktop Previous - Physical Right */}
-            {canScrollRight && (
-              <button
-                type="button"
-                onClick={() => scrollCarousel("right")}
-              aria-label={ar ? "تصفح المنتجات التالية" : "Scroll products right"}
-                className="absolute -end-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
-              >
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              </button>
-            )}
+            {/* Desktop Previous */}
+            <button
+              type="button"
+              onClick={() => scrollCarousel("previous")}
+              disabled={!canScrollPrevious}
+              aria-label={ar ? "المنتجات السابقة" : "Previous products"}
+              className="absolute -start-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:flex"
+            >
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
+            </button>
 
-            {/* Desktop Next - Physical Left */}
-            {canScrollLeft && (
-              <button
-                type="button"
-                onClick={() => scrollCarousel("left")}
-              aria-label={ar ? "تصفح المنتجات السابقة" : "Scroll products left"}
-                className="absolute -start-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-            )}
+            {/* Desktop Next */}
+            <button
+              type="button"
+              onClick={() => scrollCarousel("next")}
+              disabled={!canScrollNext}
+              aria-label={ar ? "المنتجات التالية" : "Next products"}
+              className="absolute -end-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:flex"
+            >
+              <DirectionalArrow variant="next" className="h-5 w-5" />
+            </button>
 
             <div
               ref={carouselRef}
@@ -343,7 +338,7 @@ export function PotionLineSection({
             >
               <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
 
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
             </Link>
 
             <span className="h-px flex-1 bg-primary/30" />
