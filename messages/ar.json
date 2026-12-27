@@ -5,7 +5,7 @@
     "languageArabic": "العربية",
     "languageEnglish": "English",
     "switchLanguage": "تغيير اللغة",
-    "loading": "جاري التحميل...",
+    "loading": "جارٍ التحميل...",
     "errorGeneric": "حدث خطأ ما، يرجى المحاولة مرة أخرى.",
     "backToHome": "العودة للرئيسية",
     "search": "بحث",
@@ -40,7 +40,7 @@
       "mobileNavAria": "قائمة التنقل",
       "shopCategories": "تسوق حسب النوع",
       "brandsAndBundles": "العلامات والباقات",
-      "houseLine": "مجموعة POTION",
+      "houseLine": "تشكيلة POTION",
       "originalPartnerBrands": "علامات تجارية أصلية",
       "aboutPotion": "عن POTION"
     },
@@ -87,13 +87,13 @@
       "savedLabel": "وفرت:",
       "payOnDelivery": "المبلغ عند الاستلام",
       "payOnDeliveryExcl": "المبلغ عند الاستلام (دون رسوم التوصيل)",
-      "notReadyToTrack": "هل ترغب في التسوق قبل تتبع طلب؟"
+      "notReadyToTrack": "لم تُرسل طلبًا بعد؟ تصفّح منتجاتنا"
     },
     "footer": {
       "cashOnDelivery": "الدفع عند الاستلام فقط في جميع محافظات مصر",
       "madeInEgypt": "صُنع بفخر في مصر",
       "deliveredNationwide": "توصيل إلى جميع المحافظات",
-      "codBanner": "الدفع عند الاستلام في جميع محافظات مصر",
+      "codBanner": "الدفع عند الاستلام فقط في جميع محافظات مصر",
       "authenticBanner": "عطور أصلية 100% وحرفية متقنة",
       "defaultTagline": "عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من POTION.",
       "shopProducts": "تسوق المنتجات",
@@ -104,7 +104,7 @@
       "valueBundles": "باقات مميزة",
       "allProducts": "كل المنتجات",
       "brands": "العلامات التجارية",
-      "houseLine": "مجموعة POTION",
+      "houseLine": "تشكيلة POTION",
       "partnerBrandsDirectory": "دليل العلامات الشريكة",
       "trackYourOrder": "تتبع طلبك",
       "ourStory": "قصتنا وحرفيتنا",
@@ -132,7 +132,7 @@
     },
     "orderTimeline": {
       "cancelled": "تم إلغاء الطلب",
-      "placed": "تم الاستلام",
+      "placed": "تم تسجيل الطلب",
       "confirmed": "تم التأكيد",
       "processing": "قيد التجهيز",
       "shipped": "تم الشحن",
@@ -165,7 +165,7 @@
       "craftTitle": "حرفية POTION المصرية",
       "craftDescription": "عطور ومنتجات عناية مصنوعة بحرفية في مصر.",
       "deliveryTitle": "توصيل لجميع المحافظات",
-      "deliveryDescription": "توصيل سريع برسوم واضحة وتتبع مباشر لطلبك."
+      "deliveryDescription": "توصيل سريع برسوم واضحة وتحديثات على حالة طلبك."
     },
     "errors": {
       "tryAgain": "حاول مرة أخرى",
@@ -176,7 +176,7 @@
       "brandsTitle": "تعذر تحميل العلامات التجارية",
       "brandsDescription": "واجهنا مشكلة أثناء تحميل دليل العلامات التجارية. يرجى المحاولة مرة أخرى.",
       "bundlesTitle": "تعذر تحميل الباقات",
-      "bundlesDescription": "حدث خطأ أثناء تحميل المجموعات المختارة. يرجى المحاولة مرة أخرى.",
+      "bundlesDescription": "حدث خطأ أثناء تحميل الباقات المختارة. يرجى المحاولة مرة أخرى.",
       "productTitle": "تعذر تحميل المنتج",
       "productDescription": "واجهنا مشكلة أثناء عرض هذا المنتج. يرجى المحاولة مرة أخرى.",
       "productNotFoundTitle": "المنتج غير موجود",
@@ -185,8 +185,8 @@
       "productsDescription": "حدث خطأ أثناء تحميل الكتالوج. يرجى المحاولة مرة أخرى.",
       "genericTitle": "حدث خطأ ما",
       "genericDescription": "تعذر تحميل الصفحة حاليًا. يرجى المحاولة مرة أخرى أو التواصل مع دعم {brand} إذا استمرت المشكلة.",
-      "genericShortDescription": "تعذر تحميل الصفحة الآن، يرجى المحاولة مرة أخرى بعد قليل",
-      "globalDescription": "يرجى المحاولة مرة أخرى بعد قليل",
+      "genericShortDescription": "تعذر تحميل الصفحة الآن، يرجى المحاولة مرة أخرى بعد قليل.",
+      "globalDescription": "يرجى المحاولة مرة أخرى بعد قليل.",
       "notFoundTitle": "الصفحة غير موجودة",
       "notFoundDescription": "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها."
     },
@@ -276,7 +276,7 @@
     },
     "categories": {
       "eyebrow": "تصفح المنتجات",
-      "title": "المجموعات",
+      "title": "الأقسام",
       "piecesCount": "{count, plural, zero {0 منتج} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
       "previous": "الفئات السابقة",
       "next": "الفئات التالية",
@@ -1611,8 +1611,8 @@
       "UPLOAD_TOO_LARGE": "حجم الصورة يتجاوز الحد الأقصى المسموح به",
       "UPLOAD_EMPTY": "الملف المرفوع فارغ",
       "UPLOAD_FAILED": "تعذر رفع الصورة",
-      "USER_CREATE_FAILED": "تعذر إنشاء حساب المشرف",
-      "USER_UPDATE_FAILED": "تعذر تحديث حساب المشرف",
+      "USER_CREATE_FAILED": "تعذر إنشاء حساب الإدارة",
+      "USER_UPDATE_FAILED": "تعذر تحديث حساب الإدارة",
       "CANNOT_DISABLE_SELF": "لا يمكنك تعطيل حسابك الخاص.",
       "CANNOT_DEMOTE_LAST_OWNER": "لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط."
     }

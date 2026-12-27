@@ -13,7 +13,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | common.languageArabic | العربية | العربية |
 | common.languageEnglish | English | English |
 | common.switchLanguage | Switch language | تغيير اللغة |
-| common.loading | Loading... | جاري التحميل... |
+| common.loading | Loading... | جارٍ التحميل... |
 | common.errorGeneric | Something went wrong. Please try again. | حدث خطأ ما، يرجى المحاولة مرة أخرى. |
 | common.backToHome | Back to Home | العودة للرئيسية |
 | common.search | Search | بحث |
@@ -50,7 +50,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.nav.mobileNavAria | Mobile Navigation | قائمة التنقل |
 | store.nav.shopCategories | Shop Categories | تسوق حسب النوع |
 | store.nav.brandsAndBundles | Brands & Bundles | العلامات والباقات |
-| store.nav.houseLine | POTION House Line | مجموعة POTION |
+| store.nav.houseLine | POTION House Line | تشكيلة POTION |
 | store.nav.originalPartnerBrands | Original Partner Brands | علامات تجارية أصلية |
 | store.nav.aboutPotion | About POTION | عن POTION |
 
@@ -109,7 +109,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.orderStatus.savedLabel | Saved: | وفرت: |
 | store.orderStatus.payOnDelivery | Pay on delivery | المبلغ عند الاستلام |
 | store.orderStatus.payOnDeliveryExcl | Pay on delivery (excl. delivery) | المبلغ عند الاستلام (دون رسوم التوصيل) |
-| store.orderStatus.notReadyToTrack | Not ready to track an order yet? | هل ترغب في التسوق قبل تتبع طلب؟ |
+| store.orderStatus.notReadyToTrack | Not ready to track an order yet? | لم تُرسل طلبًا بعد؟ تصفّح منتجاتنا |
 
 ### store.footer
 
@@ -118,7 +118,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.footer.cashOnDelivery | Cash on delivery only across all Egyptian governorates | الدفع عند الاستلام فقط في جميع محافظات مصر |
 | store.footer.madeInEgypt | Made with pride in Egypt | صُنع بفخر في مصر |
 | store.footer.deliveredNationwide | Delivered nationwide | توصيل إلى جميع المحافظات |
-| store.footer.codBanner | Cash on delivery only across all Egyptian governorates | الدفع عند الاستلام في جميع محافظات مصر |
+| store.footer.codBanner | Cash on delivery only across all Egyptian governorates | الدفع عند الاستلام فقط في جميع محافظات مصر |
 | store.footer.authenticBanner | 100% Genuine Partner Fragrances & Artisanal Craftsmanship | عطور أصلية 100% وحرفية متقنة |
 | store.footer.defaultTagline | Original fragrances from acclaimed international partner houses alongside handcrafted Egyptian perfumes, skincare, and hair care by POTION. | عطور أصلية من علامات عالمية إلى جانب عطور ومنتجات عناية مصرية مصنوعة بحرفية من POTION. |
 | store.footer.shopProducts | Shop Products | تسوق المنتجات |
@@ -129,7 +129,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.footer.valueBundles | Value Bundles | باقات مميزة |
 | store.footer.allProducts | All Products | كل المنتجات |
 | store.footer.brands | Brands | العلامات التجارية |
-| store.footer.houseLine | POTION House Line | مجموعة POTION |
+| store.footer.houseLine | POTION House Line | تشكيلة POTION |
 | store.footer.partnerBrandsDirectory | Partner Brands Directory | دليل العلامات الشريكة |
 | store.footer.trackYourOrder | Track Your Order | تتبع طلبك |
 | store.footer.ourStory | Our Story & Craft | قصتنا وحرفيتنا |
@@ -166,7 +166,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | Key | English source | Arabic for review |
 | --- | --- | --- |
 | store.orderTimeline.cancelled | Cancelled | تم إلغاء الطلب |
-| store.orderTimeline.placed | Placed | تم الاستلام |
+| store.orderTimeline.placed | Placed | تم تسجيل الطلب |
 | store.orderTimeline.confirmed | Confirmed | تم التأكيد |
 | store.orderTimeline.processing | Processing | قيد التجهيز |
 | store.orderTimeline.shipped | Shipped | تم الشحن |
@@ -214,7 +214,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.trust.craftTitle | POTION Egyptian Craft | حرفية POTION المصرية |
 | store.trust.craftDescription | Handcrafted house perfumes, skincare & haircare formulated in Egypt. | عطور ومنتجات عناية مصنوعة بحرفية في مصر. |
 | store.trust.deliveryTitle | All Egypt Governorates | توصيل لجميع المحافظات |
-| store.trust.deliveryDescription | Fast delivery with fixed shipping rates and real-time SMS tracking. | توصيل سريع برسوم واضحة وتتبع مباشر لطلبك. |
+| store.trust.deliveryDescription | Fast delivery with fixed shipping rates and order status updates. | توصيل سريع برسوم واضحة وتحديثات على حالة طلبك. |
 
 ### store.errors
 
@@ -228,7 +228,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.errors.brandsTitle | Unable to load brands | تعذر تحميل العلامات التجارية |
 | store.errors.brandsDescription | We encountered an issue loading our brand directory. Please try again. | واجهنا مشكلة أثناء تحميل دليل العلامات التجارية. يرجى المحاولة مرة أخرى. |
 | store.errors.bundlesTitle | Unable to load bundles | تعذر تحميل الباقات |
-| store.errors.bundlesDescription | Something went wrong while retrieving our curated sets. Please try again. | حدث خطأ أثناء تحميل المجموعات المختارة. يرجى المحاولة مرة أخرى. |
+| store.errors.bundlesDescription | Something went wrong while retrieving our curated sets. Please try again. | حدث خطأ أثناء تحميل الباقات المختارة. يرجى المحاولة مرة أخرى. |
 | store.errors.productTitle | Unable to load product | تعذر تحميل المنتج |
 | store.errors.productDescription | We encountered an issue displaying this product. Please try again. | واجهنا مشكلة أثناء عرض هذا المنتج. يرجى المحاولة مرة أخرى. |
 | store.errors.productNotFoundTitle | Product Not Found | المنتج غير موجود |
@@ -237,8 +237,8 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.errors.productsDescription | Something went wrong while retrieving our catalog. Please try again. | حدث خطأ أثناء تحميل الكتالوج. يرجى المحاولة مرة أخرى. |
 | store.errors.genericTitle | Something went wrong | حدث خطأ ما |
 | store.errors.genericDescription | We couldn't load this page right now. This is usually temporary — please try again or contact {brand} support if it keeps happening. | تعذر تحميل الصفحة حاليًا. يرجى المحاولة مرة أخرى أو التواصل مع دعم {brand} إذا استمرت المشكلة. |
-| store.errors.genericShortDescription | We couldn't load this page right now. Please try again in a moment. | تعذر تحميل الصفحة الآن، يرجى المحاولة مرة أخرى بعد قليل |
-| store.errors.globalDescription | Please try again in a moment. | يرجى المحاولة مرة أخرى بعد قليل |
+| store.errors.genericShortDescription | We couldn't load this page right now. Please try again in a moment. | تعذر تحميل الصفحة الآن، يرجى المحاولة مرة أخرى بعد قليل. |
+| store.errors.globalDescription | Please try again in a moment. | يرجى المحاولة مرة أخرى بعد قليل. |
 | store.errors.notFoundTitle | Page Not Found | الصفحة غير موجودة |
 | store.errors.notFoundDescription | The page you are looking for does not exist or may have been moved. | الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. |
 
@@ -355,7 +355,7 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | Key | English source | Arabic for review |
 | --- | --- | --- |
 | store.categories.eyebrow | Browse Products | تصفح المنتجات |
-| store.categories.title | Collections | المجموعات |
+| store.categories.title | Collections | الأقسام |
 | store.categories.piecesCount | {count, plural, one {# Piece} other {# Pieces}} | {count, plural, zero {0 منتج} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}} |
 | store.categories.previous | Previous categories | الفئات السابقة |
 | store.categories.next | Next categories | الفئات التالية |
@@ -1775,8 +1775,8 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | admin.apiErrors.UPLOAD_TOO_LARGE | Image exceeds the maximum allowed size | حجم الصورة يتجاوز الحد الأقصى المسموح به |
 | admin.apiErrors.UPLOAD_EMPTY | Uploaded file is empty | الملف المرفوع فارغ |
 | admin.apiErrors.UPLOAD_FAILED | Failed to upload image | تعذر رفع الصورة |
-| admin.apiErrors.USER_CREATE_FAILED | Failed to create admin user | تعذر إنشاء حساب المشرف |
-| admin.apiErrors.USER_UPDATE_FAILED | Failed to update admin user | تعذر تحديث حساب المشرف |
+| admin.apiErrors.USER_CREATE_FAILED | Failed to create admin user | تعذر إنشاء حساب الإدارة |
+| admin.apiErrors.USER_UPDATE_FAILED | Failed to update admin user | تعذر تحديث حساب الإدارة |
 | admin.apiErrors.CANNOT_DISABLE_SELF | You cannot disable your own account. | لا يمكنك تعطيل حسابك الخاص. |
 | admin.apiErrors.CANNOT_DEMOTE_LAST_OWNER | Cannot disable or demote the last active OWNER. | لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط. |
 
@@ -1820,7 +1820,7 @@ Paired from the same expression (ternary, translation map, or `storeCopy` tuple)
 | components/store/FaqSection.tsx:map.questionAr | questionAr | ما هو خط إنتاج POTION الخاص؟ |
 | components/store/FaqSection.tsx:map.answerAr | answerAr | تصنع POTION خطها الحصري من العطور ومنتجات العناية بالبشرة والشعر والجسم في مصر بزيوت عطرية مستوردة ومكونات فعالة مختبرة لتقديم فخامة عالمية بأسعار عادلة. |
 | components/store/FaqSection.tsx:map.questionAr | questionAr | كيف تعمل الباقات وما نسبة التوفير؟ |
-| components/store/FaqSection.tsx:map.answerAr | answerAr | المجموعات هي باقات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا. |
+| components/store/FaqSection.tsx:map.answerAr | answerAr | الباقات المختارة هي مجموعات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا. |
 | components/store/FaqSection.tsx:map.questionAr | questionAr | هل يمكنني معاينة الطلب قبل الدفع؟ |
 | components/store/FaqSection.tsx:map.answerAr | answerAr | نعم، يمكنك معاينة الطرد عند الاستلام، وإذا ظهر أي تلف أو عدم مطابقة يمكنك رفض الشحنة فورًا دون دفع أي مبلغ. |
 | components/store/HeroSection.tsx:35 | Discover handcrafted Egyptian beauty and authentic international fragrances from world-class houses, packaged into exceptional value sets. Delivered to your doorstep with Cash on Delivery. | اكتشف منتجات الجمال المصرية المصنوعة بحرفية والعطور العالمية الأصلية من أرقى العلامات. مجموعات بقيمة استثنائية وتوصيل إلى باب منزلك مع الدفع عند الاستلام. |
@@ -1894,9 +1894,9 @@ The `email.*` keys are the shared source used by customer and owner email templa
 | email.whatsappOrder | Order number | رقم الطلب |
 | email.whatsappItems | Products | المنتجات |
 | email.whatsappShipping | Shipping fee | رسوم الشحن |
-| email.whatsappTotal | Amount due on delivery (Cash on Delivery) | المبلغ المستحق عند الاستلام (الدفع عند الاستلام) |
+| email.whatsappTotal | Amount due on delivery | المبلغ المستحق عند الاستلام |
 | email.whatsappAddress | Delivery address | عنوان التوصيل |
-| email.whatsappConfirm | Please reply to confirm your order so we can prepare and ship it soon. Thank you! | يرجى تأكيد الطلب بالرد على هذه الرسالة حتى نبدأ تجهيزه وشحنه إليك. شكرًا لك! |
+| email.whatsappConfirm | We will call you to confirm your order and delivery details before preparing and shipping it. Thank you! | نتصل بك لتأكيد الطلب وتفاصيل التوصيل قبل تجهيزه وشحنه. شكرًا لك! |
 | email.receivedSubject | Your {value2} order #{value1} is received | تم استلام طلبك رقم {value1} من {value2} |
 | email.ownerSubject | New order #{value1} - {value2} - {value3} EGP - {value4} | طلب جديد رقم {value1} - {value2} - {value3} جنيه - {value4} |
 | email.receivedTitle | Thank you for your order, {value1}! | شكرًا لطلبك يا {value1}! |
@@ -1921,7 +1921,7 @@ The `email.*` keys are the shared source used by customer and owner email templa
 | email.actionRequired | Action Required | إجراءات مطلوبة |
 | email.callToConfirm | Call the customer to confirm the order. | اتصل بالعميل لتأكيد الطلب. |
 | email.verifyAddress | Verify the delivery address. | تحقق من عنوان التوصيل. |
-| email.dispatch | Dispatch the parcel with the courier for cash on delivery. | أرسل الشحنة مع شركة التوصيل للدفع عند الاستلام. |
+| email.dispatch | Dispatch the parcel with the courier for cash on delivery. | أرسل الشحنة مع شركة الشحن للدفع عند الاستلام. |
 | email.needsConfirmation | Needs confirmation | بانتظار التأكيد |
 | email.courier | Courier | شركة الشحن |
 | email.trackingNumber | Tracking Number | رقم التتبع |

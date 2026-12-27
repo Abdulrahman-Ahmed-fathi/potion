@@ -51,7 +51,7 @@ const FAQS: FaqItem[] = [
     answer:
       "Bundles are curated multi-product sets (combining complementary perfumes or complete care routines). When buying a bundle, each item inside is discounted proportionally, guaranteeing that the total price is strictly lower than purchasing each item separately.",
     answerAr:
-      "المجموعات هي باقات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا.",
+      "الباقات المختارة هي مجموعات منتقاة تضم عدة منتجات متكاملة بخصم مضمون يجعل السعر الإجمالي أقل من شراء كل منتج منفردًا.",
   },
   {
     question: "Can I inspect my order before paying?",
