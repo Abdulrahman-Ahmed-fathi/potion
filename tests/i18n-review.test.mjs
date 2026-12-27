@@ -20,7 +20,7 @@ test("i18n review pairs English keys with their own Arabic values", () => {
   assert.equal(ar.store.filters.types.PERFUME, "العطور");
 
   assert.equal(en.store.orderTimeline.placed, "Placed");
-  assert.equal(ar.store.orderTimeline.placed, "تم الاستلام");
+  assert.equal(ar.store.orderTimeline.placed, "تم تسجيل الطلب");
 
   const governorates = fs.readFileSync(path.join(ROOT, "lib/i18n-content.ts"), "utf8");
   const governorateRows = extractInlinePairs(governorates, "lib/i18n-content.ts");
