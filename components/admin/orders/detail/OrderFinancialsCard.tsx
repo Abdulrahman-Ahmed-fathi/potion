@@ -83,7 +83,7 @@ export function OrderFinancialsCard({
                   step="0.01"
                   value={feeInput}
                   onChange={(e) => setFeeInput(e.target.value)}
-                  placeholder="EGP"
+                  placeholder={t("admin.ui.placeholders.egp")}
                   className="w-24 h-8 text-end rounded-lg text-xs"
                 />
                 <Button

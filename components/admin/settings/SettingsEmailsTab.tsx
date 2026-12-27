@@ -41,7 +41,7 @@ export function SettingsEmailsTab({
         <Input
           id="owner-notification-email"
           type="email"
-          placeholder="owner@potionstore.com (falls back to ADMIN_EMAIL)"
+          placeholder={t("admin.ui.placeholders.ownerNotificationEmail")}
           value={ownerNotificationEmail}
           onChange={(e) => onChangeOwnerEmail(e.target.value)}
         />

@@ -314,7 +314,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-name" className="text-ink text-xs font-medium">{t("admin.crud.brandNameEnglish")}</Label>
               <Input
                 id="brand-name"
-                placeholder="e.g. Musal Assaf, Abraq"
+                placeholder={t("admin.ui.placeholders.brandName")}
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
                 required
@@ -326,7 +326,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-slug" className="text-ink text-xs font-medium">{t("admin.crud.urlSlug")}</Label>
               <Input
                 id="brand-slug"
-                placeholder="e.g. musal-assaf"
+                placeholder={t("admin.ui.placeholders.brandSlug")}
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 required
@@ -336,7 +336,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
             <div className="space-y-2 md:col-span-2">
               <ImageUpload
-                label="Brand Logo"
+                label={t("admin.ui.labels.brandLogo")}
                 value={logoUrl}
                 onChange={setLogoUrl}
                 aspectClass="h-20 w-20"
@@ -344,7 +344,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             </div>
             <div className="space-y-2 md:col-span-2">
               <ImageUpload
-                label="Brand Cover Image (Hero Banner)"
+                label={t("admin.ui.labels.brandCover")}
                 value={coverImageUrl}
                 onChange={setCoverImageUrl}
                 aspectClass="h-24 w-48"
@@ -355,7 +355,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">{t("admin.crud.descriptionEnglish")}</Label>
               <Input
                 id="brand-desc"
-                placeholder="Short brand story or overview"
+                placeholder={t("admin.ui.placeholders.brandDescription")}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="border-line bg-canvas text-ink"
@@ -494,7 +494,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           </div>
                           <div className="md:col-span-2 space-y-1">
                             <ImageUpload
-                              label="Brand Logo"
+                              label={t("admin.ui.labels.brandLogo")}
                               value={editLogoUrl}
                               onChange={setEditLogoUrl}
                               aspectClass="h-20 w-20"
@@ -599,7 +599,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           onClick={() => moveOrder(idx, "up")}
                           disabled={idx === 0}
                           className="text-muted hover:text-ink disabled:opacity-20"
-                          title="Move Up"
+                          title={t("admin.ui.moveUpTitle")}
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -608,7 +608,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           onClick={() => moveOrder(idx, "down")}
                           disabled={idx === brands.length - 1}
                           className="text-muted hover:text-ink disabled:opacity-20"
-                          title="Move Down"
+                          title={t("admin.ui.moveDownTitle")}
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -678,7 +678,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           size="sm"
                           onClick={() => startEdit(b)}
                           className="h-8 w-8 p-0 text-muted hover:text-ink"
-                          title="Edit Brand"
+                          title={t("admin.ui.editBrandTitle")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </Button>
@@ -734,7 +734,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
       <MoveAndDeleteDialog
         open={Boolean(moveDeleteTarget)}
-        entityLabel="Brand"
+        entityLabel={t("admin.ui.brandEntity")}
         sourceName={moveDeleteTarget?.name || ""}
         productCount={moveDeleteTarget?.productCount || 0}
         targets={brands

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { findInlineLocaleTernaries } from "../scripts/i18n-report.mjs";
+import { findInlineLocaleTernaries, findHardcodedAttributes } from "../scripts/i18n-report.mjs";
 
 const ROOT = process.cwd();
 
@@ -13,6 +13,16 @@ test("no inline locale text ternaries remain in app/ or components/", () => {
     0,
     `Found ${hits.length} inline locale text ternaries:\n` +
       hits.map((h) => `  ${h.file}:${h.line}: ${h.text}`).join("\n")
+  );
+});
+
+test("no hard-coded English user-visible attributes remain in app/ or components/", () => {
+  const hits = findHardcodedAttributes(ROOT);
+  assert.equal(
+    hits.length,
+    0,
+    `Found ${hits.length} hard-coded English attributes:\n` +
+      hits.map((h) => `  ${h.file}:${h.line} [${h.attr}]: ${h.text}`).join("\n")
   );
 });
 

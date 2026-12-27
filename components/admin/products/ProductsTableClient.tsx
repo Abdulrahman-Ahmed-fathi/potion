@@ -293,7 +293,7 @@ export function ProductsTableClient({
           <TableHeader>
             <TableRow>
               <TableHead className="w-10">
-                <button type="button" onClick={toggleSelectAll} aria-label="Select all">
+                <button type="button" onClick={toggleSelectAll} aria-label={t("admin.ui.selectAllAria")}>
                   {selectedIds.size === products.length && products.length > 0 ? (
                     <CheckSquare className="h-4 w-4 text-primary" />
                   ) : (
@@ -451,7 +451,7 @@ export function ProductsTableClient({
                                 type="button"
                                 onClick={() => startQuickEdit(defaultVariant)}
                                 className="text-black/40 hover:text-primary"
-                                title="Quick edit price & stock"
+                                title={t("admin.ui.quickEditTitle")}
                               >
                                 <Edit2 className="h-3 w-3" />
                               </button>
@@ -511,7 +511,7 @@ export function ProductsTableClient({
                         <Link
                           href={`/admin/products/${product.id}/edit`}
                           className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
-                          title="Edit"
+                          title={t("admin.ui.editTitle")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </Link>
@@ -519,7 +519,7 @@ export function ProductsTableClient({
                           type="button"
                           onClick={() => handleDuplicate(product)}
                           className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
-                          title="Duplicate"
+                          title={t("admin.ui.duplicateTitle")}
                         >
                           <Copy className="h-4 w-4" />
                         </button>
@@ -528,7 +528,7 @@ export function ProductsTableClient({
                             type="button"
                             onClick={() => handleDelete(product)}
                             className="rounded-md p-1.5 text-black/60 hover:bg-red-50 hover:text-red-600"
-                            title="Delete"
+                            title={t("admin.ui.deleteTitle")}
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

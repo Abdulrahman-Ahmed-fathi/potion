@@ -496,7 +496,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 markDirty();
                 if (!initialData?.id) setValue("slug", slugOrFallback(e.target.value, "product"));
               }}
-              placeholder="e.g. Velvet Rose Eau de Parfum"
+              placeholder={t("admin.ui.placeholders.productName")}
             />
             {errors.name && <p className="text-xs text-red-500">{errors.name.message}</p>}
           </div>
@@ -525,7 +525,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 setSlugConflict(null);
                 markDirty();
               }}
-              placeholder="e.g. velvet-rose-edp"
+              placeholder={t("admin.ui.placeholders.productSlug")}
             />
             {errors.slug && <p className="text-xs text-red-500">{errors.slug.message}</p>}
             {slugConflict && (
@@ -601,7 +601,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 setValueAs: (v) => (v === "" || v === null || v === undefined || isNaN(Number(v)) ? undefined : Number(v)),
               })}
               onChange={(e) => { register("comparePrice").onChange(e); markDirty(); }}
-              placeholder="Crossed-out original price"
+              placeholder={t("admin.ui.placeholders.comparePrice")}
             />
           </div>
 
@@ -726,28 +726,28 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-black/60 hidden sm:inline">
-              Step {currentStep} of 4: {STEPS[currentStep - 1].label}
+              {t("admin.ui.productForm.stepOf", { step: currentStep, label: STEPS[currentStep - 1].label })}
             </span>
             {isDirty && (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
-                Unsaved changes
+                {t("admin.ui.productForm.unsavedChanges")}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2">
             {currentStep > 1 && (
               <Button type="button" variant="outline" size="sm" onClick={() => setCurrentStep(currentStep - 1)} className="gap-1">
-                <DirectionalArrow variant="prev" className="h-3.5 w-3.5" /> Back
+                <DirectionalArrow variant="prev" className="h-3.5 w-3.5" /> {t("admin.ui.productForm.back")}
               </Button>
             )}
             {currentStep < 4 && (
               <Button type="button" size="sm" onClick={() => setCurrentStep(currentStep + 1)} className="gap-1 bg-black text-white hover:bg-primary">
-                Next <DirectionalArrow variant="next" className="h-3.5 w-3.5" />
+                {t("admin.ui.productForm.next")} <DirectionalArrow variant="next" className="h-3.5 w-3.5" />
               </Button>
             )}
             <Button type="submit" size="sm" disabled={isSubmitting} className="gap-1.5 bg-primary text-white font-bold hover:bg-primary-hover shadow-luxury-sm">
               <Save className="h-3.5 w-3.5" />
-              {isSubmitting ? "Saving…" : initialData?.id ? "Update Product" : watch("isActive") ? "Publish Product" : "Save Draft"}
+              {isSubmitting ? t("admin.ui.productForm.saving") : initialData?.id ? t("admin.ui.productForm.updateProduct") : watch("isActive") ? t("admin.ui.productForm.publishProduct") : t("admin.ui.productForm.saveDraft")}
             </Button>
           </div>
         </div>

@@ -123,7 +123,7 @@ export function ImageUpload({
       {value ? (
         <div className="flex items-start gap-4">
           <div className={`relative overflow-hidden rounded-lg bg-stone-100 ${aspectClass}`}>
-            <SafeImage src={value} alt="Preview" fill className={imageClassName} sizes="200px" />
+            <SafeImage src={value} alt={t("admin.ui.previewAlt")} fill className={imageClassName} sizes="200px" />
           </div>
           <div className="flex flex-col gap-2">
             <Button

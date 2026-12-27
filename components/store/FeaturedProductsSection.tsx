@@ -7,7 +7,7 @@ import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Button } from "@/components/ui/button";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { storeCopy } from "@/lib/store-copy";
 
 const PER_PAGE = 4;
@@ -18,6 +18,7 @@ interface FeaturedProductsSectionProps {
 
 export function FeaturedProductsSection({ products }: FeaturedProductsSectionProps) {
   const locale = useLocale();
+  const tBest = useTranslations("store.bestSellers");
   const [page, setPage] = useState(0);
   const totalPages = Math.max(1, Math.ceil(products.length / PER_PAGE));
   const start = page * PER_PAGE;
@@ -59,7 +60,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
                 size="icon"
                 disabled={page === 0}
                 onClick={() => setPage((p) => p - 1)}
-                aria-label="Previous products"
+                aria-label={tBest("previous")}
               >
                 <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
               </Button>
@@ -86,7 +87,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
                 size="icon"
                 disabled={page >= totalPages - 1}
                 onClick={() => setPage((p) => p + 1)}
-                aria-label="Next products"
+                aria-label={tBest("next")}
               >
                 <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
               </Button>

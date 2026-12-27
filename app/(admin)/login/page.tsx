@@ -92,7 +92,7 @@ export default function LoginPage() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="admin@store.com"
+                  placeholder={t("admin.ui.placeholders.adminEmail")}
                   {...register("email")}
                   className="ps-10 pe-4 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />

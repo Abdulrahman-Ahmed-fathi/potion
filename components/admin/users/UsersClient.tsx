@@ -99,7 +99,7 @@ export function UsersClient({ currentUserId, initialUsers, uiLocale }: UsersClie
               dir="ltr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="staff@potionstore.com"
+              placeholder={t("admin.ui.placeholders.staffEmail")}
               required
             />
           </div>

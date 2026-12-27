@@ -458,7 +458,7 @@ export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) 
                       {b.isOwn && (
                         <span
                           className="absolute end-1 top-1 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary"
-                          title="POTION House Brand"
+                          title={tNav("houseLine")}
                         />
                       )}
 

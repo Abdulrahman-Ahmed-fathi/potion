@@ -23,7 +23,7 @@ interface PotionLineSectionProps {
 
 export function PotionLineSection({
   products,
-  title = "Crafted in Egypt with Global Standards",
+  title,
   storyText,
 }: PotionLineSectionProps) {
   const ar = useLocale() === "ar";
@@ -34,7 +34,7 @@ export function PotionLineSection({
   const [canScrollNext, setCanScrollNext] = useState(false);
 
   const featuredProducts = products.slice(0, 8);
-  const displayTitle = ar && title === "Crafted in Egypt with Global Standards"
+  const displayTitle = !title || (ar && title === "Crafted in Egypt with Global Standards")
     ? t("defaultTitle")
     : title;
 

@@ -57,7 +57,7 @@ export function OrderCustomerCard({
                 variant="outline"
                 asChild
                 className="h-8 px-2 rounded-lg border-line text-emerald-700 hover:bg-emerald-50"
-                title="Open WhatsApp chat"
+                title={t("admin.ui.openWhatsappTitle")}
               >
                 <a href={whatsappUrl || "#"} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-4 w-4" />
@@ -68,7 +68,7 @@ export function OrderCustomerCard({
                 variant="outline"
                 asChild
                 className="h-8 px-2 rounded-lg border-line text-blue-700 hover:bg-blue-50"
-                title="Call Phone"
+                title={t("admin.ui.callPhoneTitle")}
               >
                 <a href={`tel:${order.phone}`}>
                   <Phone className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function OrderCustomerCard({
               onClick={onResendEmail}
               disabled={actionLoading}
               className="h-6 px-2 text-[10px] rounded border-line"
-              title="Resend email"
+              title={t("admin.ui.resendEmailTitle")}
             >
               Resend
             </Button>

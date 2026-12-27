@@ -266,7 +266,7 @@ export function BundleBuilder({
             <Label className="text-xs font-semibold text-black">{t("admin.crud.selectPartner")}</Label>
             <Select value={selectedPartnerBrandId} onValueChange={handlePartnerBrandChange}>
               <SelectTrigger className="mt-1 bg-white">
-                <SelectValue placeholder="Choose a partner brand…" />
+                <SelectValue placeholder={t("admin.ui.placeholders.chooseBrand")} />
               </SelectTrigger>
               <SelectContent>
                 {partnerBrands.map((b) => (
@@ -300,7 +300,7 @@ export function BundleBuilder({
             <Label className="text-xs text-black/70">{t("admin.crud.selectProductSize")}</Label>
             <Select value={selectedVariantId} onValueChange={setSelectedVariantId}>
               <SelectTrigger className="bg-white">
-                <SelectValue placeholder="Choose a product variant…" />
+                <SelectValue placeholder={t("admin.ui.placeholders.chooseVariant")} />
               </SelectTrigger>
               <SelectContent className="max-h-64">
                 {filteredAvailableVariants.length === 0 ? (

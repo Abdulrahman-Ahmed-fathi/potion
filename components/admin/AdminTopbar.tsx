@@ -170,7 +170,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
           type="button"
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="rounded-xl p-2.5 transition-colors border border-line hover:bg-blush/30 text-ink/70 hover:text-primary"
-          aria-label="Logout"
+          aria-label={t("admin.ui.logoutAria")}
         >
           <LogOut className="h-5 w-5 rtl:-scale-x-100" />
         </button>

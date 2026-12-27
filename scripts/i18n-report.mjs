@@ -116,7 +116,41 @@ export function findInlineLocaleTernaries(rootDir = ROOT) {
   return hits;
 }
 
+export function findHardcodedAttributes(rootDir = ROOT) {
+  const hits = [];
+  const attrRe = /\b(title|placeholder|aria-label|alt|aria-describedby|label)\s*=\s*"([^"]*[A-Za-z]{2,}[^"]*)"/g;
+  const ALLOWED_ATTR_VALUES = new Set([
+    "Instagram",
+    "Facebook",
+    "WhatsApp",
+    "you@example.com",
+    "ORD-20260101-0001-ABC",
+    "POTION",
+  ]);
+  for (const dir of [path.join(rootDir, "app"), path.join(rootDir, "components")]) {
+    for (const file of walkTsx(dir)) {
+      const rel = path.relative(rootDir, file).replace(/\\/g, "/");
+      const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("//") || trimmed.startsWith("*")) return;
+        attrRe.lastIndex = 0;
+        let m;
+        while ((m = attrRe.exec(line)) !== null) {
+          const attr = m[1];
+          const val = m[2].trim();
+          if (ALLOWED_ATTR_VALUES.has(val)) continue;
+          if (val.startsWith("data:")) continue;
+          hits.push({ file: rel, line: idx + 1, attr, text: val.slice(0, 80) });
+        }
+      });
+    }
+  }
+  return hits;
+}
+
 const inlineTernaries = findInlineLocaleTernaries(ROOT);
+const hardcodedAttributes = findHardcodedAttributes(ROOT);
 
 console.log("=== i18n Report ===");
 console.log(`Total keys: en=${enMap.size}, ar=${arMap.size}`);
@@ -126,6 +160,10 @@ console.log(`Empty values: en=${emptyEn.length}, ar=${emptyAr.length}`);
 console.log(`Hard-coded Latin JSX strings in app/ & components/: ${hardcodedStrings.length}`);
 console.log(`Hard-coded Latin JSX strings in storefront: ${hardcodedStorefrontStrings.length}`);
 console.log(`Inline locale text ternaries in app/ & components/: ${inlineTernaries.length}`);
+console.log(`Hard-coded English attributes in app/ & components/: ${hardcodedAttributes.length}`);
+for (const item of hardcodedAttributes) {
+  console.log(`  ${item.file}:${item.line} [${item.attr}]: ${item.text}`);
+}
 for (const item of inlineTernaries) {
   console.log(`  ${item.file}:${item.line}: ${item.text}`);
 }

@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 export interface BreadcrumbItem {
   label: string;
@@ -23,6 +26,7 @@ export function PageHeader({
   actions,
   className,
 }: PageHeaderProps) {
+  const { t } = useAdminLocale();
   return (
     <div
       className={cn(
@@ -32,7 +36,7 @@ export function PageHeader({
     >
       <div className="space-y-1">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-1">
+          <nav aria-label={t("admin.ui.breadcrumbAria")} className="mb-1">
             <ol className="flex items-center gap-1.5 text-xs text-muted">
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;

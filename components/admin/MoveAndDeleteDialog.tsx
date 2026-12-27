@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -41,6 +42,7 @@ export function MoveAndDeleteDialog({
   onClose,
   onConfirmMoveDelete,
 }: MoveAndDeleteDialogProps) {
+  const { t } = useAdminLocale();
   const [targetId, setTargetId] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -61,22 +63,25 @@ export function MoveAndDeleteDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-amber-800">
             <AlertTriangle className="h-5 w-5 text-amber-600" />
-            Move Products Before Deleting {entityLabel}
+            {t("admin.ui.moveAndDelete.title", { entity: entityLabel })}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4 text-sm">
           <p className="text-ink/80">
-            <strong>{sourceName}</strong> still has <strong>{productCount}</strong> product
-            {productCount === 1 ? "" : "s"}. Choose another {entityLabel.toLowerCase()} to move them to before deleting:
+            {t("admin.ui.moveAndDelete.description", {
+              source: sourceName,
+              count: productCount,
+              entityLower: entityLabel.toLowerCase(),
+            })}
           </p>
           {targets.length === 0 ? (
             <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
-              No other {entityLabel.toLowerCase()} exists. Create another one first before deleting.
+              {t("admin.ui.moveAndDelete.noTargets", { entityLower: entityLabel.toLowerCase() })}
             </p>
           ) : (
             <Select value={targetId} onValueChange={setTargetId}>
               <SelectTrigger className="bg-white">
-                <SelectValue placeholder={`Move products to...`} />
+                <SelectValue placeholder={t("admin.ui.moveAndDelete.selectPlaceholder")} />
               </SelectTrigger>
               <SelectContent className="bg-white">
                 {targets.map((t) => (
@@ -89,7 +94,7 @@ export function MoveAndDeleteDialog({
           )}
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" size="sm" onClick={onClose}>
-              Cancel
+              {t("admin.ui.moveAndDelete.cancel")}
             </Button>
             <Button
               type="button"
@@ -98,7 +103,7 @@ export function MoveAndDeleteDialog({
               disabled={!targetId || submitting}
               onClick={handleConfirm}
             >
-              {submitting ? "Moving & Deleting..." : "Move Products & Delete"}
+              {submitting ? t("admin.ui.moveAndDelete.submitting") : t("admin.ui.moveAndDelete.confirm")}
             </Button>
           </div>
         </div>

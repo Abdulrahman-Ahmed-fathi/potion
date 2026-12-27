@@ -1408,6 +1408,101 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | admin.toasts.cartSyncFailed | We couldn't refresh your cart. Prices and availability are confirmed when you place the order. | تعذر تحديث السلة. تُؤكد الأسعار والتوفر عند إرسال الطلب. |
 | admin.toasts.cartMoreChanges | {count, plural, one {…and # more change to your cart.} other {…and # more changes to your cart.}} | {count, plural, zero {لا توجد تغييرات إضافية في السلة.} one {…وتغيير إضافي واحد في السلة.} two {…وتغييران إضافيان في السلة.} few {…و# تغييرات إضافية في السلة.} many {…و# تغييرًا إضافيًا في السلة.} other {…و# تغيير إضافي في السلة.}} |
 
+### admin.ui
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.ui.breadcrumbAria | Breadcrumb | مسار التنقل |
+| admin.ui.logoutAria | Logout | تسجيل الخروج |
+| admin.ui.previewAlt | Preview | معاينة |
+| admin.ui.removeImageTitle | Remove Image | إزالة الصورة |
+| admin.ui.moveLeftTitle | Move left | تحريك لليمين |
+| admin.ui.moveRightTitle | Move right | تحريك لليسار |
+| admin.ui.uploading | Uploading… | جارٍ الرفع… |
+| admin.ui.addImages | Add Images | إضافة صور |
+| admin.ui.upToLimit | Up to {limit} | بحد أقصى {limit} |
+| admin.ui.moveUpTitle | Move Up | تحريك لأعلى |
+| admin.ui.moveDownTitle | Move Down | تحريك لأسفل |
+| admin.ui.editTitle | Edit | تعديل |
+| admin.ui.duplicateTitle | Duplicate | نسخ |
+| admin.ui.deleteTitle | Delete | حذف |
+| admin.ui.selectAllAria | Select all | تحديد الكل |
+| admin.ui.quickEditTitle | Quick edit price & stock | تعديل سريع للسعر والمخزون |
+| admin.ui.copyOrderNumber | Copy order number | نسخ رقم الطلب |
+| admin.ui.feeNotRecordedTitle | Delivery fee not yet recorded for this order | لم يتم تسجيل رسوم التوصيل لهذا الطلب بعد |
+| admin.ui.callCustomerTitle | Call customer | اتصال بالعميل |
+| admin.ui.callPhoneTitle | Call Phone | اتصال هاتفي |
+| admin.ui.whatsappCustomerTitle | Message customer on WhatsApp | مراسلة العميل عبر واتساب |
+| admin.ui.openWhatsappTitle | Open WhatsApp chat | فتح محادثة واتساب |
+| admin.ui.resendEmailTitle | Resend email | إعادة إرسال البريد |
+| admin.ui.viewOrderDetailsTitle | View order details | عرض تفاصيل الطلب |
+| admin.ui.whatsappAria | WhatsApp | واتساب |
+| admin.ui.callAria | Call | اتصال |
+| admin.ui.editBrandTitle | Edit Brand | تعديل العلامة |
+| admin.ui.brandEntity | Brand | العلامة التجارية |
+| admin.ui.categoryEntity | Category | الفئة |
+| admin.ui.placeholders.adminEmail | admin@store.com | admin@store.com |
+| admin.ui.placeholders.staffEmail | staff@potionstore.com | staff@potionstore.com |
+| admin.ui.placeholders.ownerNotificationEmail | owner@potionstore.com (falls back to ADMIN_EMAIL) | owner@potionstore.com (الافتراضي ADMIN_EMAIL) |
+| admin.ui.placeholders.brandName | e.g. Musal Assaf, Abraq | مثال: Musal Assaf، Abraq |
+| admin.ui.placeholders.brandSlug | e.g. musal-assaf | مثال: musal-assaf |
+| admin.ui.placeholders.brandDescription | Short brand story or overview | نبذة قصيرة عن العلامة التجارية |
+| admin.ui.placeholders.categoryName | Category name | اسم الفئة |
+| admin.ui.placeholders.englishLabel | English | بالإنجليزية |
+| admin.ui.placeholders.courierName | e.g. Bosta, Aramex | مثال: بوسطة، أرامكس |
+| admin.ui.placeholders.trackingNumber | e.g. TRK-123456 | مثال: TRK-123456 |
+| admin.ui.placeholders.egp | EGP | ج.م |
+| admin.ui.placeholders.internalNote | Append internal note... | أضف ملاحظة داخلية... |
+| admin.ui.placeholders.concentration | e.g. Eau de Parfum, Extrait | مثال: أو دو بارفان، إكستريت |
+| admin.ui.placeholders.fragranceFamily | e.g. Oriental Woody, Citrus Floral | مثال: شرقي خشبي، حمضي زهري |
+| admin.ui.placeholders.topNotes | e.g. Bergamot, Pink Pepper, Saffron | مثال: برغموت، فلفل وردي، زعفران |
+| admin.ui.placeholders.heartNotes | e.g. Damascus Rose, Oud, Jasmine | مثال: ورد دمشقي، عود، ياسمين |
+| admin.ui.placeholders.baseNotes | e.g. Amber, Sandalwood, Vanilla, Musk | مثال: عنبر، خشب الصندل، فانيليا، مسك |
+| admin.ui.placeholders.skinType | e.g. All skin types, Sensitive, Dry | مثال: جميع أنواع البشرة، الحساسة، الجافة |
+| admin.ui.placeholders.keyIngredients | e.g. Hyaluronic Acid, Niacinamide | مثال: حمض الهيالورونيك، نياسيناميد |
+| admin.ui.placeholders.howToUse | e.g. Apply morning and evening to cleansed skin… | مثال: يوضع صباحًا ومساءً على بشرة نظيفة… |
+| admin.ui.placeholders.variantSize | e.g. 50ml, 100ml, 250ml | مثال: 50ml، 100ml، 250ml |
+| admin.ui.placeholders.price | Price | السعر |
+| admin.ui.placeholders.stock | Stock | المخزون |
+| admin.ui.placeholders.heroTitle | e.g. Mastercrafted Perfumes & Care | مثال: عطور فاخرة ومنتجات عناية |
+| admin.ui.placeholders.heroSubtitle | e.g. Original partner fragrances and our exclusive house-manufactured collection. | مثال: عطور أصلية من شركائنا ومجموعتنا المصنوعة بحرفية. |
+| admin.ui.placeholders.heroPrimaryCta | Shop Products | تسوق المنتجات |
+| admin.ui.placeholders.heroSecondaryCta | View Bundles | عرض الباقات |
+| admin.ui.placeholders.heroPrimaryLink | /products | /products |
+| admin.ui.placeholders.heroSecondaryLink | /bundles | /bundles |
+| admin.ui.placeholders.trustTitle | e.g. Cash on Delivery | مثال: الدفع عند الاستلام |
+| admin.ui.placeholders.trustDescription | e.g. Pay when your order arrives | مثال: ادفع نقدًا عند وصول طلبك |
+| admin.ui.placeholders.storyTitle | e.g. Crafted in Egypt with Global Standards | مثال: صناعة مصرية بمعايير عالمية |
+| admin.ui.placeholders.storyText | Explain POTION's manufacturing promise, olfactory mastery, and original partner offerings… | اشرح التزام POTION بالجودة، وفن صناعة العطور، والعلامات الشريكة الأصلية… |
+| admin.ui.placeholders.chooseBrand | Choose a partner brand… | اختر علامة شريكة… |
+| admin.ui.placeholders.chooseVariant | Choose a product variant… | اختر حجم المنتج… |
+| admin.ui.placeholders.productName | e.g. Velvet Rose Eau de Parfum | مثال: Velvet Rose Eau de Parfum |
+| admin.ui.placeholders.productSlug | e.g. velvet-rose-edp | مثال: velvet-rose-edp |
+| admin.ui.placeholders.comparePrice | Crossed-out original price | السعر الأصلي قبل الخصم |
+| admin.ui.placeholders.shippingBulk | e.g. 60 | مثال: 60 |
+| admin.ui.labels.brandLogo | Brand Logo | شعار العلامة |
+| admin.ui.labels.brandCover | Brand Cover Image (Hero Banner) | صورة غلاف العلامة (البانر الرئيسي) |
+| admin.ui.labels.categoryImage | Category Image | صورة الفئة |
+| admin.ui.labels.heroBackground | Hero Background Photography | صورة خلفية الواجهة الرئيسية |
+| admin.ui.labels.primaryLogo | Primary Logo (Header & Storefront) | الشعار الأساسي (الهيدر والمتجر) |
+| admin.ui.labels.lightLogo | Light Logo (Footer & Admin Sidebar) | الشعار الفاتح (التذييل ولوحة الإدارة) |
+| admin.ui.labels.favicon | Favicon (Browser Tab Icon - Optional) | أيقونة المتصفح (اختياري) |
+| admin.ui.productForm.stepOf | Step {step} of 4: {label} | الخطوة {step} من 4: {label} |
+| admin.ui.productForm.unsavedChanges | Unsaved changes | تغييرات غير محفوظة |
+| admin.ui.productForm.back | Back | السابق |
+| admin.ui.productForm.next | Next | التالي |
+| admin.ui.productForm.saving | Saving… | جارٍ الحفظ… |
+| admin.ui.productForm.updateProduct | Update Product | تحديث المنتج |
+| admin.ui.productForm.publishProduct | Publish Product | نشر المنتج |
+| admin.ui.productForm.saveDraft | Save Draft | حفظ كمسودة |
+| admin.ui.moveAndDelete.title | Move Products Before Deleting {entity} | نقل المنتجات قبل حذف {entity} |
+| admin.ui.moveAndDelete.description | {source} still has {count, plural, one {# product} other {# products}}. Choose another {entityLower} to move them to before deleting: | لا يزال لدى {source} {count, plural, zero {0 منتج} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}. اختر {entityLower} أخرى لنقلها قبل الحذف: |
+| admin.ui.moveAndDelete.noTargets | No other {entityLower} exists. Create another one first before deleting. | لا توجد {entityLower} أخرى. أنشئ واحدة أخرى أولًا قبل الحذف. |
+| admin.ui.moveAndDelete.selectPlaceholder | Move products to... | نقل المنتجات إلى... |
+| admin.ui.moveAndDelete.cancel | Cancel | إلغاء |
+| admin.ui.moveAndDelete.submitting | Moving & Deleting... | جارٍ النقل والحذف... |
+| admin.ui.moveAndDelete.confirm | Move Products & Delete | نقل المنتجات والحذف |
+
 ### emails
 
 | Key | English source | Arabic for review |

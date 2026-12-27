@@ -167,7 +167,7 @@ export function ProductVariantsStep({
                   <Input
                     value={v.size}
                     onChange={(e) => onUpdateVariant(idx, { size: e.target.value })}
-                    placeholder="e.g. 50ml, 100ml, 250ml"
+                    placeholder={t("admin.ui.placeholders.variantSize")}
                   />
                 </div>
 
@@ -181,7 +181,7 @@ export function ProductVariantsStep({
                     onChange={(e) =>
                       onUpdateVariant(idx, { price: parseFloat(e.target.value) || 0 })
                     }
-                    placeholder="Price"
+                    placeholder={t("admin.ui.placeholders.price")}
                   />
                 </div>
 
@@ -194,7 +194,7 @@ export function ProductVariantsStep({
                     onChange={(e) =>
                       onUpdateVariant(idx, { stock: parseInt(e.target.value, 10) || 0 })
                     }
-                    placeholder="Stock"
+                    placeholder={t("admin.ui.placeholders.stock")}
                   />
                 </div>
 

@@ -166,8 +166,8 @@ export function OrdersTable({
                           type="button"
                           onClick={() => copyOrderNumber(order.orderNumber, order.id)}
                           className="p-1 text-muted hover:text-primary rounded"
-                          title="Copy order number"
-                          aria-label="Copy order number"
+                          title={t("admin.ui.copyOrderNumber")}
+                          aria-label={t("admin.ui.copyOrderNumber")}
                         >
                           {isCopied ? (
                             <Check className="h-3.5 w-3.5 text-green-600" />
@@ -229,7 +229,7 @@ export function OrdersTable({
                         {order.shippingFeeMissing && (
                           <span
                             className="inline-flex text-amber-600 cursor-help"
-                            title="Delivery fee not yet recorded for this order"
+                            title={t("admin.ui.feeNotRecordedTitle")}
                           >
                             <AlertTriangle className="h-4 w-4" />
                           </span>
@@ -260,8 +260,8 @@ export function OrdersTable({
                         <a
                           href={`tel:${order.phone}`}
                           className="p-2 text-muted hover:text-primary hover:bg-blush/30 rounded-xl border border-line"
-                          title="Call customer"
-                          aria-label={`Call ${order.firstName}`}
+                          title={t("admin.ui.callCustomerTitle")}
+                          aria-label={`${t("admin.ui.callAria")} ${order.firstName}`}
                         >
                           <Phone className="h-3.5 w-3.5" />
                         </a>
@@ -273,8 +273,8 @@ export function OrdersTable({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-2 text-green-600 hover:bg-green-50 rounded-xl border border-green-200"
-                            title="Message customer on WhatsApp"
-                            aria-label={`WhatsApp ${order.firstName}`}
+                            title={t("admin.ui.whatsappCustomerTitle")}
+                            aria-label={`${t("admin.ui.whatsappAria")} ${order.firstName}`}
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
                           </a>
@@ -284,8 +284,8 @@ export function OrdersTable({
                         <Link
                           href={`/admin/orders/${order.id}`}
                           className="p-2 text-ink/70 hover:text-primary hover:bg-blush/30 rounded-xl border border-line"
-                          title="View order details"
-                          aria-label={`View order ${order.orderNumber}`}
+                          title={t("admin.ui.viewOrderDetailsTitle")}
+                          aria-label={`${t("admin.ui.viewOrderDetailsTitle")} ${order.orderNumber}`}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </Link>
@@ -334,7 +334,7 @@ export function OrdersTable({
                     type="button"
                     onClick={() => copyOrderNumber(order.orderNumber, order.id)}
                     className="p-1 text-muted hover:text-primary"
-                    aria-label="Copy order number"
+                    aria-label={t("admin.ui.copyOrderNumber")}
                   >
                     {isCopied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
@@ -368,7 +368,7 @@ export function OrdersTable({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2 text-green-600 bg-green-50 rounded-xl border border-green-200"
-                      aria-label="WhatsApp"
+                      aria-label={t("admin.ui.whatsappAria")}
                     >
                       <MessageCircle className="h-4 w-4" />
                     </a>
@@ -376,7 +376,7 @@ export function OrdersTable({
                   <a
                     href={`tel:${order.phone}`}
                     className="p-2 text-ink/70 bg-canvas rounded-xl border border-line"
-                    aria-label="Call"
+                    aria-label={t("admin.ui.callAria")}
                   >
                     <Phone className="h-4 w-4" />
                   </a>

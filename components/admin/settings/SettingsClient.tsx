@@ -460,7 +460,7 @@ export default function AdminSettingsPage() {
                       onClick={() => moveSection(idx, "up")}
                       disabled={idx === 0}
                       className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
-                      title="Move Up"
+                      title={t("admin.ui.moveUpTitle")}
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -469,7 +469,7 @@ export default function AdminSettingsPage() {
                       onClick={() => moveSection(idx, "down")}
                       disabled={idx === form.homepageSections.length - 1}
                       className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
-                      title="Move Down"
+                      title={t("admin.ui.moveDownTitle")}
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -531,7 +531,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroTitle}
               onChange={(e) => update("heroTitle", e.target.value)}
-              placeholder="e.g. Mastercrafted Perfumes & Care"
+              placeholder={t("admin.ui.placeholders.heroTitle")}
             />
           </div>
 
@@ -547,7 +547,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSubtitle}
               onChange={(e) => update("heroSubtitle", e.target.value)}
-              placeholder="e.g. Original partner fragrances and our exclusive house-manufactured collection."
+              placeholder={t("admin.ui.placeholders.heroSubtitle")}
             />
           </div>
 
@@ -563,7 +563,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroPrimaryCtaText}
               onChange={(e) => update("heroPrimaryCtaText", e.target.value)}
-              placeholder="Shop Products"
+              placeholder={t("admin.ui.placeholders.heroPrimaryCta")}
             />
           </div>
 
@@ -579,7 +579,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroPrimaryCtaLink}
               onChange={(e) => update("heroPrimaryCtaLink", e.target.value)}
-              placeholder="/products"
+              placeholder={t("admin.ui.placeholders.heroPrimaryLink")}
             />
           </div>
 
@@ -588,7 +588,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSecondaryCtaText}
               onChange={(e) => update("heroSecondaryCtaText", e.target.value)}
-              placeholder="View Bundles"
+              placeholder={t("admin.ui.placeholders.heroSecondaryCta")}
             />
           </div>
 
@@ -604,13 +604,13 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSecondaryCtaLink}
               onChange={(e) => update("heroSecondaryCtaLink", e.target.value)}
-              placeholder="/bundles"
+              placeholder={t("admin.ui.placeholders.heroSecondaryLink")}
             />
           </div>
 
           <div className="md:col-span-2 space-y-2 pt-2">
             <ImageUpload
-              label="Hero Background Photography"
+              label={t("admin.ui.labels.heroBackground")}
               value={form.heroImageUrl}
               onChange={(path) => update("heroImageUrl", path)}
               aspectClass="aspect-[16/9] w-full max-w-md"
@@ -653,7 +653,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={item.title}
                   onChange={(e) => updateTrustItem(idx, { title: e.target.value })}
-                  placeholder="e.g. Cash on Delivery"
+                  placeholder={t("admin.ui.placeholders.trustTitle")}
                   className="bg-white text-xs h-8"
                 />
               </div>
@@ -663,7 +663,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={item.description}
                   onChange={(e) => updateTrustItem(idx, { description: e.target.value })}
-                  placeholder="e.g. Pay when your order arrives"
+                  placeholder={t("admin.ui.placeholders.trustDescription")}
                   className="bg-white text-xs h-8"
                 />
               </div>
@@ -790,7 +790,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.brandStoryTitle}
               onChange={(e) => update("brandStoryTitle", e.target.value)}
-              placeholder="e.g. Crafted in Egypt with Global Standards"
+              placeholder={t("admin.ui.placeholders.storyTitle")}
               className="mt-1"
             />
           </div>
@@ -807,7 +807,7 @@ export default function AdminSettingsPage() {
               rows={4}
               value={form.brandStoryText}
               onChange={(e) => update("brandStoryText", e.target.value)}
-              placeholder="Explain POTION's manufacturing promise, olfactory mastery, and original partner offerings…"
+              placeholder={t("admin.ui.placeholders.storyText")}
               className="mt-1"
             />
           </div>
@@ -832,7 +832,7 @@ export default function AdminSettingsPage() {
           {/* Main Logo */}
           <div className="space-y-2">
             <ImageUpload
-              label="Primary Logo (Header & Storefront)"
+              label={t("admin.ui.labels.primaryLogo")}
               value={form.logoUrl}
               onChange={(path) => update("logoUrl", path)}
               onUploadSuccess={({ path, width, height }) => {
@@ -850,7 +850,7 @@ export default function AdminSettingsPage() {
           {/* Light Logo */}
           <div className="space-y-2">
             <ImageUpload
-              label="Light Logo (Footer & Admin Sidebar)"
+              label={t("admin.ui.labels.lightLogo")}
               value={form.logoLightUrl}
               onChange={(path) => update("logoLightUrl", path)}
               helperText="White/light monochrome version for burgundy backgrounds. If omitted, primary logo on a light badge is shown."
@@ -864,7 +864,7 @@ export default function AdminSettingsPage() {
         {/* Favicon */}
         <div className="pt-2">
           <ImageUpload
-            label="Favicon (Browser Tab Icon - Optional)"
+            label={t("admin.ui.labels.favicon")}
             value={form.faviconUrl}
             onChange={(path) => update("faviconUrl", path)}
             helperText="Square 32x32 or 64x64 PNG or WebP icon. Max 4MB."
