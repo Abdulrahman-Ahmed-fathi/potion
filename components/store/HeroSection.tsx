@@ -6,7 +6,7 @@ import { SafeImage } from "@/components/store/SafeImage";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { SiteSettings } from "@prisma/client";
 import { BRAND_NAME } from "@/lib/brand";
 import { localized } from "@/lib/i18n-content";
@@ -19,17 +19,18 @@ export function HeroSection({ settings }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const locale = useLocale();
   const ar = locale === "ar";
+  const t = useTranslations("store.hero");
 
   const hasImage = !!settings.heroImageUrl;
 
-  const primaryText = (ar ? settings.heroPrimaryCtaTextAr : settings.heroPrimaryCtaText)?.trim() || (ar ? "تسوق المنتجات" : "Shop Products");
+  const primaryText = (ar ? settings.heroPrimaryCtaTextAr : settings.heroPrimaryCtaText)?.trim() || t("defaultPrimaryCta");
   const primaryLink = settings.heroPrimaryCtaLink || "/products";
 
-  const secondaryText = (ar ? settings.heroSecondaryCtaTextAr : settings.heroSecondaryCtaText)?.trim() || (ar ? "اكتشف الباقات" : "View Bundles");
+  const secondaryText = (ar ? settings.heroSecondaryCtaTextAr : settings.heroSecondaryCtaText)?.trim() || t("defaultSecondaryCta");
   const secondaryLink = settings.heroSecondaryCtaLink || "/bundles";
 
   const storeName = localized(settings, "storeName", locale) || BRAND_NAME;
-  const heroTitle = (ar ? settings.heroTitleAr : settings.heroTitle)?.trim() || (ar ? "عطور فاخرة وعناية وباقات مختارة" : "Luxury Perfumes, Care & Curated Bundles");
+  const heroTitle = (ar ? settings.heroTitleAr : settings.heroTitle)?.trim() || t("defaultTitle");
   const heroSubtitle = (ar ? settings.heroSubtitleAr : settings.heroSubtitle)?.trim() || "";
   const defaultSubtitle = ar
     ? "اكتشف منتجات الجمال المصرية المصنوعة بحرفية والعطور العالمية الأصلية من أرقى العلامات. مجموعات بقيمة استثنائية وتوصيل إلى باب منزلك مع الدفع عند الاستلام."
@@ -65,7 +66,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <Sparkles className="h-3.5 w-3.5 text-primary" />
 
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-[11px]">
-                {ar ? `${storeName} — عطور مصرية وعلامات عالمية أصلية` : `${storeName} Egyptian House & Original Brands`}
+                {t("subtitle", { storeName })}
               </span>
             </motion.div>
 
@@ -89,7 +90,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <span className="h-[2px] w-12 bg-burgundy" />
 
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                {ar ? "فن الجمال والعطور" : "The Art of Beauty & Fragrance"}
+                {t("badge")}
               </span>
             </motion.div>
 
@@ -191,7 +192,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                         </p>
 
                         <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-                          {ar ? "عطور أصلية وعناية مصرية" : "Authentic Fragrances & Egyptian Care"}
+                          {t("cardTag")}
                         </p>
                       </div>
                     </div>
@@ -208,7 +209,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             {/* Bottom Decorative Label */}
             <div className="relative z-10 mt-5 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted sm:text-[10px]">
               <span className="h-px w-8 bg-primary/40" />
-              <span>{ar ? "جمال صُنع بعناية" : "Beauty, Crafted with Purpose"}</span>
+              <span>{t("cardCaption")}</span>
               <span className="h-px w-8 bg-primary/40" />
             </div>
 

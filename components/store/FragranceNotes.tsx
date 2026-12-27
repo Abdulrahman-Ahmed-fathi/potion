@@ -1,23 +1,23 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 interface FragranceNotesProps {
   notes: { top: string[]; heart: string[]; base: string[] };
 }
 
 export function FragranceNotes({ notes }: FragranceNotesProps) {
-  const ar = useLocale() === "ar";
+  const t = useTranslations("store.fragranceNotes");
   const layers = [
-    { label: ar ? "مقدمة العطر" : "Top Notes", items: notes.top },
+    { label: t("top"), items: notes.top },
     // Heart notes are optional: only shown when the owner filled them in.
-    ...(notes.heart.length > 0 ? [{ label: ar ? "قلب العطر" : "Heart Notes", items: notes.heart }] : []),
-    { label: ar ? "قاعدة العطر" : "Base Notes", items: notes.base },
+    ...(notes.heart.length > 0 ? [{ label: t("heart"), items: notes.heart }] : []),
+    { label: t("base"), items: notes.base },
   ];
 
   return (
     <div className="space-y-4">
-      <h3 className="font-body text-xl">{ar ? "مكونات العطر" : "Product Notes"}</h3>
+      <h3 className="font-body text-xl">{t("title")}</h3>
       <div className="space-y-3">
         {layers.map((layer, i) => (
           <div

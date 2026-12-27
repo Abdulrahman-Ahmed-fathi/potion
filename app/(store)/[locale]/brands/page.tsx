@@ -1,5 +1,5 @@
 
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localized } from "@/lib/i18n-content";
 import { Link } from "@/i18n/routing";
 import { getBrands } from "@/lib/data";
@@ -22,8 +22,9 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
-  const title = ar ? "العلامات التجارية" : "Brands";
-  const description = ar ? "اكتشف مجموعات POTION وعلامات العطور الأصلية المعتمدة." : `Explore ${BRAND_NAME} house collections and our authorized original partner fragrance houses.`;
+  const t = await getTranslations({ locale: params.locale, namespace: "store.brandsPage" });
+  const title = t("metaTitle");
+  const description = t("metaDescription", { brand: BRAND_NAME });
   const path = "/brands";
   return {
     title, description,
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 export default async function BrandsPage({ params }: { params: { locale: string } }) {
   setRequestLocale(params.locale);
   const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.brandsPage" });
   const brands = await getBrands({ activeOnly: true });
 
   const ownBrand = brands.find((b) => b.isOwn) || {
@@ -86,33 +88,33 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
                 <Gem className="h-3.5 w-3.5" />
-                {ar ? "دليل علامات POTION" : "The Potion Brand Directory"}
+                {t("eyebrow")}
               </div>
 
               <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
-                {ar ? "اكتشف" : "Discover"}
+                {t("heroTitleStart")}
                 <br />
                 <span className="text-primary">
-                  {ar ? "علامات استثنائية." : "Exceptional Brands."}
+                  {t("heroTitleHighlight")}
                 </span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                {ar ? "اكتشف مجموعة POTION المميزة إلى جانب علامات العطور العالمية والإقليمية المختارة بعناية." : "Explore our signature house collection alongside a carefully curated selection of prestigious international and regional fragrance houses."}
+                {t("heroSubtitle")}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-medium text-muted">
 
                 <span className="inline-flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-primary" />
-                  {ar ? "مجموعات مختارة بعناية" : "Carefully Curated Collections"}
+                  {t("pill1")}
                 </span>
 
                 <span className="hidden h-4 w-px bg-line sm:block" />
 
                 <span className="inline-flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-primary" />
-                  {ar ? "عالم من الجمال" : "A World of Beauty"}
+                  {t("pill2")}
                 </span>
 
               </div>
@@ -132,7 +134,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                 </span>
 
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
-                  {ar ? "علامات مميزة" : "Featured Houses"}
+                  {t("featuredHouses")}
                 </span>
               </div>
 
@@ -154,16 +156,16 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                {ar ? "المجموعة المميزة" : "The Signature Collection"}
+                {t("signatureCollection")}
               </span>
 
               <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
-                {ar ? "علامة POTION" : "Our House Brand"}
+                {t("ourHouseBrand")}
               </h2>
             </div>
 
             <span className="rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-              {ar ? `حصرية لدى ${BRAND_NAME}` : `Exclusive to ${BRAND_NAME}`}
+              {t("exclusiveTo", { brand: BRAND_NAME })}
             </span>
 
           </div>
@@ -196,19 +198,18 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
                 <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.17em] text-white/90">
                   <Sparkles className="h-3.5 w-3.5" />
-                  {ar ? "مجموعة POTION المميزة" : "Our Signature House Line"}
+                  {t("houseLineTitle")}
                 </div>
 
                 <h2 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
                   {localized(ownBrand, "name", params.locale)}
                   <span className="mt-1 block text-2xl font-normal italic text-white/60 sm:text-3xl">
-                    {ar ? "المجموعة المميزة" : "Signature Collection"}
+                    {t("signatureCollection")}
                   </span>
                 </h2>
 
                 <p className="mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
-                  {localized(ownBrand, "description", params.locale) ||
-                    (ar ? "عطور مصنوعة بحرفية، وسيروم فعال للعناية بالبشرة، وتركيبات مغذية للشعر والجسم، صُممت وعُبئت بخبرة مصرية." : "Handcrafted perfumes, active skincare serums, and nourishing hair & body formulations, designed and bottled with Egyptian craftsmanship.")}
+                  {localized(ownBrand, "description", params.locale) || t("houseLineFallback")}
                 </p>
 
                 {/* Features */}
@@ -216,12 +217,12 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
                     <ShieldCheck className="h-4 w-4 text-white/80" />
-                    {ar ? "مجموعة POTION" : "In-House Collection"}
+                    {t("inHouseCollection")}
                   </span>
 
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-[10px] font-medium text-white/90">
                     <Package className="h-4 w-4 text-white/80" />
-                    {ownBrand._count.products} {ar ? "منتج" : "Products"}
+                    {t("productsCount", { count: ownBrand._count.products })}
                   </span>
 
                 </div>
@@ -233,7 +234,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                     href={`/brands/${ownBrand.slug}`}
                     className="group/button inline-flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-xs font-bold text-burgundy transition-all duration-300 hover:bg-blush hover:shadow-lg"
                   >
-                    <span>{ar ? `اكتشف ${localized(ownBrand, "name", params.locale)}` : `Explore ${localized(ownBrand, "name", params.locale)}`}</span>
+                    <span>{t("exploreBrand", { name: localized(ownBrand, "name", params.locale) })}</span>
 
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy/10 transition-all duration-300 group-hover/button:bg-burgundy group-hover/button:text-white">
                       <DirectionalArrow variant="next" hoverShift="group-button" className="h-4 w-4" />
@@ -278,7 +279,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                       </span>
 
                       <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.3em] text-muted">
-                        {ar ? "مشغل POTION" : "Signature Atelier"}
+                        {t("signatureAtelier")}
                       </span>
                     </div>
                   )}
@@ -293,7 +294,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
                   </span>
 
                   <span className="text-[9px] font-bold uppercase tracking-widest text-white/65">
-                    {ar ? "منتجات متاحة" : "Available Products"}
+                    {t("availableProducts")}
                   </span>
 
                 </div>
@@ -319,15 +320,15 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
     <div>
       <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
-        {ar ? "علامات نختارها بعناية" : "The Brands We Curate"}
+        {t("curateEyebrow")}
       </span>
 
       <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-        {ar ? "تعرّف على شركائنا" : "Meet Our Partners"}
+        {t("meetPartners")}
       </h2>
 
       <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-        {ar ? "مجموعة مختارة بعناية من علامات العطور والجمال، لكل منها هويتها الخاصة." : "A carefully curated collection of exceptional fragrance and beauty houses, each bringing its own distinctive identity."}
+        {t("partnersSubtitle")}
       </p>
     </div>
 
@@ -351,11 +352,11 @@ export default async function BrandsPage({ params }: { params: { locale: string 
       <Building2 className="mx-auto h-10 w-10 text-primary/50" />
 
       <h3 className="mt-5 font-serif text-2xl font-bold text-ink">
-        {ar ? "قريبًا: علاماتنا الشريكة" : "Partner Houses Coming Soon"}
+        {t("comingSoonTitle")}
       </h3>
 
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-        {ar ? "نعمل حاليًا على إضافة شركاء جدد في العطور والجمال." : "We are currently onboarding new fragrance and beauty partners."}
+        {t("comingSoonDesc")}
       </p>
     </div>
 
@@ -415,7 +416,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
                 
               <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:text-[9px]">
-                 {brand._count.products} {ar ? "منتج" : "Products"}
+                 {t("productsCount", { count: brand._count.products })}
                 </span>
                
 
@@ -428,8 +429,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
               {/* Brand Description */}
               <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-muted sm:text-xs sm:leading-6">
-                {localized(brand, "description", params.locale) ||
-                  (ar ? "اكتشف المجموعة المميزة والابتكارات الخاصة بهذه العلامة المختارة بعناية." : "Discover the distinctive collection and signature creations of this carefully selected brand.")}
+                {localized(brand, "description", params.locale) || t("partnerFallbackDesc")}
               </p>
 
             </div>
@@ -439,7 +439,7 @@ export default async function BrandsPage({ params }: { params: { locale: string 
             <div className="mt-5 flex items-center justify-between border-t border-line/80 pt-3 sm:mt-6 sm:pt-4">
 
               <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-primary sm:text-[10px]">
-                {ar ? "اكتشف المجموعة" : "Explore Collection"}
+                {t("exploreCollection")}
               </span>
 
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-canvas text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:h-9 sm:w-9">
@@ -471,22 +471,22 @@ export default async function BrandsPage({ params }: { params: { locale: string 
 
           <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             <Sparkles className="h-4 w-4" />
-            {ar ? "تجربة POTION" : "The Potion Experience"}
+            {t("experienceEyebrow")}
           </span>
 
           <h2 className="mt-4 font-serif text-2xl font-bold text-ink sm:text-3xl">
-            {ar ? "مجموعتك المفضلة التالية بانتظارك." : "Your Next Favorite Collection Awaits."}
+            {t("experienceTitle")}
           </h2>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
-            {ar ? "اكتشف العطور ومنتجات الجمال الأساسية من العلامات التي اخترناها لتكون جزءًا من تجربة POTION." : "Discover fragrances and beauty essentials from the brands selected to be part of the Potion experience."}
+            {t("experienceSubtitle")}
           </p>
 
           <Link
             href="/products"
             className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
           >
-            <span>{ar ? "اكتشف المنتجات" : "Explore Products"}</span>
+            <span>{t("exploreProducts")}</span>
             <DirectionalArrow variant="next" className="h-4 w-4" />
           </Link>
 

@@ -102,7 +102,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
       </div>
       <div className="flex items-center gap-4">
         <button type="button" onClick={changeLocale} className="rounded-xl border border-line px-3 py-2 text-xs font-semibold text-primary hover:bg-blush/30" aria-label={locale === "ar" ? t("admin.topbar.switchEnglish") : t("admin.topbar.switchArabic")}>
-          {locale === "ar" ? "English" : "العربية"}
+          {t(locale === "ar" ? "common.languageEnglish" : "common.languageArabic")}
         </button>
         {/* Notifications */}
         <div className="relative">

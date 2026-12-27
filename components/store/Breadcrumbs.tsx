@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ChevronRight, Home } from "lucide-react";
 
@@ -15,12 +15,18 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
-  const locale = useLocale();
-  const ar = locale === "ar";
-  const translate = (label: string) => ar ? ({ Home: "الرئيسية", Products: "المنتجات", Bundles: "الباقات", Brands: "العلامات التجارية", About: "عن POTION" }[label] ?? label) : label;
+  const t = useTranslations("store.breadcrumbs");
+  const labelKeys: Record<string, string> = {
+    Home: "home",
+    Products: "products",
+    Bundles: "bundles",
+    Brands: "brands",
+    About: "about",
+  };
+  const translate = (label: string) => (labelKeys[label] ? t(labelKeys[label]) : label);
   return (
     <nav
-      aria-label={ar ? "مسار التنقل" : "Breadcrumbs"}
+      aria-label={t("ariaLabel")}
       className={`flex items-center gap-1.5 text-xs text-muted ${className}`}
     >
       <Link
@@ -28,7 +34,7 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
         className="flex items-center gap-1 hover:text-primary transition-colors"
       >
         <Home className="h-3.5 w-3.5" />
-        <span className="sr-only">{ar ? "الرئيسية" : "Home"}</span>
+        <span className="sr-only">{t("home")}</span>
       </Link>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;

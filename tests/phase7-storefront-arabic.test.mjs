@@ -77,10 +77,14 @@ test("homepage hero fallbacks remain Arabic when Arabic settings are empty", () 
   const hero = source("components/store/HeroSection.tsx");
   const trust = source("components/store/TrustStripSection.tsx");
   const home = source("app/(store)/[locale]/page.tsx");
-  assert.match(hero, /عطور فاخرة وعناية وباقات مختارة/);
+  const ar = JSON.parse(source("messages/ar.json"));
+  assert.match(ar.store.hero.defaultTitle, /عطور فاخرة وعناية وباقات مختارة/);
+  assert.match(hero, /t\("defaultTitle"\)/);
   assert.match(hero, /defaultSubtitle/);
-  assert.match(hero, /فن الجمال والعطور/);
-  assert.match(trust, /DEFAULT_PROMISES_AR/);
+  assert.match(ar.store.hero.badge, /فن الجمال والعطور/);
+  assert.match(hero, /t\("badge"\)/);
+  assert.match(trust, /getTranslations\("store\.trust"\)/);
+  assert.match(ar.store.trust.codTitle, /الدفع عند الاستلام/);
   assert.match(home, /settings\.brandStoryTextAr/);
 });
 

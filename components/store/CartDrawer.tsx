@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
 import { Link } from "@/i18n/routing";
@@ -20,6 +20,7 @@ interface CartDrawerProps {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const locale = useLocale();
+  const tCart = useTranslations("store.cart");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
@@ -106,7 +107,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 type="button"
                                 onClick={() => removeItem(item.productId, item.variantId)}
                                 className="text-muted hover:text-red-600 transition-colors p-1"
-                                aria-label={locale === "ar" ? "إزالة المنتج" : "Remove item"}
+                                aria-label={tCart("removeItem")}
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -135,7 +136,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label={locale === "ar" ? "تقليل الكمية" : "Decrease quantity"}
+                                  aria-label={tCart("decreaseQty")}
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
@@ -144,7 +145,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label={locale === "ar" ? "زيادة الكمية" : "Increase quantity"}
+                                  aria-label={tCart("increaseQty")}
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>

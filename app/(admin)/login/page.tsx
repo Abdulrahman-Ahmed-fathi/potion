@@ -68,7 +68,7 @@ export default function LoginPage() {
       <div className="absolute bottom-1/4 end-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
       <div className="relative w-full max-w-md" dir={locale === "ar" ? "rtl" : "ltr"}>
-        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{locale === "ar" ? "English" : "العربية"}</button></div>
+        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{t(locale === "ar" ? "common.languageEnglish" : "common.languageArabic")}</button></div>
         {/* Logo/Header */}
         <div className="mb-8 text-center flex flex-col items-center">
           <BrandLogo size="lg" asLink={false} className="mb-3" />
@@ -159,7 +159,7 @@ export default function LoginPage() {
         <div className="mt-8 text-center">
           <p className="text-xs text-muted">
             <bdi dir="ltr">&copy; {new Date().getFullYear()} {BRAND_NAME}.</bdi>{" "}
-            {locale === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+            {t("admin.login.allRightsReserved")}
           </p>
         </div>
       </div>

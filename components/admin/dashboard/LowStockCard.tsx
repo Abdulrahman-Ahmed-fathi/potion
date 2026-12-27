@@ -26,7 +26,7 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
       </div>
       {items.length === 0 ? (
         <div className="px-6 py-6 text-sm text-muted">
-          {locale === "ar" ? "مخزون جميع المنتجات أعلى من الحد المحدد للتنبيه." : "All products are above their low-stock thresholds."}
+          {t("admin.dashboard.allAboveThreshold")}
         </div>
       ) : (
         <ul className="divide-y divide-line">
@@ -54,10 +54,10 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
               </div>
               <div className="text-end shrink-0">
                 <span className="font-semibold text-amber-700">
-                  {locale === "ar" ? `${item.stock} متبقي` : `${item.stock} left`}
+                  {t("admin.dashboard.stockLeft", { count: item.stock })}
                 </span>
                 <p className="text-[11px] text-muted">
-                  {locale === "ar" ? "حد التنبيه" : "Threshold"}: {item.lowStockThreshold}
+                  {t("admin.dashboard.thresholdLabel")}: {item.lowStockThreshold}
                 </p>
               </div>
             </li>

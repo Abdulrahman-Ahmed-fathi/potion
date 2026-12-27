@@ -1,12 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { getAdminTranslator } from "@/lib/admin-i18n";
 
 // Last-resort boundary: replaces the root layout, so it must be self-contained
 // (inline styles, no providers, no data fetching).
 export default function GlobalError({ reset }: { reset: () => void }) {
   const pathname = usePathname();
   const locale = pathname?.startsWith("/en") ? "en" : "ar";
+  const t = getAdminTranslator(locale);
   return (
     <html lang={locale === "ar" ? "ar" : "en"} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body
@@ -24,9 +26,9 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           color: "#2D2326",
         }}
       >
-        <h1 style={{ fontSize: 28, margin: 0, color: "#5E1627", fontWeight: 700 }}>{locale === "ar" ? "حدث خطأ" : "Something went wrong"}</h1>
+        <h1 style={{ fontSize: 28, margin: 0, color: "#5E1627", fontWeight: 700 }}>{t("store.errors.genericTitle")}</h1>
         <p style={{ color: "#7A686D", marginTop: 12, fontSize: 16 }}>
-          {locale === "ar" ? "يرجى المحاولة مرة أخرى بعد قليل" : "Please try again in a moment."}
+          {t("store.errors.globalDescription")}
         </p>
         <button
           type="button"
@@ -43,7 +45,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
             cursor: "pointer",
           }}
         >
-          {locale === "ar" ? "حاول مرة أخرى" : "Try again"}
+          {t("store.errors.tryAgain")}
         </button>
       </body>
     </html>

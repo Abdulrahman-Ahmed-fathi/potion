@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSiteSettings } from "@/lib/data";
 import { parseJsonArray } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
@@ -11,7 +11,8 @@ import type { Metadata } from "next";
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const settings = await getSiteSettings();
   const ar = params.locale === "ar";
-  const title = ar ? "عن POTION" : "About Us";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.meta" });
+  const title = t("aboutTitle");
   const description = ar
     ? settings.aboutTextAr?.trim().slice(0, 160) || `تعرف على ${localized(settings, "storeName", "ar") || "POTION"} وقصة العلامة التجارية.`
     : settings.aboutText ? settings.aboutText.slice(0, 160) : `Learn about ${settings.storeName} and the story behind the brand.`;

@@ -72,7 +72,7 @@ export function DashboardCharts({ ordersPerDay, ordersByStatus, locale = "en" }:
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
             <Pie
-              data={ordersByStatus.map((entry) => ({ ...entry, status: isArabic ? t(`admin.orders.status.${entry.status}`) : entry.status }))}
+              data={ordersByStatus.map((entry) => ({ ...entry, status: t(`admin.orders.status.${entry.status}`) }))}
               dataKey="count"
               nameKey="status"
               cx="50%"

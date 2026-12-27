@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { cn } from "@/lib/utils";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 interface ProductCarouselProps {
   children: React.ReactNode;
@@ -11,7 +11,7 @@ interface ProductCarouselProps {
 }
 
 export function ProductCarousel({ children, className }: ProductCarouselProps) {
-  const ar = useLocale() === "ar";
+  const t = useTranslations("store.carousel");
   const carouselRef = useRef<HTMLDivElement>(null);
   const [showPreviousArrow, setShowPreviousArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
@@ -68,7 +68,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
           showPreviousArrow ? "opacity-100" : "opacity-0"
         )}
         disabled={!showPreviousArrow}
-        aria-label={ar ? "العناصر السابقة" : "Previous items"}
+        aria-label={t("previousItems")}
       >
         <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
       </button>
@@ -90,7 +90,7 @@ export function ProductCarousel({ children, className }: ProductCarouselProps) {
           showNextArrow ? "opacity-100" : "opacity-0"
         )}
         disabled={!showNextArrow}
-        aria-label={ar ? "العناصر التالية" : "Next items"}
+        aria-label={t("nextItems")}
       >
         <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
       </button>

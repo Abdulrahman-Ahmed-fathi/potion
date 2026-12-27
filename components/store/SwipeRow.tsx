@@ -3,7 +3,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 interface SwipeRowProps {
   children: React.ReactNode;
@@ -17,7 +17,7 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const shouldReduce = useReducedMotion();
-  const ar = useLocale() === "ar";
+  const t = useTranslations("store.carousel");
 
   const checkScroll = useCallback(() => {
     const el = ref.current;
@@ -80,7 +80,7 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
         <button
           type="button"
           onClick={() => scroll("left")}
-          aria-label={ar ? "العناصر السابقة" : "Previous items"}
+          aria-label={t("previousItems")}
           className={cn(
             "absolute start-0 top-1/2 z-10 -translate-y-1/2 ltr:-translate-x-3 rtl:translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
             canScrollLeft ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -118,7 +118,7 @@ export function SwipeRow({ children, label, arrowsOnDesktop = true, className }:
         <button
           type="button"
           onClick={() => scroll("right")}
-          aria-label={ar ? "العناصر التالية" : "Next items"}
+          aria-label={t("nextItems")}
           className={cn(
             "absolute end-0 top-1/2 z-10 -translate-y-1/2 ltr:translate-x-3 rtl:-translate-x-3 hidden lg:flex h-9 w-9 items-center justify-center rounded-full bg-surface border border-line shadow-md transition-opacity",
             canScrollRight ? "opacity-100" : "opacity-0 pointer-events-none"

@@ -71,6 +71,53 @@ for (const file of [...walkTsx(path.join(ROOT, "app")), ...walkTsx(path.join(ROO
   });
 }
 
+// Detect inline locale ternaries choosing text (allowing layout/URL/key-selection ternaries)
+const ALLOWED_TERNARY_VALUES = new Set([
+  "rtl",
+  "ltr",
+  "ar",
+  "en",
+  "ar-EG",
+  "en-EG",
+  "ar-u-nu-latn",
+  "en-US",
+  "/",
+  "/en",
+  "-100%",
+  "100%",
+  "right",
+  "left",
+  "common.languageEnglish",
+  "common.languageArabic",
+]);
+
+export function findInlineLocaleTernaries(rootDir = ROOT) {
+  const hits = [];
+  const ternaryRe = /\b(?:ar|isAr|isArabic|locale\s*===?\s*["']ar["']|locale\s*!==?\s*["']ar["'])\s*\?\s*(["'`])([^"'`]*)\1/g;
+  for (const dir of [path.join(rootDir, "app"), path.join(rootDir, "components")]) {
+    for (const file of walkTsx(dir)) {
+      const rel = path.relative(rootDir, file).replace(/\\/g, "/");
+      const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("//") || trimmed.startsWith("*")) return;
+        ternaryRe.lastIndex = 0;
+        let m;
+        while ((m = ternaryRe.exec(line)) !== null) {
+          const val = m[2].trim();
+          if (ALLOWED_TERNARY_VALUES.has(val)) continue;
+          if (/^\/(?:en\/)?[a-z0-9\-/${}.]+$/i.test(val)) continue;
+          if (/^(?:text-|bg-|border-|flex|justify-|items-)/.test(val)) continue;
+          hits.push({ file: rel, line: idx + 1, text: val.slice(0, 80) });
+        }
+      });
+    }
+  }
+  return hits;
+}
+
+const inlineTernaries = findInlineLocaleTernaries(ROOT);
+
 console.log("=== i18n Report ===");
 console.log(`Total keys: en=${enMap.size}, ar=${arMap.size}`);
 console.log(`Missing in ar.json: ${missingInAr.length}`);
@@ -78,6 +125,10 @@ console.log(`Missing in en.json: ${missingInEn.length}`);
 console.log(`Empty values: en=${emptyEn.length}, ar=${emptyAr.length}`);
 console.log(`Hard-coded Latin JSX strings in app/ & components/: ${hardcodedStrings.length}`);
 console.log(`Hard-coded Latin JSX strings in storefront: ${hardcodedStorefrontStrings.length}`);
+console.log(`Inline locale text ternaries in app/ & components/: ${inlineTernaries.length}`);
+for (const item of inlineTernaries) {
+  console.log(`  ${item.file}:${item.line}: ${item.text}`);
+}
 for (const item of hardcodedStorefrontStrings) {
   console.log(`  ${item.file}:${item.line}: ${item.text}`);
 }

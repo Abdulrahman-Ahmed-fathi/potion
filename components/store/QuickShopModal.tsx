@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
@@ -23,6 +23,7 @@ interface QuickShopModalProps {
 
 export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModalProps) {
   const locale = useLocale();
+  const tProduct = useTranslations("store.product");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const router = useRouter();
   const displayName = localized(product, "name", locale);
@@ -130,7 +131,7 @@ export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModal
               }}
               className="mt-4 w-full text-center text-sm text-primary underline-offset-4 hover:underline"
             >
-              {locale === "ar" ? "عرض صفحة المنتج" : "View product page"}
+              {tProduct("viewProductPage")}
             </button>
           </motion.div>
         </>

@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { parseBundleSnapshot } from "@/lib/bundle";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
 
@@ -57,6 +57,7 @@ interface ReceiptData {
 export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) {
   const locale = useLocale();
   const ar = locale === "ar";
+  const tSuccess = useTranslations("store.orderSuccess");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order") || "";
@@ -94,7 +95,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const whatsappMessage = ar ? `مرحبًا، لدي طلب رقم ${orderNumber} وأرغب في متابعة التوصيل.` : `Hello, I placed order ${orderNumber}. I'd like to check on my delivery.`;
+  const whatsappMessage = tSuccess("whatsappMessage", { orderNumber });
   const whatsappUrl = buildWhatsAppUrl(whatsapp, whatsappMessage);
   const trackingUrl = `/order-status?order=${encodeURIComponent(orderNumber)}${token ? `&t=${encodeURIComponent(token)}` : ""}`;
 
@@ -123,7 +124,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
       {/* Main Heading — Order Received */}
       <h1 className="font-sans font-bold text-3xl md:text-5xl text-ink">
-        {ar ? "تم استلام طلبك!" : "Order Received!"}
+        {tSuccess("title")}
       </h1>
 
       {/* Order Number with Copy Button */}
@@ -135,8 +136,8 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             type="button"
             onClick={copyOrderNumber}
             className="p-1 rounded-lg hover:bg-blush/40 text-muted hover:text-primary transition-colors"
-            title={ar ? "نسخ رقم الطلب" : "Copy order number"}
-            aria-label={ar ? "نسخ رقم الطلب" : "Copy order number"}
+            title={tSuccess("copyOrderNumber")}
+            aria-label={tSuccess("copyOrderNumber")}
           >
             {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
           </button>
@@ -146,17 +147,17 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
       {/* Reassuring Notification */}
       <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-4 text-ink">
         <p className="font-semibold text-sm md:text-base text-primary">
-          {ar ? "سنتصل بك قريبًا لتأكيد طلبك وتفاصيل التوصيل." : "We will call you shortly to confirm your order and delivery details."}
+          {tSuccess("subtitle")}
         </p>
         <p className="mt-1 text-xs text-muted">
-          {ar ? "يجهز فريقنا كل طلب بعناية. يرجى إبقاء هاتفك قريبًا ليتسنى لنا التواصل معك." : "Our team prepares each order with care. Please keep your phone nearby so we can reach you."}
+          {tSuccess("prepareNote")}
         </p>
       </div>
 
       {/* "What Happens Next?" 3-Step Visual Guide */}
       <div className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start">
         <h2 className="font-sans font-bold text-base text-ink mb-6 text-center md:text-start">
-          {ar ? "ماذا سيحدث بعد ذلك؟" : "What happens next?"}
+          {tSuccess("whatHappensNext")}
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           <div className="flex items-start gap-3.5">
@@ -166,10 +167,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <PhoneCall className="h-3.5 w-3.5 text-primary" />
-                {ar ? "تأكيد هاتفي" : "Phone Confirmation"}
+                {tSuccess("step1Title")}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                {ar ? "نتصل بك للتحقق من عنوانك وتأكيد المنتجات التي اخترتها." : "We call to verify your address and confirm your selected items."}
+                {tSuccess("step1Desc")}
               </p>
             </div>
           </div>
@@ -181,10 +182,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <Package className="h-3.5 w-3.5 text-primary" />
-                {ar ? "التجهيز والشحن" : "Preparation & Dispatch"}
+                {tSuccess("step2Title")}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                {ar ? "نجهز طلبك في عبواتنا المميزة ونسلمه إلى شركة الشحن." : "Your order is packaged in our luxury boxes and handed to our trusted courier."}
+                {tSuccess("step2Desc")}
               </p>
             </div>
           </div>
@@ -196,10 +197,10 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             <div>
               <p className="font-semibold text-sm text-ink flex items-center gap-1.5">
                 <DollarSign className="h-3.5 w-3.5 text-primary" />
-                {ar ? "الدفع عند الاستلام" : "Pay on Delivery"}
+                {tSuccess("step3Title")}
               </p>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                {ar ? "عاين طلبك وادفع المبلغ نقدًا لمندوب التوصيل عند الاستلام." : "Inspect your package and pay the exact amount in cash directly to the courier."}
+                {tSuccess("step3Desc")}
               </p>
             </div>
           </div>
@@ -219,16 +220,16 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
         <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm text-start space-y-4">
           <div className="flex items-center justify-between border-b border-line pb-3">
             <h3 className="font-sans font-bold text-base text-ink">{t("orderSummary")}</h3>
-            <span className="text-xs text-muted">{ar ? "الوجهة:" : "Destination:"} {receipt.city}, {ar ? ({ Cairo: "القاهرة", Giza: "الجيزة", Alexandria: "الإسكندرية" } as Record<string, string>)[receipt.governorate] || receipt.governorate : receipt.governorate}</span>
+            <span className="text-xs text-muted">{tSuccess("destinationLabel")} {receipt.city}, {ar ? ({ Cairo: "القاهرة", Giza: "الجيزة", Alexandria: "الإسكندرية" } as Record<string, string>)[receipt.governorate] || receipt.governorate : receipt.governorate}</span>
           </div>
 
           {(receipt.courierName || receipt.trackingNumber || receipt.shippedAt) && (
             <div className="rounded-xl border border-line bg-canvas/60 p-3 text-xs space-y-1">
-              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier & Tracking"}</p>
-              {receipt.courierName && <p>{ar ? "شركة الشحن:" : "Courier:"} {receipt.courierName}</p>}
+              <p className="font-semibold text-primary">{tSuccess("courierTitle")}</p>
+              {receipt.courierName && <p>{tSuccess("courierLabel")} {receipt.courierName}</p>}
               {receipt.trackingNumber && (
                 <p className="font-mono" dir="ltr">
-                  {ar ? "رقم التتبع:" : "Tracking:"} {receipt.trackingNumber}
+                  {tSuccess("trackingLabel")} {receipt.trackingNumber}
                 </p>
               )}
             </div>
@@ -269,24 +270,24 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
             </div>
             {receipt.discount > 0 && (
               <div className="flex justify-between text-green-700">
-                <span>{ar ? "الخصم:" : "Discount:"}</span>
+                <span>{tSuccess("discountLabel")}</span>
                 <span>-{formatPrice(receipt.discount)}</span>
               </div>
             )}
             <div className="flex justify-between">
               <span>{t("deliveryFee")} ({receipt.governorate}):</span>
               <span className="font-medium text-ink">
-                {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : (ar ? "يتم التأكيد هاتفيًا" : "Confirmed on call")}
+                {receipt.deliveryFee !== null ? formatPrice(receipt.deliveryFee) : tSuccess("confirmedOnCall")}
               </span>
             </div>
             {receipt.deliveryEstimate && (
               <div className="flex justify-between text-xs text-primary font-medium">
-                <span>{ar ? "موعد التوصيل المتوقع:" : "Estimated Delivery:"}</span>
+                <span>{tSuccess("estimatedDeliveryLabel")}</span>
                 <span>{receipt.deliveryEstimate}</span>
               </div>
             )}
             <div className="flex justify-between text-sm font-bold text-ink pt-2 border-t border-line/60">
-              <span>{ar ? "الإجمالي المستحق عند الاستلام:" : "Total to Pay on Delivery:"}</span>
+              <span>{tSuccess("totalDueLabel")}</span>
               <span className="text-primary text-base">{formatPrice(receipt.amountDue)}</span>
             </div>
           </div>
@@ -298,7 +299,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
         <Button asChild className="w-full sm:w-auto h-11 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold px-6 shadow-luxury-sm">
           <Link href={trackingUrl} className="flex items-center gap-2">
             <Truck className="h-4 w-4" />
-            {ar ? "تتبع طلبي" : "Track My Order"}
+            {tSuccess("trackMyOrder")}
           </Link>
         </Button>
 
@@ -306,7 +307,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
           <Button asChild variant="outline" className="w-full sm:w-auto h-11 rounded-xl border-green-300 text-green-700 bg-green-50 hover:bg-green-100 font-semibold px-6">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
               <MessageCircle className="h-4 w-4" />
-              {ar ? "تواصل عبر واتساب" : "WhatsApp Shop"}
+              {tSuccess("whatsappShop")}
             </a>
           </Button>
         )}
@@ -321,7 +322,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
 
       <div className="mt-12 flex items-center justify-center gap-2 text-xs text-muted">
         <ShieldCheck className="h-4 w-4 text-green-600" />
-        <span>{ar ? "الدفع عند الاستلام. عاين طلبك قبل الدفع." : "Cash on delivery guaranteed. Inspect before you pay."}</span>
+        <span>{tSuccess("codGuaranteed")}</span>
       </div>
     </div>
   );

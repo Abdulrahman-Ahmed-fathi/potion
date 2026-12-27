@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import type { OrderStatus } from "@/lib/validations";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
 import { localizedStoreError } from "@/lib/store-copy";
@@ -41,6 +41,7 @@ interface OrderLookupResult {
 export default function OrderStatusClient() {
   const locale = useLocale();
   const ar = locale === "ar";
+  const tStatus = useTranslations("store.orderStatus");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const searchParams = useSearchParams();
   const prefilled = searchParams.get("order") || "";
@@ -104,7 +105,7 @@ export default function OrderStatusClient() {
     <div className="mx-auto max-w-container px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-lg text-center">
         <h1 className="font-body text-4xl md:text-5xl">{t("trackYourOrder")}</h1>
-        <p className="mt-4 text-black/60">{ar ? "أدخل رقم طلبك لمتابعة أحدث حالة له." : "Enter your order number to check the latest status."}</p>
+        <p className="mt-4 text-black/60">{tStatus("subtitle")}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-md space-y-4">
@@ -120,7 +121,7 @@ export default function OrderStatusClient() {
           />
         </div>
         <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? (ar ? "جارٍ التحميل..." : "Loading...") : t("trackOrder")}
+          {loading ? tStatus("loading") : t("trackOrder")}
         </Button>
       </form>
 
@@ -139,7 +140,7 @@ export default function OrderStatusClient() {
       {errorMsg && !loading && (
         <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-primary/20 bg-blush/20 p-6 text-center text-sm text-ink">
           <p className="font-semibold text-primary">{errorMsg}</p>
-          <p className="mt-1 text-muted">{ar ? "تحقق من رقم الطلب أو راجع رسالة تأكيد الطلب." : "Double-check the order number or check your confirmation email."}</p>
+          <p className="mt-1 text-muted">{tStatus("notFoundHint")}</p>
         </div>
       )}
 
@@ -155,20 +156,20 @@ export default function OrderStatusClient() {
           <OrderTimeline status={order.status} />
           {(order.courierName || order.trackingNumber || order.shippedAt) && (
             <div className="mt-6 rounded-xl border border-line bg-canvas/60 p-4 text-xs space-y-1">
-              <p className="font-semibold text-primary">{ar ? "شركة الشحن والتتبع" : "Courier & Tracking"}</p>
+              <p className="font-semibold text-primary">{tStatus("courierTitle")}</p>
               {order.courierName && (
                 <p className="text-ink">
-                  <span className="text-muted">{ar ? "شركة الشحن:" : "Courier:"}</span> {order.courierName}
+                  <span className="text-muted">{tStatus("courierLabel")}</span> {order.courierName}
                 </p>
               )}
               {order.trackingNumber && (
                 <p className="text-ink font-mono" dir="ltr">
-                  <span className="text-muted font-sans">{ar ? "رقم التتبع:" : "Tracking Number:"}</span> {order.trackingNumber}
+                  <span className="text-muted font-sans">{tStatus("trackingLabel")}</span> {order.trackingNumber}
                 </p>
               )}
               {order.shippedAt && (
                 <p className="text-muted">
-                  {ar ? "تاريخ الشحن:" : "Shipped:"} {new Date(order.shippedAt).toLocaleString(ar ? "ar-EG" : "en")}
+                  {tStatus("shippedLabel")} {new Date(order.shippedAt).toLocaleString(ar ? "ar-EG" : "en")}
                 </p>
               )}
             </div>
@@ -187,7 +188,7 @@ export default function OrderStatusClient() {
                       {item.size && ` (${item.size})`} × {item.quantity}
                       {snapshot && (
                         <span className="ms-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
-                          {ar ? "باقة" : "Bundle"}
+                          {tStatus("bundleBadge")}
                         </span>
                       )}
                     </span>
@@ -215,7 +216,7 @@ export default function OrderStatusClient() {
                         ))}
                         {savingsAmount > 0 && (
                           <div className="text-[11px] text-green-700 font-medium pt-0.5">
-                            {ar ? "وفرت:" : "Saved:"} {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}٪)
+                            {tStatus("savedLabel")} {formatPrice(savingsAmount * item.quantity)} ({savingsPercent}%)
                           </div>
                         )}
                       </div>
@@ -236,7 +237,7 @@ export default function OrderStatusClient() {
             </span>
           </div>
           <div className="mt-4 flex justify-between border-t border-line pt-4 font-body text-xl">
-            <span>{hasShippingFee(order) ? (ar ? "المبلغ عند الاستلام" : "Pay on delivery") : (ar ? "المبلغ عند الاستلام (دون رسوم التوصيل)" : "Pay on delivery (excl. delivery)")}</span>
+            <span>{hasShippingFee(order) ? tStatus("payOnDelivery") : tStatus("payOnDeliveryExcl")}</span>
             <span className="text-primary">{formatPrice(amountDue(order))}</span>
           </div>
           <PolicyNote className="mt-4" shippingKnown={hasShippingFee(order)} />
@@ -244,7 +245,7 @@ export default function OrderStatusClient() {
       )}
 
       <div className="mx-auto mt-12 max-w-lg text-center">
-        <p className="text-sm text-muted">{ar ? "هل ترغب في التسوق قبل تتبع طلب؟" : "Not ready to track an order yet?"}</p>
+        <p className="text-sm text-muted">{tStatus("notReadyToTrack")}</p>
         <Button className="mt-4" asChild>
           <Link href="/products">{t("browseProducts")}</Link>
         </Button>

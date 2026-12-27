@@ -1,5 +1,5 @@
 
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { localized } from "@/lib/i18n-content";
@@ -40,10 +40,12 @@ export async function generateMetadata({
 
   if (!brand || !brand.isActive) notFound();
 
-  const title = params.locale === "ar" ? `مجموعة ${localized(brand, "name", params.locale)}` : `${brand.name} Collection`;
+  const tMeta = await getTranslations({ locale: params.locale, namespace: "store.meta" });
+  const brandName = localized(brand, "name", params.locale);
+  const title = tMeta("brandCollectionTitle", { brand: brandName });
 
   const description = localized(brand, "description", params.locale).slice(0, 160) ||
-    (params.locale === "ar" ? `تسوق منتجات ${localized(brand, "name", params.locale)} الأصلية مع التوصيل إلى جميع أنحاء مصر.` : `Shop the full collection of original ${brand.name} products with cash on delivery across Egypt.`);
+    tMeta("brandCollectionDescription", { brand: brandName });
 
   const canonical = absoluteUrl(params.locale === "ar" ? `/brands/${brand.slug}` : `/en/brands/${brand.slug}`);
 
@@ -77,6 +79,7 @@ export default async function BrandDetailPage({
 
   const isOwnBrand = brand.isOwn;
   const productCount = brand.products.length;
+  const tBrands = await getTranslations({ locale: params.locale, namespace: "store.brands" });
   const brandName = localized(brand, "name", params.locale);
   const brandDescription = localized(brand, "description", params.locale);
 
@@ -173,7 +176,7 @@ export default async function BrandDetailPage({
                   href="#brand-products"
                   className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
                 >
-                  <span>{params.locale === "ar" ? "تسوق المجموعة" : "Shop Collection"}</span>
+                  <span>{tBrands("shopCollection")}</span>
                   <ArrowDown className="h-4 w-4" />
                 </Link>
               </div>

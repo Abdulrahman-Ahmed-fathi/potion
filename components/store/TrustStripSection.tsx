@@ -5,54 +5,13 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { SiteSettings } from "@prisma/client";
 
 interface TrustItem {
   title: string;
   description: string;
 }
-
-const DEFAULT_PROMISES: Array<{
-  icon: typeof Banknote;
-  title: string;
-  description: string;
-}> = [
-  {
-    icon: Banknote,
-    title: "Cash on Delivery",
-    description: "Pay safely in cash when your order arrives at your door.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "100% Authentic Brands",
-    description:
-      "All partner perfumes (Musal Assaf, Abraq & more) are guaranteed genuine.",
-  },
-  {
-    icon: Sparkles,
-    title: "POTION Egyptian Craft",
-    description:
-      "Handcrafted house perfumes, skincare & haircare formulated in Egypt.",
-  },
-  {
-    icon: Truck,
-    title: "All Egypt Governorates",
-    description:
-      "Fast delivery with fixed shipping rates and real-time SMS tracking.",
-  },
-];
-
-const DEFAULT_PROMISES_AR: Array<{
-  icon: typeof Banknote;
-  title: string;
-  description: string;
-}> = [
-  { icon: Banknote, title: "الدفع عند الاستلام", description: "ادفع نقدًا بأمان عند وصول طلبك إلى باب منزلك." },
-  { icon: ShieldCheck, title: "علامات أصلية 100%", description: "نضمن أصالة عطور شركائنا ومنتجات POTION." },
-  { icon: Sparkles, title: "حرفية POTION المصرية", description: "عطور ومنتجات عناية مصنوعة بحرفية في مصر." },
-  { icon: Truck, title: "توصيل لجميع المحافظات", description: "توصيل سريع برسوم واضحة وتتبع مباشر لطلبك." },
-];
 
 interface TrustStripSectionProps {
   settings?: SiteSettings;
@@ -62,7 +21,13 @@ export async function TrustStripSection({
   settings,
 }: TrustStripSectionProps) {
   const locale = await getLocale();
-  let items: TrustItem[] = locale === "ar" ? DEFAULT_PROMISES_AR : DEFAULT_PROMISES;
+  const t = await getTranslations("store.trust");
+  let items: TrustItem[] = [
+    { title: t("codTitle"), description: t("codDescription") },
+    { title: t("authenticTitle"), description: t("authenticDescription") },
+    { title: t("craftTitle"), description: t("craftDescription") },
+    { title: t("deliveryTitle"), description: t("deliveryDescription") },
+  ];
 
   const rawTrust = locale === "ar"
     ? settings?.trustStripItemsAr

@@ -12,7 +12,7 @@ import { Link } from "@/i18n/routing";
 import { Sparkles } from "lucide-react";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductCard } from "./ProductCard";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { ProductWithCategory } from "@/lib/products";
 
 interface BestSellersSectionProps {
@@ -32,8 +32,7 @@ export function BestSellersSection({
   products,
   newArrivals = [],
 }: BestSellersSectionProps) {
-  const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.bestSellers");
   const [activeTab, setActiveTab] = useState<"bestsellers" | "new">(
     "bestsellers"
   );
@@ -250,13 +249,13 @@ export function BestSellersSection({
           <div>
             <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              {ar ? "اختيارات مختارة" : "Curated Picks"}
+              {t("eyebrow")}
             </span>
 
             {/* Tabs */}
             <div
               role="tablist"
-              aria-label={ar ? "مجموعات المنتجات المميزة" : "Featured product collections"}
+              aria-label={t("tabsAriaLabel")}
               className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2"
             >
               <button
@@ -270,7 +269,7 @@ export function BestSellersSection({
                     : "border-transparent text-muted hover:text-ink"
                 }`}
               >
-                {ar ? "الأكثر مبيعًا" : "Best Sellers"}
+                {t("bestSellersTab")}
               </button>
 
               <button
@@ -284,12 +283,12 @@ export function BestSellersSection({
                     : "border-transparent text-muted hover:text-ink"
                 }`}
               >
-                {ar ? "وصل حديثًا" : "New Arrivals"}
+                {t("newArrivalsTab")}
               </button>
             </div>
 
             <p className="mt-3 text-xs text-muted sm:text-sm">
-              {ar ? "اكتشف المنتجات التي تستحق إضافتها إلى مجموعتك." : "Discover the pieces worth adding to your collection."}
+              {t("subtitle")}
             </p>
           </div>
 
@@ -306,8 +305,8 @@ export function BestSellersSection({
             ref={carouselRef}
             aria-label={
               activeTab === "bestsellers"
-                ? (ar ? "المنتجات الأكثر مبيعًا" : "Best Sellers products")
-                : (ar ? "المنتجات الجديدة" : "New Arrivals products")
+                ? t("bestSellersAria")
+                : t("newArrivalsAria")
             }
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden "
             style={{
@@ -347,7 +346,7 @@ export function BestSellersSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label={ar ? "المنتجات السابقة" : "Previous products"}
+              aria-label={t("previous")}
               className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
               <DirectionalArrow variant="prev" className="h-5 w-5" />
@@ -358,7 +357,7 @@ export function BestSellersSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label={ar ? "المنتجات التالية" : "Next products"}
+              aria-label={t("next")}
               className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
               <DirectionalArrow variant="next" className="h-5 w-5" />
@@ -383,7 +382,7 @@ export function BestSellersSection({
             href="/products"
             className="group relative z-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
           >
-            <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
+            <span>{t("viewAll")}</span>
 
             <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>

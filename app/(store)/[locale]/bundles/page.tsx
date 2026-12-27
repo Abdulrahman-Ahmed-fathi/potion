@@ -1,5 +1,5 @@
 
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { getBundles } from "@/lib/data";
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
@@ -13,17 +13,18 @@ import {
   Tag,
   ShieldCheck,
   Check,
-  ArrowRight,
   Package,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
-  const title = ar ? "الباقات ومجموعات القيمة" : "Bundles & Value Sets";
-  const description = ar ? "باقات فاخرة مختارة بسعر أقل من شراء كل منتج على حدة. اكتشف باقات POTION ومجموعات الهدايا." : "Curated luxury sets where every item costs less than buying it alone. Discover POTION house bundles and partner gift sets.";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.bundlesPage" });
+  const title = t("metaTitle");
+  const description = t("metaDescription");
   const path = "/bundles";
   return { title, description, alternates: { canonical: absoluteUrl(ar ? path : `/en${path}`), languages: languageAlternates(path) }, openGraph: { title, description, type: "website", url: absoluteUrl(ar ? path : `/en${path}`), locale: openGraphLocale(params.locale) } };
 }
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 export default async function BundlesPage({ params }: { params: { locale: string } }) {
   setRequestLocale(params.locale);
   const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.bundlesPage" });
   const bundles = await getBundles(50);
 
   return (
@@ -39,7 +41,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
         {/* Breadcrumbs */}
         <div className="mb-6">
-          <Breadcrumbs items={[{ label: ar ? "الباقات" : "Bundles" }]} />
+          <Breadcrumbs items={[{ label: "Bundles" }]} />
         </div>
 
         {/* ================================================== */}
@@ -61,20 +63,20 @@ export default async function BundlesPage({ params }: { params: { locale: string
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2">
                 <Sparkles className="h-3.5 w-3.5 text-blush" />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blush">
-                  {ar ? "مجموعة POTION" : "The POTION Collection"}
+                  {t("eyebrow")}
                 </span>
               </div>
 
               <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {ar ? "المزيد لتحبه." : "More to love."}
+                {t("heroTitleStart")}
                 <br />
                 <span className="font-normal italic text-blush">
-                  {ar ? "قيمة أكبر." : "More value."}
+                  {t("heroTitleHighlight")}
                 </span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
-                {ar ? "مجموعات فاخرة مختارة بعناية. استمتع بمنتجاتك المفضلة بقيمة أفضل من شرائها بشكل منفصل." : "Curated luxury sets, thoughtfully brought together. Enjoy your favorite products at a better combined value than purchasing them individually."}
+                {t("heroSubtitle")}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -83,13 +85,13 @@ export default async function BundlesPage({ params }: { params: { locale: string
                   href="#available-bundles"
                   className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-burgundy transition-all duration-300 hover:bg-blush"
                 >
-                  {ar ? "اكتشف الباقات" : "Explore Bundles"}
+                  {t("exploreBundles")}
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+                  <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
                 </a>
 
                 <span className="text-xs text-white/55">
-                  {ar ? "مختارة خصيصاً لك" : "Curated exclusively for you"}
+                  {t("curatedExclusively")}
                 </span>
 
               </div>
@@ -101,7 +103,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                 <div className="mb-6 flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
-                    {ar ? "تجربة الباقات" : "The Bundle Experience"}
+                    {t("bundleExperience")}
                   </span>
 
                   <Package className="h-5 w-5 text-blush" />
@@ -116,10 +118,10 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                     <div>
                       <h3 className="text-sm font-semibold text-white">
-                        {ar ? "قيمة حصرية للباقات" : "Exclusive Bundle Value"}
+                        {t("pillar1Title")}
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-white/60">
-                        {ar ? "أسعار واضحة وتوفير مناسب على المنتجات المشمولة." : "Transparent pricing with proportional savings on included products."}
+                        {t("pillar1Desc")}
                       </p>
                     </div>
                   </div>
@@ -133,10 +135,10 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                     <div>
                       <h3 className="text-sm font-semibold text-white">
-                        {ar ? "الدفع عند الاستلام" : "Cash on Delivery"}
+                        {t("pillar2Title")}
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-white/60">
-                        {ar ? "طريقة دفع مريحة لطلبات الباقات." : "A convenient payment experience for your bundle orders."}
+                        {t("pillar2Desc")}
                       </p>
                     </div>
                   </div>
@@ -150,10 +152,10 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                     <div>
                       <h3 className="text-sm font-semibold text-white">
-                        {ar ? "تحديث المخزون مباشرة" : "Live Stock Updates"}
+                        {t("pillar3Title")}
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-white/60">
-                        {ar ? "يعكس توفر الباقة مخزون المنتجات المكونة لها." : "Bundle availability reflects the stock of its components."}
+                        {t("pillar3Desc")}
                       </p>
                     </div>
                   </div>
@@ -177,15 +179,15 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                {ar ? "مختارة لك" : "Curated For You"}
+                {t("curatedForYou")}
               </span>
 
               <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-                {ar ? "الباقات المتاحة" : "Available Bundles"}
+                {t("availableBundles")}
               </h2>
 
               <p className="mt-2 text-sm text-muted">
-                {ar ? "اكتشف مجموعات مختارة بعناية وقيمة استثنائية." : "Discover thoughtfully selected sets at exceptional value."}
+                {t("availableSubtitle")}
               </p>
             </div>
 
@@ -193,11 +195,11 @@ export default async function BundlesPage({ params }: { params: { locale: string
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
 
               <span className="text-xs font-semibold text-ink">
-                {bundles.length} {ar ? "مجموعة" : bundles.length === 1 ? "Set" : "Sets"}
+                {t("setsCount", { count: bundles.length })}
               </span>
 
               <span className="text-xs text-muted">
-                {ar ? "متاحة" : "Available"}
+                {t("availableLabel")}
               </span>
             </div>
 
@@ -212,15 +214,15 @@ export default async function BundlesPage({ params }: { params: { locale: string
               </div>
 
               <span className="mt-6 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                {ar ? "قريباً" : "Coming Soon"}
+                {t("comingSoonEyebrow")}
               </span>
 
               <h3 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                {ar ? "شيء مميز في الطريق" : "Something Special Is on Its Way"}
+                {t("comingSoonTitle")}
               </h3>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted">
-                {ar ? "يعمل خبراؤنا على إعداد مجموعات فاخرة جديدة. في هذه الأثناء، اكتشف منتجاتنا المنفردة." : "Our perfumers and curators are preparing new luxury sets. In the meantime, explore our individual products."}
+                {t("comingSoonDesc")}
               </p>
 
               <div className="mt-7">
@@ -228,9 +230,9 @@ export default async function BundlesPage({ params }: { params: { locale: string
                   href="/products"
                   className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-primary"
                 >
-                  {ar ? "تصفح كل المنتجات" : "Browse All Products"}
+                  {t("browseAllProducts")}
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+                  <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
                 </Link>
               </div>
 
@@ -274,12 +276,12 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
                           <Sparkles className="h-3 w-3" />
-                          {ar ? "باقة" : "Bundle"}
+                          {t("bundleBadge")}
                         </span>
 
                         {savingsAmount > 0 && (
                           <span className="rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                            {ar ? "وفّر" : "Save"} {formatPrice(savingsAmount)} · {savingsPercent}%
+                            {t("savePrefix")} {formatPrice(savingsAmount)} · {savingsPercent}%
                           </span>
                         )}
 
@@ -288,7 +290,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                       {/* Product Count Indicator */}
                       {bundle.bundleItems && bundle.bundleItems.length > 0 && (
                         <div className="absolute bottom-4 end-4 rounded-full border border-white/30 bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
-                          {bundle.bundleItems.length} {ar ? "منتج مشمول" : "Included Products"}
+                          {t("includedCount", { count: bundle.bundleItems.length })}
                         </div>
                       )}
 
@@ -330,11 +332,11 @@ export default async function BundlesPage({ params }: { params: { locale: string
 
                           <div className="mb-3 flex items-center justify-between">
                             <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink">
-                              {ar ? "محتويات المجموعة" : "Inside This Set"}
+                              {t("insideSet")}
                             </h4>
 
                             <span className="text-[10px] font-medium text-muted">
-                              {bundle.bundleItems.length} {ar ? "عناصر" : "Items"}
+                              {t("itemsCount", { count: bundle.bundleItems.length })}
                             </span>
                           </div>
 
@@ -391,7 +393,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                           <div className="min-w-0">
 
                             <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-                              {ar ? "سعر الباقة" : "Bundle Price"}
+                              {t("bundlePrice")}
                             </span>
 
                             <div className="flex flex-wrap items-baseline gap-2">
@@ -409,7 +411,7 @@ export default async function BundlesPage({ params }: { params: { locale: string
                             </div>
 
                             <span className="mt-1 block text-[10px] text-muted">
-                              {ar ? "الدفع عند الاستلام" : "Cash on delivery"}
+                              {t("cod")}
                             </span>
 
                           </div>
@@ -417,12 +419,12 @@ export default async function BundlesPage({ params }: { params: { locale: string
                           {/* CTA */}
                           <Link
                             href={`/products/${bundle.slug}`}
-                            aria-label={ar ? `عرض ${localized(bundle, "name", params.locale)}` : `View ${localized(bundle, "name", params.locale)}`}
+                            aria-label={t("viewBundleAria", { name: localized(bundle, "name", params.locale) })}
                             className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary hover:shadow-md sm:px-5"
                           >
-                            View Set
+                            {t("viewBundle")}
 
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:rotate-180" />
+                            <DirectionalArrow variant="next" hoverShift="group-btn" className="h-3.5 w-3.5" />
                           </Link>
 
                         </div>
@@ -461,9 +463,9 @@ export default async function BundlesPage({ params }: { params: { locale: string
               href="/products"
               className="group mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-hover"
             >
-              Explore All Products
+              {t("exploreFullCatalog")}
 
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+              <DirectionalArrow variant="next" hoverShift="group" className="h-3.5 w-3.5" />
             </Link>
 
           </div>

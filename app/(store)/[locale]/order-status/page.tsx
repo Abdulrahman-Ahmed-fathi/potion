@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import OrderStatusClient from "./OrderStatusClient";
 import type { Metadata } from "next";
 import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
@@ -7,9 +8,10 @@ import { storeCopy } from "@/lib/store-copy";
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.meta" });
   const path = "/order-status";
-  const title = ar ? "تتبع الطلب" : "Order Status";
-  const description = ar ? "تابع حالة طلبك ومعلومات الشحن." : "Track your order status and shipping details.";
+  const title = t("orderStatusTitle");
+  const description = t("orderStatusDescription");
   return { title, description, alternates: { canonical: absoluteUrl(ar ? path : `/en${path}`), languages: languageAlternates(path) }, openGraph: { title, description, locale: openGraphLocale(params.locale) } };
 }
 

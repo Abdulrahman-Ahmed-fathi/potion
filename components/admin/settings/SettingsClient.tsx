@@ -142,7 +142,7 @@ interface BrandOption {
 }
 
 export default function AdminSettingsPage() {
-  const { t, locale } = useAdminLocale();
+  const { t } = useAdminLocale();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -383,7 +383,7 @@ export default function AdminSettingsPage() {
         <div>
           <h1 className="text-2xl font-sans font-bold text-black">{t("admin.crud.settingsTitle")}</h1>
           <p className="text-xs text-black/60 mt-0.5">
-            {locale === "ar" ? "تحكم في هوية المتجر وتخطيط الصفحة الرئيسية واللافتات والمجموعات والسياسات." : "Control brand identity, homepage layout, hero banners, curated collections, and store policy."}
+            {t("admin.settings.subtitle")}
           </p>
         </div>
         <a
@@ -406,11 +406,11 @@ export default function AdminSettingsPage() {
       <div className="flex flex-wrap gap-2 border-b border-line pb-3">
         {(
           [
-            { id: "brand", label: locale === "ar" ? "الماركة" : "Brand" },
-            { id: "contact", label: locale === "ar" ? "التواصل" : "Contact" },
-            { id: "homepage", label: locale === "ar" ? "الصفحة الرئيسية" : "Homepage" },
-            { id: "emails", label: locale === "ar" ? "البريد الإلكتروني" : "Emails" },
-            { id: "policies", label: locale === "ar" ? "السياسات" : "Policies" },
+            { id: "brand", label: t("admin.settings.tabs.brand") },
+            { id: "contact", label: t("admin.settings.tabs.contact") },
+            { id: "homepage", label: t("admin.settings.tabs.homepage") },
+            { id: "emails", label: t("admin.settings.tabs.emails") },
+            { id: "policies", label: t("admin.settings.tabs.policies") },
           ] as const
         ).map((tab) => (
           <button

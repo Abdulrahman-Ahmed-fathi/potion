@@ -5,10 +5,10 @@ import { Link } from "@/i18n/routing";
 import { Heart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useWishlistStore } from "@/lib/wishlist";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 export function WishlistIcon() {
-  const ar = useLocale() === "ar";
+  const t = useTranslations("store.header");
   const [mounted, setMounted] = useState(false);
   const count = useWishlistStore((s) => s.productIds.length);
 
@@ -20,7 +20,7 @@ export function WishlistIcon() {
     <Link
       href="/wishlist"
       className="relative p-2.5 transition-colors text-ink/80 hover:text-primary rounded-full hover:bg-blush/50"
-      aria-label={ar ? "عرض قائمة المفضلة" : "View Wishlist"}
+      aria-label={t("viewWishlist")}
     >
       <Heart className="h-5 w-5" />
       {mounted && (

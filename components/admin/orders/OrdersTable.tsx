@@ -236,7 +236,7 @@ export function OrdersTable({
                         )}
                       </div>
                       <span className="text-[11px] text-muted">
-                        {order.shippingFeeMissing ? (locale === "ar" ? "رسوم التوصيل معلّقة" : "Fee pending") : (locale === "ar" ? "تشمل التوصيل" : "Includes delivery")}
+                        {order.shippingFeeMissing ? t("admin.orders.feePending") : t("admin.orders.includesDelivery")}
                       </span>
                     </TableCell>
 
@@ -394,7 +394,7 @@ export function OrdersTable({
       {totalPages > 1 && (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
           <p className="text-xs text-muted">
-            {locale === "ar" ? `عرض ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} من ${total} طلب` : `Showing ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} of ${total} orders`}
+            {t("admin.orders.showingRange", { from: (page - 1) * limit + 1, to: Math.min(page * limit, total), total })}
           </p>
           <div className="flex items-center gap-2">
             <Button
