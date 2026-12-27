@@ -43,6 +43,16 @@ test("owner glossary terms are enforced in ar.json", () => {
   assert.equal(ar.admin.users.owner, "المالك");
   assert.equal(ar.admin.users.staff, "موظف");
   assert.notEqual(ar.store.checkout.placeOrder, "تأكيد الطلب");
+  assert.equal(ar.store.copy.placeOrder, "إرسال الطلب");
+  assert.equal(ar.store.copy.placeOrderShort, "إرسال الطلب");
+  for (const ns of ["checkout", "copy", "validationErrors", "apiErrors"]) {
+    for (const [k, v] of Object.entries(ar.store[ns] ?? {})) {
+      assert.ok(
+        !String(v).includes("تأكيد الطلب"),
+        `ar.store.${ns}.${k} must not use "تأكيد الطلب" for order submission/retry: ${v}`
+      );
+    }
+  }
 });
 
 test("no bilingual EN/AR dictionaries exist outside messages/ and scanner catches deliberate sample", () => {
