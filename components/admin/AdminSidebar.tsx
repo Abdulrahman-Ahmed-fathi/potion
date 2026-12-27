@@ -106,6 +106,7 @@ export function AdminSidebar({
     return (
       <Link
         href={item.href}
+        aria-label={t(item.labelKey)}
         onMouseEnter={() => router.prefetch(item.href)}
         className={cn(
           "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 mx-3 my-0.5",
@@ -160,6 +161,7 @@ export function AdminSidebar({
         </nav>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
+          aria-label={t("admin.nav.logout")}
           className="mx-3 mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition-all duration-200 hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-5 w-5 text-white/60 rtl:-scale-x-100" />
@@ -180,7 +182,7 @@ export function AdminSidebar({
             aria-label={t("admin.sidebar.moreSections")}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <span className="text-sm font-medium uppercase tracking-wider text-white/70">
+              <span className="text-sm font-medium text-white/70 text-eyebrow">
                 {t("admin.sidebar.more")}
               </span>
               <button
@@ -235,12 +237,12 @@ export function AdminSidebar({
               <Icon className="h-5 w-5 mb-1" />
               {t(item.labelKey)}
               {item.href === "/admin/orders" && pendingCount > 0 && (
-                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary font-bold text-white text-caption">
                   {pendingCount > 9 ? "9+" : pendingCount}
                 </span>
               )}
               {item.href === "/admin/messages" && unreadMessages > 0 && (
-                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                <span className="absolute end-1/4 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary font-bold text-white text-caption">
                   {unreadMessages > 9 ? "9+" : unreadMessages}
                 </span>
               )}

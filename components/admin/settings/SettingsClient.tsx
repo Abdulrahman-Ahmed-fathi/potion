@@ -142,7 +142,7 @@ interface BrandOption {
 }
 
 export default function AdminSettingsPage() {
-  const { t, locale } = useAdminLocale();
+  const { t } = useAdminLocale();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -383,7 +383,7 @@ export default function AdminSettingsPage() {
         <div>
           <h1 className="text-2xl font-sans font-bold text-black">{t("admin.crud.settingsTitle")}</h1>
           <p className="text-xs text-black/60 mt-0.5">
-            {locale === "ar" ? "تحكم في هوية المتجر وتخطيط الصفحة الرئيسية واللافتات والمجموعات والسياسات." : "Control brand identity, homepage layout, hero banners, curated collections, and store policy."}
+            {t("admin.settings.subtitle")}
           </p>
         </div>
         <a
@@ -406,11 +406,11 @@ export default function AdminSettingsPage() {
       <div className="flex flex-wrap gap-2 border-b border-line pb-3">
         {(
           [
-            { id: "brand", label: locale === "ar" ? "الماركة" : "Brand" },
-            { id: "contact", label: locale === "ar" ? "التواصل" : "Contact" },
-            { id: "homepage", label: locale === "ar" ? "الصفحة الرئيسية" : "Homepage" },
-            { id: "emails", label: locale === "ar" ? "البريد الإلكتروني" : "Emails" },
-            { id: "policies", label: locale === "ar" ? "السياسات" : "Policies" },
+            { id: "brand", label: t("admin.settings.tabs.brand") },
+            { id: "contact", label: t("admin.settings.tabs.contact") },
+            { id: "homepage", label: t("admin.settings.tabs.homepage") },
+            { id: "emails", label: t("admin.settings.tabs.emails") },
+            { id: "policies", label: t("admin.settings.tabs.policies") },
           ] as const
         ).map((tab) => (
           <button
@@ -460,7 +460,7 @@ export default function AdminSettingsPage() {
                       onClick={() => moveSection(idx, "up")}
                       disabled={idx === 0}
                       className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
-                      title="Move Up"
+                      title={t("admin.ui.moveUpTitle")}
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -469,7 +469,7 @@ export default function AdminSettingsPage() {
                       onClick={() => moveSection(idx, "down")}
                       disabled={idx === form.homepageSections.length - 1}
                       className="text-black/30 hover:text-black disabled:opacity-20 p-0.5"
-                      title="Move Down"
+                      title={t("admin.ui.moveDownTitle")}
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -531,7 +531,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroTitle}
               onChange={(e) => update("heroTitle", e.target.value)}
-              placeholder="e.g. Mastercrafted Perfumes & Care"
+              placeholder={t("admin.ui.placeholders.heroTitle")}
             />
           </div>
 
@@ -547,7 +547,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSubtitle}
               onChange={(e) => update("heroSubtitle", e.target.value)}
-              placeholder="e.g. Original partner fragrances and our exclusive house-manufactured collection."
+              placeholder={t("admin.ui.placeholders.heroSubtitle")}
             />
           </div>
 
@@ -563,7 +563,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroPrimaryCtaText}
               onChange={(e) => update("heroPrimaryCtaText", e.target.value)}
-              placeholder="Shop Products"
+              placeholder={t("admin.ui.placeholders.heroPrimaryCta")}
             />
           </div>
 
@@ -579,7 +579,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroPrimaryCtaLink}
               onChange={(e) => update("heroPrimaryCtaLink", e.target.value)}
-              placeholder="/products"
+              placeholder={t("admin.ui.placeholders.heroPrimaryLink")}
             />
           </div>
 
@@ -588,7 +588,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSecondaryCtaText}
               onChange={(e) => update("heroSecondaryCtaText", e.target.value)}
-              placeholder="View Bundles"
+              placeholder={t("admin.ui.placeholders.heroSecondaryCta")}
             />
           </div>
 
@@ -604,13 +604,13 @@ export default function AdminSettingsPage() {
             <Input
               value={form.heroSecondaryCtaLink}
               onChange={(e) => update("heroSecondaryCtaLink", e.target.value)}
-              placeholder="/bundles"
+              placeholder={t("admin.ui.placeholders.heroSecondaryLink")}
             />
           </div>
 
           <div className="md:col-span-2 space-y-2 pt-2">
             <ImageUpload
-              label="Hero Background Photography"
+              label={t("admin.ui.labels.heroBackground")}
               value={form.heroImageUrl}
               onChange={(path) => update("heroImageUrl", path)}
               aspectClass="aspect-[16/9] w-full max-w-md"
@@ -653,7 +653,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={item.title}
                   onChange={(e) => updateTrustItem(idx, { title: e.target.value })}
-                  placeholder="e.g. Cash on Delivery"
+                  placeholder={t("admin.ui.placeholders.trustTitle")}
                   className="bg-white text-xs h-8"
                 />
               </div>
@@ -663,7 +663,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={item.description}
                   onChange={(e) => updateTrustItem(idx, { description: e.target.value })}
-                  placeholder="e.g. Pay when your order arrives"
+                  placeholder={t("admin.ui.placeholders.trustDescription")}
                   className="bg-white text-xs h-8"
                 />
               </div>
@@ -698,7 +698,7 @@ export default function AdminSettingsPage() {
 
         <div className="space-y-4">
           <div>
-            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+            <Label className="text-xs font-bold text-black text-eyebrow">
               Featured Bundles ({form.featuredBundleIds.length} selected)
             </Label>
             <p className="text-xs text-black/50 mb-2">
@@ -741,7 +741,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div>
-            <Label className="text-xs font-bold text-black uppercase tracking-wider">
+            <Label className="text-xs font-bold text-black text-eyebrow">
               Featured Partner Brands ({form.featuredBrandIds.length} selected)
             </Label>
             <p className="text-xs text-black/50 mb-2">
@@ -790,7 +790,7 @@ export default function AdminSettingsPage() {
             <Input
               value={form.brandStoryTitle}
               onChange={(e) => update("brandStoryTitle", e.target.value)}
-              placeholder="e.g. Crafted in Egypt with Global Standards"
+              placeholder={t("admin.ui.placeholders.storyTitle")}
               className="mt-1"
             />
           </div>
@@ -807,7 +807,7 @@ export default function AdminSettingsPage() {
               rows={4}
               value={form.brandStoryText}
               onChange={(e) => update("brandStoryText", e.target.value)}
-              placeholder="Explain POTION's manufacturing promise, olfactory mastery, and original partner offerings…"
+              placeholder={t("admin.ui.placeholders.storyText")}
               className="mt-1"
             />
           </div>
@@ -832,7 +832,7 @@ export default function AdminSettingsPage() {
           {/* Main Logo */}
           <div className="space-y-2">
             <ImageUpload
-              label="Primary Logo (Header & Storefront)"
+              label={t("admin.ui.labels.primaryLogo")}
               value={form.logoUrl}
               onChange={(path) => update("logoUrl", path)}
               onUploadSuccess={({ path, width, height }) => {
@@ -850,7 +850,7 @@ export default function AdminSettingsPage() {
           {/* Light Logo */}
           <div className="space-y-2">
             <ImageUpload
-              label="Light Logo (Footer & Admin Sidebar)"
+              label={t("admin.ui.labels.lightLogo")}
               value={form.logoLightUrl}
               onChange={(path) => update("logoLightUrl", path)}
               helperText="White/light monochrome version for burgundy backgrounds. If omitted, primary logo on a light badge is shown."
@@ -864,7 +864,7 @@ export default function AdminSettingsPage() {
         {/* Favicon */}
         <div className="pt-2">
           <ImageUpload
-            label="Favicon (Browser Tab Icon - Optional)"
+            label={t("admin.ui.labels.favicon")}
             value={form.faviconUrl}
             onChange={(path) => update("faviconUrl", path)}
             helperText="Square 32x32 or 64x64 PNG or WebP icon. Max 4MB."
@@ -876,13 +876,13 @@ export default function AdminSettingsPage() {
 
         {/* Live Previews */}
         <div className="border-t border-line pt-4 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-xs font-semibold text-muted text-eyebrow">
             Live Logo Previews
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* White surface preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted block">Light Surface / Header</span>
+              <span className="font-medium text-muted block text-caption">Light Surface / Header</span>
               <div className="h-16 flex items-center justify-center bg-white rounded-lg border border-line/50 px-3">
                 <BrandLogo
                   logoUrl={form.logoUrl}
@@ -896,7 +896,7 @@ export default function AdminSettingsPage() {
 
             {/* Burgundy background preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted block">{t("admin.crud.burgundyFooter")}</span>
+              <span className="font-medium text-muted block text-caption">{t("admin.crud.burgundyFooter")}</span>
               <div className="h-16 flex items-center justify-center bg-burgundy rounded-lg px-3">
                 <BrandLogo
                   variant="footer"
@@ -912,7 +912,7 @@ export default function AdminSettingsPage() {
 
             {/* Mobile Header Preview */}
             <div className="p-4 rounded-xl border border-line bg-surface text-center space-y-2">
-              <span className="text-[11px] font-medium text-muted flex items-center justify-center gap-1">
+              <span className="font-medium text-muted flex items-center justify-center gap-1 text-caption">
                 <Smartphone className="h-3.5 w-3.5" /> Mobile Header (~390px)
               </span>
               <div className="h-16 flex items-center justify-between bg-canvas rounded-lg border border-line px-3 shadow-xs">
@@ -929,7 +929,7 @@ export default function AdminSettingsPage() {
                   size="header"
                 />
                 <div className="relative">
-                  <div className="w-5 h-5 rounded-full border border-ink flex items-center justify-center text-[10px] font-bold">
+                  <div className="w-5 h-5 rounded-full border border-ink flex items-center justify-center font-bold text-caption">
                     0
                   </div>
                 </div>

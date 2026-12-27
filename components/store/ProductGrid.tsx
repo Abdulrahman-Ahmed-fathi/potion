@@ -1,6 +1,8 @@
+"use client";
+
 import { ProductCard } from "./ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { storeCopy } from "@/lib/store-copy";
 
 interface ProductGridProps {
@@ -9,14 +11,15 @@ interface ProductGridProps {
 
 export function ProductGrid({ products }: ProductGridProps) {
   const locale = useLocale();
+  const t = useTranslations("store.catalog");
   if (products.length === 0) {
     return (
       <div className="py-20 text-center">
         <h3 className="font-body text-2xl">{storeCopy(locale, "noProducts")}</h3>
         <p className="mt-2 text-black/60">
-          {locale === "ar" ? "حاول تعديل عوامل التصفية أو " : "Try adjusting your filters or "}
+          {t("tryAdjusting")}{" "}
           <a href="/products" className="text-primary underline">
-            {locale === "ar" ? "إعادة ضبط عوامل التصفية" : "reset filters"}
+            {t("resetFilters")}
           </a>
         </p>
       </div>

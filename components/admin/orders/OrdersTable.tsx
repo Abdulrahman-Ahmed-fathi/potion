@@ -158,7 +158,7 @@ export function OrdersTable({
                       <div className="flex items-center gap-1.5 font-semibold text-primary">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="hover:underline font-mono text-sm tracking-tight"
+                          className="hover:underline font-mono text-sm text-heading-tight"
                         >
                           {order.orderNumber}
                         </Link>
@@ -166,8 +166,8 @@ export function OrdersTable({
                           type="button"
                           onClick={() => copyOrderNumber(order.orderNumber, order.id)}
                           className="p-1 text-muted hover:text-primary rounded"
-                          title="Copy order number"
-                          aria-label="Copy order number"
+                          title={t("admin.ui.copyOrderNumber")}
+                          aria-label={t("admin.ui.copyOrderNumber")}
                         >
                           {isCopied ? (
                             <Check className="h-3.5 w-3.5 text-green-600" />
@@ -183,7 +183,7 @@ export function OrdersTable({
                         <Clock className="h-3 w-3 text-muted/70" />
                         <span>{relativeTime}</span>
                         {order.isPendingLong && (
-                          <span className="ms-1 inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">
+                          <span className="ms-1 inline-flex items-center font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded text-caption">
                             &gt;30m
                           </span>
                         )}
@@ -229,14 +229,14 @@ export function OrdersTable({
                         {order.shippingFeeMissing && (
                           <span
                             className="inline-flex text-amber-600 cursor-help"
-                            title="Delivery fee not yet recorded for this order"
+                            title={t("admin.ui.feeNotRecordedTitle")}
                           >
                             <AlertTriangle className="h-4 w-4" />
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-muted">
-                        {order.shippingFeeMissing ? (locale === "ar" ? "رسوم التوصيل معلّقة" : "Fee pending") : (locale === "ar" ? "تشمل التوصيل" : "Includes delivery")}
+                      <span className="text-muted text-caption">
+                        {order.shippingFeeMissing ? t("admin.orders.feePending") : t("admin.orders.includesDelivery")}
                       </span>
                     </TableCell>
 
@@ -245,7 +245,7 @@ export function OrdersTable({
                       <div className="space-y-1">
                         <OrderStatusBadge status={order.status} locale={locale} />
                         {order.confirmationStatus === "CONFIRMED" && (
-                          <div className="flex items-center gap-1 text-[11px] font-medium text-green-700">
+                          <div className="flex items-center gap-1 font-medium text-green-700 text-caption">
                             <CheckCircle2 className="h-3 w-3" />
                             <span>{t("admin.crud.confirmed")}</span>
                           </div>
@@ -260,8 +260,8 @@ export function OrdersTable({
                         <a
                           href={`tel:${order.phone}`}
                           className="p-2 text-muted hover:text-primary hover:bg-blush/30 rounded-xl border border-line"
-                          title="Call customer"
-                          aria-label={`Call ${order.firstName}`}
+                          title={t("admin.ui.callCustomerTitle")}
+                          aria-label={`${t("admin.ui.callAria")} ${order.firstName}`}
                         >
                           <Phone className="h-3.5 w-3.5" />
                         </a>
@@ -273,8 +273,8 @@ export function OrdersTable({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-2 text-green-600 hover:bg-green-50 rounded-xl border border-green-200"
-                            title="Message customer on WhatsApp"
-                            aria-label={`WhatsApp ${order.firstName}`}
+                            title={t("admin.ui.whatsappCustomerTitle")}
+                            aria-label={`${t("admin.ui.whatsappAria")} ${order.firstName}`}
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
                           </a>
@@ -284,8 +284,8 @@ export function OrdersTable({
                         <Link
                           href={`/admin/orders/${order.id}`}
                           className="p-2 text-ink/70 hover:text-primary hover:bg-blush/30 rounded-xl border border-line"
-                          title="View order details"
-                          aria-label={`View order ${order.orderNumber}`}
+                          title={t("admin.ui.viewOrderDetailsTitle")}
+                          aria-label={`${t("admin.ui.viewOrderDetailsTitle")} ${order.orderNumber}`}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </Link>
@@ -334,7 +334,7 @@ export function OrdersTable({
                     type="button"
                     onClick={() => copyOrderNumber(order.orderNumber, order.id)}
                     className="p-1 text-muted hover:text-primary"
-                    aria-label="Copy order number"
+                    aria-label={t("admin.ui.copyOrderNumber")}
                   >
                     {isCopied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
@@ -357,7 +357,7 @@ export function OrdersTable({
                   <span className="text-xs text-muted block">{t("admin.crud.toCollect")}</span>
                   <span className="text-base font-bold text-ink">{formatPrice(order.amountDue)}</span>
                   {order.shippingFeeMissing && (
-                    <span className="text-[11px] text-amber-600 ms-1.5 font-medium">(Fee pending)</span>
+                    <span className="text-amber-600 ms-1.5 font-medium text-caption">(Fee pending)</span>
                   )}
                 </div>
 
@@ -368,7 +368,7 @@ export function OrdersTable({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2 text-green-600 bg-green-50 rounded-xl border border-green-200"
-                      aria-label="WhatsApp"
+                      aria-label={t("admin.ui.whatsappAria")}
                     >
                       <MessageCircle className="h-4 w-4" />
                     </a>
@@ -376,7 +376,7 @@ export function OrdersTable({
                   <a
                     href={`tel:${order.phone}`}
                     className="p-2 text-ink/70 bg-canvas rounded-xl border border-line"
-                    aria-label="Call"
+                    aria-label={t("admin.ui.callAria")}
                   >
                     <Phone className="h-4 w-4" />
                   </a>
@@ -394,7 +394,7 @@ export function OrdersTable({
       {totalPages > 1 && (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
           <p className="text-xs text-muted">
-            {locale === "ar" ? `عرض ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} من ${total} طلب` : `Showing ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} of ${total} orders`}
+            {t("admin.orders.showingRange", { from: (page - 1) * limit + 1, to: Math.min(page * limit, total), total })}
           </p>
           <div className="flex items-center gap-2">
             <Button

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getGovernorateLabel, localized } from "@/lib/i18n-content";
 import { storeCopy, localizedStoreError } from "@/lib/store-copy";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
@@ -69,6 +69,8 @@ function newIdempotencyKey(): string {
 
 export default function CheckoutPage() {
   const locale = useLocale();
+  const tCart = useTranslations("store.cart");
+  const tCheckout = useTranslations("store.checkout");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
@@ -151,7 +153,7 @@ export default function CheckoutPage() {
     setValue("address", "");
     setValue("notes", "");
     setHasRememberedDetails(false);
-    toast.success(locale === "ar" ? "تم مسح البيانات المحفوظة." : "Saved details cleared.");
+    toast.success(tCheckout("savedCleared"));
   };
 
   const selectedRateRow = formData.governorate
@@ -189,7 +191,7 @@ export default function CheckoutPage() {
       <div className="mx-auto max-w-container px-4 py-20 text-center lg:px-8">
         <Package className="mx-auto h-16 w-16 text-muted/40 mb-4" />
         <h1 className="font-sans font-bold text-3xl text-ink">{t("emptyCart")}</h1>
-        <p className="mt-2 text-sm text-muted">{locale === "ar" ? "أضف منتجات إلى سلتك قبل إتمام الطلب." : "Add some products before proceeding to checkout."}</p>
+        <p className="mt-2 text-sm text-muted">{tCart("addBeforeCheckout")}</p>
         <Button className="mt-6 rounded-xl bg-primary text-white hover:bg-primary-hover" asChild>
           <Link href="/products">{t("browseProducts")}</Link>
         </Button>
@@ -422,7 +424,7 @@ export default function CheckoutPage() {
                     })}
                     className={cn("mt-1 rounded-xl border-line font-mono", errors.phone && "border-red-500")}
                   />
-                  <p className="mt-1 text-[11px] text-muted">{t("callConfirm")}</p>
+                  <p className="mt-1 text-muted text-caption">{t("callConfirm")}</p>
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
                   )}
@@ -440,7 +442,7 @@ export default function CheckoutPage() {
                     {...register("email")}
                     className={cn("mt-1 rounded-xl border-line", errors.email && "border-red-500")}
                   />
-                  <p className="mt-1 text-[11px] text-muted">{t("receiptStatus")}</p>
+                  <p className="mt-1 text-muted text-caption">{t("receiptStatus")}</p>
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
                   )}
@@ -485,7 +487,7 @@ export default function CheckoutPage() {
                 </Select>
                 {selectedGovRate !== null && (
                     <p className="mt-1 text-xs font-medium text-primary">
-                    ✓ {locale === "ar" ? `رسوم التوصيل إلى ${getGovernorateLabel(formData.governorate, locale)}:` : `Delivery fee for ${getGovernorateLabel(formData.governorate, locale)}:`} {formatPrice(selectedGovRate)}
+                    ✓ {tCheckout("deliveryFeeFor", { governorate: getGovernorateLabel(formData.governorate, locale) })} {formatPrice(selectedGovRate)}
                     {deliveryEstimate ? ` · ${deliveryEstimate}` : ""}
                   </p>
                 )}
@@ -567,7 +569,7 @@ export default function CheckoutPage() {
                       <p className="text-xs text-muted">{t("payOnReceive")}</p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
+                  <span className="rounded-full bg-primary px-2.5 py-1 font-bold text-white text-eyebrow">
                     {t("selected")}
                   </span>
                 </div>
@@ -676,7 +678,7 @@ export default function CheckoutPage() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur-md p-3 lg:hidden shadow-luxury">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] text-muted block uppercase tracking-wider">{t("total")}</span>
+              <span className="text-muted block text-eyebrow">{t("total")}</span>
               <span className="text-base font-bold text-primary">{formatPrice(total)}</span>
             </div>
             <Button

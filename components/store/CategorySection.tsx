@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { Button } from "@/components/ui/button";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 
 const DEFAULT_CATEGORY_IMAGE =
@@ -29,7 +29,7 @@ interface CategorySectionProps {
 
 export function CategorySection({ categories }: CategorySectionProps) {
   const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.categories");
   const [page, setPage] = useState(0);
   const totalPages = Math.max(1, Math.ceil(categories.length / PER_PAGE));
   const start = page * PER_PAGE;
@@ -41,8 +41,8 @@ export function CategorySection({ categories }: CategorySectionProps) {
     <section className="section-padding bg-canvas overflow-hidden">
       <div className="mx-auto max-w-container px-4 lg:px-8">
         <div className="mb-14 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary/70">{ar ? "تصفح المنتجات" : "Browse Products"}</p>
-          <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">{ar ? "المجموعات" : "Collections"}</h2>
+          <p className="text-xs text-primary/70 text-eyebrow">{t("eyebrow")}</p>
+          <h2 className="mt-3 font-sans text-primary text-3xl md:text-5xl">{t("title")}</h2>
         </div>
 
         {/* ── Mobile: horizontal scroll strip ── */}
@@ -63,7 +63,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 />
                 <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
                 <div className="absolute end-3 top-3 flex h-9 w-9 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <ArrowUpRight className="h-4 w-4" />
+                  <DirectionalArrow variant="up-right" className="h-4 w-4" />
                 </div>
               </div>
               <div className="mt-4 flex items-start justify-between gap-3 px-1">
@@ -72,8 +72,8 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     {localized(cat, "name", locale)}
                   </h3>
                   {cat._count !== undefined && (
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
-                      {cat._count.products} {ar ? "منتج" : cat._count.products === 1 ? "Piece" : "Pieces"}
+                    <p className="mt-1 text-xs text-black/45 text-eyebrow">
+                      {t("piecesCount", { count: cat._count.products })}
                     </p>
                   )}
                 </div>
@@ -107,7 +107,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     <div className="absolute  inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
 
                     <div className="absolute end-4 top-4 flex h-10 w-10 -translate-y-2 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <ArrowUpRight className="h-4 w-4  " />
+                      <DirectionalArrow variant="up-right" className="h-4 w-4" />
                     </div>
                   </div>
 
@@ -117,8 +117,8 @@ export function CategorySection({ categories }: CategorySectionProps) {
                         {localized(cat, "name", locale)}
                       </h3>
                       {cat._count !== undefined && (
-                        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-black/45">
-                          {cat._count.products} {ar ? "منتج" : cat._count.products === 1 ? "Piece" : "Pieces"}
+                        <p className="mt-1 text-xs text-black/45 text-eyebrow">
+                          {t("piecesCount", { count: cat._count.products })}
                         </p>
                       )}
                     </div>
@@ -137,9 +137,9 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 size="icon"
                 disabled={page === 0}
                 onClick={() => setPage((p) => p - 1)}
-                aria-label={ar ? "الفئات السابقة" : "Previous categories"}
+                aria-label={t("previous")}
               >
-                <ChevronLeft className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-prev" className="h-5 w-5" />
               </Button>
               <div className="flex">
                 {Array.from({ length: totalPages }).map((_, i) => (
@@ -148,7 +148,7 @@ export function CategorySection({ categories }: CategorySectionProps) {
                     type="button"
                     onClick={() => setPage(i)}
                     className="flex h-10 w-10 items-center justify-center"
-                    aria-label={`${ar ? "صفحة" : "Page"} ${i + 1}`}
+                    aria-label={t("pageLabel", { page: i + 1 })}
                   >
                     <span
                       className={`block h-2 w-2 rounded-full transition-colors ${
@@ -164,9 +164,9 @@ export function CategorySection({ categories }: CategorySectionProps) {
                 size="icon"
                 disabled={page >= totalPages - 1}
                 onClick={() => setPage((p) => p + 1)}
-                aria-label={ar ? "الفئات التالية" : "Next categories"}
+                aria-label={t("next")}
               >
-                <ChevronRight className="h-5 w-5" />
+                <DirectionalArrow variant="chevron-next" className="h-5 w-5" />
               </Button>
             </div>
           )}

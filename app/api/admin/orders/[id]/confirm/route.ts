@@ -21,7 +21,7 @@ export async function POST(
     });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     const { updated, statusTransitioned } = await prisma.$transaction(async (tx) => {
@@ -69,7 +69,7 @@ export async function POST(
 
     if (!updated) {
       return NextResponse.json(
-        { error: "Order was modified by another request. Please refresh." },
+        { error: "ORDER_MODIFIED" },
         { status: 409 }
       );
     }
@@ -83,6 +83,6 @@ export async function POST(
     return NextResponse.json(finalOrder);
   } catch (error) {
     console.error("Order confirmation failed:", error);
-    return NextResponse.json({ error: "Failed to confirm order" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_CONFIRM_FAILED" }, { status: 500 });
   }
 }

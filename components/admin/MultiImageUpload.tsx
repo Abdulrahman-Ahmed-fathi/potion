@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { Upload, X, ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { Upload, X, Star } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { readJson, apiErrorMessage } from "@/lib/api-client";
 import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 import {
@@ -103,7 +104,7 @@ export function MultiImageUpload({
 
               {/* Cover badge */}
               {isCover && (
-                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary shadow-sm">
+                <span className="absolute top-2 start-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-primary text-primary shadow-sm text-caption">
                   <Star className="h-3 w-3 fill-brown" /> Cover Photo
                 </span>
               )}
@@ -115,7 +116,7 @@ export function MultiImageUpload({
                     type="button"
                     onClick={() => removeImage(idx)}
                     className="h-7 w-7 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700 shadow-sm"
-                    title="Remove Image"
+                    title={t("admin.ui.removeImageTitle")}
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -127,18 +128,18 @@ export function MultiImageUpload({
                     onClick={() => moveImage(idx, "left")}
                     disabled={idx === 0}
                     className="h-7 w-7 rounded-full bg-white/90 text-black flex items-center justify-center hover:bg-white disabled:opacity-30 shadow-sm"
-                    title="Move left"
+                    title={t("admin.ui.moveLeftTitle")}
                   >
-                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <DirectionalArrow variant="prev" className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => moveImage(idx, "right")}
                     disabled={idx === images.length - 1}
                     className="h-7 w-7 rounded-full bg-white/90 text-black flex items-center justify-center hover:bg-white disabled:opacity-30 shadow-sm"
-                    title="Move right"
+                    title={t("admin.ui.moveRightTitle")}
                   >
-                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                    <DirectionalArrow variant="next" className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -150,9 +151,9 @@ export function MultiImageUpload({
           <label className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-white hover:bg-canvas/20 cursor-pointer text-black/60 hover:text-black transition-colors p-4 text-center">
             <Upload className="h-6 w-6 text-primary" />
             <span className="text-xs font-semibold">
-              {uploading ? "Uploading…" : "Add Images"}
+              {uploading ? t("admin.ui.uploading") : t("admin.ui.addImages")}
             </span>
-            <span className="text-[10px] text-black/40">Up to {MAX_UPLOAD_LABEL}</span>
+            <span className="text-black/40 text-caption">{t("admin.ui.upToLimit", { limit: MAX_UPLOAD_LABEL })}</span>
             <input
               ref={inputRef}
               type="file"

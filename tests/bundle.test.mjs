@@ -77,7 +77,7 @@ test("validateBundleRules rejects bundles with fewer than 2 component lines", ()
     400
   );
   assert.equal(res.valid, false);
-  assert.match(res.error, /at least 2/i);
+  assert.equal(res.error, "BUNDLE_MIN_COMPONENTS");
 });
 
 test("validateBundleRules rejects bundles containing another bundle", () => {
@@ -101,7 +101,7 @@ test("validateBundleRules rejects bundles containing another bundle", () => {
     600
   );
   assert.equal(res.valid, false);
-  assert.match(res.error, /cannot contain another bundle/i);
+  assert.equal(res.error, "BUNDLE_NESTED_BUNDLE");
 });
 
 test("validateBundleRules rejects mixing POTION own-line with partner brands", () => {
@@ -125,7 +125,7 @@ test("validateBundleRules rejects mixing POTION own-line with partner brands", (
     600
   );
   assert.equal(res.valid, false);
-  assert.match(res.error, /cannot mix POTION own-line products with partner-brand/i);
+  assert.equal(res.error, "BUNDLE_MIXED_BRAND_SIDES");
 });
 
 test("validateBundleRules rejects mixing two different partner brands", () => {
@@ -149,7 +149,7 @@ test("validateBundleRules rejects mixing two different partner brands", () => {
     600
   );
   assert.equal(res.valid, false);
-  assert.match(res.error, /same brand/i);
+  assert.equal(res.error, "BUNDLE_MIXED_PARTNER_BRANDS");
 });
 
 test("validateBundleRules rejects bundlePrice >= regularTotal or <= 0", () => {
@@ -173,7 +173,7 @@ test("validateBundleRules rejects bundlePrice >= regularTotal or <= 0", () => {
   // At regular total
   const resAtTotal = validateBundleRules(components, 800);
   assert.equal(resAtTotal.valid, false);
-  assert.match(resAtTotal.error, /must be strictly lower/i);
+  assert.equal(resAtTotal.error, "BUNDLE_PRICE_NOT_DISCOUNTED");
 
   // Above regular total
   const resAbove = validateBundleRules(components, 850);
@@ -182,7 +182,7 @@ test("validateBundleRules rejects bundlePrice >= regularTotal or <= 0", () => {
   // Zero or negative
   const resZero = validateBundleRules(components, 0);
   assert.equal(resZero.valid, false);
-  assert.match(resZero.error, /greater than 0/i);
+  assert.equal(resZero.error, "BUNDLE_PRICE_INVALID");
 });
 
 test("validateBundleRules accepts valid own-line bundle and valid single-partner bundle", () => {

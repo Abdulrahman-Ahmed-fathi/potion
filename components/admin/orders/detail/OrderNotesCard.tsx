@@ -3,6 +3,7 @@
 import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useAdminLocale } from "@/components/admin/AdminLocaleProvider";
 
 interface OrderNotesCardProps {
   adminNote: string | null;
@@ -19,6 +20,7 @@ export function OrderNotesCard({
   savingNote,
   onAddNote,
 }: OrderNotesCardProps) {
+  const { t } = useAdminLocale();
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 shadow-luxury-sm space-y-4">
       <h3 className="font-sans text-base font-semibold text-primary flex items-center gap-2">
@@ -37,7 +39,7 @@ export function OrderNotesCard({
 
       <form onSubmit={onAddNote} className="space-y-2">
         <Textarea
-          placeholder="Append internal note..."
+          placeholder={t("admin.ui.placeholders.internalNote")}
           value={noteText}
           onChange={(e) => setNoteText(e.target.value)}
           className="text-xs rounded-xl border-line min-h-[70px]"

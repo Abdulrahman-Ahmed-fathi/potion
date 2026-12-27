@@ -30,10 +30,10 @@ export async function GET() {
     );
   } catch (error) {
     if (is503Error(error)) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "DATABASE_UNAVAILABLE" }, { status: 503 });
     }
     console.error("Failed to load shipping rates:", error);
-    return NextResponse.json({ error: "Failed to load shipping rates" }, { status: 500 });
+    return NextResponse.json({ error: "SHIPPING_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -47,12 +47,12 @@ export async function PUT(request: NextRequest) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
   }
   const parsed = shippingRatesSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid shipping data", details: parsed.error.flatten() },
+      { error: "INVALID_DATA", details: parsed.error.flatten() },
       { status: 400 }
     );
   }
@@ -60,7 +60,7 @@ export async function PUT(request: NextRequest) {
   const seen = new Set<string>();
   for (const r of parsed.data.rates) {
     if (seen.has(r.governorate)) {
-      return NextResponse.json({ error: `Duplicate governorate: ${r.governorate}` }, { status: 400 });
+      return NextResponse.json({ error: "SHIPPING_DUPLICATE_GOV" }, { status: 400 });
     }
     seen.add(r.governorate);
   }
@@ -99,6 +99,6 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to save shipping rates:", error);
-    return NextResponse.json({ error: "Failed to save shipping rates" }, { status: 500 });
+    return NextResponse.json({ error: "SHIPPING_SAVE_FAILED" }, { status: 500 });
   }
 }

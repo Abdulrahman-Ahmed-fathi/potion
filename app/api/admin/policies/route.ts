@@ -26,7 +26,7 @@ export async function PUT(request: NextRequest) {
     const parsed = policyPageUpdateSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid policy data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -55,6 +55,6 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json(saved);
   } catch (error) {
     console.error("Failed to save policy page:", error);
-    return NextResponse.json({ error: "Failed to save policy page" }, { status: 500 });
+    return NextResponse.json({ error: "POLICY_SAVE_FAILED" }, { status: 500 });
   }
 }

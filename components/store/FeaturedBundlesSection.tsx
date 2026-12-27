@@ -11,16 +11,15 @@ import {
 import { Link } from "@/i18n/routing";
 import {
   Sparkles,
-  ArrowRight,
-  ArrowLeft,
   Check,
   Package,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { formatPrice } from "@/lib/utils";
 import { localized } from "@/lib/i18n-content";
 import { SafeImage } from "@/components/store/SafeImage";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface FeaturedBundlesSectionProps {
   bundles: ProductWithCategory[];
@@ -38,10 +37,9 @@ export function FeaturedBundlesSection({
   bundles,
 }: FeaturedBundlesSectionProps) {
   const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.featuredBundles");
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isRTL, setIsRTL] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -79,7 +77,6 @@ export function FeaturedBundlesSection({
         Math.max(0, currentScroll)
       );
 
-      setIsRTL(rtl);
       setCanScrollPrevious(position > 4);
       setCanScrollNext(position < maxScroll - 4);
     };
@@ -267,31 +264,31 @@ export function FeaturedBundlesSection({
         <div className="mb-9 flex flex-col gap-5 border-b border-line/70 pb-6 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 font-bold text-primary text-eyebrow">
               <Sparkles className="h-3.5 w-3.5" />
-              {ar ? "باقات توفر مميز" : "Special Value Sets"}
+              {t("eyebrow")}
             </span>
 
             <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">
-              {ar ? "باقات مختارة" : "Featured Bundles"}
+              {t("titleStart")}
               <span className="block font-normal italic text-primary">
-                {ar ? "وباقات هدايا" : "& Gift Sets"}
+                {t("titleHighlight")}
               </span>
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
-              {ar ? "مجموعات مختارة بعناية تجمع منتجاتك المفضلة بقيمة مميزة." : "Thoughtfully curated collections, bringing your favorites together at exceptional value."}
+              {t("subtitle")}
             </p>
           </div>
 
           {/* Explore All */}
           <Link
             href="/bundles"
-            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-burgundy px-5 py-3 font-bold text-white transition-all duration-300 hover:bg-primary text-eyebrow"
           >
-            <span>{ar ? "اكتشف كل الباقات" : "Explore All Bundles"}</span>
+            <span>{t("exploreAll")}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
         </div>
@@ -305,7 +302,7 @@ export function FeaturedBundlesSection({
           {/* Carousel Track */}
           <div
             ref={carouselRef}
-            aria-label={ar ? "الباقات المختارة" : "Featured bundles"}
+            aria-label={t("carouselAria")}
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden"
             style={{
               scrollbarWidth: "none",
@@ -349,14 +346,14 @@ export function FeaturedBundlesSection({
                     {/* Badges */}
                     <div className="absolute start-3 top-3 flex flex-wrap gap-2">
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-burgundy shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-bold text-burgundy shadow-sm text-eyebrow">
                         <Package className="h-3 w-3" />
-                        {ar ? "باقة" : "Bundle"}
+                        {t("bundleBadge")}
                       </span>
 
                       {savingsAmount > 0 && (
-                        <span className="rounded-full bg-burgundy px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                          {ar ? "وفّر" : "Save"} {savingsPercent}%
+                        <span className="rounded-full bg-burgundy px-3 py-1.5 font-bold text-white shadow-sm text-eyebrow">
+                          {t("savePrefix")} {savingsPercent}%
                         </span>
                       )}
 
@@ -365,8 +362,8 @@ export function FeaturedBundlesSection({
                     {/* Included Products Count */}
                     {bundle.bundleItems &&
                       bundle.bundleItems.length > 0 && (
-                        <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
-                          {bundle.bundleItems.length} {ar ? "منتجات مشمولة" : "Included Products"}
+                        <div className="absolute bottom-3 end-3 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 font-semibold text-white backdrop-blur-md text-caption">
+                          {t("includedCount", { count: bundle.bundleItems.length })}
                         </div>
                       )}
 
@@ -377,7 +374,7 @@ export function FeaturedBundlesSection({
 
                     {/* Brand */}
                     {bundle.brand && (
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.17em] text-primary">
+                      <p className="mb-2 font-bold text-primary text-eyebrow">
                         {localized(bundle.brand, "name", locale)}
                       </p>
                     )}
@@ -391,9 +388,7 @@ export function FeaturedBundlesSection({
 
                     {/* Description */}
                     <p className="mt-2 line-clamp-2 text-xs leading-6 text-muted">
-                      {localized(bundle, "description", locale) || (ar
-                        ? "مجموعة فاخرة مختارة بعناية لتمنحك عطورًا متناسقة وقيمة أفضل."
-                        : "A complete luxury set curated for maximum fragrance performance and value.")}
+                      {localized(bundle, "description", locale) || t("fallbackDescription")}
                     </p>
 
                     {/* INCLUDED PRODUCTS */}
@@ -402,12 +397,12 @@ export function FeaturedBundlesSection({
                         <div className="mt-4 border-t border-line/70 pt-4">
 
                           <div className="mb-3 flex items-center justify-between">
-                            <h4 className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
-                              {ar ? "محتويات المجموعة" : "Inside This Set"}
+                            <h4 className="font-bold text-ink text-eyebrow">
+                              {t("insideSet")}
                             </h4>
 
-                            <span className="text-[10px] text-muted">
-                              {bundle.bundleItems.length} {ar ? "عناصر" : "Items"}
+                            <span className="text-muted text-caption">
+                              {t("itemsCount", { count: bundle.bundleItems.length })}
                             </span>
                           </div>
 
@@ -427,15 +422,15 @@ export function FeaturedBundlesSection({
                                   </span>
 
                                   {item.variant.size && (
-                                    <span className="shrink-0 text-[10px] text-muted">
+                                    <span className="shrink-0 text-muted text-caption">
                                       ({item.variant.size})
                                     </span>
                                   )}
 
                                 </div>
 
-                                <span className="shrink-0 text-[10px] font-medium tabular-nums text-muted">
-                                  {ar ? "الكمية:" : "Qty:"} {item.quantity}
+                                <span className="shrink-0 font-medium tabular-nums text-muted text-caption">
+                                  {t("qtyLabel")} {item.quantity}
                                 </span>
 
                               </div>
@@ -454,8 +449,8 @@ export function FeaturedBundlesSection({
 
                         <div className="min-w-0">
 
-                          <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
-                            {ar ? "سعر الباقة" : "Bundle Price"}
+                          <span className="mb-1 block font-semibold text-muted text-eyebrow">
+                            {t("bundlePrice")}
                           </span>
 
                           <div className="flex flex-wrap items-baseline gap-2">
@@ -472,20 +467,20 @@ export function FeaturedBundlesSection({
 
                           </div>
 
-                          <span className="mt-1 block text-[10px] text-muted">
-                            {ar ? "الدفع عند الاستلام" : "Cash on delivery"}
+                          <span className="mt-1 block text-muted text-caption">
+                            {t("cod")}
                           </span>
 
                         </div>
 
                         <Link
                           href={`/products/${bundle.slug}`}
-                          aria-label={ar ? `عرض ${localized(bundle, "name", locale)}` : `View ${localized(bundle, "name", locale)}`}
-                          className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-primary sm:px-5"
+                          aria-label={t("viewAria", { name: localized(bundle, "name", locale) })}
+                          className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-burgundy px-4 py-3 font-bold text-white transition-all duration-300 hover:bg-primary sm:px-5 text-eyebrow"
                         >
-                          {ar ? "عرض المجموعة" : "View Set"}
+                          {t("viewSet")}
 
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:rotate-180" />
+                          <DirectionalArrow variant="next" hoverShift="group-btn" className="h-3.5 w-3.5" />
                         </Link>
 
                       </div>
@@ -509,16 +504,10 @@ export function FeaturedBundlesSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label={ar ? "الباقات السابقة" : "Previous bundles"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-end-4" : "-start-4"
-              }`}
+              aria-label={t("previous")}
+              className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              ) : (
-                <ArrowLeft className="h-5 w-5" />
-              )}
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
             </button>
 
             {/* Next */}
@@ -526,16 +515,10 @@ export function FeaturedBundlesSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label={ar ? "الباقات التالية" : "Next bundles"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-start-4" : "-end-4"
-              }`}
+              aria-label={t("next")}
+              className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowLeft className="h-5 w-5" />
-              ) : (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              )}
+              <DirectionalArrow variant="next" className="h-5 w-5" />
             </button>
 
           </div>
@@ -551,11 +534,11 @@ export function FeaturedBundlesSection({
 
           <Link
             href="/bundles"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md text-eyebrow"
           >
-            <span>{ar ? "اكتشف جميع الباقات" : "Discover All Bundles"}</span>
+            <span>{t("discoverAll")}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

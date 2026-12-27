@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import CheckoutClient from "./CheckoutClient";
 import { absoluteUrl } from "@/lib/site-url";
 import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.meta" });
   const path = "/checkout";
-  const title = ar ? "إتمام الطلب | POTION" : "Checkout | POTION";
-  const description = ar ? "أدخل بيانات التوصيل لتأكيد طلبك والدفع عند الاستلام." : "Enter your delivery details to place your cash on delivery order.";
+  const title = t("checkoutTitle");
+  const description = t("checkoutDescription");
   return {
     title,
     description,

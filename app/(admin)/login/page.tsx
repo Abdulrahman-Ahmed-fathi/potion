@@ -68,11 +68,11 @@ export default function LoginPage() {
       <div className="absolute bottom-1/4 end-1/4 h-72 w-72 rounded-full bg-blush/40 blur-3xl" />
 
       <div className="relative w-full max-w-md" dir={locale === "ar" ? "rtl" : "ltr"}>
-        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{locale === "ar" ? "English" : "العربية"}</button></div>
+        <div className="mb-5 flex justify-end"><button type="button" onClick={switchLocale} className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-primary">{t(locale === "ar" ? "common.languageEnglish" : "common.languageArabic")}</button></div>
         {/* Logo/Header */}
         <div className="mb-8 text-center flex flex-col items-center">
           <BrandLogo size="lg" asLink={false} className="mb-3" />
-          <p className="font-sans text-xs uppercase tracking-widest text-muted font-semibold">
+          <p className="font-sans text-xs text-muted font-semibold text-eyebrow">
             {t("admin.login.title")}
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Email Field */}
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-ink font-medium text-xs uppercase tracking-wider">
+              <Label htmlFor="email" className="text-ink font-medium text-xs text-eyebrow">
                 {t("admin.login.email")}
               </Label>
               <div className="relative rounded-xl shadow-xs">
@@ -92,7 +92,7 @@ export default function LoginPage() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="admin@store.com"
+                  placeholder={t("admin.ui.placeholders.adminEmail")}
                   {...register("email")}
                   className="ps-10 pe-4 bg-surface/70 border-line focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted/60"
                 />
@@ -105,7 +105,7 @@ export default function LoginPage() {
             {/* Password Field */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-ink font-medium text-xs uppercase tracking-wider">
+                <Label htmlFor="password" className="text-ink font-medium text-xs text-eyebrow">
                   {t("admin.login.password")}
                 </Label>
               </div>
@@ -140,7 +140,7 @@ export default function LoginPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold tracking-wide shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl"
+              className="mt-2 w-full h-11 bg-primary hover:bg-primary-hover text-white font-semibold shadow-md transition-all active:scale-[0.98] disabled:opacity-50 rounded-xl text-badge"
               disabled={loading}
             >
               {loading ? (
@@ -159,7 +159,7 @@ export default function LoginPage() {
         <div className="mt-8 text-center">
           <p className="text-xs text-muted">
             <bdi dir="ltr">&copy; {new Date().getFullYear()} {BRAND_NAME}.</bdi>{" "}
-            {locale === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+            {t("admin.login.allRightsReserved")}
           </p>
         </div>
       </div>

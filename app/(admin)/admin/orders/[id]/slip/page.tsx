@@ -56,20 +56,20 @@ export default async function AdminOrderSlipPage({
 
       <div className="flex items-start justify-between border-b-2 border-ink pb-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-ink">{storeName}</h1>
+          <h1 className="text-xl font-bold text-ink text-heading-tight">{storeName}</h1>
           <p className="text-xs text-muted">{t("admin.crud.deliverySheetSubtitle")}</p>
         </div>
         <div className="text-end">
           <p className="font-mono text-base font-bold text-ink" dir="ltr">
             #{order.orderNumber}
           </p>
-          <p className="text-[11px] text-muted">{formatStoreDateTime(order.createdAt)}</p>
+          <p className="text-muted text-caption">{formatStoreDateTime(order.createdAt)}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4 border-b border-line pb-3 text-xs">
         <div>
-          <p className="font-semibold uppercase text-muted">{t("admin.crud.customer")}</p>
+          <p className="font-semibold text-muted text-badge">{t("admin.crud.customer")}</p>
           <p className="mt-1 text-sm font-bold text-ink">
             {order.firstName} {order.lastName}
           </p>
@@ -78,7 +78,7 @@ export default async function AdminOrderSlipPage({
           </p>
         </div>
         <div>
-          <p className="font-semibold uppercase text-muted">{t("admin.crud.deliveryAddress")}</p>
+          <p className="font-semibold text-muted text-badge">{t("admin.crud.deliveryAddress")}</p>
           <p className="mt-1 font-medium text-ink">{order.address}</p>
           <p className="text-muted">
             {order.city}, {order.governorate}
@@ -87,7 +87,7 @@ export default async function AdminOrderSlipPage({
       </div>
 
       <div className="border-b border-line pb-3">
-        <p className="mb-2 text-xs font-semibold uppercase text-muted">
+        <p className="mb-2 text-xs font-semibold text-muted text-badge">
           {t("admin.crud.itemsCount", { count: order.items.reduce((acc, i) => acc + i.quantity, 0) })}
         </p>
         <ul className="space-y-1 text-xs">
@@ -103,12 +103,12 @@ export default async function AdminOrderSlipPage({
       </div>
 
       <div className="flex items-center justify-between rounded-lg border-2 border-ink bg-canvas p-3">
-        <span className="text-xs font-bold uppercase text-ink">{t("admin.crud.amountDueOnDelivery")}</span>
+        <span className="text-xs font-bold text-ink text-badge">{t("admin.crud.amountDueOnDelivery")}</span>
         <span className="text-lg font-extrabold text-ink">{formatPrice(amountDue)}</span>
       </div>
 
       <div className="rounded-lg border border-dashed border-line p-3 text-xs">
-        <p className="font-semibold uppercase text-muted">{t("admin.crud.deliveryNotes")}</p>
+        <p className="font-semibold text-muted text-badge">{t("admin.crud.deliveryNotes")}</p>
         <p className="mt-1 min-h-[28px] whitespace-pre-wrap text-ink">
           {order.notes || "—"}
         </p>

@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     const parsed = createUserSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Invalid input" },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
     });
     if (existing) {
       return NextResponse.json(
-        { error: "An admin with this email already exists" },
+        { error: "USER_EMAIL_EXISTS" },
         { status: 409 }
       );
     }
@@ -107,6 +107,6 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error("Failed to create admin user:", error);
-    return NextResponse.json({ error: "Failed to create admin user" }, { status: 500 });
+    return NextResponse.json({ error: "USER_CREATE_FAILED" }, { status: 500 });
   }
 }

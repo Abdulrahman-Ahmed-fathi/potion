@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
 import { Link } from "@/i18n/routing";
@@ -20,6 +20,7 @@ interface CartDrawerProps {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const locale = useLocale();
+  const tCart = useTranslations("store.cart");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
@@ -94,7 +95,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               <div>
                                 <h3 className="font-body text-base font-semibold leading-tight">{localized(item, "name", locale)}</h3>
                                 {item.isBundle ? (
-                                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary uppercase">
+                                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 font-bold text-primary text-badge">
                                     <Sparkles className="h-2.5 w-2.5 text-primary" />
                                     Bundle
                                   </span>
@@ -106,7 +107,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 type="button"
                                 onClick={() => removeItem(item.productId, item.variantId)}
                                 className="text-muted hover:text-red-600 transition-colors p-1"
-                                aria-label={locale === "ar" ? "إزالة المنتج" : "Remove item"}
+                                aria-label={tCart("removeItem")}
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -124,7 +125,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             </div>
 
                             {item.isBundle && item.savingsAmount && item.savingsAmount > 0 ? (
-                              <p className="text-[11px] font-medium text-green-700">
+                              <p className="font-medium text-green-700 text-caption">
                                 Save {formatPrice(item.savingsAmount * item.quantity)} ({item.savingsPercent}%)
                               </p>
                             ) : null}
@@ -135,7 +136,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label={locale === "ar" ? "تقليل الكمية" : "Decrease quantity"}
+                                  aria-label={tCart("decreaseQty")}
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
@@ -144,7 +145,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                   type="button"
                                   onClick={() => updateQuantity(item.productId, item.variantId, item.quantity + 1)}
                                   className="flex h-8 w-8 items-center justify-center hover:bg-canvas/50"
-                                  aria-label={locale === "ar" ? "زيادة الكمية" : "Increase quantity"}
+                                  aria-label={tCart("increaseQty")}
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>
@@ -154,7 +155,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                 <button
                                   type="button"
                                   onClick={() => toggleExpand(itemKey)}
-                                  className="flex items-center gap-1 text-[11px] font-medium text-black/70 hover:text-primary transition-colors"
+                                  className="flex items-center gap-1 font-medium text-black/70 hover:text-primary transition-colors text-caption"
                                 >
                                   <span>{item.components.length} items</span>
                                   {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -167,11 +168,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                         {/* Expandable bundle components list */}
                         {item.isBundle && isExpanded && item.components && (
                           <div className="mt-3 rounded-lg border border-line/30 bg-primary/5 p-2.5 text-xs space-y-1.5 animate-in fade-in-50 duration-200">
-                            <p className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                            <p className="font-bold text-primary text-eyebrow">
                               Included in this bundle:
                             </p>
                             {item.components.map((c, cIdx) => (
-                              <div key={cIdx} className="flex justify-between ps-2 border-s-2 border-line text-[11px]">
+                              <div key={cIdx} className="flex justify-between ps-2 border-s-2 border-line text-caption">
                                 <span className="text-black/80">
                                   {c.quantity * item.quantity}× {c.productName}
                                   {c.variantSize ? ` (${c.variantSize})` : ""}
@@ -193,7 +194,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             {items.length > 0 && (
               <div className="border-t border-line p-6">
                 <div className="mb-3 flex justify-between border-t border-line pt-4">
-                  <span className="text-sm uppercase tracking-wider font-semibold">{t("subtotal")}</span>
+                  <span className="text-sm font-semibold text-eyebrow">{t("subtotal")}</span>
                   <span className="font-body text-xl text-primary">{formatPrice(subtotal)}</span>
                 </div>
                 <PolicyNote className="mb-6" />

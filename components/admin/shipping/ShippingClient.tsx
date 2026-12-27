@@ -186,7 +186,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
       <div className="mb-6">
         <h1 className="font-sans text-2xl font-bold text-ink">{t("admin.crud.shippingTitle")}</h1>
         <p className="mt-1 text-sm text-muted">
-          {locale === "ar" ? "حدد رسوم التوصيل والمدة المتوقعة بالأيام لكل محافظة." : "Set the delivery fee and optional estimated delivery days (min–max) for each governorate."}
+          {t("admin.shipping.subtitle")}
         </p>
       </div>
 
@@ -195,10 +195,10 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
           <div>
             <p className="font-semibold">
-              {locale === "ar" ? `${activeWithoutPrice.length} محافظة نشطة بلا رسوم توصيل:` : `${activeWithoutPrice.length} active governorates have no price configured:`}
+              {t("admin.shipping.activeWithoutPrice", { count: activeWithoutPrice.length })}
             </p>
             <p className="mt-0.5">
-              {activeWithoutPrice.map((d) => getGovernorateLabel(d.governorate, locale)).join(locale === "ar" ? "، " : ", ")}. {locale === "ar" ? "أدخل الرسوم أو عطّل المحافظة قبل الحفظ." : "Enter a price or turn them off before saving."}
+              {activeWithoutPrice.map((d) => getGovernorateLabel(d.governorate, locale)).join(`${t("admin.shipping.listSeparator")} `)}. {t("admin.shipping.enterPriceBeforeSave")}
             </p>
           </div>
         </div>
@@ -207,7 +207,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
       <div className="mb-4 flex flex-wrap items-end gap-2.5 rounded-xl border border-line bg-surface p-4 shadow-luxury-sm">
         <div className="min-w-[140px] flex-1">
           <label htmlFor="bulk" className="mb-1 block text-xs font-medium text-muted">
-            {locale === "ar" ? "تطبيق السعر نفسه على المحافظات (جنيه)" : "Apply same price to governorates (EGP)"}
+            {t("admin.shipping.bulkTitle")}
           </label>
           <Input
             id="bulk"
@@ -219,20 +219,20 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
           />
         </div>
         <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("selected")}>
-          {locale === "ar" ? `تطبيق على المحدد (${selectedGovs.size})` : `Apply to selected (${selectedGovs.size})`}
+          {t("admin.shipping.applyToSelected", { count: selectedGovs.size })}
         </Button>
         <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("empty")}>
-          {locale === "ar" ? "ملء الرسوم الفارغة" : "Fill empty ones"}
+          {t("admin.shipping.fillEmpty")}
         </Button>
         <Button type="button" variant="outline" className="border-line" onClick={() => applyBulk("all")}>
-          {locale === "ar" ? "تطبيق على الكل" : "Apply to all"}
+          {t("admin.shipping.applyToAll")}
         </Button>
       </div>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <Input
           className="max-w-xs border-line bg-surface text-ink"
-          placeholder={locale === "ar" ? "ابحث عن محافظة" : "Search governorate"}
+          placeholder={t("admin.shipping.searchPlaceholder")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -261,19 +261,19 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                 <p className="truncate text-sm font-medium text-ink">
                   {getGovernorateLabel(d.governorate, locale)}
                   {isDirty(d) && (
-                    <span className="ms-2 text-[10px] font-semibold uppercase text-primary">
-                      {locale === "ar" ? "معدّل" : "edited"}
+                    <span className="ms-2 font-semibold text-primary text-badge">
+                      {t("admin.shipping.edited")}
                     </span>
                   )}
                 </p>
                 <p className="text-xs text-muted">
                   {empty && d.isActive
-                    ? (locale === "ar" ? "نشطة بلا رسوم، أدخل رسوم التوصيل" : "Active with no price — enter a price")
+                    ? t("admin.shipping.activeNoPrice")
                     : empty
-                      ? (locale === "ar" ? "بلا رسوم، غير متاحة عند إتمام الطلب" : "No price — unavailable at checkout")
+                      ? t("admin.shipping.noPriceUnavailable")
                       : d.isActive
-                        ? (locale === "ar" ? "ظاهرة للعملاء" : "Shown to customers")
-                        : (locale === "ar" ? "مخفية" : "Hidden")}
+                        ? t("admin.shipping.shownToCustomers")
+                        : t("admin.shipping.hidden")}
                 </p>
               </div>
               <div className="flex items-center gap-1">
@@ -281,7 +281,7 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                   aria-label={`Min days for ${d.governorate}`}
                   inputMode="numeric"
                   className={`w-14 text-center border-line bg-canvas text-ink ${badDays ? "border-red-400" : ""}`}
-                  placeholder={locale === "ar" ? "الأدنى" : "Min"}
+                  placeholder={t("admin.shipping.minPlaceholder")}
                   value={d.minDays}
                   onChange={(e) => update(d.governorate, { minDays: e.target.value })}
                 />
@@ -290,11 +290,11 @@ export function ShippingClient({ initialRates }: ShippingClientProps) {
                   aria-label={`Max days for ${d.governorate}`}
                   inputMode="numeric"
                   className={`w-14 text-center border-line bg-canvas text-ink ${badDays ? "border-red-400" : ""}`}
-                  placeholder={locale === "ar" ? "الأقصى" : "Max"}
+                  placeholder={t("admin.shipping.maxPlaceholder")}
                   value={d.maxDays}
                   onChange={(e) => update(d.governorate, { maxDays: e.target.value })}
                 />
-                <span className="text-xs text-muted me-2">{locale === "ar" ? "أيام" : "days"}</span>
+                <span className="text-xs text-muted me-2">{t("admin.shipping.days")}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Input

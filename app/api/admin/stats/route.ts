@@ -94,9 +94,9 @@ export async function GET() {
     return response;
   } catch (error) {
     if (is503Error(error)) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "DATABASE_UNAVAILABLE" }, { status: 503 });
     }
     console.error("Failed to fetch stats:", error);
-    return NextResponse.json({ error: "Failed to fetch stats" }, { status: 500 });
+    return NextResponse.json({ error: "STATS_FAILED" }, { status: 500 });
   }
 }

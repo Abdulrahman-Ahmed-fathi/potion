@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const parsed = reorderSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid data", details: parsed.error.flatten() }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_DATA", details: parsed.error.flatten() }, { status: 400 });
     }
 
     await prisma.$transaction(
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to reorder brands:", error);
-    return NextResponse.json({ error: "Failed to reorder brands" }, { status: 500 });
+    return NextResponse.json({ error: "BRAND_REORDER_FAILED" }, { status: 500 });
   }
 }
 

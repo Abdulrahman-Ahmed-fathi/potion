@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint && node scripts/check-physical-direction.mjs",
+    "lint": "next lint && node scripts/check-physical-direction.mjs && node scripts/check-typography-tokens.mjs",
     "test": "node --experimental-strip-types --test tests/**/*.test.*",
     "i18n:review": "node --experimental-strip-types scripts/generate-i18n-review.mjs",
     "email:preview": "node scripts/email-preview.mjs",

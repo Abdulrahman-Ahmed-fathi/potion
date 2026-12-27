@@ -6,13 +6,14 @@ import { getProducts, getCategories, getBrands } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site-url";
 import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import type { Metadata } from "next";
-import { getLocale, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const ar = params.locale === "ar";
-  const title = ar ? "المنتجات" : "Products";
+  const tMeta = await getTranslations({ locale: params.locale, namespace: "store.meta" });
+  const title = tMeta("productsTitle");
   const description = ar
     ? "اكتشف مجموعة POTION من العطور ومنتجات العناية بالبشرة والشعر والجسم والباقات المختارة."
     : "Explore the full collection of POTION perfumes, skincare, haircare, body care, partner brands, and curated bundles.";
@@ -53,8 +54,7 @@ function ProductSkeleton() {
 }
 
 async function ProductsContent({ searchParams }: ProductsPageProps) {
-  const locale = await getLocale();
-  const ar = locale === "ar";
+  const t = await getTranslations("store.catalog");
   const [products, categories, brands] = await Promise.all([
     getProducts({
       type: searchParams.type,
@@ -96,11 +96,11 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
           <div className="text-sm text-stone-600">
             {searchParams.q ? (
               <span>
-                {ar ? "نتائج البحث عن" : "Search results for"} &ldquo;<strong>{searchParams.q}</strong>&rdquo; ({products.length})
+                {t("searchResultsFor")} &ldquo;<strong>{searchParams.q}</strong>&rdquo; ({products.length})
               </span>
             ) : (
               <span>
-                {ar ? "عرض" : "Showing"} <strong>{products.length}</strong> {ar ? "منتج" : products.length === 1 ? "product" : "products"}
+                {t("showingCount", { count: products.length })}
               </span>
             )}
           </div>
@@ -111,20 +111,20 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
   );
 }
 
-export default function ProductsPage({ searchParams, params }: ProductsPageProps & { params: { locale: string } }) {
+export default async function ProductsPage({ searchParams, params }: ProductsPageProps & { params: { locale: string } }) {
   setRequestLocale(params.locale);
-  const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.catalog" });
   return (
     <div className="mx-auto max-w-container px-4 py-8 md:py-12 lg:px-8">
       <div className="mb-6">
         <Breadcrumbs items={[{ label: "Products" }]} />
       </div>
       <div className="mb-8 md:mb-10">
-        <h1 className="font-sans text-3xl md:text-4xl lg:text-5xl text-primary tracking-tight">
-          {ar ? "كل المنتجات" : "All Products"}
+        <h1 className="font-sans text-3xl md:text-4xl lg:text-5xl text-primary text-heading-tight">
+          {t("allProducts")}
         </h1>
         <p className="mt-2 max-w-2xl text-sm md:text-base text-stone-600">
-          {ar ? "اكتشف عطورنا ومنتجات العناية التي نصنعها، وعلاماتنا الشريكة الأصلية، وباقاتنا الفاخرة." : "Discover our house-formulated care and fragrances, authentic original partner brands, and luxury value bundles."}
+          {t("allProductsSubtitle")}
         </p>
       </div>
       <Suspense fallback={<ProductSkeleton />}>

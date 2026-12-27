@@ -61,10 +61,6 @@ const config: Config = {
           "clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem)",
           { lineHeight: "1.4", fontWeight: "500" },
         ],
-        eyebrow: [
-          "0.75rem",
-          { letterSpacing: "0.12em", fontWeight: "600" },
-        ],
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],

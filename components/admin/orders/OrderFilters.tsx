@@ -130,7 +130,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
                   : "bg-surface text-ink/80 border-line hover:bg-blush/30 hover:border-primary/40"
               )}
             >
-              <span>{tab.key === "ALL" ? (locale === "ar" ? "كل الطلبات" : tab.label) : tab.key === "NEEDS_CONFIRMATION" ? (locale === "ar" ? "بانتظار التأكيد" : tab.label) : locale === "ar" ? t(`admin.orders.status.${tab.key}`) : tab.label}</span>
+              <span>{tab.key === "ALL" ? t("admin.orders.allOrders") : tab.key === "NEEDS_CONFIRMATION" ? t("admin.orders.needsConfirmation") : t(`admin.orders.status.${tab.key}`)}</span>
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 text-xs font-bold",
@@ -165,7 +165,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
 
           {/* Governorate select */}
           <Select value={currentGov} onValueChange={handleGovChange}>
-            <SelectTrigger className="w-full sm:w-44 h-10 rounded-xl border-line bg-surface">
+            <SelectTrigger aria-label={t("admin.crud.allGovernorates")} className="w-full sm:w-44 h-10 rounded-xl border-line bg-surface">
               <SelectValue placeholder={t("admin.crud.allGovernorates")} />
             </SelectTrigger>
             <SelectContent className="max-h-60 rounded-xl border-line bg-surface">
@@ -180,8 +180,8 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
 
           {/* Sort select */}
           <Select value={currentSort} onValueChange={handleSortChange}>
-            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl border-line bg-surface">
-              <SelectValue placeholder={locale === "ar" ? "ترتيب حسب" : "Sort by"} />
+            <SelectTrigger aria-label={t("admin.orders.sortBy")} className="w-full sm:w-40 h-10 rounded-xl border-line bg-surface">
+              <SelectValue placeholder={t("admin.orders.sortBy")} />
             </SelectTrigger>
             <SelectContent className="rounded-xl border-line bg-surface">
               <SelectItem value="createdAt_desc">{t("admin.crud.newest")}</SelectItem>
@@ -200,7 +200,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
               className="h-10 text-muted hover:text-primary rounded-xl"
             >
               <RotateCcw className="h-4 w-4 me-1.5" />
-              {locale === "ar" ? "إعادة ضبط" : "Reset"}
+              {t("admin.orders.reset")}
             </Button>
           )}
         </div>
@@ -218,7 +218,7 @@ export function OrderFilters({ statusCounts }: OrderFiltersProps) {
           >
             <a href={exportUrl} download>
               <Download className="h-4 w-4 me-2 text-primary" />
-              {locale === "ar" ? "تصدير CSV" : "Export CSV"}
+              {t("admin.orders.exportCsv")}
             </a>
           </Button>
         </div>

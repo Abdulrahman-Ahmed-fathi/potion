@@ -21,7 +21,7 @@ export async function POST(
     const body = await request.json().catch(() => ({}));
     const parsed = paymentSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid payment amount" }, { status: 400 });
+      return NextResponse.json({ error: "ORDER_PAYMENT_INVALID" }, { status: 400 });
     }
 
     const order = await prisma.order.findUnique({
@@ -30,7 +30,7 @@ export async function POST(
     });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     const defaultDue = order.total + (order.shippingFee ?? 0) - (order.discount ?? 0);
@@ -62,6 +62,6 @@ export async function POST(
     return NextResponse.json(updated);
   } catch (error) {
     console.error("Failed to mark payment collected:", error);
-    return NextResponse.json({ error: "Failed to mark payment" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_PAYMENT_FAILED" }, { status: 500 });
   }
 }

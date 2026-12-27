@@ -22,7 +22,7 @@ export async function POST(
     const body = await request.json().catch(() => ({}));
     const parsed = contactSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid contact log result" }, { status: 400 });
+      return NextResponse.json({ error: "ORDER_CONTACT_LOG_INVALID" }, { status: 400 });
     }
 
     const { result, notes } = parsed.data;
@@ -59,6 +59,6 @@ export async function POST(
     return NextResponse.json(updated);
   } catch (error) {
     console.error("Failed to log customer contact:", error);
-    return NextResponse.json({ error: "Failed to log contact" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_CONTACT_LOG_FAILED" }, { status: 500 });
   }
 }

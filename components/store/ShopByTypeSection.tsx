@@ -9,8 +9,9 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Link } from "@/i18n/routing";
-import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
-import { useLocale } from "next-intl";
+import { Sparkles } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { useTranslations } from "next-intl";
 
 interface TypeTile {
   type: string;
@@ -75,11 +76,9 @@ interface DragState {
 export function ShopByTypeSection({
   counts,
 }: ShopByTypeSectionProps) {
-  const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.shopByType");
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isRTL, setIsRTL] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -113,7 +112,6 @@ export function ShopByTypeSection({
         Math.max(0, currentScroll)
       );
 
-      setIsRTL(rtl);
       setCanScrollPrevious(position > 4);
       setCanScrollNext(position < maxScroll - 4);
     };
@@ -288,17 +286,17 @@ export function ShopByTypeSection({
         {/* ================================================== */}
         <div className="mb-9 border-b border-line/70 pb-6">
 
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+          <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
             <Sparkles className="h-3.5 w-3.5" />
-            {ar ? "الفئات" : "Categories"}
+            {t("eyebrow")}
           </span>
 
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            {ar ? "تسوق حسب نوع المنتج" : "Shop by Product Type"}
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl text-heading-tight">
+            {t("title")}
           </h2>
 
           <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
-            {ar ? "اكتشف مجموعاتنا واختر ما يناسبك." : "Explore our collections and discover what suits you best."}
+            {t("subtitle")}
           </p>
 
         </div>
@@ -311,7 +309,7 @@ export function ShopByTypeSection({
           {/* Carousel Track */}
           <div
             ref={carouselRef}
-            aria-label={ar ? "تسوق حسب فئة المنتج" : "Shop by product category"}
+            aria-label={t("carouselAria")}
             className="flex flex-nowrap snap-x snap-mandatory gap-[15px] overflow-x-auto overscroll-x-contain scroll-smooth pb-4 select-none [&::-webkit-scrollbar]:hidden "
             style={{
               scrollbarWidth: "none",
@@ -343,8 +341,8 @@ export function ShopByTypeSection({
 
                     <div className="mb-5 flex items-center justify-between">
 
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush/90">
-                      {ar ? ({ PERFUME: "عطور", SKINCARE: "عناية بالبشرة", HAIRCARE: "عناية بالشعر", BODYCARE: "عناية بالجسم", BUNDLE: "باقات" } as Record<string, string>)[tile.type] : tile.type}
+                      <span className="font-bold text-blush/90 text-eyebrow">
+                      {t(`tiles.${tile.type}.tag`)}
                       </span>
 
                       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 transition-all duration-300 group-hover:bg-white/20">
@@ -355,20 +353,20 @@ export function ShopByTypeSection({
 
                     {/* Special Badge */}
                     {tile.badge && (
-                      <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-bold text-white shadow-sm text-eyebrow">
                         <Sparkles className="h-3 w-3" />
-                        {ar ? "وفر حتى 30%" : tile.badge}
+                        {t("saveUpTo30")}
                       </span>
                     )}
 
                     {/* Title */}
-                    <h3 className="font-serif text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl">
-                      {ar ? ({ PERFUME: "العطور", SKINCARE: "العناية بالبشرة", HAIRCARE: "العناية بالشعر", BODYCARE: "العناية بالجسم", BUNDLE: "باقات مميزة" } as Record<string, string>)[tile.type] : tile.title}
+                    <h3 className="font-serif text-2xl font-semibold text-white transition-colors duration-300 group-hover:text-blush sm:text-3xl text-heading-tight">
+                      {t(`tiles.${tile.type}.title`)}
                     </h3>
 
                     {/* Subtitle */}
                     <p className="mt-2 max-w-[220px] text-xs leading-6 text-white/75">
-                      {ar ? ({ PERFUME: "ابتكارات POTION وعطور أصلية مختارة", SKINCARE: "منظفات وتونر وسيروم فعال", HAIRCARE: "زيوت نباتية وأقنعة ترميمية", BODYCARE: "لوشن وغسول للجسم", BUNDLE: "مجموعات مختارة مع توفير مضمون" } as Record<string, string>)[tile.type] : tile.subtitle}
+                      {t(`tiles.${tile.type}.subtitle`)}
                     </p>
 
                   </div>
@@ -378,12 +376,12 @@ export function ShopByTypeSection({
 
                     <span className="text-xs font-medium text-white/75">
                       {count !== undefined
-                        ? `${count} ${ar ? "منتج" : "items"}`
-                        : (ar ? "اكتشف المجموعة" : "Explore Collection")}
+                        ? t("itemsCount", { count })
+                        : t("exploreCollection")}
                     </span>
 
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:text-burgundy">
-                      <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:bg-white group-hover:text-burgundy">
+                      <DirectionalArrow variant="next" className="h-4 w-4" />
                     </span>
 
                   </div>
@@ -406,16 +404,10 @@ export function ShopByTypeSection({
               type="button"
               onClick={() => handleNavigation("previous")}
               disabled={!canScrollPrevious}
-              aria-label={ar ? "الفئات السابقة" : "Previous categories"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-end-4" : "-start-4"
-              }`}
+              aria-label={t("previous")}
+              className="pointer-events-auto absolute -start-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              ) : (
-                <ArrowLeft className="h-5 w-5" />
-              )}
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
             </button>
 
             {/* Next */}
@@ -423,16 +415,10 @@ export function ShopByTypeSection({
               type="button"
               onClick={() => handleNavigation("next")}
               disabled={!canScrollNext}
-              aria-label={ar ? "الفئات التالية" : "Next categories"}
-              className={`pointer-events-auto absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 ${
-                isRTL ? "-start-4" : "-end-4"
-              }`}
+              aria-label={t("next")}
+              className="pointer-events-auto absolute -end-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-burgundy shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0"
             >
-              {isRTL ? (
-                <ArrowLeft className="h-5 w-5" />
-              ) : (
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              )}
+              <DirectionalArrow variant="next" className="h-5 w-5" />
             </button>
 
           </div>
@@ -447,11 +433,11 @@ export function ShopByTypeSection({
 
           <Link
             href="/products"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-md text-eyebrow"
           >
-            <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
+            <span>{t("viewAll")}</span>
 
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+            <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
           </Link>
 
           <span className="h-px min-w-0 flex-1 bg-primary/30" />

@@ -21,7 +21,7 @@ export async function POST(
     const body = await request.json().catch(() => ({}));
     const parsed = noteSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_DATA", details: parsed.error.flatten() }, { status: 400 });
     }
 
     const { note } = parsed.data;
@@ -45,6 +45,6 @@ export async function POST(
     return NextResponse.json(event);
   } catch (error) {
     console.error("Failed to add order note:", error);
-    return NextResponse.json({ error: "Failed to add note" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_NOTE_FAILED" }, { status: 500 });
   }
 }

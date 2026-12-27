@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, HelpCircle, Sparkles } from "lucide-react";
 
 interface FaqItem {
@@ -65,7 +65,7 @@ const FAQS: FaqItem[] = [
 
 export function FaqSection() {
   const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.faq");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -86,15 +86,15 @@ export function FaqSection() {
         {/* ================================================== */}
         <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-14">
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-blush/50 px-4 py-2 font-bold text-primary text-eyebrow">
             <HelpCircle className="h-3.5 w-3.5" />
-            {ar ? "ضمان الجودة والأسئلة الشائعة" : "Quality Promise & FAQ"}
+            {t("eyebrow")}
           </span>
 
-          <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            {ar ? "إجابات عن أمور" : "A Few Things"}
+          <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl text-heading-tight">
+            {t("titleStart")}
             <span className="block font-normal italic text-primary">
-              {ar ? "تود معرفتها" : "Worth Knowing"}
+              {t("titleHighlight")}
             </span>
           </h2>
 
@@ -105,9 +105,7 @@ export function FaqSection() {
           </div>
 
           <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted">
-            {ar
-              ? "كل ما تحتاج إلى معرفته عن التسوق وأصالة المنتجات والتوصيل في مصر والدفع عند الاستلام."
-              : "Everything you need to know about shopping, authenticity, Egyptian delivery, and payment on delivery."}
+            {t("subtitle")}
           </p>
 
         </div>
@@ -225,11 +223,11 @@ export function FaqSection() {
             </div>
 
             <p className="font-serif text-lg font-semibold text-ink">
-              {ar ? "تجربتك تهمنا." : "Your experience matters to us."}
+              {t("closingLine")}
             </p>
 
             <p className="text-xs text-muted">
-              {ar ? "POTION — جمال مختار بعناية." : "POTION — Beauty, thoughtfully curated."}
+              {t("closingBrand")}
             </p>
 
           </div>

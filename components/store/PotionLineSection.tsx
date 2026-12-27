@@ -5,16 +5,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/routing";
 import {
   Sparkles,
-  ArrowRight,
-  ArrowLeft,
   Award,
   FlaskConical,
   MapPin,
   Check,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { ProductCard } from "@/components/store/ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface PotionLineSectionProps {
   products: ProductWithCategory[];
@@ -24,39 +23,38 @@ interface PotionLineSectionProps {
 
 export function PotionLineSection({
   products,
-  title = "Crafted in Egypt with Global Standards",
+  title,
   storyText,
 }: PotionLineSectionProps) {
   const ar = useLocale() === "ar";
+  const t = useTranslations("store.potionLine");
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [canScrollPrevious, setCanScrollPrevious] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const featuredProducts = products.slice(0, 8);
-  const displayTitle = ar && title === "Crafted in Egypt with Global Standards"
-    ? "صناعة مصرية بمعايير عالمية"
+  const displayTitle = !title || (ar && title === "Crafted in Egypt with Global Standards")
+    ? t("defaultTitle")
     : title;
 
-  const defaultStory = ar
-    ? "تأسست POTION برؤية واضحة: ابتكار عطور ومنتجات جمال مصرية تنافس أرقى دور العطور العالمية. نصنع العطور والسيروم ومنتجات الجسم في مصر بمكونات لطيفة على البشرة وزيوت عطرية أصلية."
-    : "POTION was founded with one clear commitment: crafting Egyptian beauty and personal fragrances that rival the world's most prestigious perfume houses. Every fragrance, serum, and body elixir is formulated and manufactured locally in Egypt using cruelty-free, skin-tested ingredients and authentic perfume oils.";
+  const defaultStory = t("defaultStory");
 
   const features = [
     {
       icon: MapPin,
-      title: ar ? "صناعة مصرية 100%" : "100% Egyptian Made",
-      description: ar ? "تركيبات وتعبئة في القاهرة، مصر" : "Formulated and bottled in Cairo, Egypt",
+      title: t("feature1Title"),
+      description: t("feature1Desc"),
     },
     {
       icon: FlaskConical,
-      title: ar ? "مكونات مميزة" : "Premium Ingredients",
-      description: ar ? "زيوت عالية التركيز وتركيبات لطيفة" : "High concentration oils & gentle formulas",
+      title: t("feature2Title"),
+      description: t("feature2Desc"),
     },
     {
       icon: Award,
-      title: ar ? "جودة موثوقة" : "Authentic Quality",
-      description: ar ? "مختبرة للأداء والثبات" : "Tested for performance & longevity",
+      title: t("feature3Title"),
+      description: t("feature3Desc"),
     },
   ];
 
@@ -74,17 +72,13 @@ export function PotionLineSection({
 
     const hasOverflow = maxScroll > 2;
 
-    setCanScrollLeft(
-      hasOverflow && (isRTL ? position < maxScroll - 2 : position > 2)
-    );
+    setCanScrollPrevious(hasOverflow && position > 2);
 
-    setCanScrollRight(
-      hasOverflow && (isRTL ? position > 2 : position < maxScroll - 2)
-    );
+    setCanScrollNext(hasOverflow && position < maxScroll - 2);
   }, []);
 
   // Move exactly one product card per click.
-  const scrollCarousel = useCallback((direction: "left" | "right") => {
+  const scrollCarousel = useCallback((direction: "previous" | "next") => {
     const carousel = carouselRef.current;
     if (!carousel) return;
 
@@ -94,11 +88,13 @@ export function PotionLineSection({
     const cardWidth = firstCard.getBoundingClientRect().width;
     const styles = getComputedStyle(carousel);
     const gap = parseFloat(styles.columnGap) || 0;
+    const rtl = styles.direction === "rtl";
 
     const distance = cardWidth + gap;
+    const multiplier = rtl ? -1 : 1;
 
     carousel.scrollBy({
-      left: direction === "left" ? -distance : distance,
+      left: direction === "next" ? distance * multiplier : -distance * multiplier,
       behavior: "smooth",
     });
   }, []);
@@ -149,20 +145,20 @@ export function PotionLineSection({
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
 
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                  {ar ? "مجموعة POTION" : "The POTION House Line"}
+                <span className="font-bold text-primary text-eyebrow">
+                  {t("eyebrow")}
                 </span>
               </div>
 
-              <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-[1.2] text-ink sm:text-4xl lg:text-5xl text-heading-tight">
                 {displayTitle}
               </h2>
 
               <div className="mt-5 flex items-center gap-3">
                 <span className="h-[2px] w-10 bg-primary" />
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-                  {ar ? "صُنعت بهدف وبعناية" : "Made with purpose. Crafted with care."}
+                <span className="font-semibold text-primary text-eyebrow">
+                  {t("motto")}
                 </span>
               </div>
 
@@ -173,15 +169,15 @@ export function PotionLineSection({
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Link
                   href="/brands/potion"
-                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md"
+                  className="group inline-flex items-center gap-3 rounded-full bg-burgundy px-6 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary hover:shadow-md text-eyebrow"
                 >
-                  <span>{ar ? "اكتشف مجموعة POTION" : "Explore House Collection"}</span>
+                  <span>{t("exploreHouse")}</span>
 
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
                 </Link>
 
-                <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
-                  {ar ? "فن الجمال المصري" : "The Art of Egyptian Beauty"}
+                <span className="font-medium text-muted text-eyebrow">
+                  {t("badge")}
                 </span>
               </div>
 
@@ -198,12 +194,12 @@ export function PotionLineSection({
 
                 <div className="relative z-10 mb-7 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">
-                      {ar ? "معاييرنا" : "Our Standards"}
+                    <span className="font-bold text-blush text-eyebrow">
+                      {t("standardsEyebrow")}
                     </span>
 
                     <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
-                      {ar ? "ما يميز POTION" : "The POTION Difference"}
+                      {t("standardsTitle")}
                     </h3>
                   </div>
 
@@ -251,9 +247,9 @@ export function PotionLineSection({
               </div>
 
               {/* Small Editorial Label */}
-              <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <div className="mt-4 flex items-center justify-center gap-2 font-semibold text-muted text-eyebrow">
                 <span className="h-px w-6 bg-primary/50" />
-                {ar ? "صُنع بفخر في مصر" : "Proudly Made in Egypt"}
+                {t("proudlyMade")}
                 <span className="h-px w-6 bg-primary/50" />
               </div>
 
@@ -269,46 +265,44 @@ export function PotionLineSection({
 
           {/* Products Header */}
           <div className="border-b border-line/70 pb-5">
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="inline-flex items-center gap-2 font-bold text-primary text-eyebrow">
               <Sparkles className="h-3.5 w-3.5" />
-              {ar ? "منتجات POTION" : "House Products"}
+              {t("houseProductsEyebrow")}
             </span>
 
             <h3 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              {ar ? "صناعة POTION بحرفية" : "Handcrafted by POTION"}
+              {t("handcraftedTitle")}
             </h3>
 
             <p className="mt-2 text-sm text-muted">
-              {ar ? "اكتشف المجموعة المميزة من خط POTION." : "Discover the signature collection from our house line."}
+              {t("houseProductsSubtitle")}
             </p>
           </div>
 
           {/* Products Carousel */}
           <div className="relative">
 
-            {/* Desktop Previous - Physical Right */}
-            {canScrollRight && (
-              <button
-                type="button"
-                onClick={() => scrollCarousel("right")}
-              aria-label={ar ? "تصفح المنتجات التالية" : "Scroll products right"}
-                className="absolute -end-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
-              >
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-              </button>
-            )}
+            {/* Desktop Previous */}
+            <button
+              type="button"
+              onClick={() => scrollCarousel("previous")}
+              disabled={!canScrollPrevious}
+              aria-label={t("previous")}
+              className="absolute -start-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:flex"
+            >
+              <DirectionalArrow variant="prev" className="h-5 w-5" />
+            </button>
 
-            {/* Desktop Next - Physical Left */}
-            {canScrollLeft && (
-              <button
-                type="button"
-                onClick={() => scrollCarousel("left")}
-              aria-label={ar ? "تصفح المنتجات السابقة" : "Scroll products left"}
-                className="absolute -start-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white lg:flex"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-            )}
+            {/* Desktop Next */}
+            <button
+              type="button"
+              onClick={() => scrollCarousel("next")}
+              disabled={!canScrollNext}
+              aria-label={t("next")}
+              className="absolute -end-3 top-[45%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-primary shadow-md transition-all duration-300 hover:border-primary hover:bg-burgundy hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:flex"
+            >
+              <DirectionalArrow variant="next" className="h-5 w-5" />
+            </button>
 
             <div
               ref={carouselRef}
@@ -339,11 +333,11 @@ export function PotionLineSection({
 
             <Link
               href="/brands/potion"
-              className="group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs"
+              className="group inline-flex shrink-0 items-center gap-2 font-bold text-primary transition-colors duration-300 hover:text-primary-hover sm:text-xs text-eyebrow"
             >
-              <span>{ar ? "عرض كل المنتجات" : "View All Products"}</span>
+              <span>{t("viewAll")}</span>
 
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              <DirectionalArrow variant="next" hoverShift="group" className="h-4 w-4" />
             </Link>
 
             <span className="h-px flex-1 bg-primary/30" />

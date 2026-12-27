@@ -16,7 +16,7 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
       <div className="flex items-center justify-between border-b border-line px-6 py-4 bg-surface">
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600" />
-          <h2 className="font-sans text-base font-semibold tracking-wide text-primary">
+          <h2 className="font-sans text-base font-semibold text-primary text-badge">
             {t("admin.dashboard.lowStock")}
           </h2>
         </div>
@@ -26,7 +26,7 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
       </div>
       {items.length === 0 ? (
         <div className="px-6 py-6 text-sm text-muted">
-          {locale === "ar" ? "مخزون جميع المنتجات أعلى من الحد المحدد للتنبيه." : "All products are above their low-stock thresholds."}
+          {t("admin.dashboard.allAboveThreshold")}
         </div>
       ) : (
         <ul className="divide-y divide-line">
@@ -40,7 +40,7 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
                   {item.name}
                 </Link>
                 {!item.isActive && (
-                  <span className="ms-2 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  <span className="ms-2 rounded bg-gray-100 px-1.5 py-0.5 font-medium text-muted text-caption">
                     {t("admin.products.draftHidden")}
                   </span>
                 )}
@@ -54,10 +54,10 @@ export function LowStockCard({ items, locale = "en" }: LowStockCardProps) {
               </div>
               <div className="text-end shrink-0">
                 <span className="font-semibold text-amber-700">
-                  {locale === "ar" ? `${item.stock} متبقي` : `${item.stock} left`}
+                  {t("admin.dashboard.stockLeft", { count: item.stock })}
                 </span>
-                <p className="text-[11px] text-muted">
-                  {locale === "ar" ? "حد التنبيه" : "Threshold"}: {item.lowStockThreshold}
+                <p className="text-muted text-caption">
+                  {t("admin.dashboard.thresholdLabel")}: {item.lowStockThreshold}
                 </p>
               </div>
             </li>

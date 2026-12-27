@@ -23,13 +23,13 @@ export async function PATCH(
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
   }
 
   const parsed = shippingSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Delivery fee must be a number between 0 and 100000" },
+      { error: "ORDER_DELIVERY_FEE_INVALID" },
       { status: 400 }
     );
   }
@@ -40,11 +40,11 @@ export async function PATCH(
       select: { status: true, shippingFee: true },
     });
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
     if (order.status === "CANCELLED") {
       return NextResponse.json(
-        { error: "Cannot change the delivery fee of a cancelled order" },
+        { error: "ORDER_CANCELLED_DELIVERY_FEE" },
         { status: 409 }
       );
     }
@@ -82,9 +82,9 @@ export async function PATCH(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025"
     ) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
     console.error("Shipping fee update failed:", error);
-    return NextResponse.json({ error: "Failed to update delivery fee" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_DELIVERY_FEE_UPDATE_FAILED" }, { status: 500 });
   }
 }

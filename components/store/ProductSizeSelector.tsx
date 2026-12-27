@@ -56,7 +56,7 @@ export function ProductSizeSelector({
             <span
               className={cn(
                 "block text-black/60",
-                size === "lg" ? "mt-0.5 text-sm" : "text-[11px]"
+                size === "lg" ? "mt-0.5 text-sm" : "text-caption"
               )}
             >
               {outOfStock ? "Sold out" : formatPrice(pricing.price)}

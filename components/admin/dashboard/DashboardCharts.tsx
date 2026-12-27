@@ -38,7 +38,7 @@ export function DashboardCharts({ ordersPerDay, ordersByStatus, locale = "en" }:
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-luxury-sm">
-        <h2 className="mb-4 font-sans text-base font-semibold tracking-wide text-primary">
+        <h2 className="mb-4 font-sans text-base font-semibold text-primary text-badge">
           {t("admin.charts.ordersLast30")}
         </h2>
         <ResponsiveContainer width="100%" height={250}>
@@ -66,13 +66,13 @@ export function DashboardCharts({ ordersPerDay, ordersByStatus, locale = "en" }:
       </div>
 
       <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-luxury-sm">
-        <h2 className="mb-4 font-sans text-base font-semibold tracking-wide text-primary uppercase">
+        <h2 className="mb-4 font-sans text-base font-semibold text-primary text-eyebrow">
           {t("admin.charts.ordersByStatus")}
         </h2>
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
             <Pie
-              data={ordersByStatus.map((entry) => ({ ...entry, status: isArabic ? t(`admin.orders.status.${entry.status}`) : entry.status }))}
+              data={ordersByStatus.map((entry) => ({ ...entry, status: t(`admin.orders.status.${entry.status}`) }))}
               dataKey="count"
               nameKey="status"
               cx="50%"

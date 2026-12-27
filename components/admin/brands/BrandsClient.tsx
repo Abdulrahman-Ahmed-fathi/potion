@@ -285,7 +285,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
     <div className="space-y-6 pb-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-ink font-sans tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-ink font-sans flex items-center gap-2 text-heading-tight">
             <Sparkles className="h-6 w-6 text-primary" />
             Brands
           </h1>
@@ -314,7 +314,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-name" className="text-ink text-xs font-medium">{t("admin.crud.brandNameEnglish")}</Label>
               <Input
                 id="brand-name"
-                placeholder="e.g. Musal Assaf, Abraq"
+                placeholder={t("admin.ui.placeholders.brandName")}
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
                 required
@@ -326,7 +326,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-slug" className="text-ink text-xs font-medium">{t("admin.crud.urlSlug")}</Label>
               <Input
                 id="brand-slug"
-                placeholder="e.g. musal-assaf"
+                placeholder={t("admin.ui.placeholders.brandSlug")}
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 required
@@ -336,7 +336,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
             <div className="space-y-2 md:col-span-2">
               <ImageUpload
-                label="Brand Logo"
+                label={t("admin.ui.labels.brandLogo")}
                 value={logoUrl}
                 onChange={setLogoUrl}
                 aspectClass="h-20 w-20"
@@ -344,7 +344,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
             </div>
             <div className="space-y-2 md:col-span-2">
               <ImageUpload
-                label="Brand Cover Image (Hero Banner)"
+                label={t("admin.ui.labels.brandCover")}
                 value={coverImageUrl}
                 onChange={setCoverImageUrl}
                 aspectClass="h-24 w-48"
@@ -355,7 +355,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
               <Label htmlFor="brand-desc" className="text-ink text-xs font-medium">{t("admin.crud.descriptionEnglish")}</Label>
               <Input
                 id="brand-desc"
-                placeholder="Short brand story or overview"
+                placeholder={t("admin.ui.placeholders.brandDescription")}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="border-line bg-canvas text-ink"
@@ -494,7 +494,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           </div>
                           <div className="md:col-span-2 space-y-1">
                             <ImageUpload
-                              label="Brand Logo"
+                              label={t("admin.ui.labels.brandLogo")}
                               value={editLogoUrl}
                               onChange={setEditLogoUrl}
                               aspectClass="h-20 w-20"
@@ -599,7 +599,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           onClick={() => moveOrder(idx, "up")}
                           disabled={idx === 0}
                           className="text-muted hover:text-ink disabled:opacity-20"
-                          title="Move Up"
+                          title={t("admin.ui.moveUpTitle")}
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -608,7 +608,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           onClick={() => moveOrder(idx, "down")}
                           disabled={idx === brands.length - 1}
                           className="text-muted hover:text-ink disabled:opacity-20"
-                          title="Move Down"
+                          title={t("admin.ui.moveDownTitle")}
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -634,11 +634,16 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
                     <TableCell>
                       <div>
-                        <div className="font-medium text-ink flex items-center gap-2">
+                        <div className="font-medium text-ink flex items-center gap-2 flex-wrap">
                           {b.name}
                           {b.isOwn && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary uppercase">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-primary/15 text-primary text-badge">
                               <ShieldCheck className="h-3 w-3" /> Own Line
+                            </span>
+                          )}
+                          {(!b.nameAr?.trim() || !b.descriptionAr?.trim()) && (
+                            <span className="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700 text-caption">
+                              Missing AR
                             </span>
                           )}
                         </div>
@@ -678,7 +683,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                           size="sm"
                           onClick={() => startEdit(b)}
                           className="h-8 w-8 p-0 text-muted hover:text-ink"
-                          title="Edit Brand"
+                          title={t("admin.ui.editBrandTitle")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </Button>
@@ -723,7 +728,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
                   className="flex items-center justify-between rounded-lg px-3 py-1.5 text-xs text-ink hover:bg-blush/20"
                 >
                   <span className="font-medium">{b.name}</span>
-                  <span className="text-[10px] text-muted">
+                  <span className="text-muted text-caption">
                     {b.isOwn ? "POTION" : "Partner"}
                   </span>
                 </div>
@@ -734,7 +739,7 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
       <MoveAndDeleteDialog
         open={Boolean(moveDeleteTarget)}
-        entityLabel="Brand"
+        entityLabel={t("admin.ui.brandEntity")}
         sourceName={moveDeleteTarget?.name || ""}
         productCount={moveDeleteTarget?.productCount || 0}
         targets={brands

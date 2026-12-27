@@ -5,7 +5,7 @@ import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import toast from "react-hot-toast";
 import { Crown, Sparkles, ShoppingBag } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCartStore } from "@/lib/cart";
 import { localized } from "@/lib/i18n-content";
 import { storeCopy } from "@/lib/store-copy";
@@ -31,6 +31,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const locale = useLocale();
+  const tCard = useTranslations("store.productCard");
   const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
   const addItem = useCartStore((s) => s.addItem);
   const displayName = localized(product, "name", locale);
@@ -94,7 +95,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       stock: isBundle ? bundleStock : variant.stock,
       ...bundlePayload,
     });
-    toast.success(locale === "ar" ? "أُضيف المنتج إلى السلة" : "Added to cart");
+    toast.success(tCard("addedToCart"));
     setLastAddedVariantId(variant.id);
     setQuickShopOpen(false);
     setAddedOpen(true);
@@ -133,13 +134,13 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
             <div className="absolute start-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:start-3 sm:top-3">
               {isBundle ? (
-                <Badge className="bg-primary/15 text-primary font-bold tracking-wider shadow-sm flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" /> {locale === "ar" ? "باقة" : "Bundle"}
+                <Badge className="bg-primary/15 text-primary font-bold shadow-sm flex items-center gap-1 text-badge">
+                  <Sparkles className="h-3 w-3" /> {tCard("bundle")}
                 </Badge>
               ) : null}
               {isBundle && product.bundlePricing?.savingsAmount && product.bundlePricing.savingsAmount > 0 ? (
                 <Badge className="bg-green-700 text-white font-medium shadow-sm">
-                  {locale === "ar" ? "وفّر" : "Save"} {formatPrice(product.bundlePricing.savingsAmount)}
+                  {tCard("save")} {formatPrice(product.bundlePricing.savingsAmount)}
                 </Badge>
               ) : null}
               {!isBundle && pricing.hasSale && (
@@ -147,12 +148,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               )}
               {product.isBestSeller && (
                 <Badge className="flex items-center gap-1 bg-black/85 text-white shadow-sm">
-                  <Crown className="h-3 w-3" /> {locale === "ar" ? "الأكثر مبيعًا" : "Best Seller"}
+                  <Crown className="h-3 w-3" /> {tCard("bestSeller")}
                 </Badge>
               )}
               {product.isNew && !isBundle && (
                 <Badge className="flex items-center gap-1 bg-white/95 text-primary shadow-sm">
-                  <Sparkles className="h-3 w-3" /> {locale === "ar" ? "جديد" : "New"}
+                  <Sparkles className="h-3 w-3" /> {tCard("new")}
                 </Badge>
               )}
             </div>
@@ -163,7 +164,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             />
 
             {outOfStock && (
-              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-[11px] tracking-wide text-white">
+              <div className="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1.5 text-center text-white text-badge">
                 {isBundle && product.outOfStockComponents && product.outOfStockComponents.length > 0
                   ? locale === "ar"
                     ? `غير متوفر (${product.outOfStockComponents.map((c) => localized(c, "productName", locale)).join("، ")})`
@@ -185,7 +186,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 <button
                   type="button"
                   onClick={handleDesktopAdd}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-xs font-medium text-white transition-colors hover:bg-primary-hover text-eyebrow"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" /> {isBundle ? "Add Bundle to Bag" : "Add to Bag"}
                 </button>
@@ -194,7 +195,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
 
           <div className="mt-4 flex flex-1 flex-col px-1 min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted truncate">
+            <div className="flex items-center gap-1.5 text-muted truncate text-eyebrow">
               {product.brand && (
                 <span className="font-semibold text-primary truncate">
                   {displayBrand}

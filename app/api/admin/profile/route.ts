@@ -50,7 +50,7 @@ export async function PATCH(request: NextRequest) {
     const parsed = profilePatchSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Invalid input" },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -84,7 +84,7 @@ export async function PATCH(request: NextRequest) {
     if (await isDbRateLimited(rateKey, PW_GUESS_MAX)) {
       const retryAfter = await dbRetryAfterSeconds(rateKey);
       return NextResponse.json(
-        { error: "Too many incorrect password attempts. Please try again later." },
+        { error: "PASSWORD_RATE_LIMIT" },
         { status: 429, headers: { "Retry-After": String(retryAfter) } }
       );
     }
@@ -94,13 +94,13 @@ export async function PATCH(request: NextRequest) {
       select: { id: true, password: true },
     });
     if (!dbUser) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      return NextResponse.json({ error: "USER_NOT_FOUND" }, { status: 404 });
     }
 
     const valid = await bcrypt.compare(parsed.data.currentPassword, dbUser.password);
     if (!valid) {
       await recordDbHit(rateKey, PW_GUESS_WINDOW_MS);
-      return NextResponse.json({ error: "Current password is incorrect" }, { status: 400 });
+      return NextResponse.json({ error: "CURRENT_PASSWORD_INCORRECT" }, { status: 400 });
     }
 
     await resetDbRateLimit(rateKey);
@@ -133,6 +133,6 @@ export async function PATCH(request: NextRequest) {
     });
   } catch (error) {
     console.error("Profile update failed:", error);
-    return NextResponse.json({ error: "Failed to update profile" }, { status: 500 });
+    return NextResponse.json({ error: "PROFILE_UPDATE_FAILED" }, { status: 500 });
   }
 }

@@ -222,7 +222,7 @@ export function ProductsTableClient({
         </form>
 
         <Select value={selectedType} onValueChange={(v) => updateParams({ type: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allTypes")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allTypes")}><SelectValue placeholder={t("admin.crud.allTypes")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allTypes")}</SelectItem>
             <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
@@ -234,7 +234,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedBrand} onValueChange={(v) => updateParams({ brandId: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allBrands")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allBrands")}><SelectValue placeholder={t("admin.crud.allBrands")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allBrands")}</SelectItem>
             {brands.map((b) => (
@@ -246,7 +246,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedCategory} onValueChange={(v) => updateParams({ categoryId: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allCategories")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allCategories")}><SelectValue placeholder={t("admin.crud.allCategories")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allCategories")}</SelectItem>
             {categories.map((c) => (
@@ -258,7 +258,7 @@ export function ProductsTableClient({
         </Select>
 
         <Select value={selectedStatus} onValueChange={(v) => updateParams({ status: v })}>
-          <SelectTrigger><SelectValue placeholder={t("admin.crud.allStatuses")} /></SelectTrigger>
+          <SelectTrigger aria-label={t("admin.crud.allStatuses")}><SelectValue placeholder={t("admin.crud.allStatuses")} /></SelectTrigger>
           <SelectContent className="bg-white">
             <SelectItem value={ALL}>{t("admin.crud.allStatuses")}</SelectItem>
             <SelectItem value="active">{t("admin.crud.published")}</SelectItem>
@@ -293,7 +293,7 @@ export function ProductsTableClient({
           <TableHeader>
             <TableRow>
               <TableHead className="w-10">
-                <button type="button" onClick={toggleSelectAll} aria-label="Select all">
+                <button type="button" onClick={toggleSelectAll} aria-label={t("admin.ui.selectAllAria")}>
                   {selectedIds.size === products.length && products.length > 0 ? (
                     <CheckSquare className="h-4 w-4 text-primary" />
                   ) : (
@@ -360,20 +360,20 @@ export function ProductsTableClient({
                           >
                             {product.name}
                           </Link>
-                          <p className="truncate font-mono text-[11px] text-black/50">
+                          <p className="truncate font-mono text-black/70 text-caption">
                             /{product.slug}
                           </p>
                           {(() => {
                             const missing = getMissingTranslationLanguage(product);
                             if (!missing) return null;
                             return (
-                              <span className="mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                              <span className="mt-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700 text-caption">
                                 {missing === "ar" ? "Missing AR" : "Missing EN"}
                               </span>
                             );
                           })()}
                           {isBundle && product.bundlePricing?.needsReview && (
-                            <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                            <p className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800 text-caption">
                               <AlertTriangle className="h-3 w-3" />
                               Component price changed — review bundle price
                             </p>
@@ -381,7 +381,7 @@ export function ProductsTableClient({
                           {isBundle &&
                             product.outOfStockComponents &&
                             product.outOfStockComponents.length > 0 && (
-                              <p className="mt-1 text-[11px] font-medium text-red-600">
+                              <p className="mt-1 font-medium text-red-600 text-caption">
                                 Unavailable — out of stock:{" "}
                                 {product.outOfStockComponents
                                   .map((c) =>
@@ -451,14 +451,14 @@ export function ProductsTableClient({
                                 type="button"
                                 onClick={() => startQuickEdit(defaultVariant)}
                                 className="text-black/40 hover:text-primary"
-                                title="Quick edit price & stock"
+                                title={t("admin.ui.quickEditTitle")}
                               >
                                 <Edit2 className="h-3 w-3" />
                               </button>
                             )}
                           </div>
                           {isBundle && product.bundlePricing && (
-                            <p className="text-[11px] text-emerald-700">
+                            <p className="text-emerald-700 text-caption">
                               Save {formatPrice(product.bundlePricing.savingsAmount)} (
                               {product.bundlePricing.savingsPercent}%)
                             </p>
@@ -480,23 +480,24 @@ export function ProductsTableClient({
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <Switch
+                          aria-label={product.name}
                           checked={product.isActive}
                           onCheckedChange={(checked) => handleToggleActive(product, checked)}
                         />
                         {product.isActive ? (
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800 text-caption">
                             Published
                           </span>
                         ) : (
                           <div className="flex items-center gap-1.5">
-                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-800 text-caption">
                               Draft (hidden)
                             </span>
                             <Button
                               type="button"
                               size="sm"
                               variant="outline"
-                              className="h-6 px-2 text-[11px]"
+                              className="h-6 px-2 text-caption"
                               onClick={() => handleToggleActive(product, true)}
                             >
                               Publish
@@ -511,7 +512,7 @@ export function ProductsTableClient({
                         <Link
                           href={`/admin/products/${product.id}/edit`}
                           className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
-                          title="Edit"
+                          title={t("admin.ui.editTitle")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </Link>
@@ -519,7 +520,7 @@ export function ProductsTableClient({
                           type="button"
                           onClick={() => handleDuplicate(product)}
                           className="rounded-md p-1.5 text-black/60 hover:bg-black/5 hover:text-primary"
-                          title="Duplicate"
+                          title={t("admin.ui.duplicateTitle")}
                         >
                           <Copy className="h-4 w-4" />
                         </button>
@@ -528,7 +529,7 @@ export function ProductsTableClient({
                             type="button"
                             onClick={() => handleDelete(product)}
                             className="rounded-md p-1.5 text-black/60 hover:bg-red-50 hover:text-red-600"
-                            title="Delete"
+                            title={t("admin.ui.deleteTitle")}
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

@@ -11,10 +11,9 @@ import {
   Layers,
   FileText,
   Check,
-  ArrowRight,
-  ArrowLeft,
   Save,
 } from "lucide-react";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { productFormSchema, type ProductFormData, type ProductType } from "@/lib/validations";
 import { slugOrFallback } from "@/lib/utils";
 import { fetchList } from "@/lib/api-client";
@@ -497,7 +496,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 markDirty();
                 if (!initialData?.id) setValue("slug", slugOrFallback(e.target.value, "product"));
               }}
-              placeholder="e.g. Velvet Rose Eau de Parfum"
+              placeholder={t("admin.ui.placeholders.productName")}
             />
             {errors.name && <p className="text-xs text-red-500">{errors.name.message}</p>}
           </div>
@@ -526,7 +525,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 setSlugConflict(null);
                 markDirty();
               }}
-              placeholder="e.g. velvet-rose-edp"
+              placeholder={t("admin.ui.placeholders.productSlug")}
             />
             {errors.slug && <p className="text-xs text-red-500">{errors.slug.message}</p>}
             {slugConflict && (
@@ -554,7 +553,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>Product Type *</Label>
             <Select value={productType} onValueChange={(val: ProductType) => { setProductType(val); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.allTypes")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="PERFUME">{t("admin.crud.perfumes")}</SelectItem>
                 <SelectItem value="SKINCARE">{t("admin.crud.skincare")}</SelectItem>
@@ -569,7 +568,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>{t("admin.crud.brandName")}</Label>
             <Select value={brandId || NONE} onValueChange={(v) => { setBrandId(v); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.brandName")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={NONE}>— No Brand —</SelectItem>
                 {brands.map((b) => (
@@ -584,7 +583,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
           <div className="space-y-1.5">
             <Label>{t("admin.crud.categoryName")}</Label>
             <Select value={categoryId || NONE} onValueChange={(v) => { setCategoryId(v); markDirty(); }}>
-              <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t("admin.crud.categoryName")} className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={NONE}>— None —</SelectItem>
                 {categories.map((c) => (<SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>))}
@@ -602,7 +601,7 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
                 setValueAs: (v) => (v === "" || v === null || v === undefined || isNaN(Number(v)) ? undefined : Number(v)),
               })}
               onChange={(e) => { register("comparePrice").onChange(e); markDirty(); }}
-              placeholder="Crossed-out original price"
+              placeholder={t("admin.ui.placeholders.comparePrice")}
             />
           </div>
 
@@ -635,21 +634,21 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
               <div>
                 <p className="text-xs font-semibold text-black">{watch("isActive") ? "Published" : "Draft (hidden)"}</p>
-                <p className="text-[11px] text-black/50">{watch("isActive") ? "Visible in shop" : "Hidden until published"}</p>
+                <p className="text-black/50 text-caption">{watch("isActive") ? "Visible in shop" : "Hidden until published"}</p>
               </div>
-              <Switch checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
+              <Switch aria-label={t("admin.crud.published")} checked={watch("isActive")} onCheckedChange={(v) => { setValue("isActive", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-[11px] text-black/50">{t("admin.crud.homepageGrid")}</p></div>
-              <Switch checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.featured")}</p><p className="text-black/50 text-caption">{t("admin.crud.homepageGrid")}</p></div>
+              <Switch aria-label={t("admin.crud.featured")} checked={watch("isFeatured")} onCheckedChange={(v) => { setValue("isFeatured", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-[11px] text-black/50">{t("admin.crud.bestSellerHelp")}</p></div>
-              <Switch checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.bestSeller")}</p><p className="text-black/50 text-caption">{t("admin.crud.bestSellerHelp")}</p></div>
+              <Switch aria-label={t("admin.crud.bestSeller")} checked={watch("isBestSeller")} onCheckedChange={(v) => { setValue("isBestSeller", v); markDirty(); }} />
             </div>
             <div className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-canvas/20">
-              <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-[11px] text-black/50">{t("admin.crud.newArrivalHelp")}</p></div>
-              <Switch checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
+              <div><p className="text-xs font-semibold text-black">{t("admin.crud.newArrival")}</p><p className="text-black/50 text-caption">{t("admin.crud.newArrivalHelp")}</p></div>
+              <Switch aria-label={t("admin.crud.newArrival")} checked={watch("isNew")} onCheckedChange={(v) => { setValue("isNew", v); markDirty(); }} />
             </div>
           </div>
         </div>
@@ -727,28 +726,28 @@ export function ProductForm({ initialData }: { initialData?: ProductFormInitialD
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-black/60 hidden sm:inline">
-              Step {currentStep} of 4: {STEPS[currentStep - 1].label}
+              {t("admin.ui.productForm.stepOf", { step: currentStep, label: STEPS[currentStep - 1].label })}
             </span>
             {isDirty && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
-                Unsaved changes
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full text-caption">
+                {t("admin.ui.productForm.unsavedChanges")}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2">
             {currentStep > 1 && (
               <Button type="button" variant="outline" size="sm" onClick={() => setCurrentStep(currentStep - 1)} className="gap-1">
-                <ArrowLeft className="h-3.5 w-3.5" /> Back
+                <DirectionalArrow variant="prev" className="h-3.5 w-3.5" /> {t("admin.ui.productForm.back")}
               </Button>
             )}
             {currentStep < 4 && (
               <Button type="button" size="sm" onClick={() => setCurrentStep(currentStep + 1)} className="gap-1 bg-black text-white hover:bg-primary">
-                Next <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                {t("admin.ui.productForm.next")} <DirectionalArrow variant="next" className="h-3.5 w-3.5" />
               </Button>
             )}
             <Button type="submit" size="sm" disabled={isSubmitting} className="gap-1.5 bg-primary text-white font-bold hover:bg-primary-hover shadow-luxury-sm">
               <Save className="h-3.5 w-3.5" />
-              {isSubmitting ? "Saving…" : initialData?.id ? "Update Product" : watch("isActive") ? "Publish Product" : "Save Draft"}
+              {isSubmitting ? t("admin.ui.productForm.saving") : initialData?.id ? t("admin.ui.productForm.updateProduct") : watch("isActive") ? t("admin.ui.productForm.publishProduct") : t("admin.ui.productForm.saveDraft")}
             </Button>
           </div>
         </div>

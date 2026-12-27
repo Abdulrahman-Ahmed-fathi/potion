@@ -103,14 +103,14 @@ export function ProductDetailsStep({
               <Input
                 value={concentration}
                 onChange={(e) => onConcentrationChange(e.target.value)}
-                placeholder="e.g. Eau de Parfum, Extrait"
+                placeholder={t("admin.ui.placeholders.concentration")}
               />
             </div>
 
             <div className="space-y-1.5">
               <Label>{t("admin.crud.genderInput")}</Label>
               <Select value={gender} onValueChange={onGenderChange}>
-                <SelectTrigger className="bg-white">
+                <SelectTrigger aria-label={t("admin.crud.genderInput")} className="bg-white">
                   <SelectValue placeholder={t("admin.crud.genderInput")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -128,7 +128,7 @@ export function ProductDetailsStep({
               <Input
                 value={fragranceFamily}
                 onChange={(e) => onFragranceFamilyChange(e.target.value)}
-                placeholder="e.g. Oriental Woody, Citrus Floral"
+                placeholder={t("admin.ui.placeholders.fragranceFamily")}
               />
             </div>
             <div className="space-y-1.5">
@@ -150,7 +150,7 @@ export function ProductDetailsStep({
                 <Input
                   value={notes.top}
                   onChange={(e) => onNotesChange({ ...notes, top: e.target.value })}
-                  placeholder="e.g. Bergamot, Pink Pepper, Saffron"
+                  placeholder={t("admin.ui.placeholders.topNotes")}
                   className="mt-1"
                 />
               </div>
@@ -170,7 +170,7 @@ export function ProductDetailsStep({
                 <Input
                   value={notes.heart}
                   onChange={(e) => onNotesChange({ ...notes, heart: e.target.value })}
-                  placeholder="e.g. Damascus Rose, Oud, Jasmine"
+                  placeholder={t("admin.ui.placeholders.heartNotes")}
                   className="mt-1"
                 />
               </div>
@@ -190,7 +190,7 @@ export function ProductDetailsStep({
                 <Input
                   value={notes.base}
                   onChange={(e) => onNotesChange({ ...notes, base: e.target.value })}
-                  placeholder="e.g. Amber, Sandalwood, Vanilla, Musk"
+                  placeholder={t("admin.ui.placeholders.baseNotes")}
                   className="mt-1"
                 />
               </div>
@@ -217,7 +217,7 @@ export function ProductDetailsStep({
               <Input
                 value={skinType}
                 onChange={(e) => onSkinTypeChange(e.target.value)}
-                placeholder="e.g. All skin types, Sensitive, Dry"
+                placeholder={t("admin.ui.placeholders.skinType")}
               />
             </div>
             <div className="space-y-1.5">
@@ -235,7 +235,7 @@ export function ProductDetailsStep({
               <Input
                 value={keyIngredients}
                 onChange={(e) => onKeyIngredientsChange(e.target.value)}
-                placeholder="e.g. Hyaluronic Acid, Niacinamide"
+                placeholder={t("admin.ui.placeholders.keyIngredients")}
               />
             </div>
             <div className="space-y-1.5">
@@ -256,7 +256,7 @@ export function ProductDetailsStep({
                 rows={3}
                 value={howToUse}
                 onChange={(e) => onHowToUseChange(e.target.value)}
-                placeholder="e.g. Apply morning and evening to cleansed skin…"
+                placeholder={t("admin.ui.placeholders.howToUse")}
               />
             </div>
             <div className="space-y-1.5">

@@ -17,14 +17,14 @@ export function validateAdminUserMutation(input: UserMutationRuleInput): string 
   const { actorId, targetUser, nextIsActive, nextRole, activeOwnerCount } = input;
 
   if (actorId === targetUser.id && nextIsActive === false) {
-    return "You cannot disable your own account.";
+    return "CANNOT_DISABLE_SELF";
   }
 
   const isTargetActiveOwner = targetUser.role === "OWNER" && targetUser.isActive;
   const wouldLoseOwner = nextIsActive === false || nextRole === "STAFF";
 
   if (isTargetActiveOwner && wouldLoseOwner && activeOwnerCount <= 1) {
-    return "Cannot disable or demote the last active OWNER.";
+    return "CANNOT_DEMOTE_LAST_OWNER";
   }
 
   return null;

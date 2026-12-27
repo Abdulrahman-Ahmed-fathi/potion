@@ -18,7 +18,7 @@ import {
 import { absoluteUrl } from "@/lib/site-url";
 import { languageAlternates, openGraphLocale } from "@/lib/store-locale";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BRAND_NAME } from "@/lib/brand";
 import { localized } from "@/lib/i18n-content";
 
@@ -27,9 +27,10 @@ export const revalidate = 120;
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const settings = await getSiteSettings();
   const ar = params.locale === "ar";
+  const t = await getTranslations({ locale: params.locale, namespace: "store.meta" });
   const name = localized(settings, "storeName", params.locale) || BRAND_NAME;
   const tagline = (ar ? settings.taglineAr : settings.tagline)?.trim();
-  const title = ar ? `${tagline || "عطور فاخرة ومنتجات عناية"} | ${name}` : tagline ? `${name} — ${tagline}` : name;
+  const title = ar ? `${tagline || t("defaultTagline")} | ${name}` : tagline ? `${name} — ${tagline}` : name;
   const description = ar
     ? tagline || "تسوق العطور الأصلية ومنتجات العناية والباقات المختارة من POTION، مع التوصيل إلى جميع أنحاء مصر."
     : tagline || `Shop ${name} online. Handcrafted Egyptian care, original international perfumes, and value bundles delivered across Egypt.`;

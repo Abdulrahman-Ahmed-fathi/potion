@@ -159,7 +159,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
               id="catName"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Category name"
+              placeholder={t("admin.ui.placeholders.categoryName")}
               required
               className="mt-1 border-line bg-canvas text-ink"
             />
@@ -176,7 +176,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
             />
           </div>
         </div>
-        <ImageUpload label="Category Image" value={newImageUrl} onChange={setNewImageUrl} aspectClass="aspect-[4/3] w-40" />
+        <ImageUpload label={t("admin.ui.labels.categoryImage")} value={newImageUrl} onChange={setNewImageUrl} aspectClass="aspect-[4/3] w-40" />
         <Button type="submit" disabled={saving} className="w-full sm:w-auto bg-primary text-white hover:bg-primary-hover">
           {saving ? "Saving..." : "Add Category"}
         </Button>
@@ -199,13 +199,18 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                 <TableCell className="text-ink font-medium">
                   {editingId === cat.id ? (
                     <div className="space-y-1.5">
-                      <Input value={editName} onChange={(e) => setEditName(e.target.value)} className="border-line bg-canvas text-ink" placeholder="English" />
+                      <Input value={editName} onChange={(e) => setEditName(e.target.value)} className="border-line bg-canvas text-ink" placeholder={t("admin.ui.placeholders.englishLabel")} />
                       <Input dir="rtl" value={editNameAr} onChange={(e) => setEditNameAr(e.target.value)} className="border-line bg-canvas text-ink" placeholder="العربية" />
                     </div>
                   ) : (
-                    <div>
+                    <div className="flex flex-wrap items-center gap-2">
                       <span>{cat.name}</span>
-                      {cat.nameAr && <span className="block text-xs text-muted" dir="rtl">{cat.nameAr}</span>}
+                      {!cat.nameAr?.trim() && (
+                        <span className="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700 text-caption">
+                          Missing AR
+                        </span>
+                      )}
+                      {cat.nameAr && <span className="w-full text-xs text-muted" dir="rtl">{cat.nameAr}</span>}
                     </div>
                   )}
                 </TableCell>
@@ -225,7 +230,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
                     <span className="text-xs text-muted/60">{t("admin.crud.none")}</span>
                   )}
                 </TableCell>
-                <TableCell className="space-x-2"> rtl:space-x-reverse
+                <TableCell className="space-x-2 rtl:space-x-reverse">
                   {editingId === cat.id ? (
                     <>
                       <button type="button" disabled={saving} onClick={() => updateCategory(cat.id)} className="text-primary font-medium hover:underline disabled:opacity-50">{t("admin.crud.save")}</button>
@@ -263,7 +268,7 @@ export function CategoriesClient({ initialCategories }: CategoriesClientProps) {
 
       <MoveAndDeleteDialog
         open={Boolean(moveDeleteTarget)}
-        entityLabel="Category"
+        entityLabel={t("admin.ui.categoryEntity")}
         sourceName={moveDeleteTarget?.name || ""}
         productCount={moveDeleteTarget?.productCount || 0}
         targets={categories

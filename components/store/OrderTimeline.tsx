@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 const steps = [
-  { key: "PENDING", label: "Placed" },
-  { key: "CONFIRMED", label: "Confirmed" },
-  { key: "PROCESSING", label: "Processing" },
-  { key: "SHIPPED", label: "Shipped" },
-  { key: "DELIVERED", label: "Delivered" },
+  { key: "PENDING", labelKey: "placed" },
+  { key: "CONFIRMED", labelKey: "confirmed" },
+  { key: "PROCESSING", labelKey: "processing" },
+  { key: "SHIPPED", labelKey: "shipped" },
+  { key: "DELIVERED", labelKey: "delivered" },
 ];
 
 const statusOrder = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED"];
@@ -18,13 +18,12 @@ interface OrderTimelineProps {
 }
 
 export function OrderTimeline({ status = "PENDING" }: OrderTimelineProps) {
-  const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.orderTimeline");
   const currentIndex = status === "CANCELLED" ? -1 : statusOrder.indexOf(status);
 
   if (status === "CANCELLED") {
     return (
-      <p className="mx-auto mt-10 max-w-lg text-center text-sm text-red-600">{ar ? "تم إلغاء الطلب" : "Cancelled"}</p>
+      <p className="mx-auto mt-10 max-w-lg text-center text-sm text-red-600">{t("cancelled")}</p>
     );
   }
 
@@ -51,7 +50,7 @@ export function OrderTimeline({ status = "PENDING" }: OrderTimelineProps) {
                 {i + 1}
               </motion.div>
               <span className={`mt-2 text-xs ${isActive ? "text-primary" : "text-muted"}`}>
-                {ar ? ({ Placed: "تم الاستلام", Confirmed: "تم التأكيد", Processing: "قيد التجهيز", Shipped: "تم الشحن", Delivered: "تم التسليم" } as Record<string, string>)[step.label] : step.label}
+                {t(step.labelKey)}
               </span>
             </div>
           );

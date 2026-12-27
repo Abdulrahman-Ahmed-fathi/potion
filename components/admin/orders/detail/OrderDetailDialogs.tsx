@@ -142,7 +142,7 @@ export function OrderDetailDialogs({
                 value={courierName}
                 onChange={(e) => setCourierName(e.target.value)}
                 maxLength={80}
-                placeholder="e.g. Bosta, Aramex"
+                placeholder={t("admin.ui.placeholders.courierName")}
               />
             </div>
             <div className="space-y-1.5">
@@ -153,7 +153,7 @@ export function OrderDetailDialogs({
                 onChange={(e) => setTrackingNumber(e.target.value)}
                 maxLength={100}
                 dir="ltr"
-                placeholder="e.g. TRK-123456"
+                placeholder={t("admin.ui.placeholders.trackingNumber")}
               />
             </div>
           </div>

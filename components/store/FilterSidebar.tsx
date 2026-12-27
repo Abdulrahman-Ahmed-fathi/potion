@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { SlidersHorizontal, X, RotateCcw } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized, localizeGender } from "@/lib/i18n-content";
 
 interface Category {
@@ -50,6 +50,7 @@ const PRODUCT_TYPES = [
 export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSidebarProps) {
   const locale = useLocale();
   const ar = locale === "ar";
+  const tFilter = useTranslations("store.filters");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
@@ -131,8 +132,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
     <div className="space-y-7">
       {/* Product Type Filter */}
       <div>
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          {ar ? "نوع المنتج" : "Product Type"}
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+          {tFilter("productType")}
         </h3>
         <div className="space-y-2.5">
           {PRODUCT_TYPES.map((t) => {
@@ -148,7 +149,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                   htmlFor={`type-${t.value}`}
                   className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
                 >
-                  {ar ? ({ PERFUME: "العطور", SKINCARE: "العناية بالبشرة", HAIRCARE: "العناية بالشعر", BODYCARE: "العناية بالجسم", BUNDLE: "الباقات" } as Record<string, string>)[t.value] : t.label}
+                  {tFilter(`types.${t.value}`)}
                 </Label>
               </div>
             );
@@ -159,8 +160,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       {/* Brand Filter */}
       {brands.length > 0 && (
         <div className="border-t border-line/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {ar ? "العلامة التجارية" : "Brand"}
+          <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+            {tFilter("brand")}
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
             {brands.map((b) => {
@@ -181,8 +182,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                     </Label>
                   </div>
                   {b.isOwn && (
-                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                      {ar ? "العلامة الخاصة" : "House"}
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-caption">
+                      {tFilter("house")}
                     </span>
                   )}
                 </div>
@@ -195,8 +196,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
       {/* Categories Filter */}
       {categories.length > 0 && (
         <div className="border-t border-line/60 pt-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {ar ? "الفئة" : "Category"}
+          <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+            {tFilter("category")}
           </h3>
           <div className="space-y-2.5 max-h-48 overflow-y-auto pe-1">
             {categories.map((cat) => {
@@ -223,8 +224,8 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
 
       {/* Price Range Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          {ar ? "السعر (جنيه مصري)" : "Price (EGP)"}
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+          {tFilter("priceLabel")}
         </h3>
         <Slider
           min={0}
@@ -241,15 +242,15 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           className="mb-2"
         />
         <div className="flex justify-between text-xs font-medium text-stone-600">
-          <span dir="ltr">{priceRange[0]} {ar ? "ج.م" : "EGP"}</span>
-          <span dir="ltr">{priceRange[1]} {ar ? "ج.م" : "EGP"}</span>
+          <span dir="ltr">{priceRange[0]} {tFilter("currencyShort")}</span>
+          <span dir="ltr">{priceRange[1]} {tFilter("currencyShort")}</span>
         </div>
       </div>
 
       {/* Gender Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          {ar ? "الجنس" : "Gender"}
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+          {tFilter("gender")}
         </h3>
         <div className="grid grid-cols-2 gap-1.5">
           {genders.map((g) => (
@@ -263,7 +264,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
                   : "bg-blush/40 text-stone-700 hover:bg-blush/80"
               }`}
             >
-              {ar ? (g === "All" ? "الكل" : localizeGender(g, locale)) : g}
+              {g === "All" ? tFilter("all") : ar ? localizeGender(g, locale) : g}
             </button>
           ))}
         </div>
@@ -283,25 +284,25 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
             htmlFor="inStockOnly"
             className="cursor-pointer text-sm font-medium text-stone-700 hover:text-primary transition-colors"
           >
-            {ar ? "المتوفر فقط" : "In Stock Only"}
+            {tFilter("inStockOnly")}
           </Label>
         </div>
       </div>
 
       {/* Sort By Filter */}
       <div className="border-t border-line/60 pt-6">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          {ar ? "ترتيب حسب" : "Sort By"}
+        <h3 className="mb-3 text-xs font-semibold text-primary text-eyebrow">
+          {tFilter("sortBy")}
         </h3>
         <Select value={currentSort} onValueChange={(v) => updateParams({ sort: v })}>
-          <SelectTrigger aria-label={ar ? "ترتيب المنتجات" : "Sort products"} className="w-full bg-canvas">
+          <SelectTrigger aria-label={tFilter("sortProductsAria")} className="w-full bg-canvas">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="featured">{ar ? "الأبرز أولًا" : "Featured First"}</SelectItem>
-            <SelectItem value="newest">{ar ? "أحدث المنتجات" : "Newest Arrivals"}</SelectItem>
-            <SelectItem value="price-asc">{ar ? "السعر: من الأقل للأعلى" : "Price: Low to High"}</SelectItem>
-            <SelectItem value="price-desc">{ar ? "السعر: من الأعلى للأقل" : "Price: High to Low"}</SelectItem>
+            <SelectItem value="featured">{tFilter("sortFeatured")}</SelectItem>
+            <SelectItem value="newest">{tFilter("sortNewest")}</SelectItem>
+            <SelectItem value="price-asc">{tFilter("sortPriceAsc")}</SelectItem>
+            <SelectItem value="price-desc">{tFilter("sortPriceDesc")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -312,7 +313,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           className="w-full border-line text-stone-600 hover:bg-blush/50"
           onClick={() => router.push("/products")}
         >
-          <RotateCcw className="me-2 h-3.5 w-3.5" /> {ar ? "إعادة ضبط الفلاتر" : "Reset Filters"}
+          <RotateCcw className="me-2 h-3.5 w-3.5" /> {tFilter("resetFilters")}
         </Button>
       )}
     </div>
@@ -325,10 +326,10 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
         className="mb-4 flex w-full items-center justify-between rounded-xl border border-line bg-canvas p-4 md:hidden shadow-sm"
         onClick={() => setOpen(true)}
       >
-        <span className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary">
-          <SlidersHorizontal className="h-4 w-4" /> {ar ? "تصفية" : "Filters"} {hasActiveFilters && "•"}
+        <span className="flex items-center gap-2 text-sm font-medium text-primary text-eyebrow">
+          <SlidersHorizontal className="h-4 w-4" /> {tFilter("filtersBtn")} {hasActiveFilters && "•"}
         </span>
-        <span className="text-xs text-stone-500">{ar ? "اضغط لتحديد النتائج" : "Tap to refine"}</span>
+        <span className="text-xs text-stone-500">{tFilter("tapToRefine")}</span>
       </button>
 
       {/* Mobile: fixed overlay sheet */}
@@ -341,17 +342,17 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
           <div
             className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-canvas p-6 shadow-luxury md:hidden"
             role="dialog"
-            aria-label={ar ? "تصفية المنتجات" : "Filter products"}
+            aria-label={tFilter("filterProductsAria")}
           >
             <div className="mb-6 flex items-center justify-between border-b border-line/60 pb-3">
-              <span className="text-sm font-semibold uppercase tracking-widest text-primary">
-                {ar ? "تصفية المنتجات" : "Filter Products"}
+              <span className="text-sm font-semibold text-primary text-eyebrow">
+                {tFilter("filterProducts")}
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 className="rounded-full p-2 -me-1 text-stone-600 hover:bg-blush transition-colors"
-                aria-label={ar ? "إغلاق الفلاتر" : "Close filters"}
+                aria-label={tFilter("closeFiltersAria")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -361,7 +362,7 @@ export function FilterSidebar({ categories, brands = [], maxPrice }: FilterSideb
               className="mt-6 w-full bg-primary text-white hover:bg-primary/90"
               onClick={() => setOpen(false)}
             >
-              {ar ? "عرض النتائج" : "Show Results"}
+              {tFilter("showResults")}
             </Button>
           </div>
         </>

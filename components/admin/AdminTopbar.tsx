@@ -93,7 +93,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
           <span className="text-line">•</span>
           <span>{t("admin.topbar.portal")}</span>
         </div>
-        <h1 className="font-sans text-xl font-bold tracking-tight text-ink md:text-2xl">{localizedTitle}</h1>
+        <h1 className="font-sans text-xl font-bold text-ink md:text-2xl text-heading-tight">{localizedTitle}</h1>
         {pendingCount > 0 && (
           <p className="text-xs font-semibold text-primary mt-0.5">
             {t("admin.topbar.pendingNotice", { count: pendingCount })}
@@ -102,7 +102,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
       </div>
       <div className="flex items-center gap-4">
         <button type="button" onClick={changeLocale} className="rounded-xl border border-line px-3 py-2 text-xs font-semibold text-primary hover:bg-blush/30" aria-label={locale === "ar" ? t("admin.topbar.switchEnglish") : t("admin.topbar.switchArabic")}>
-          {locale === "ar" ? "English" : "العربية"}
+          {t(locale === "ar" ? "common.languageEnglish" : "common.languageArabic")}
         </button>
         {/* Notifications */}
         <div className="relative">
@@ -125,7 +125,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
               {/* Overlay back-click handler */}
               <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
               <div className="absolute end-0 top-full z-50 mt-2.5 w-80 rounded-2xl border border-line bg-surface p-2 shadow-luxury">
-                <div className="border-b border-line/60 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">
+                <div className="border-b border-line/60 px-4 py-3 text-xs font-bold text-muted text-eyebrow">
                   {t("admin.topbar.recentOrders")}
                 </div>
                 <div className="max-h-72 overflow-y-auto">
@@ -170,7 +170,7 @@ export function AdminTopbar({ title, storeName = "POTION", email, locale }: Admi
           type="button"
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="rounded-xl p-2.5 transition-colors border border-line hover:bg-blush/30 text-ink/70 hover:text-primary"
-          aria-label="Logout"
+          aria-label={t("admin.ui.logoutAria")}
         >
           <LogOut className="h-5 w-5 rtl:-scale-x-100" />
         </button>

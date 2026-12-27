@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const rawText = await request.text();
     if (Buffer.byteLength(rawText, "utf8") > PRODUCT_CSV_MAX_BYTES + 4096) {
       return NextResponse.json(
-        { error: "Payload exceeds the 2 MB limit." },
+        { error: "PAYLOAD_TOO_LARGE" },
         { status: 413 }
       );
     }
@@ -37,13 +37,13 @@ export async function POST(request: NextRequest) {
     try {
       body = JSON.parse(rawText);
     } catch {
-      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
     }
 
     const parsed = importSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid import request", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (preview.error) {
-      return NextResponse.json({ error: preview.error }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_CSV", details: { formErrors: [preview.error] } }, { status: 400 });
     }
 
     if (parsed.data.mode === "preview") {
@@ -273,6 +273,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Failed to import products CSV:", error);
-    return NextResponse.json({ error: "Failed to import CSV" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_IMPORT_FAILED" }, { status: 500 });
   }
 }

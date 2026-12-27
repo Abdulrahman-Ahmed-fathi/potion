@@ -69,7 +69,7 @@ export function OrderFinancialsCard({
           <div className="flex items-center gap-2">
             <span className="text-muted">{t("admin.crud.deliveryFeeLabel")}</span>
             {order.shippingFeeMissing ? (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-800 text-caption">
                 Unset
               </span>
             ) : null}
@@ -83,7 +83,7 @@ export function OrderFinancialsCard({
                   step="0.01"
                   value={feeInput}
                   onChange={(e) => setFeeInput(e.target.value)}
-                  placeholder="EGP"
+                  placeholder={t("admin.ui.placeholders.egp")}
                   className="w-24 h-8 text-end rounded-lg text-xs"
                 />
                 <Button
@@ -112,7 +112,7 @@ export function OrderFinancialsCard({
                   size="sm"
                   variant="outline"
                   onClick={() => setIsEditingFee(true)}
-                  className="h-6 px-2 text-[11px] rounded-md border-line"
+                  className="h-6 px-2 rounded-md border-line text-caption"
                 >
                   Edit
                 </Button>
@@ -149,7 +149,7 @@ export function OrderFinancialsCard({
 
       <div className="rounded-xl bg-canvas p-4 border border-line flex flex-wrap items-center justify-between gap-3 mt-4">
         <div>
-          <p className="font-semibold text-xs text-ink uppercase tracking-wider">
+          <p className="font-semibold text-xs text-ink text-eyebrow">
             Payment Collection (COD)
           </p>
           <p className="text-xs text-muted mt-0.5">

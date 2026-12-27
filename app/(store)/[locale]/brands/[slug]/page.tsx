@@ -1,5 +1,5 @@
 
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { localized } from "@/lib/i18n-content";
@@ -40,10 +40,12 @@ export async function generateMetadata({
 
   if (!brand || !brand.isActive) notFound();
 
-  const title = params.locale === "ar" ? `مجموعة ${localized(brand, "name", params.locale)}` : `${brand.name} Collection`;
+  const tMeta = await getTranslations({ locale: params.locale, namespace: "store.meta" });
+  const brandName = localized(brand, "name", params.locale);
+  const title = tMeta("brandCollectionTitle", { brand: brandName });
 
   const description = localized(brand, "description", params.locale).slice(0, 160) ||
-    (params.locale === "ar" ? `تسوق منتجات ${localized(brand, "name", params.locale)} الأصلية مع التوصيل إلى جميع أنحاء مصر.` : `Shop the full collection of original ${brand.name} products with cash on delivery across Egypt.`);
+    tMeta("brandCollectionDescription", { brand: brandName });
 
   const canonical = absoluteUrl(params.locale === "ar" ? `/brands/${brand.slug}` : `/en/brands/${brand.slug}`);
 
@@ -77,6 +79,7 @@ export default async function BrandDetailPage({
 
   const isOwnBrand = brand.isOwn;
   const productCount = brand.products.length;
+  const tBrands = await getTranslations({ locale: params.locale, namespace: "store.brands" });
   const brandName = localized(brand, "name", params.locale);
   const brandDescription = localized(brand, "description", params.locale);
 
@@ -132,7 +135,7 @@ export default async function BrandDetailPage({
             <div className="order-2 lg:order-1">
 
               {/* Brand Type */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 font-bold text-primary text-eyebrow">
 
                 {isOwnBrand ? (
                   <>
@@ -149,7 +152,7 @@ export default async function BrandDetailPage({
               </div>
 
               {/* Brand Name */}
-              <h1 className="max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] tracking-tight text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px]">
+              <h1 className="max-w-2xl break-words font-serif text-5xl font-bold leading-[1.08] text-[#481522] sm:text-6xl lg:text-7xl xl:text-[82px] text-heading-tight">
                 {brandName}
               </h1>
 
@@ -173,7 +176,7 @@ export default async function BrandDetailPage({
                   href="#brand-products"
                   className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-primary-hover hover:shadow-lg"
                 >
-                  <span>{params.locale === "ar" ? "تسوق المجموعة" : "Shop Collection"}</span>
+                  <span>{tBrands("shopCollection")}</span>
                   <ArrowDown className="h-4 w-4" />
                 </Link>
               </div>
@@ -253,11 +256,11 @@ export default async function BrandDetailPage({
         <div className="mb-8 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="font-bold text-primary text-eyebrow">
               The Collection
             </span>
 
-            <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl lg:text-5xl text-heading-tight">
               Shop Products
             </h2>
           </div>
@@ -274,7 +277,7 @@ export default async function BrandDetailPage({
                 {productCount}
               </span>
 
-              <span className="mt-1 block text-[9px] font-bold uppercase tracking-widest text-muted">
+              <span className="mt-1 block font-bold text-muted text-eyebrow">
                 {productCount === 1 ? "Product" : "Products"}
               </span>
             </div>

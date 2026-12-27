@@ -23,16 +23,16 @@ export function SettingsEmailsTab({
   onChangeSendStatusEmails,
   onChangeEnableDeliverySheet,
 }: SettingsEmailsTabProps) {
-  const { t, locale } = useAdminLocale();
+  const { t } = useAdminLocale();
   return (
     <section className="rounded-2xl border border-line bg-white p-6 shadow-luxury space-y-5">
       <div className="border-b border-line pb-3">
         <h2 className="flex items-center gap-2 font-sans text-lg font-bold text-ink">
           <Mail className="h-5 w-5 text-primary" />
-          {locale === "ar" ? "الطلبات والبريد الإلكتروني" : "Orders & Emails"}
+          {t("admin.settings.emailsTab.title")}
         </h2>
         <p className="text-xs text-muted mt-0.5">
-          {locale === "ar" ? "إعداد إشعارات الطلب ورسائل تحديث الحالة وأوراق التوصيل." : "Configure order notifications, customer status emails, and delivery slips."}
+          {t("admin.settings.emailsTab.description")}
         </p>
       </div>
 
@@ -41,12 +41,12 @@ export function SettingsEmailsTab({
         <Input
           id="owner-notification-email"
           type="email"
-          placeholder="owner@potionstore.com (falls back to ADMIN_EMAIL)"
+          placeholder={t("admin.ui.placeholders.ownerNotificationEmail")}
           value={ownerNotificationEmail}
           onChange={(e) => onChangeOwnerEmail(e.target.value)}
         />
         <p className="text-xs text-muted">
-          {locale === "ar" ? "تُرسل تنبيهات الطلبات الجديدة إلى هذا البريد عند تحديده." : "New order alerts are sent to this address when set."}
+          {t("admin.settings.emailsTab.alertHint")}
         </p>
       </div>
 
@@ -54,7 +54,7 @@ export function SettingsEmailsTab({
         <div>
           <Label>{t("admin.crud.sendStatusEmails")}</Label>
           <p className="text-xs text-muted">
-            {locale === "ar" ? "إرسال رسالة تلقائيًا عند التأكيد والشحن والتسليم والإلغاء." : "Automatically email customers on Confirmed, Shipped, Delivered, and Cancelled."}
+            {t("admin.settings.emailsTab.autoEmailHint")}
           </p>
         </div>
         <Switch
@@ -67,7 +67,7 @@ export function SettingsEmailsTab({
         <div>
           <Label>{t("admin.crud.enableDeliverySheet")}</Label>
           <p className="text-xs text-muted">
-            {locale === "ar" ? "إظهار ورقة توصيل قابلة للطباعة بمقاس A5 في صفحة تفاصيل الطلب." : "Show a printable A5 delivery sheet on order detail pages."}
+            {t("admin.settings.emailsTab.deliverySlipHint")}
           </p>
         </div>
         <Switch

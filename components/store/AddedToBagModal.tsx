@@ -75,7 +75,7 @@ export function AddedToBagModal({ open, onClose, product, variantId }: AddedToBa
               </div>
               <div>
                 {product.category && (
-                  <p className="text-xs uppercase tracking-widest text-primary">
+                  <p className="text-xs text-primary text-eyebrow">
                     {localized(product.category, "name", locale)}
                   </p>
                 )}

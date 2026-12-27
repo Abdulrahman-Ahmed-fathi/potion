@@ -3,7 +3,7 @@ import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import type { Brand } from "@prisma/client";
 import { SafeImage } from "@/components/store/SafeImage";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
 
 interface PartnerBrandsSectionProps {
@@ -14,7 +14,7 @@ export function PartnerBrandsSection({
   brands,
 }: PartnerBrandsSectionProps) {
   const locale = useLocale();
-  const ar = locale === "ar";
+  const t = useTranslations("store.partnerBrands");
   // Keep the existing dashboard logic.
   const partnerBrands = brands.filter((brand) => !brand.isOwn);
 
@@ -27,7 +27,7 @@ export function PartnerBrandsSection({
         <div className="mx-auto max-w-container px-4 lg:px-8">
           <div className="rounded-2xl border border-dashed border-line bg-blush/20 p-8 text-center">
             <p className="text-xs text-muted">
-              {ar ? "تُدار العلامات التجارية الشريكة من لوحة إدارة العلامات." : "Partner brands are managed dynamically through the Admin Brands section."}
+              {t("emptyAdminHint")}
             </p>
           </div>
         </div>
@@ -43,24 +43,24 @@ export function PartnerBrandsSection({
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
-              {ar ? "اكتشف اختياراتنا" : "Discover Our Selection"}
+            <span className="font-bold text-primary text-eyebrow">
+              {t("eyebrow")}
             </span>
 
             <h2 className="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
-              {ar ? "العلامات الشريكة" : "Partner Brands"}
+              {t("title")}
             </h2>
 
             <p className="mt-2 text-sm text-muted">
-              {ar ? "اكتشف مجموعتنا المختارة من العلامات المميزة." : "Explore our exclusive collection of premium brands."}
+              {t("subtitle")}
             </p>
           </div>
 
           <Link
             href="/brands"
-            className="group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary-hover"
+            className="group inline-flex w-fit items-center gap-2 text-xs font-bold text-primary transition-colors hover:text-primary-hover text-eyebrow"
           >
-            <span>{ar ? "عرض كل العلامات" : "View All Brands"}</span>
+            <span>{t("viewAll")}</span>
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
@@ -74,7 +74,7 @@ export function PartnerBrandsSection({
             <Link
               key={brand.id}
               href={`/brands/${brand.slug}`}
-              aria-label={ar ? `تسوق منتجات ${localized(brand, "name", locale)}` : `Explore ${localized(brand, "name", locale)} products`}
+              aria-label={t("exploreBrand", { brand: localized(brand, "name", locale) })}
               className="group flex flex-col items-center text-center"
             >
 
@@ -167,7 +167,7 @@ export function PartnerBrandsSection({
                 </h3>
 
                 {/* Product Count */}
-                <p className="mt-1.5 text-[10px] text-muted sm:text-xs">
+                <p className="mt-1.5 text-muted sm:text-xs text-caption">
                   {brand._count.products} Products
                 </p>
 
@@ -182,9 +182,9 @@ export function PartnerBrandsSection({
         <div className="mt-10 flex justify-center border-t border-line pt-6">
           <Link
             href="/brands"
-            className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
+            className="group inline-flex items-center gap-2 text-xs font-bold text-primary transition-colors hover:text-primary-hover text-eyebrow"
           >
-            {ar ? "اكتشف كل العلامات التجارية" : "Explore All Brands"}
+            {t("exploreAll")}
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
           </Link>
