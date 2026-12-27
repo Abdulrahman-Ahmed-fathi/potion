@@ -786,6 +786,49 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.validationErrors.failedPlaceOrder | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى التحقق من بياناتك والمحاولة مرة أخرى. |
 | store.validationErrors.networkError | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
 
+### store.apiErrors
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.apiErrors.ORDER_RATE_LIMITED | Too many orders from your network in a short time. Please try again in {minutes} minute(s), or contact us directly. | عدد الطلبات من شبكتك كبير جدًا في وقت قصير. يرجى المحاولة بعد {minutes} دقيقة أو التواصل معنا مباشرة. |
+| store.apiErrors.INVALID_REQUEST | Invalid request. | طلب غير صالح. |
+| store.apiErrors.INVALID_ORDER_DATA | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى التحقق من بياناتك والمحاولة مرة أخرى. |
+| store.apiErrors.ITEMS_UNAVAILABLE | Some items in your cart are no longer available. | بعض المنتجات في سلتك لم تعد متاحة. |
+| store.apiErrors.SHIPPING_FEE_CHANGED | The delivery fee for your governorate has changed. Please review the new total and submit again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وإرسال الطلب مرة أخرى. |
+| store.apiErrors.SERVER_BUSY | The server is temporarily busy. Your information is safe — please click 'Place Order' again. | الخادم مشغول مؤقتًا. بياناتك محفوظة — يرجى الضغط على إرسال الطلب مرة أخرى. |
+| store.apiErrors.ORDER_CREATE_FAILED | Failed to create order. Please try again. | تعذر إنشاء الطلب. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.RATE_LIMITED | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
+| store.apiErrors.ORDER_NUMBER_REQUIRED | Order number is required. | رقم الطلب مطلوب. |
+| store.apiErrors.ORDER_NOT_FOUND | We could not find that order. | لم نعثر على هذا الطلب. |
+| store.apiErrors.ORDER_LOOKUP_FAILED | Failed to look up order. Please try again. | تعذر البحث عن الطلب. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.MISSING_PARAMETERS | Missing order parameters. | بيانات الرابط غير مكتملة. |
+| store.apiErrors.INVALID_RECEIPT_LINK | Invalid or expired receipt link. | رابط الإيصال غير صالح أو منتهي الصلاحية. |
+| store.apiErrors.RECEIPT_LOAD_FAILED | Failed to load receipt. | تعذر تحميل الإيصال. |
+| store.apiErrors.INVALID_JSON | Invalid request format. | تنسيق الطلب غير صالح. |
+| store.apiErrors.INVALID_CART_DATA | Invalid cart data. | بيانات السلة غير صالحة. |
+| store.apiErrors.CART_VALIDATION_FAILED | Failed to validate cart. | تعذر التحقق من السلة. |
+| store.apiErrors.PRODUCTS_FETCH_FAILED | Failed to fetch products. | تعذر تحميل المنتجات. |
+| store.apiErrors.PRODUCT_NOT_FOUND | Product not found. | المنتج غير موجود. |
+| store.apiErrors.PRODUCT_FETCH_FAILED | Failed to fetch product. | تعذر تحميل المنتج. |
+| store.apiErrors.FEATURED_PRODUCTS_FETCH_FAILED | Failed to fetch featured products. | تعذر تحميل المنتجات المختارة. |
+| store.apiErrors.SEARCH_RATE_LIMITED | Too many search requests. Please slow down. | طلبات البحث كثيرة جدًا. يرجى الانتظار قليلًا. |
+| store.apiErrors.SEARCH_FAILED | Failed to perform search. | تعذر تنفيذ البحث. |
+| store.apiErrors.CONTACT_RATE_LIMITED | Too many messages. Please try again later. | تم إرسال رسائل كثيرة. يرجى المحاولة لاحقًا. |
+| store.apiErrors.INVALID_FORM_DATA | Please check the highlighted fields and try again. | يرجى التحقق من الحقول المطلوبة والمحاولة مرة أخرى. |
+| store.apiErrors.CONTACT_SEND_FAILED | Failed to send message. Please try again. | تعذر إرسال الرسالة. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.CONTACT_EMAIL_FAILED | Failed to send notification email. | تعذر إرسال بريد الإشعار. |
+| store.apiErrors.NETWORK_ERROR | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.UNKNOWN_ERROR | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
+
+### store.cartSync
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.cartSync.soldOutRemoved | {item} is sold out and was removed from your cart. | نفدت كمية {item} وتمت إزالته من سلتك. |
+| store.cartSync.unavailableRemoved | {item} is no longer available and was removed from your cart. | {item} لم يعد متاحًا وتمت إزالته من سلتك. |
+| store.cartSync.qtyUpdated | Only {count} of {item} left in stock — quantity updated. | متبقي {count} فقط من {item} — تم تحديث الكمية. |
+| store.cartSync.priceChanged | Price of {item} changed from {oldPrice} to {newPrice}. | تغير سعر {item} من {oldPrice} إلى {newPrice}. |
+
 ### admin.nav
 
 | Key | English source | Arabic for review |
@@ -1750,7 +1793,7 @@ Paired from the same expression (ternary, translation map, or `storeCopy` tuple)
 
 | Key | English source | Arabic for review |
 | --- | --- | --- |
-| app/(store)/[locale]/about/AboutContent.tsx:566 | Have a question, need assistance, or simply want to know more about our collection? Get in touch with us. | هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا. |
+| app/(store)/[locale]/about/AboutContent.tsx:571 | Have a question, need assistance, or simply want to know more about our collection? Get in touch with us. | هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا. |
 | app/(store)/[locale]/bundles/page.tsx:324 | A complete luxury set curated for maximum value and complementary notes. | مجموعة فاخرة متكاملة مختارة بعناية لتمنحك قيمة أفضل وتناسقًا مميزًا. |
 | app/(store)/[locale]/layout.tsx:52 | Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide. | عطور فاخرة ومنتجات عناية وباقات مختارة تُصنع في مصر، مع الدفع عند الاستلام والتوصيل إلى جميع المحافظات. |
 | app/(store)/[locale]/order-success/OrderSuccessClient.tsx:map.Cairo | Cairo | القاهرة |

@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const ip = getClientIp(request) ?? "unknown";
   if (!checkRateLimit(`lookup:${ip}`, LOOKUP_MAX, LOOKUP_WINDOW_MS)) {
     return NextResponse.json(
-      { error: "Too many requests. Please wait a moment." },
+      { error: "RATE_LIMITED" },
       { status: 429 }
     );
   }
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
       ?.trim()
       .toUpperCase();
     if (!orderNumber) {
-      return NextResponse.json({ error: "Order number required" }, { status: 400 });
+      return NextResponse.json({ error: "ORDER_NUMBER_REQUIRED" }, { status: 400 });
     }
 
     const order = await prisma.order.findUnique({
@@ -45,11 +45,11 @@ export async function GET(request: NextRequest) {
     });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     return NextResponse.json(order);
   } catch {
-    return NextResponse.json({ error: "Lookup failed" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_LOOKUP_FAILED" }, { status: 500 });
   }
 }

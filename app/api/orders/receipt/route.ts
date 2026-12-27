@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
   const ip = getClientIp(request);
   if (ip && !checkRateLimit(`receipt:${ip}`, RECEIPT_MAX, RECEIPT_WINDOW_MS)) {
     return NextResponse.json(
-      { error: "Too many requests. Please slow down." },
+      { error: "RATE_LIMITED" },
       { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "60" } }
     );
   }
@@ -39,14 +39,14 @@ export async function GET(request: NextRequest) {
 
     if (!orderNumber || !token) {
       return NextResponse.json(
-        { error: "Missing parameters" },
+        { error: "MISSING_PARAMETERS" },
         { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
     if (!verifyReceiptToken(token, orderNumber)) {
       return NextResponse.json(
-        { error: "Invalid or expired receipt link" },
+        { error: "INVALID_RECEIPT_LINK" },
         { status: 401, headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -87,7 +87,7 @@ export async function GET(request: NextRequest) {
 
     if (!order) {
       return NextResponse.json(
-        { error: "Order not found" },
+        { error: "ORDER_NOT_FOUND" },
         { status: 404, headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -128,7 +128,7 @@ export async function GET(request: NextRequest) {
     );
   } catch {
     return NextResponse.json(
-      { error: "Failed to load receipt" },
+      { error: "RECEIPT_LOAD_FAILED" },
       { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }

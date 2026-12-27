@@ -114,6 +114,8 @@ export function AboutContent({
   const locale = useLocale();
   const ar = locale === "ar";
   const tAbout = useTranslations("store.about");
+  const tErr = useTranslations("store.validationErrors");
+  const tApi = useTranslations("store.apiErrors");
   const t = getAdminTranslator(locale);
   const whatsappUrl = buildWhatsAppUrl(whatsapp);
 
@@ -179,7 +181,10 @@ export function AboutContent({
       const result = await res.json();
 
       if (!res.ok) {
-        toast.error(result.error || t("admin.toasts.contactFailed"));
+        const code = typeof result.error === "string" && /^[A-Z0-9_]+$/.test(result.error)
+          ? result.error
+          : "CONTACT_SEND_FAILED";
+        toast.error(tApi(code as Parameters<typeof tApi>[0]));
         return;
       }
 
@@ -753,7 +758,7 @@ export function AboutContent({
 
                   {errors.name && (
                     <p className="mt-1.5 text-xs text-red-600">
-                      {errors.name.message}
+                      {tErr(errors.name.message as Parameters<typeof tErr>[0])}
                     </p>
                   )}
                 </div>
@@ -778,7 +783,7 @@ export function AboutContent({
 
                   {errors.email && (
                     <p className="mt-1.5 text-xs text-red-600">
-                      {errors.email.message}
+                      {tErr(errors.email.message as Parameters<typeof tErr>[0])}
                     </p>
                   )}
                 </div>
@@ -803,7 +808,7 @@ export function AboutContent({
 
                   {errors.message && (
                     <p className="mt-1.5 text-xs text-red-600">
-                      {errors.message.message}
+                      {tErr(errors.message.message as Parameters<typeof tErr>[0])}
                     </p>
                   )}
                 </div>

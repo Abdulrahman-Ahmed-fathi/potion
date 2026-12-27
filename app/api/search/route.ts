@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
       const key = `search:${ip}`;
       if (!checkRateLimit(key, 60, 60_000)) {
         return NextResponse.json(
-          { error: "Too many search requests. Please slow down." },
+          { error: "SEARCH_RATE_LIMITED" },
           {
             status: 429,
             headers: { "Retry-After": String(retryAfterSeconds(key)) },
@@ -82,6 +82,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ products, brands });
   } catch (error) {
     console.error("Search API error:", error);
-    return NextResponse.json({ error: "Failed to perform search" }, { status: 500 });
+    return NextResponse.json({ error: "SEARCH_FAILED" }, { status: 500 });
   }
 }

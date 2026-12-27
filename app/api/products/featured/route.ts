@@ -7,7 +7,7 @@ export async function GET() {
     return NextResponse.json(products);
   } catch {
     return NextResponse.json(
-      { error: "Failed to fetch featured products" },
+      { error: "FEATURED_PRODUCTS_FETCH_FAILED" },
       { status: 500 }
     );
   }

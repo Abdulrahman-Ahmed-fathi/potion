@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     ) {
       const retryAfter = await dbRetryAfterSeconds(sentKey);
       return NextResponse.json(
-        { error: "Too many messages. Please try again later." },
+        { error: "CONTACT_RATE_LIMITED" },
         { status: 429, headers: { "Retry-After": String(retryAfter) } }
       );
     }
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     const parsed = contactSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid form data", details: parsed.error.flatten() },
+        { error: "INVALID_FORM_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -51,6 +51,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
+    return NextResponse.json({ error: "CONTACT_SEND_FAILED" }, { status: 500 });
   }
 }

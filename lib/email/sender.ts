@@ -210,6 +210,6 @@ export async function sendContactEmail(data: {
     return { ok: true };
   } catch (error) {
     console.error("[Email] Failed to send contact email:", error);
-    return { ok: false, error: "Failed to send message" };
+    return { ok: false, error: "CONTACT_EMAIL_FAILED" };
   }
 }

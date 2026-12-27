@@ -72,6 +72,18 @@ export default function CheckoutPage() {
   const tCheckout = useTranslations("store.checkout");
   const t = useTranslations("store.copy");
   const tErr = useTranslations("store.validationErrors");
+  const tApi = useTranslations("store.apiErrors");
+  const translateApiError = (code?: string, extra?: { minutes?: number }) => {
+    if (!code || !/^[A-Z0-9_]+$/.test(code)) return tApi("UNKNOWN_ERROR");
+    if (code === "ORDER_RATE_LIMITED") {
+      return tApi("ORDER_RATE_LIMITED", { minutes: extra?.minutes ?? 1 });
+    }
+    return tApi(code as Parameters<typeof tApi>[0]);
+  };
+  const translateFieldError = (key?: string) => {
+    if (!key) return "";
+    return tErr(key as Parameters<typeof tErr>[0]);
+  };
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
   const hydrated = useHydrated();
@@ -221,9 +233,9 @@ export default function CheckoutPage() {
 
       const result = await res.json().catch(() => ({}));
 
-      if (res.status === 409 && result.code === "SHIPPING_FEE_CHANGED") {
+      if (res.status === 409 && (result.code === "SHIPPING_FEE_CHANGED" || result.error === "SHIPPING_FEE_CHANGED")) {
         await loadRates();
-        const msg = tErr("shippingFeeChanged");
+        const msg = translateApiError("SHIPPING_FEE_CHANGED");
         setErrorMessage(msg);
         toast.error(msg);
         setLoading(false);
@@ -235,7 +247,7 @@ export default function CheckoutPage() {
         if (sync.messages.length > 0 || sync.failed) {
           notifyCartSync(sync);
         } else {
-          const msg = tErr("itemsUnavailable");
+          const msg = translateApiError(result.error || "ITEMS_UNAVAILABLE");
           setErrorMessage(msg);
           toast.error(msg);
         }
@@ -245,7 +257,7 @@ export default function CheckoutPage() {
 
       if (res.status === 503) {
         // Safe retry with same idempotency key
-        const msg = tErr("serverBusy");
+        const msg = translateApiError(result.error || "SERVER_BUSY");
         setErrorMessage(msg);
         toast.error(msg);
         setLoading(false);
@@ -253,7 +265,9 @@ export default function CheckoutPage() {
       }
 
       if (!res.ok) {
-        const msg = tErr("failedPlaceOrder");
+        const msg = translateApiError(result.error || "INVALID_ORDER_DATA", {
+          minutes: typeof result.retryAfterMinutes === "number" ? result.retryAfterMinutes : 1,
+        });
         setErrorMessage(msg);
         toast.error(msg);
         setLoading(false);
@@ -285,7 +299,7 @@ export default function CheckoutPage() {
       const tokenParam = receiptToken ? `&t=${encodeURIComponent(receiptToken)}` : "";
       router.push(`/order-success?order=${encodeURIComponent(result.orderNumber)}${tokenParam}`);
     } catch {
-      const msg = tErr("networkError");
+      const msg = translateApiError("NETWORK_ERROR");
       setErrorMessage(msg);
       toast.error(msg);
       setLoading(false);
@@ -385,7 +399,7 @@ export default function CheckoutPage() {
                     className={cn("mt-1 rounded-xl border-line", errors.firstName && "border-red-500")}
                   />
                   {errors.firstName && (
-                    <p className="mt-1 text-xs text-red-600">{errors.firstName.message}</p>
+                    <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.firstName.message)}</p>
                   )}
                 </div>
                 <div>
@@ -400,7 +414,7 @@ export default function CheckoutPage() {
                     className={cn("mt-1 rounded-xl border-line", errors.lastName && "border-red-500")}
                   />
                   {errors.lastName && (
-                    <p className="mt-1 text-xs text-red-600">{errors.lastName.message}</p>
+                    <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.lastName.message)}</p>
                   )}
                 </div>
               </div>
@@ -426,7 +440,7 @@ export default function CheckoutPage() {
                   />
                   <p className="mt-1 text-muted text-caption">{t("callConfirm")}</p>
                   {errors.phone && (
-                    <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+                    <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.phone.message)}</p>
                   )}
                 </div>
 
@@ -444,7 +458,7 @@ export default function CheckoutPage() {
                   />
                   <p className="mt-1 text-muted text-caption">{t("receiptStatus")}</p>
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+                    <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.email.message)}</p>
                   )}
                 </div>
               </div>
@@ -497,7 +511,7 @@ export default function CheckoutPage() {
                   </p>
                 )}
                 {errors.governorate && (
-                  <p className="mt-1 text-xs text-red-600">{errors.governorate.message}</p>
+                  <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.governorate.message)}</p>
                 )}
               </div>
 
@@ -513,7 +527,7 @@ export default function CheckoutPage() {
                   className={cn("mt-1 rounded-xl border-line", errors.city && "border-red-500")}
                 />
                 {errors.city && (
-                  <p className="mt-1 text-xs text-red-600">{errors.city.message}</p>
+                  <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.city.message)}</p>
                 )}
               </div>
 
@@ -530,7 +544,7 @@ export default function CheckoutPage() {
                   className={cn("mt-1 rounded-xl border-line resize-none", errors.address && "border-red-500")}
                 />
                 {errors.address && (
-                  <p className="mt-1 text-xs text-red-600">{errors.address.message}</p>
+                  <p className="mt-1 text-xs text-red-600">{translateFieldError(errors.address.message)}</p>
                 )}
               </div>
 

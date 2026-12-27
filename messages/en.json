@@ -686,6 +686,43 @@
       "serverBusy": "The server is temporarily busy. Your information is safe — please click 'Place Order' again.",
       "failedPlaceOrder": "Failed to place order. Please check your information.",
       "networkError": "A network error occurred. Please try again."
+    },
+    "apiErrors": {
+      "ORDER_RATE_LIMITED": "Too many orders from your network in a short time. Please try again in {minutes} minute(s), or contact us directly.",
+      "INVALID_REQUEST": "Invalid request.",
+      "INVALID_ORDER_DATA": "Failed to place order. Please check your information.",
+      "ITEMS_UNAVAILABLE": "Some items in your cart are no longer available.",
+      "SHIPPING_FEE_CHANGED": "The delivery fee for your governorate has changed. Please review the new total and submit again.",
+      "SERVER_BUSY": "The server is temporarily busy. Your information is safe — please click 'Place Order' again.",
+      "ORDER_CREATE_FAILED": "Failed to create order. Please try again.",
+      "RATE_LIMITED": "Too many requests. Please wait a moment.",
+      "ORDER_NUMBER_REQUIRED": "Order number is required.",
+      "ORDER_NOT_FOUND": "We could not find that order.",
+      "ORDER_LOOKUP_FAILED": "Failed to look up order. Please try again.",
+      "MISSING_PARAMETERS": "Missing order parameters.",
+      "INVALID_RECEIPT_LINK": "Invalid or expired receipt link.",
+      "RECEIPT_LOAD_FAILED": "Failed to load receipt.",
+      "INVALID_JSON": "Invalid request format.",
+      "INVALID_CART_DATA": "Invalid cart data.",
+      "CART_VALIDATION_FAILED": "Failed to validate cart.",
+      "PRODUCTS_FETCH_FAILED": "Failed to fetch products.",
+      "PRODUCT_NOT_FOUND": "Product not found.",
+      "PRODUCT_FETCH_FAILED": "Failed to fetch product.",
+      "FEATURED_PRODUCTS_FETCH_FAILED": "Failed to fetch featured products.",
+      "SEARCH_RATE_LIMITED": "Too many search requests. Please slow down.",
+      "SEARCH_FAILED": "Failed to perform search.",
+      "CONTACT_RATE_LIMITED": "Too many messages. Please try again later.",
+      "INVALID_FORM_DATA": "Please check the highlighted fields and try again.",
+      "CONTACT_SEND_FAILED": "Failed to send message. Please try again.",
+      "CONTACT_EMAIL_FAILED": "Failed to send notification email.",
+      "NETWORK_ERROR": "A network error occurred. Please try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again."
+    },
+    "cartSync": {
+      "soldOutRemoved": "{item} is sold out and was removed from your cart.",
+      "unavailableRemoved": "{item} is no longer available and was removed from your cart.",
+      "qtyUpdated": "Only {count} of {item} left in stock — quantity updated.",
+      "priceChanged": "Price of {item} changed from {oldPrice} to {newPrice}."
     }
   },
   "admin": {
