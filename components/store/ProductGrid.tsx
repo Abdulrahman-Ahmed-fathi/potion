@@ -2,20 +2,19 @@
 
 import { ProductCard } from "./ProductCard";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale, useTranslations } from "next-intl";
-import { storeCopy } from "@/lib/store-copy";
+import { useTranslations } from "next-intl";
 
 interface ProductGridProps {
   products: ProductWithCategory[];
 }
 
 export function ProductGrid({ products }: ProductGridProps) {
-  const locale = useLocale();
   const t = useTranslations("store.catalog");
+  const tCopy = useTranslations("store.copy");
   if (products.length === 0) {
     return (
       <div className="py-20 text-center">
-        <h3 className="font-body text-2xl">{storeCopy(locale, "noProducts")}</h3>
+        <h3 className="font-body text-2xl">{tCopy("noProducts")}</h3>
         <p className="mt-2 text-black/60">
           {t("tryAdjusting")}{" "}
           <a href="/products" className="text-primary underline">

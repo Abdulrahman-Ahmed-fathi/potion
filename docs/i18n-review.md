@@ -662,6 +662,173 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | store.productDetail.youMayAlsoLike | You May Also Like | قد يعجبك أيضًا |
 | store.productDetail.addBundleShort | Add Bundle | أضف الباقة |
 
+### store.copy
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.copy.home | Home | الرئيسية |
+| store.copy.products | Products | المنتجات |
+| store.copy.brands | Brands | العلامات التجارية |
+| store.copy.bundles | Bundles | الباقات |
+| store.copy.about | About | عن POTION |
+| store.copy.wishlist | Wishlist | المفضلة |
+| store.copy.cart | Cart | السلة |
+| store.copy.trackOrder | Track Order | تتبع الطلب |
+| store.copy.search | Search | بحث |
+| store.copy.searchPlaceholder | Search products, brands, or notes... | ابحث عن المنتجات أو العلامات أو المكونات... |
+| store.copy.close | Close | إغلاق |
+| store.copy.viewAll | View All | عرض الكل |
+| store.copy.browseProducts | Browse Products | تصفح المنتجات |
+| store.copy.browseAllProducts | Browse all products | تصفح كل المنتجات |
+| store.copy.yourCart | Your Cart | سلة التسوق |
+| store.copy.emptyCart | Your cart is empty | سلتك فارغة |
+| store.copy.continueShopping | Continue Shopping | مواصلة التسوق |
+| store.copy.proceedToCart | Proceed to Cart | الذهاب إلى السلة |
+| store.copy.checkout | Checkout | إتمام الطلب |
+| store.copy.proceedCheckout | Proceed to Checkout | إتمام الطلب |
+| store.copy.orderSummary | Order Summary | ملخص الطلب |
+| store.copy.subtotal | Subtotal | المجموع الفرعي |
+| store.copy.delivery | Delivery | التوصيل |
+| store.copy.deliveryFee | Delivery Fee | رسوم التوصيل |
+| store.copy.total | Total | الإجمالي |
+| store.copy.yourWishlist | Your Wishlist | قائمة المفضلة |
+| store.copy.emptyWishlist | Your wishlist is empty. | قائمة المفضلة فارغة. |
+| store.copy.recentlyViewed | Recently Viewed | شاهدتها مؤخرًا |
+| store.copy.noProducts | No products found | لم يتم العثور على منتجات |
+| store.copy.emptyCartMessage | Your cart is empty. | سلتك فارغة. |
+| store.copy.featured | Featured | مختارة |
+| store.copy.finestSelections | Our Finest Selections | أفضل اختياراتنا |
+| store.copy.viewAllProducts | View All Products | عرض كل المنتجات |
+| store.copy.shopCollection | Shop Collection | تسوق المجموعة |
+| store.copy.loading | Loading... | جارٍ التحميل... |
+| store.copy.unableBrandCollection | Unable to load brand collection | تعذر تحميل مجموعة العلامة التجارية |
+| store.copy.brandLoadError | We encountered an issue loading this brand. Please try again. | واجهتنا مشكلة أثناء تحميل هذه العلامة التجارية. يُرجى المحاولة مرة أخرى. |
+| store.copy.tryAgain | Try Again | حاول مرة أخرى |
+| store.copy.viewAllBrands | View All Brands | عرض كل العلامات التجارية |
+| store.copy.quickShop | Quick Shop | تسوق سريع |
+| store.copy.addToBag | Add to Bag | أضف إلى السلة |
+| store.copy.addedToBag | You just added to your bag | أضفت المنتج إلى السلة |
+| store.copy.bagSubtotal | Bag Subtotal | مجموع السلة |
+| store.copy.goToCheckout | Go to Checkout | إتمام الطلب |
+| store.copy.sale | Sale | تخفيض |
+| store.copy.outOfStock | Out of stock | نفد المخزون |
+| store.copy.productDetails | Product Details | تفاصيل المنتج |
+| store.copy.fragranceProfile | Fragrance Profile | ملف العطر |
+| store.copy.careGuide | Care Guide & Formulation | دليل الاستخدام والتركيبة |
+| store.copy.shippingCod | Shipping & COD | الشحن والدفع عند الاستلام |
+| store.copy.concentration | Concentration | تركيز العطر |
+| store.copy.fragranceFamily | Fragrance Family | العائلة العطرية |
+| store.copy.quantity | Quantity | الكمية |
+| store.copy.selectSize | Select Size / Volume | اختر الحجم |
+| store.copy.addToCart | Add to Cart | أضف إلى السلة |
+| store.copy.cashOnly | Cash on delivery only | الدفع نقدًا عند الاستلام فقط |
+| store.copy.deliveryEgypt | 2–4 days delivery in Egypt | التوصيل خلال 2–4 أيام داخل مصر |
+| store.copy.trackYourOrder | Track Your Order | تتبع طلبك |
+| store.copy.orderNumber | Order Number | رقم الطلب |
+| store.copy.itemsTotal | Items total | إجمالي المنتجات |
+| store.copy.browseBundles | Browse Bundles | تصفح الباقات |
+| store.copy.checkoutTitle | Checkout | إتمام الطلب |
+| store.copy.completeDetails | Complete your details to place your Cash on Delivery order. | أدخل بياناتك لإتمام طلب الدفع عند الاستلام. |
+| store.copy.contactInformation | Contact Information | بيانات التواصل |
+| store.copy.notYouClear | Not you? Clear | لست أنت؟ امسح البيانات |
+| store.copy.firstName | First Name | الاسم الأول |
+| store.copy.lastName | Last Name | اسم العائلة |
+| store.copy.mobilePhone | Mobile Phone | رقم الهاتف المحمول |
+| store.copy.callConfirm | We will call this number to confirm delivery. | سنتصل بهذا الرقم لتأكيد التوصيل. |
+| store.copy.emailAddress | Email Address | البريد الإلكتروني |
+| store.copy.receiptStatus | Required for your order receipt & status link. | مطلوب لإرسال إيصال الطلب ورابط متابعة حالته. |
+| store.copy.deliveryAddress | Delivery Address | عنوان التوصيل |
+| store.copy.governorate | Governorate | المحافظة |
+| store.copy.selectGovernorate | Select your governorate... | اختر المحافظة... |
+| store.copy.cityArea | City / District / Area | المدينة أو الحي أو المنطقة |
+| store.copy.streetAddress | Street Address & Building Details | الشارع ورقم المبنى وتفاصيل العنوان |
+| store.copy.deliveryNotes | Delivery Notes (Optional) | ملاحظات التوصيل (اختياري) |
+| store.copy.paymentMethod | Payment Method | طريقة الدفع |
+| store.copy.cod | Cash on Delivery (COD) | الدفع نقدًا عند الاستلام |
+| store.copy.payOnReceive | Pay in cash when you receive your order. | ادفع نقدًا عند استلام طلبك. |
+| store.copy.selected | Selected | محدد |
+| store.copy.unableOrder | Unable to place order: | تعذر إتمام الطلب: |
+| store.copy.deliveryUnavailable | Delivery is currently unavailable for | التوصيل غير متاح حاليًا إلى |
+| store.copy.totalDue | Total Due | الإجمالي المستحق |
+| store.copy.placingOrder | Placing Order... | جارٍ تسجيل الطلب... |
+| store.copy.placeOrder | Place Cash on Delivery Order | إرسال الطلب |
+| store.copy.placeOrderShort | Place Order (COD) | إرسال الطلب |
+| store.copy.payWhenArrives | Pay only when your package arrives | ادفع عند وصول طلبك فقط |
+| store.copy.authenticProducts | 100% Authentic POTION Products | منتجات POTION أصلية 100% |
+| store.copy.selectDeliveryArea | Select governorate | اختر المحافظة |
+| store.copy.firstNameExample | e.g. Ahmed | مثال: أحمد |
+| store.copy.lastNameExample | e.g. Fathi | مثال: فتحي |
+| store.copy.cityExample | e.g. Nasr City, Maadi, Dokki | مثال: مدينة نصر، المعادي، الدقي |
+| store.copy.addressExample | Building number, street name, apartment / floor details | رقم المبنى والشارع والشقة أو الطابق |
+| store.copy.notesExample | e.g. nearby landmark, best call time | مثال: علامة مميزة أو وقت مناسب للاتصال |
+| store.copy.emailExample | you@example.com | you@example.com |
+
+### store.validationErrors
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.validationErrors.firstNameRequired | First name is required | الاسم الأول مطلوب |
+| store.validationErrors.lastNameRequired | Last name is required | اسم العائلة مطلوب |
+| store.validationErrors.invalidEmail | Invalid email address | يرجى إدخال بريد إلكتروني صحيح |
+| store.validationErrors.phoneDigits | Phone must be 11 digits starting with 01 | يجب أن يتكون رقم الهاتف من 11 رقمًا ويبدأ بـ 01 |
+| store.validationErrors.addressRequired | Address is required | العنوان مطلوب |
+| store.validationErrors.cityRequired | City is required | المدينة مطلوبة |
+| store.validationErrors.governorateRequired | Governorate is required | المحافظة مطلوبة |
+| store.validationErrors.nameRequired | Name is required | الاسم مطلوب |
+| store.validationErrors.messageMin | Message must be at least 10 characters | يجب أن لا تقل الرسالة عن 10 أحرف |
+| store.validationErrors.orderNotFound | We could not find that order. | لم نعثر على هذا الطلب. |
+| store.validationErrors.orderNumberRequired | Order number required | رقم الطلب مطلوب. |
+| store.validationErrors.tooManyRequests | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
+| store.validationErrors.somethingWentWrong | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
+| store.validationErrors.shippingFeeChanged | The delivery fee for your governorate has changed. Please review the new total and try again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وإرسال الطلب مرة أخرى. |
+| store.validationErrors.itemsUnavailable | Some items in your cart are no longer available. | بعض المنتجات في سلتك لم تعد متاحة. |
+| store.validationErrors.serverBusy | The server is temporarily busy. Your information is safe — please click 'Place Order' again. | الخادم مشغول مؤقتًا. بياناتك محفوظة، يرجى الضغط على إرسال الطلب مرة أخرى. |
+| store.validationErrors.failedPlaceOrder | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى التحقق من بياناتك والمحاولة مرة أخرى. |
+| store.validationErrors.networkError | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
+
+### store.apiErrors
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.apiErrors.ORDER_RATE_LIMITED | Too many orders from your network in a short time. Please try again in {minutes} minute(s), or contact us directly. | عدد الطلبات من شبكتك كبير جدًا في وقت قصير. يرجى المحاولة بعد {minutes} دقيقة أو التواصل معنا مباشرة. |
+| store.apiErrors.INVALID_REQUEST | Invalid request. | طلب غير صالح. |
+| store.apiErrors.INVALID_ORDER_DATA | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى التحقق من بياناتك والمحاولة مرة أخرى. |
+| store.apiErrors.ITEMS_UNAVAILABLE | Some items in your cart are no longer available. | بعض المنتجات في سلتك لم تعد متاحة. |
+| store.apiErrors.SHIPPING_FEE_CHANGED | The delivery fee for your governorate has changed. Please review the new total and submit again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وإرسال الطلب مرة أخرى. |
+| store.apiErrors.SERVER_BUSY | The server is temporarily busy. Your information is safe — please click 'Place Order' again. | الخادم مشغول مؤقتًا. بياناتك محفوظة — يرجى الضغط على إرسال الطلب مرة أخرى. |
+| store.apiErrors.ORDER_CREATE_FAILED | Failed to create order. Please try again. | تعذر إنشاء الطلب. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.RATE_LIMITED | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
+| store.apiErrors.ORDER_NUMBER_REQUIRED | Order number is required. | رقم الطلب مطلوب. |
+| store.apiErrors.ORDER_NOT_FOUND | We could not find that order. | لم نعثر على هذا الطلب. |
+| store.apiErrors.ORDER_LOOKUP_FAILED | Failed to look up order. Please try again. | تعذر البحث عن الطلب. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.MISSING_PARAMETERS | Missing order parameters. | بيانات الرابط غير مكتملة. |
+| store.apiErrors.INVALID_RECEIPT_LINK | Invalid or expired receipt link. | رابط الإيصال غير صالح أو منتهي الصلاحية. |
+| store.apiErrors.RECEIPT_LOAD_FAILED | Failed to load receipt. | تعذر تحميل الإيصال. |
+| store.apiErrors.INVALID_JSON | Invalid request format. | تنسيق الطلب غير صالح. |
+| store.apiErrors.INVALID_CART_DATA | Invalid cart data. | بيانات السلة غير صالحة. |
+| store.apiErrors.CART_VALIDATION_FAILED | Failed to validate cart. | تعذر التحقق من السلة. |
+| store.apiErrors.PRODUCTS_FETCH_FAILED | Failed to fetch products. | تعذر تحميل المنتجات. |
+| store.apiErrors.PRODUCT_NOT_FOUND | Product not found. | المنتج غير موجود. |
+| store.apiErrors.PRODUCT_FETCH_FAILED | Failed to fetch product. | تعذر تحميل المنتج. |
+| store.apiErrors.FEATURED_PRODUCTS_FETCH_FAILED | Failed to fetch featured products. | تعذر تحميل المنتجات المختارة. |
+| store.apiErrors.SEARCH_RATE_LIMITED | Too many search requests. Please slow down. | طلبات البحث كثيرة جدًا. يرجى الانتظار قليلًا. |
+| store.apiErrors.SEARCH_FAILED | Failed to perform search. | تعذر تنفيذ البحث. |
+| store.apiErrors.CONTACT_RATE_LIMITED | Too many messages. Please try again later. | تم إرسال رسائل كثيرة. يرجى المحاولة لاحقًا. |
+| store.apiErrors.INVALID_FORM_DATA | Please check the highlighted fields and try again. | يرجى التحقق من الحقول المطلوبة والمحاولة مرة أخرى. |
+| store.apiErrors.CONTACT_SEND_FAILED | Failed to send message. Please try again. | تعذر إرسال الرسالة. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.CONTACT_EMAIL_FAILED | Failed to send notification email. | تعذر إرسال بريد الإشعار. |
+| store.apiErrors.NETWORK_ERROR | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
+| store.apiErrors.UNKNOWN_ERROR | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
+
+### store.cartSync
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| store.cartSync.soldOutRemoved | {item} is sold out and was removed from your cart. | نفدت كمية {item} وتمت إزالته من سلتك. |
+| store.cartSync.unavailableRemoved | {item} is no longer available and was removed from your cart. | {item} لم يعد متاحًا وتمت إزالته من سلتك. |
+| store.cartSync.qtyUpdated | Only {count} of {item} left in stock — quantity updated. | متبقي {count} فقط من {item} — تم تحديث الكمية. |
+| store.cartSync.priceChanged | Price of {item} changed from {oldPrice} to {newPrice}. | تغير سعر {item} من {oldPrice} إلى {newPrice}. |
+
 ### admin.nav
 
 | Key | English source | Arabic for review |
@@ -1626,7 +1793,7 @@ Paired from the same expression (ternary, translation map, or `storeCopy` tuple)
 
 | Key | English source | Arabic for review |
 | --- | --- | --- |
-| app/(store)/[locale]/about/AboutContent.tsx:566 | Have a question, need assistance, or simply want to know more about our collection? Get in touch with us. | هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا. |
+| app/(store)/[locale]/about/AboutContent.tsx:571 | Have a question, need assistance, or simply want to know more about our collection? Get in touch with us. | هل لديك سؤال أو تحتاج مساعدة أو تريد معرفة المزيد عن تشكيلتنا؟ يسعدنا تواصلك معنا. |
 | app/(store)/[locale]/bundles/page.tsx:324 | A complete luxury set curated for maximum value and complementary notes. | مجموعة فاخرة متكاملة مختارة بعناية لتمنحك قيمة أفضل وتناسقًا مميزًا. |
 | app/(store)/[locale]/layout.tsx:52 | Luxury perfumes, skincare, haircare, and curated bundles crafted in Egypt. Cash on delivery nationwide. | عطور فاخرة ومنتجات عناية وباقات مختارة تُصنع في مصر، مع الدفع عند الاستلام والتوصيل إلى جميع المحافظات. |
 | app/(store)/[locale]/order-success/OrderSuccessClient.tsx:map.Cairo | Cairo | القاهرة |
@@ -1703,122 +1870,6 @@ Paired from the same expression (ternary, translation map, or `storeCopy` tuple)
 | lib/i18n-content.ts:map.Parfum | Parfum | بارفان |
 | lib/i18n-content.ts:map.Body Mist | Body Mist | معطر جسم |
 | lib/i18n-content.ts:map.Oil | Oil | زيت عطري |
-| lib/store-copy.ts:map.First name is required | First name is required | الاسم الأول مطلوب |
-| lib/store-copy.ts:map.Last name is required | Last name is required | اسم العائلة مطلوب |
-| lib/store-copy.ts:map.Invalid email address | Invalid email address | يرجى إدخال بريد إلكتروني صحيح |
-| lib/store-copy.ts:map.Phone must be 11 digits starting with 01 | Phone must be 11 digits starting with 01 | يجب أن يتكون رقم الهاتف من 11 رقمًا ويبدأ بـ 01 |
-| lib/store-copy.ts:map.Address is required | Address is required | العنوان مطلوب |
-| lib/store-copy.ts:map.City is required | City is required | المدينة مطلوبة |
-| lib/store-copy.ts:map.Governorate is required | Governorate is required | المحافظة مطلوبة |
-| lib/store-copy.ts:map.We could not find that order. | We could not find that order. | لم نعثر على هذا الطلب. |
-| lib/store-copy.ts:map.Order not found | Order not found | لم يتم العثور على الطلب. |
-| lib/store-copy.ts:map.Order number required | Order number required | رقم الطلب مطلوب. |
-| lib/store-copy.ts:map.Too many requests. Please wait a moment. | Too many requests. Please wait a moment. | عدد الطلبات كبير. يرجى الانتظار قليلًا. |
-| lib/store-copy.ts:map.Something went wrong. Please try again. | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
-| lib/store-copy.ts:map.The delivery fee changed. Please review the updated total. | The delivery fee changed. Please review the updated total. | تغيرت رسوم التوصيل. يرجى مراجعة الإجمالي الجديد. |
-| lib/store-copy.ts:map.The delivery fee for your governorate has changed. Please review the new total and confirm again. | The delivery fee for your governorate has changed. Please review the new total and confirm again. | تغيرت رسوم التوصيل إلى محافظتك. يرجى مراجعة الإجمالي الجديد وتأكيد الطلب مرة أخرى. |
-| lib/store-copy.ts:map.Some items in your cart are no longer available | Some items in your cart are no longer available | بعض المنتجات في سلتك لم تعد متاحة. |
-| lib/store-copy.ts:map.Some items in your cart changed. Please review and try again. | Some items in your cart changed. Please review and try again. | تغيرت بعض المنتجات في سلتك. يرجى مراجعتها والمحاولة مرة أخرى. |
-| lib/store-copy.ts:map.The server is temporarily busy. Your information is safe — please click 'Place Order' again. | The server is temporarily busy. Your information is safe — please click 'Place Order' again. | الخادم مشغول مؤقتًا. بياناتك محفوظة، يرجى الضغط على تأكيد الطلب مرة أخرى. |
-| lib/store-copy.ts:map.The server is busy for a moment. Please try placing your order again. | The server is busy for a moment. Please try placing your order again. | الخادم مشغول مؤقتًا. يرجى المحاولة مرة أخرى. |
-| lib/store-copy.ts:map.Failed to place order. Please check your information. | Failed to place order. Please check your information. | تعذر إتمام الطلب. يرجى مراجعة بياناتك. |
-| lib/store-copy.ts:map.Failed to create order | Failed to create order | تعذر إنشاء الطلب. |
-| lib/store-copy.ts:map.A network error occurred. Please try again. | A network error occurred. Please try again. | حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. |
-| lib/store-copy.ts:storeCopy.home | Home | الرئيسية |
-| lib/store-copy.ts:storeCopy.products | Products | المنتجات |
-| lib/store-copy.ts:storeCopy.brands | Brands | العلامات التجارية |
-| lib/store-copy.ts:storeCopy.bundles | Bundles | الباقات |
-| lib/store-copy.ts:storeCopy.about | About | عن POTION |
-| lib/store-copy.ts:storeCopy.wishlist | Wishlist | المفضلة |
-| lib/store-copy.ts:storeCopy.cart | Cart | السلة |
-| lib/store-copy.ts:storeCopy.trackOrder | Track Order | تتبع الطلب |
-| lib/store-copy.ts:storeCopy.search | Search | بحث |
-| lib/store-copy.ts:storeCopy.searchPlaceholder | Search products, brands, or notes... | ابحث عن المنتجات أو العلامات أو المكونات... |
-| lib/store-copy.ts:storeCopy.close | Close | إغلاق |
-| lib/store-copy.ts:storeCopy.viewAll | View All | عرض الكل |
-| lib/store-copy.ts:storeCopy.browseProducts | Browse Products | تصفح المنتجات |
-| lib/store-copy.ts:storeCopy.browseAllProducts | Browse all products | تصفح كل المنتجات |
-| lib/store-copy.ts:storeCopy.yourCart | Your Cart | سلة التسوق |
-| lib/store-copy.ts:storeCopy.emptyCart | Your cart is empty | سلتك فارغة |
-| lib/store-copy.ts:storeCopy.continueShopping | Continue Shopping | مواصلة التسوق |
-| lib/store-copy.ts:storeCopy.proceedToCart | Proceed to Cart | الذهاب إلى السلة |
-| lib/store-copy.ts:storeCopy.checkout | Checkout | إتمام الطلب |
-| lib/store-copy.ts:storeCopy.proceedCheckout | Proceed to Checkout | إتمام الطلب |
-| lib/store-copy.ts:storeCopy.orderSummary | Order Summary | ملخص الطلب |
-| lib/store-copy.ts:storeCopy.subtotal | Subtotal | المجموع الفرعي |
-| lib/store-copy.ts:storeCopy.delivery | Delivery | التوصيل |
-| lib/store-copy.ts:storeCopy.deliveryFee | Delivery Fee | رسوم التوصيل |
-| lib/store-copy.ts:storeCopy.total | Total | الإجمالي |
-| lib/store-copy.ts:storeCopy.yourWishlist | Your Wishlist | قائمة المفضلة |
-| lib/store-copy.ts:storeCopy.emptyWishlist | Your wishlist is empty. | قائمة المفضلة فارغة. |
-| lib/store-copy.ts:storeCopy.recentlyViewed | Recently Viewed | شاهدتها مؤخرًا |
-| lib/store-copy.ts:storeCopy.noProducts | No products found | لم يتم العثور على منتجات |
-| lib/store-copy.ts:storeCopy.emptyCartMessage | Your cart is empty. | سلتك فارغة. |
-| lib/store-copy.ts:storeCopy.featured | Featured | مختارة |
-| lib/store-copy.ts:storeCopy.finestSelections | Our Finest Selections | أفضل اختياراتنا |
-| lib/store-copy.ts:storeCopy.viewAllProducts | View All Products | عرض كل المنتجات |
-| lib/store-copy.ts:storeCopy.shopCollection | Shop Collection | تسوق المجموعة |
-| lib/store-copy.ts:storeCopy.loading | Loading... | جارٍ التحميل... |
-| lib/store-copy.ts:storeCopy.unableBrandCollection | Unable to load brand collection | تعذر تحميل مجموعة العلامة التجارية |
-| lib/store-copy.ts:storeCopy.brandLoadError | We encountered an issue loading this brand. Please try again. | واجهتنا مشكلة أثناء تحميل هذه العلامة التجارية. يُرجى المحاولة مرة أخرى. |
-| lib/store-copy.ts:storeCopy.tryAgain | Try Again | حاول مرة أخرى |
-| lib/store-copy.ts:storeCopy.viewAllBrands | View All Brands | عرض كل العلامات التجارية |
-| lib/store-copy.ts:storeCopy.quickShop | Quick Shop | تسوق سريع |
-| lib/store-copy.ts:storeCopy.addToBag | Add to Bag | أضف إلى السلة |
-| lib/store-copy.ts:storeCopy.addedToBag | You just added to your bag | أضفت المنتج إلى السلة |
-| lib/store-copy.ts:storeCopy.bagSubtotal | Bag Subtotal | مجموع السلة |
-| lib/store-copy.ts:storeCopy.goToCheckout | Go to Checkout | إتمام الطلب |
-| lib/store-copy.ts:storeCopy.sale | Sale | تخفيض |
-| lib/store-copy.ts:storeCopy.outOfStock | Out of stock | نفد المخزون |
-| lib/store-copy.ts:storeCopy.productDetails | Product Details | تفاصيل المنتج |
-| lib/store-copy.ts:storeCopy.fragranceProfile | Fragrance Profile | ملف العطر |
-| lib/store-copy.ts:storeCopy.careGuide | Care Guide & Formulation | دليل الاستخدام والتركيبة |
-| lib/store-copy.ts:storeCopy.shippingCod | Shipping & COD | الشحن والدفع عند الاستلام |
-| lib/store-copy.ts:storeCopy.concentration | Concentration | تركيز العطر |
-| lib/store-copy.ts:storeCopy.fragranceFamily | Fragrance Family | العائلة العطرية |
-| lib/store-copy.ts:storeCopy.quantity | Quantity | الكمية |
-| lib/store-copy.ts:storeCopy.selectSize | Select Size / Volume | اختر الحجم |
-| lib/store-copy.ts:storeCopy.addToCart | Add to Cart | أضف إلى السلة |
-| lib/store-copy.ts:storeCopy.cashOnly | Cash on delivery only | الدفع نقدًا عند الاستلام فقط |
-| lib/store-copy.ts:storeCopy.deliveryEgypt | 2–4 days delivery in Egypt | التوصيل خلال 2–4 أيام داخل مصر |
-| lib/store-copy.ts:storeCopy.trackYourOrder | Track Your Order | تتبع طلبك |
-| lib/store-copy.ts:storeCopy.orderNumber | Order Number | رقم الطلب |
-| lib/store-copy.ts:storeCopy.itemsTotal | Items total | إجمالي المنتجات |
-| lib/store-copy.ts:storeCopy.browseBundles | Browse Bundles | تصفح الباقات |
-| lib/store-copy.ts:storeCopy.checkoutTitle | Checkout | إتمام الطلب |
-| lib/store-copy.ts:storeCopy.completeDetails | Complete your details to place your Cash on Delivery order. | أدخل بياناتك لإتمام طلب الدفع عند الاستلام. |
-| lib/store-copy.ts:storeCopy.contactInformation | Contact Information | بيانات التواصل |
-| lib/store-copy.ts:storeCopy.notYouClear | Not you? Clear | لست أنت؟ امسح البيانات |
-| lib/store-copy.ts:storeCopy.firstName | First Name | الاسم الأول |
-| lib/store-copy.ts:storeCopy.lastName | Last Name | اسم العائلة |
-| lib/store-copy.ts:storeCopy.mobilePhone | Mobile Phone | رقم الهاتف المحمول |
-| lib/store-copy.ts:storeCopy.callConfirm | We will call this number to confirm delivery. | سنتصل بهذا الرقم لتأكيد التوصيل. |
-| lib/store-copy.ts:storeCopy.emailAddress | Email Address | البريد الإلكتروني |
-| lib/store-copy.ts:storeCopy.receiptStatus | Required for your order receipt & status link. | مطلوب لإرسال إيصال الطلب ورابط متابعة حالته. |
-| lib/store-copy.ts:storeCopy.deliveryAddress | Delivery Address | عنوان التوصيل |
-| lib/store-copy.ts:storeCopy.governorate | Governorate | المحافظة |
-| lib/store-copy.ts:storeCopy.selectGovernorate | Select your governorate... | اختر المحافظة... |
-| lib/store-copy.ts:storeCopy.cityArea | City / District / Area | المدينة أو الحي أو المنطقة |
-| lib/store-copy.ts:storeCopy.streetAddress | Street Address & Building Details | الشارع ورقم المبنى وتفاصيل العنوان |
-| lib/store-copy.ts:storeCopy.deliveryNotes | Delivery Notes (Optional) | ملاحظات التوصيل (اختياري) |
-| lib/store-copy.ts:storeCopy.paymentMethod | Payment Method | طريقة الدفع |
-| lib/store-copy.ts:storeCopy.cod | Cash on Delivery (COD) | الدفع نقدًا عند الاستلام |
-| lib/store-copy.ts:storeCopy.payOnReceive | Pay in cash when you receive your order. | ادفع نقدًا عند استلام طلبك. |
-| lib/store-copy.ts:storeCopy.selected | Selected | محدد |
-| lib/store-copy.ts:storeCopy.unableOrder | Unable to place order: | تعذر إتمام الطلب: |
-| lib/store-copy.ts:storeCopy.deliveryUnavailable | Delivery is currently unavailable for | التوصيل غير متاح حاليًا إلى |
-| lib/store-copy.ts:storeCopy.totalDue | Total Due | الإجمالي المستحق |
-| lib/store-copy.ts:storeCopy.placingOrder | Placing Order... | جارٍ تسجيل الطلب... |
-| lib/store-copy.ts:storeCopy.placeOrder | Place Cash on Delivery Order | إرسال الطلب |
-| lib/store-copy.ts:storeCopy.placeOrderShort | Place Order (COD) | إرسال الطلب |
-| lib/store-copy.ts:storeCopy.payWhenArrives | Pay only when your package arrives | ادفع عند وصول طلبك فقط |
-| lib/store-copy.ts:storeCopy.authenticProducts | 100% Authentic POTION Products | منتجات POTION أصلية 100% |
-| lib/store-copy.ts:storeCopy.selectDeliveryArea | Select governorate | اختر المحافظة |
-| lib/store-copy.ts:storeCopy.firstNameExample | e.g. Ahmed | مثال: أحمد |
-| lib/store-copy.ts:storeCopy.lastNameExample | e.g. Fathi | مثال: فتحي |
-| lib/store-copy.ts:storeCopy.cityExample | e.g. Nasr City, Maadi, Dokki | مثال: مدينة نصر، المعادي، الدقي |
-| lib/store-copy.ts:storeCopy.addressExample | Building number, street name, apartment / floor details | رقم المبنى والشارع والشقة أو الطابق |
-| lib/store-copy.ts:storeCopy.notesExample | e.g. nearby landmark, best call time | مثال: علامة مميزة أو وقت مناسب للاتصال |
 | lib/email/copy.ts:map.CONFIRMED | CONFIRMED | تم التأكيد |
 | lib/email/copy.ts:map.PROCESSING | PROCESSING | قيد التجهيز |
 | lib/email/copy.ts:map.SHIPPED | SHIPPED | تم الشحن |

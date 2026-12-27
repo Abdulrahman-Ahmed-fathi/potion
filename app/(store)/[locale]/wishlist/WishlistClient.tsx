@@ -6,12 +6,10 @@ import { useWishlistStore } from "@/lib/wishlist";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Button } from "@/components/ui/button";
 import type { ProductWithCategory } from "@/lib/products";
-import { useLocale } from "next-intl";
-import { storeCopy } from "@/lib/store-copy";
+import { useTranslations } from "next-intl";
 
 export default function WishlistClient() {
-  const locale = useLocale();
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const { productIds, setAll } = useWishlistStore();
   const [products, setProducts] = useState<ProductWithCategory[]>([]);
   const [loaded, setLoaded] = useState(false);

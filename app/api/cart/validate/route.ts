@@ -60,18 +60,18 @@ export interface CartValidationResult {
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
   if (ip && !checkRateLimit(`cart-validate:${ip}`, 120, 10 * 60 * 1000)) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
   }
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid cart data" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_CART_DATA" }, { status: 400 });
   }
 
   try {
@@ -215,6 +215,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ results });
   } catch (error) {
     console.error("Cart validation failed:", error);
-    return NextResponse.json({ error: "Validation failed" }, { status: 500 });
+    return NextResponse.json({ error: "CART_VALIDATION_FAILED" }, { status: 500 });
   }
 }

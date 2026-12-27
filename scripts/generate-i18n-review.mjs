@@ -152,7 +152,6 @@ for (const file of [
   ...walk(path.join(root, "app")),
   ...walk(path.join(root, "components")),
   path.join(root, "lib/i18n-content.ts"),
-  path.join(root, "lib/store-copy.ts"),
   path.join(root, "lib/email/copy.ts"),
 ]) {
   if (!fs.existsSync(file)) continue;

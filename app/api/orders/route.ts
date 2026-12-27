@@ -92,9 +92,8 @@ export async function POST(request: NextRequest) {
       );
       return NextResponse.json(
         {
-          error: `Too many orders from your network in a short time. Please try again in ${Math.ceil(
-            retryAfter / 60
-          )} minute(s), or contact us directly.`,
+          error: "ORDER_RATE_LIMITED",
+          retryAfterMinutes: Math.max(1, Math.ceil(retryAfter / 60)),
         },
         { status: 429, headers: { "Retry-After": String(retryAfter) } }
       );
@@ -104,12 +103,12 @@ export async function POST(request: NextRequest) {
     try {
       body = await request.json();
     } catch {
-      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
     }
     const parsed = createOrderSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid order data", details: parsed.error.flatten() },
+        { error: "INVALID_ORDER_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -238,7 +237,7 @@ export async function POST(request: NextRequest) {
 
     if (unavailable.length > 0) {
       return NextResponse.json(
-        { error: "Some items in your cart are no longer available", unavailable },
+        { error: "ITEMS_UNAVAILABLE", unavailable },
         { status: 409 }
       );
     }
@@ -301,7 +300,7 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         {
-          error: "The delivery fee for your governorate has changed. Please review the new total and confirm again.",
+          error: "SHIPPING_FEE_CHANGED",
           code: "SHIPPING_FEE_CHANGED",
           shippingFee,
         },
@@ -455,7 +454,7 @@ export async function POST(request: NextRequest) {
           available,
         };
         return NextResponse.json(
-          { error: "Some items in your cart are no longer available", unavailable: [conflict] },
+          { error: "ITEMS_UNAVAILABLE", unavailable: [conflict] },
           { status: 409 }
         );
       }
@@ -535,12 +534,12 @@ export async function POST(request: NextRequest) {
     // request (same idempotency key) can safely be retried.
     if (isTransientDbError(error)) {
       return NextResponse.json(
-        { error: "The server is busy for a moment. Please try placing your order again." },
+        { error: "SERVER_BUSY" },
         { status: 503, headers: { "Retry-After": "5" } }
       );
     }
     return NextResponse.json(
-      { error: "Failed to create order" },
+      { error: "ORDER_CREATE_FAILED" },
       { status: 500 }
     );
   }

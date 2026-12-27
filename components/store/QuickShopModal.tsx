@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
 import { SafeImage } from "@/components/store/SafeImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -24,7 +23,7 @@ interface QuickShopModalProps {
 export function QuickShopModal({ open, onClose, product, onAdd }: QuickShopModalProps) {
   const locale = useLocale();
   const tProduct = useTranslations("store.product");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const router = useRouter();
   const displayName = localized(product, "name", locale);
   const displayAlt = localized(product, "imageAlt", locale) || displayName;

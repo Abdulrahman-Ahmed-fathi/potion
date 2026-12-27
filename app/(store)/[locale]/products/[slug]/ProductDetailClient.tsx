@@ -36,7 +36,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BRAND_NAME } from "@/lib/brand";
-import { storeCopy } from "@/lib/store-copy";
 
 interface ProductDetailClientProps {
   product: ProductWithCategory;
@@ -78,7 +77,7 @@ export function ProductDetailClient({
 
   const locale = useLocale();
   const tDetail = useTranslations("store.productDetail");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const displayName = localized(product, "name", locale);
   const displayDescription = localized(product, "description", locale);
   const displayAlt = localized(product, "imageAlt", locale) || displayName;
@@ -268,7 +267,7 @@ export function ProductDetailClient({
                 </span>
               )}
               {product.isBestSeller && (
-                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-primary shadow-sm">
+                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white shadow-sm">
                   {tDetail("bestseller")}
                 </span>
               )}

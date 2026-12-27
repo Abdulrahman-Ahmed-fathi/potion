@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(products);
   } catch {
     return NextResponse.json(
-      { error: "Failed to fetch products" },
+      { error: "PRODUCTS_FETCH_FAILED" },
       { status: 500 }
     );
   }

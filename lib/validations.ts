@@ -44,15 +44,15 @@ export const loginSchema = z.object({
 });
 
 export const checkoutSchema = z.object({
-  firstName: z.string().min(2, "First name is required"),
-  lastName: z.string().min(2, "Last name is required"),
-  email: z.string().email("Invalid email address"),
+  firstName: z.string().min(2, "firstNameRequired"),
+  lastName: z.string().min(2, "lastNameRequired"),
+  email: z.string().email("invalidEmail"),
   phone: z
     .string()
-    .regex(/^01\d{9}$/, "Phone must be 11 digits starting with 01"),
-  address: z.string().min(5, "Address is required"),
-  city: z.string().min(2, "City is required"),
-  governorate: z.string().min(1, "Governorate is required"),
+    .regex(/^01\d{9}$/, "phoneDigits"),
+  address: z.string().min(5, "addressRequired"),
+  city: z.string().min(2, "cityRequired"),
+  governorate: z.string().min(1, "governorateRequired"),
   notes: z.string().optional(),
 });
 
@@ -271,9 +271,9 @@ export const settingsSchema = z.object({
 });
 
 export const contactSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  name: z.string().min(2, "nameRequired"),
+  email: z.string().email("invalidEmail"),
+  message: z.string().min(10, "messageMin"),
 });
 
 export const orderItemSchema = z.object({
@@ -283,13 +283,13 @@ export const orderItemSchema = z.object({
 });
 
 export const createOrderSchema = z.object({
-  firstName: z.string().min(2),
-  lastName: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().regex(/^01\d{9}$/),
-  address: z.string().min(5),
-  city: z.string().min(2),
-  governorate: z.string().min(1),
+  firstName: z.string().min(2, "firstNameRequired"),
+  lastName: z.string().min(2, "lastNameRequired"),
+  email: z.string().email("invalidEmail"),
+  phone: z.string().regex(/^01\d{9}$/, "phoneDigits"),
+  address: z.string().min(5, "addressRequired"),
+  city: z.string().min(2, "cityRequired"),
+  governorate: z.string().min(1, "governorateRequired"),
   notes: z.string().optional(),
   // The fee the customer saw at checkout (null = "confirmed after order").
   // The server recomputes it and rejects the order if it changed meanwhile.

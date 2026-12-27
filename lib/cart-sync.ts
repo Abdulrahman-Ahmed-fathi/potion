@@ -48,6 +48,7 @@ export async function syncCartWithServer(): Promise<CartSyncResult> {
     return { failed: true, messages: [] };
   }
 
+  const t = cartTranslator();
   const messages: string[] = [];
   const next: CartItem[] = [];
 
@@ -63,10 +64,11 @@ export async function syncCartWithServer(): Promise<CartSyncResult> {
 
     if (!r.available) {
       const name = r.name ?? item.name;
+      const itemLabel = label(name, r.size ?? item.size);
       messages.push(
         r.reason === "out_of_stock"
-          ? `${label(name, r.size ?? item.size)} is sold out and was removed from your cart.`
-          : `${label(name, item.size)} is no longer available and was removed from your cart.`
+          ? t("store.cartSync.soldOutRemoved", { item: itemLabel })
+          : t("store.cartSync.unavailableRemoved", { item: label(name, item.size) })
       );
       continue;
     }
@@ -76,15 +78,20 @@ export async function syncCartWithServer(): Promise<CartSyncResult> {
     const quantity = Math.min(item.quantity, stock, MAX_QTY_PER_LINE);
     const name = r.name ?? item.name;
     const size = r.size ?? item.size;
+    const itemLabel = label(name, size);
 
     if (quantity < item.quantity) {
       messages.push(
-        `Only ${quantity} of ${label(name, size)} left in stock — quantity updated.`
+        t("store.cartSync.qtyUpdated", { count: quantity, item: itemLabel })
       );
     }
     if (price !== item.price) {
       messages.push(
-        `Price of ${label(name, size)} changed from ${formatPrice(item.price)} to ${formatPrice(price)}.`
+        t("store.cartSync.priceChanged", {
+          item: itemLabel,
+          oldPrice: formatPrice(item.price),
+          newPrice: formatPrice(price),
+        })
       );
     }
 
