@@ -17,7 +17,7 @@ export async function GET() {
     });
     return NextResponse.json(categories);
   } catch {
-    return NextResponse.json({ error: "Failed to fetch categories" }, { status: 500 });
+    return NextResponse.json({ error: "CATEGORY_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     const parsed = categorySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid category data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -52,11 +52,11 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       return NextResponse.json(
-        { error: "A category with this name already exists" },
+        { error: "CATEGORY_EXISTS" },
         { status: 409 }
       );
     }
     console.error("Category creation failed:", error);
-    return NextResponse.json({ error: "Failed to create category" }, { status: 500 });
+    return NextResponse.json({ error: "CATEGORY_CREATE_FAILED" }, { status: 500 });
   }
 }

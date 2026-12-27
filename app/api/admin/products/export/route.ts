@@ -32,6 +32,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Failed to export products CSV:", error);
-    return NextResponse.json({ error: "Failed to export products" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_EXPORT_FAILED" }, { status: 500 });
   }
 }

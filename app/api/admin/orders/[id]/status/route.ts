@@ -44,11 +44,11 @@ export async function PATCH(
     try {
       body = await request.json();
     } catch {
-      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
     }
     const parsed = statusSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+      return NextResponse.json({ error: "ORDER_STATUS_INVALID" }, { status: 400 });
     }
     const newStatus = parsed.data.status as OrderStatus;
     const courierName = parsed.data.courierName || null;
@@ -263,7 +263,7 @@ export async function PATCH(
     }, { maxWait: 10000, timeout: 30000 });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     revalidateStock();
@@ -279,6 +279,6 @@ export async function PATCH(
       return NextResponse.json({ error: error.message }, { status: error.status });
     }
     console.error("Order status update failed:", error);
-    return NextResponse.json({ error: "Failed to update order" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_UPDATE_FAILED" }, { status: 500 });
   }
 }

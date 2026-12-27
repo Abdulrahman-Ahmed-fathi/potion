@@ -39,9 +39,9 @@ export async function GET() {
     return NextResponse.json(formatSettingsResponse(settings));
   } catch (error) {
     if (is503Error(error)) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "DATABASE_UNAVAILABLE" }, { status: 503 });
     }
-    return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
+    return NextResponse.json({ error: "SETTINGS_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -55,7 +55,7 @@ export async function PUT(request: NextRequest) {
     const parsed = settingsSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -102,6 +102,6 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json(formatSettingsResponse(settings));
   } catch {
-    return NextResponse.json({ error: "Failed to update settings" }, { status: 500 });
+    return NextResponse.json({ error: "SETTINGS_UPDATE_FAILED" }, { status: 500 });
   }
 }

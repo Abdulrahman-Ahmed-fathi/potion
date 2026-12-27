@@ -33,13 +33,13 @@ export async function GET(
     });
 
     if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: "PRODUCT_NOT_FOUND" }, { status: 404 });
     }
 
     return NextResponse.json(enrichProductWithBundleData(product));
   } catch (error) {
     console.error("Failed to fetch product:", error);
-    return NextResponse.json({ error: "Failed to fetch product" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -56,7 +56,7 @@ export async function PATCH(
     const parsed = productPatchSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -68,7 +68,7 @@ export async function PATCH(
       });
       if (existing) {
         const suggestedSlug = await suggestAvailableSlug(prisma, data.slug, params.id);
-        return NextResponse.json({ error: "This slug is already in use.", suggestedSlug }, { status: 409 });
+        return NextResponse.json({ error: "SLUG_IN_USE", suggestedSlug }, { status: 409 });
       }
     }
 
@@ -77,7 +77,7 @@ export async function PATCH(
       include: { variants: true, bundleItems: true },
     });
     if (!existingProduct) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: "PRODUCT_NOT_FOUND" }, { status: 404 });
     }
 
     const productType = data.type || existingProduct.type;
@@ -89,7 +89,7 @@ export async function PATCH(
       // Handle bundle validation and items if type is BUNDLE and bundleItems are sent
       if (productType === "BUNDLE" && data.bundleItems !== undefined) {
         if (data.bundleItems.length < 2) {
-          throw new Error("A bundle requires at least 2 distinct component products.");
+          throw new Error("BUNDLE_MIN_COMPONENTS");
         }
 
         const variantIds = data.bundleItems.map((bi) => bi.variantId);
@@ -103,7 +103,7 @@ export async function PATCH(
         });
 
         if (componentVariants.length !== variantIds.length) {
-          throw new Error("One or more selected bundle components could not be found.");
+          throw new Error("BUNDLE_COMPONENTS_NOT_FOUND");
         }
 
         const componentsForValidation: BundleComponentInput[] = data.bundleItems.map((bi) => {
@@ -359,11 +359,10 @@ export async function PATCH(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025"
     ) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: "PRODUCT_NOT_FOUND" }, { status: 404 });
     }
-    const message = error instanceof Error ? error.message : "Failed to update product";
     console.error("Product update failed:", error);
-    return NextResponse.json({ error: message }, { status: 400 });
+    return NextResponse.json({ error: "PRODUCT_UPDATE_FAILED" }, { status: 400 });
   }
 }
 
@@ -409,6 +408,6 @@ export async function DELETE(
     });
     return NextResponse.json({ deleted: true });
   } catch {
-    return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_DELETE_FAILED" }, { status: 500 });
   }
 }

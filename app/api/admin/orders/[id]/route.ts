@@ -29,7 +29,7 @@ export async function GET(
     });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     // Customer history & suggested shipping rate
@@ -54,6 +54,6 @@ export async function GET(
     });
   } catch (error) {
     console.error("Failed to fetch order details:", error);
-    return NextResponse.json({ error: "Failed to fetch order" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_FETCH_FAILED" }, { status: 500 });
   }
 }

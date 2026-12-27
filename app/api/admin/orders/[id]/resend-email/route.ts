@@ -19,7 +19,7 @@ export async function POST(
   // Rate limit: at most 3 resends per minute per order
   if (!checkRateLimit(`resend-email:${params.id}`, 3, 60000)) {
     return NextResponse.json(
-      { error: "Too many email requests for this order. Please wait a minute." },
+      { error: "ORDER_EMAIL_RATE_LIMIT" },
       { status: 429 }
     );
   }
@@ -35,7 +35,7 @@ export async function POST(
     });
 
     if (!order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
     }
 
     const body = await request.json().catch(() => ({}));
@@ -86,7 +86,7 @@ export async function POST(
 
     if (emailStatus === "failed") {
       return NextResponse.json(
-        { error: "Failed to send email. Check SMTP settings." },
+        { error: "ORDER_EMAIL_SEND_FAILED" },
         { status: 500 }
       );
     }
@@ -94,6 +94,6 @@ export async function POST(
     return NextResponse.json({ ok: true, status: emailStatus });
   } catch (error) {
     console.error("Resend email failed:", error);
-    return NextResponse.json({ error: "Failed to resend email" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_EMAIL_RESEND_FAILED" }, { status: 500 });
   }
 }

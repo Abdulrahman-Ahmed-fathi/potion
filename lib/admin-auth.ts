@@ -97,14 +97,14 @@ export async function requireAdmin(
   if (!user) {
     return {
       ok: false,
-      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+      response: NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 }),
     };
   }
   if (user.mustChangePassword && !options.allowMustChangePassword) {
     return {
       ok: false,
       response: NextResponse.json(
-        { error: "Password change required", code: "PASSWORD_CHANGE_REQUIRED" },
+        { error: "PASSWORD_CHANGE_REQUIRED", code: "PASSWORD_CHANGE_REQUIRED" },
         { status: 403 }
       ),
     };
@@ -125,7 +125,7 @@ export async function requireRole(
   if (result.user.role !== role) {
     return {
       ok: false,
-      response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
+      response: NextResponse.json({ error: "FORBIDDEN" }, { status: 403 }),
     };
   }
   return result;

@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
     });
     return NextResponse.json(messages);
   } catch {
-    return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
+    return NextResponse.json({ error: "MESSAGE_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -58,7 +58,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const parsed = updateSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid data" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_DATA" }, { status: 400 });
     }
 
     const { id, status, isRead } = parsed.data;
@@ -88,7 +88,7 @@ export async function PATCH(request: NextRequest) {
     }
     return NextResponse.json(message);
   } catch {
-    return NextResponse.json({ error: "Failed to update message" }, { status: 500 });
+    return NextResponse.json({ error: "MESSAGE_UPDATE_FAILED" }, { status: 500 });
   }
 }
 
@@ -100,7 +100,7 @@ export async function DELETE(request: NextRequest) {
   try {
     const parsed = deleteSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid data" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_DATA" }, { status: 400 });
     }
 
     await prisma.contactMessage.delete({ where: { id: parsed.data.id } });
@@ -115,6 +115,6 @@ export async function DELETE(request: NextRequest) {
     });
     return NextResponse.json({ deleted: true });
   } catch {
-    return NextResponse.json({ error: "Failed to delete message" }, { status: 500 });
+    return NextResponse.json({ error: "MESSAGE_DELETE_FAILED" }, { status: 500 });
   }
 }

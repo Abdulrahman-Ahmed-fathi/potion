@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
     const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
     const parsed = querySchema.safeParse(rawParams);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid query parameters", details: parsed.error.flatten() }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_QUERY_PARAMETERS", details: parsed.error.flatten() }, { status: 400 });
     }
 
     const { page, limit, status: rawStatus, q, search, from, to, governorate, sort } = parsed.data;
@@ -180,9 +180,9 @@ export async function GET(request: NextRequest) {
     return response;
   } catch (error) {
     if (is503Error(error)) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "DATABASE_UNAVAILABLE" }, { status: 503 });
     }
     console.error("Failed to fetch orders:", error);
-    return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
+    return NextResponse.json({ error: "ORDERS_FETCH_FAILED" }, { status: 500 });
   }
 }

@@ -133,10 +133,10 @@ export async function GET(request: NextRequest) {
     return response;
   } catch (error) {
     if (is503Error(error)) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "DATABASE_UNAVAILABLE" }, { status: 503 });
     }
     console.error("Failed to fetch products:", error);
-    return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCTS_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
     const parsed = productSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid product data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
     if (existing) {
       const suggestedSlug = await suggestAvailableSlug(prisma, data.slug);
       return NextResponse.json(
-        { error: "This slug is already in use.", suggestedSlug },
+        { error: "SLUG_IN_USE", suggestedSlug },
         { status: 409 }
       );
     }
@@ -175,7 +175,7 @@ export async function POST(request: NextRequest) {
     if (data.type === "BUNDLE") {
       if (!data.bundleItems || data.bundleItems.length < 2) {
         return NextResponse.json(
-          { error: "A bundle requires at least 2 distinct component products." },
+          { error: "BUNDLE_MIN_COMPONENTS" },
           { status: 400 }
         );
       }
@@ -192,7 +192,7 @@ export async function POST(request: NextRequest) {
 
       if (componentVariants.length !== variantIds.length) {
         return NextResponse.json(
-          { error: "One or more selected bundle components could not be found." },
+          { error: "BUNDLE_COMPONENTS_NOT_FOUND" },
           { status: 400 }
         );
       }
@@ -332,6 +332,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(enrichProductWithBundleData(product), { status: 201 });
   } catch (error) {
     console.error("Failed to create product:", error);
-    return NextResponse.json({ error: "Failed to create product" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_CREATE_FAILED" }, { status: 500 });
   }
 }

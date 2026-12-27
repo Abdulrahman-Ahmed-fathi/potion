@@ -19,7 +19,7 @@ export async function PATCH(
     const parsed = categoryPatchSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid category data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -44,16 +44,16 @@ export async function PATCH(
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
         return NextResponse.json(
-          { error: "A category with this name already exists" },
+          { error: "CATEGORY_EXISTS" },
           { status: 409 }
         );
       }
       if (error.code === "P2025") {
-        return NextResponse.json({ error: "Category not found" }, { status: 404 });
+        return NextResponse.json({ error: "CATEGORY_NOT_FOUND" }, { status: 404 });
       }
     }
     console.error("Category update failed:", error);
-    return NextResponse.json({ error: "Failed to update category" }, { status: 500 });
+    return NextResponse.json({ error: "CATEGORY_UPDATE_FAILED" }, { status: 500 });
   }
 }
 
@@ -78,9 +78,7 @@ export async function DELETE(
     if (count > 0 && !moveToId) {
       return NextResponse.json(
         {
-          error: `Cannot delete category that still has ${count} product${
-            count > 1 ? "s" : ""
-          }. Move its products to another category first.`,
+          error: "CATEGORY_HAS_PRODUCTS",
           productCount: count,
           requiresMove: true,
         },
@@ -91,13 +89,13 @@ export async function DELETE(
     if (moveToId) {
       if (moveToId === params.id) {
         return NextResponse.json(
-          { error: "Cannot move products to the category being deleted." },
+          { error: "CATEGORY_MOVE_SELF" },
           { status: 400 }
         );
       }
       const targetCategory = await prisma.category.findUnique({ where: { id: moveToId } });
       if (!targetCategory) {
-        return NextResponse.json({ error: "Target category not found." }, { status: 404 });
+        return NextResponse.json({ error: "CATEGORY_TARGET_NOT_FOUND" }, { status: 404 });
       }
     }
 
@@ -125,6 +123,6 @@ export async function DELETE(
 
     return NextResponse.json({ deleted: true, movedProducts: moveToId ? count : 0 });
   } catch {
-    return NextResponse.json({ error: "Failed to delete category" }, { status: 500 });
+    return NextResponse.json({ error: "CATEGORY_DELETE_FAILED" }, { status: 500 });
   }
 }

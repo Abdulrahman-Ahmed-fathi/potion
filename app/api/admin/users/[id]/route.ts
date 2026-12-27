@@ -31,7 +31,7 @@ export async function PATCH(
     const parsed = patchUserSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Invalid input" },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -49,7 +49,7 @@ export async function PATCH(
         select: { id: true, email: true, role: true, isActive: true },
       });
       if (!target) {
-        throw new MutationRuleError("Admin user not found", 404);
+        throw new MutationRuleError("USER_NOT_FOUND", 404);
       }
 
       const ruleError = validateAdminUserMutation({
@@ -105,6 +105,6 @@ export async function PATCH(
       return NextResponse.json({ error: error.message }, { status: error.status });
     }
     console.error("Failed to update admin user:", error);
-    return NextResponse.json({ error: "Failed to update admin user" }, { status: 500 });
+    return NextResponse.json({ error: "USER_UPDATE_FAILED" }, { status: 500 });
   }
 }

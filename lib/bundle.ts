@@ -163,27 +163,27 @@ export function validateBundleRules(
   if (!components || components.length < 2) {
     return {
       valid: false,
-      error: "A bundle requires at least 2 distinct component products.",
+      error: "BUNDLE_MIN_COMPONENTS",
     };
   }
 
   const seenVariants = new Set<string>();
   for (const item of components) {
     if (!item.variantId) {
-      return { valid: false, error: "Every component must specify a valid product variant." };
+      return { valid: false, error: "BUNDLE_INVALID_VARIANT" };
     }
     if (seenVariants.has(item.variantId)) {
-      return { valid: false, error: "A variant cannot be added twice to the same bundle. Adjust quantity instead." };
+      return { valid: false, error: "BUNDLE_DUPLICATE_VARIANT" };
     }
     seenVariants.add(item.variantId);
 
     const qty = Number(item.quantity);
     if (!qty || qty < 1) {
-      return { valid: false, error: "Component quantity must be at least 1." };
+      return { valid: false, error: "BUNDLE_INVALID_QUANTITY" };
     }
 
     if (item.product?.type === "BUNDLE") {
-      return { valid: false, error: "A bundle cannot contain another bundle." };
+      return { valid: false, error: "BUNDLE_NESTED_BUNDLE" };
     }
   }
 
@@ -200,14 +200,14 @@ export function validateBundleRules(
     if (firstIsOwn !== isOwn) {
       return {
         valid: false,
-        error: "A bundle cannot mix POTION own-line products with partner-brand products.",
+        error: "BUNDLE_MIXED_BRAND_SIDES",
       };
     }
 
     if (!firstIsOwn && firstBrandId !== brandId) {
       return {
         valid: false,
-        error: "All partner products in a bundle must come from the same brand.",
+        error: "BUNDLE_MIXED_PARTNER_BRANDS",
       };
     }
   }
@@ -216,7 +216,7 @@ export function validateBundleRules(
   if (bundlePrice <= 0) {
     return {
       valid: false,
-      error: "Bundle price must be greater than 0.",
+      error: "BUNDLE_PRICE_INVALID",
       regularTotal: pricing.regularTotal,
     };
   }
@@ -224,7 +224,7 @@ export function validateBundleRules(
   if (bundlePrice >= pricing.regularTotal) {
     return {
       valid: false,
-      error: `Bundle price (${bundlePrice} EGP) must be strictly lower than regular total (${pricing.regularTotal} EGP).`,
+      error: "BUNDLE_PRICE_NOT_DISCOUNTED",
       regularTotal: pricing.regularTotal,
     };
   }

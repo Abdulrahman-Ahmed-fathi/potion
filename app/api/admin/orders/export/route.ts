@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
     const parsed = querySchema.safeParse(rawParams);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid parameters" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_PARAMETERS" }, { status: 400 });
     }
 
     const { status: rawStatus, q, search, from, to, governorate } = parsed.data;
@@ -160,6 +160,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error("CSV export failed:", error);
-    return NextResponse.json({ error: "Export failed" }, { status: 500 });
+    return NextResponse.json({ error: "ORDER_EXPORT_FAILED" }, { status: 500 });
   }
 }

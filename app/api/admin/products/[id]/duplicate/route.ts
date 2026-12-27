@@ -22,7 +22,7 @@ export async function POST(
     });
 
     if (!original) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: "PRODUCT_NOT_FOUND" }, { status: 404 });
     }
 
     const uniqueSlug = `${original.slug}-copy-${Date.now().toString(36)}`;
@@ -90,7 +90,7 @@ export async function POST(
     return NextResponse.json(duplicate, { status: 201 });
   } catch (error) {
     console.error("Failed to duplicate product:", error);
-    return NextResponse.json({ error: "Failed to duplicate product" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_DUPLICATE_FAILED" }, { status: 500 });
   }
 }
 

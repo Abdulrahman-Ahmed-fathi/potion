@@ -23,13 +23,13 @@ export async function POST(request: NextRequest) {
       (body as Record<string, unknown>).action === "delete" &&
       adminUser.role !== "OWNER"
     ) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
     }
 
     const parsed = bulkSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -55,6 +55,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true, count: result.count, isActive });
   } catch (error) {
     console.error("Bulk action failed:", error);
-    return NextResponse.json({ error: "Failed to perform bulk action" }, { status: 500 });
+    return NextResponse.json({ error: "PRODUCT_BULK_FAILED" }, { status: 500 });
   }
 }

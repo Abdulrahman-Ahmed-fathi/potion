@@ -1503,6 +1503,114 @@ A native Arabic reader still needs to review this list. Terminology (العلا�
 | admin.ui.moveAndDelete.submitting | Moving & Deleting... | جارٍ النقل والحذف... |
 | admin.ui.moveAndDelete.confirm | Move Products & Delete | نقل المنتجات والحذف |
 
+### admin.apiErrors
+
+| Key | English source | Arabic for review |
+| --- | --- | --- |
+| admin.apiErrors.UNAUTHORIZED | Unauthorized | غير مصرح لك بالوصول |
+| admin.apiErrors.FORBIDDEN | Forbidden | ليس لديك صلاحية لهذا الإجراء |
+| admin.apiErrors.PASSWORD_CHANGE_REQUIRED | Password change required | يجب تغيير كلمة المرور أولًا |
+| admin.apiErrors.INVALID_DATA | Invalid data | البيانات المدخلة غير صالحة |
+| admin.apiErrors.INVALID_CSV | Invalid CSV file | ملف CSV غير صالح |
+| admin.apiErrors.INVALID_JSON | Invalid JSON body | تنسيق البيانات غير صالح |
+| admin.apiErrors.INVALID_REQUEST | Invalid request | طلب غير صالح |
+| admin.apiErrors.INVALID_PARAMETERS | Invalid parameters | معاملات غير صالحة |
+| admin.apiErrors.INVALID_QUERY_PARAMETERS | Invalid query parameters | معاملات البحث غير صالحة |
+| admin.apiErrors.DATABASE_UNAVAILABLE | Database is temporarily unavailable. Please try again. | قاعدة البيانات غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى. |
+| admin.apiErrors.NETWORK_ERROR | Network error. Check your connection and try again. | خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى. |
+| admin.apiErrors.SESSION_EXPIRED | Your session expired. Please sign in again. | انتهت جلستك. يرجى تسجيل الدخول مرة أخرى. |
+| admin.apiErrors.GENERIC_ERROR | Something went wrong. Please try again. | حدث خطأ ما. يرجى المحاولة مرة أخرى. |
+| admin.apiErrors.FETCH_FAILED | Failed to load data | تعذر تحميل البيانات |
+| admin.apiErrors.ACTIVITY_FETCH_FAILED | Failed to load activity log | تعذر تحميل سجل النشاط |
+| admin.apiErrors.BRAND_NOT_FOUND | Brand not found | العلامة التجارية غير موجودة |
+| admin.apiErrors.BRAND_FETCH_FAILED | Failed to fetch brand | تعذر تحميل العلامة التجارية |
+| admin.apiErrors.BRANDS_FETCH_FAILED | Failed to fetch brands | تعذر تحميل العلامات التجارية |
+| admin.apiErrors.BRAND_EXISTS | Brand already exists | توجد علامة تجارية بهذا الاسم أو الرابط بالفعل |
+| admin.apiErrors.BRAND_CREATE_FAILED | Failed to create brand | تعذر إنشاء العلامة التجارية |
+| admin.apiErrors.BRAND_UPDATE_FAILED | Failed to update brand | تعذر تحديث العلامة التجارية |
+| admin.apiErrors.BRAND_DELETE_FAILED | Failed to delete brand | تعذر حذف العلامة التجارية |
+| admin.apiErrors.BRAND_REORDER_FAILED | Failed to reorder brands | تعذر إعادة ترتيب العلامات التجارية |
+| admin.apiErrors.BRAND_HAS_PRODUCTS | Cannot delete brand that still has products | لا يمكن حذف علامة تجارية لا تزال تحتوي على منتجات |
+| admin.apiErrors.BRAND_MOVE_SELF | Cannot move products to the brand being deleted. | لا يمكن نقل المنتجات إلى العلامة التجارية الجاري حذفها. |
+| admin.apiErrors.BRAND_TARGET_NOT_FOUND | Target brand not found. | العلامة التجارية المستهدفة غير موجودة. |
+| admin.apiErrors.CATEGORY_NOT_FOUND | Category not found | الفئة غير موجودة |
+| admin.apiErrors.CATEGORY_EXISTS | A category with this name already exists | توجد فئة بهذا الاسم بالفعل |
+| admin.apiErrors.CATEGORY_FETCH_FAILED | Failed to fetch categories | تعذر تحميل الفئات |
+| admin.apiErrors.CATEGORY_CREATE_FAILED | Failed to create category | تعذر إنشاء الفئة |
+| admin.apiErrors.CATEGORY_UPDATE_FAILED | Failed to update category | تعذر تحديث الفئة |
+| admin.apiErrors.CATEGORY_DELETE_FAILED | Failed to delete category | تعذر حذف الفئة |
+| admin.apiErrors.CATEGORY_HAS_PRODUCTS | Cannot delete category that still has products | لا يمكن حذف فئة لا تزال تحتوي على منتجات |
+| admin.apiErrors.CATEGORY_MOVE_SELF | Cannot move products to the category being deleted. | لا يمكن نقل المنتجات إلى الفئة الجاري حذفها. |
+| admin.apiErrors.CATEGORY_TARGET_NOT_FOUND | Target category not found. | الفئة المستهدفة غير موجودة. |
+| admin.apiErrors.MESSAGE_FETCH_FAILED | Failed to fetch messages | تعذر تحميل الرسائل |
+| admin.apiErrors.MESSAGE_UPDATE_FAILED | Failed to update message | تعذر تحديث الرسالة |
+| admin.apiErrors.MESSAGE_DELETE_FAILED | Failed to delete message | تعذر حذف الرسالة |
+| admin.apiErrors.ORDER_NOT_FOUND | Order not found | الطلب غير موجود |
+| admin.apiErrors.ORDER_FETCH_FAILED | Failed to fetch order | تعذر تحميل الطلب |
+| admin.apiErrors.ORDERS_FETCH_FAILED | Failed to fetch orders | تعذر تحميل الطلبات |
+| admin.apiErrors.ORDER_EXPORT_FAILED | Export failed | تعذر تصدير الطلبات |
+| admin.apiErrors.ORDER_MODIFIED | Order was modified by another request. Please refresh. | تم تعديل الطلب من طلب آخر. يرجى تحديث الصفحة. |
+| admin.apiErrors.ORDER_CONFIRM_FAILED | Failed to confirm order | تعذر تأكيد الطلب |
+| admin.apiErrors.ORDER_CONTACT_LOG_INVALID | Invalid contact log result | نتيجة سجل التواصل غير صالحة |
+| admin.apiErrors.ORDER_CONTACT_LOG_FAILED | Failed to log contact | تعذر تسجيل نتيجة التواصل |
+| admin.apiErrors.ORDER_NOTE_FAILED | Failed to add note | تعذر إضافة الملاحظة |
+| admin.apiErrors.ORDER_PAYMENT_INVALID | Invalid payment amount | مبلغ الدفع غير صالح |
+| admin.apiErrors.ORDER_PAYMENT_FAILED | Failed to mark payment | تعذر تسجيل الدفع |
+| admin.apiErrors.ORDER_EMAIL_RATE_LIMIT | Too many email requests for this order. Please wait a minute. | طلبات بريد كثيرة لهذا الطلب. يرجى الانتظار دقيقة. |
+| admin.apiErrors.ORDER_EMAIL_SEND_FAILED | Failed to send email. Check SMTP settings. | تعذر إرسال البريد الإلكتروني. تحقق من إعدادات SMTP. |
+| admin.apiErrors.ORDER_EMAIL_RESEND_FAILED | Failed to resend email | تعذر إعادة إرسال البريد الإلكتروني |
+| admin.apiErrors.ORDER_DELIVERY_FEE_INVALID | Delivery fee must be a number between 0 and 100000 | يجب أن تكون رسوم التوصيل رقمًا بين 0 و 100000 |
+| admin.apiErrors.ORDER_CANCELLED_DELIVERY_FEE | Cannot change the delivery fee of a cancelled order | لا يمكن تغيير رسوم التوصيل لطلب ملغى |
+| admin.apiErrors.ORDER_DELIVERY_FEE_UPDATE_FAILED | Failed to update delivery fee | تعذر تحديث رسوم التوصيل |
+| admin.apiErrors.ORDER_STATUS_INVALID | Invalid status | حالة الطلب غير صالحة |
+| admin.apiErrors.ORDER_UPDATE_FAILED | Failed to update order | تعذر تحديث الطلب |
+| admin.apiErrors.POLICY_SAVE_FAILED | Failed to save policy page | تعذر حفظ صفحة السياسة |
+| admin.apiErrors.PRODUCT_NOT_FOUND | Product not found | المنتج غير موجود |
+| admin.apiErrors.VARIANT_NOT_FOUND | Variant not found | الحجم غير موجود |
+| admin.apiErrors.PRODUCT_FETCH_FAILED | Failed to fetch product | تعذر تحميل المنتج |
+| admin.apiErrors.PRODUCTS_FETCH_FAILED | Failed to fetch products | تعذر تحميل المنتجات |
+| admin.apiErrors.PRODUCT_CREATE_FAILED | Failed to create product | تعذر إنشاء المنتج |
+| admin.apiErrors.PRODUCT_UPDATE_FAILED | Failed to update product | تعذر تحديث المنتج |
+| admin.apiErrors.PRODUCT_DELETE_FAILED | Failed to delete product | تعذر حذف المنتج |
+| admin.apiErrors.PRODUCT_DUPLICATE_FAILED | Failed to duplicate product | تعذر نسخ المنتج |
+| admin.apiErrors.PRODUCT_BULK_FAILED | Failed to perform bulk action | تعذر تنفيذ الإجراء الجماعي |
+| admin.apiErrors.PRODUCT_EXPORT_FAILED | Failed to export products | تعذر تصدير المنتجات |
+| admin.apiErrors.PRODUCT_IMPORT_FAILED | Failed to import CSV | تعذر استيراد ملف CSV |
+| admin.apiErrors.VARIANT_UPDATE_FAILED | Failed to update variant | تعذر تحديث الحجم |
+| admin.apiErrors.SLUG_IN_USE | This slug is already in use. | هذا الرابط مستخدم بالفعل. |
+| admin.apiErrors.PAYLOAD_TOO_LARGE | Payload exceeds the 2 MB limit. | حجم البيانات يتجاوز الحد الأقصى 2 ميجابايت. |
+| admin.apiErrors.BUNDLE_MIN_COMPONENTS | A bundle requires at least 2 distinct component products. | تتطلب الباقة منتجين مختلفين على الأقل. |
+| admin.apiErrors.BUNDLE_COMPONENTS_NOT_FOUND | One or more selected bundle components could not be found. | تعذر العثور على أحد مكونات الباقة المحددة. |
+| admin.apiErrors.BUNDLE_INVALID_VARIANT | Every component must specify a valid product variant. | يجب أن يحدد كل مكون حجم منتج صالحًا. |
+| admin.apiErrors.BUNDLE_DUPLICATE_VARIANT | A variant cannot be added twice to the same bundle. Adjust quantity instead. | لا يمكن إضافة نفس الحجم مرتين إلى الباقة. عدّل الكمية بدلًا من ذلك. |
+| admin.apiErrors.BUNDLE_INVALID_QUANTITY | Component quantity must be at least 1. | يجب أن تكون كمية المكون 1 على الأقل. |
+| admin.apiErrors.BUNDLE_NESTED_BUNDLE | A bundle cannot contain another bundle. | لا يمكن أن تحتوي الباقة على باقة أخرى. |
+| admin.apiErrors.BUNDLE_MIXED_BRAND_SIDES | A bundle cannot mix POTION own-line products with partner-brand products. | لا يمكن خلط منتجات POTION مع منتجات العلامات الشريكة في باقة واحدة. |
+| admin.apiErrors.BUNDLE_MIXED_PARTNER_BRANDS | All partner products in a bundle must come from the same brand. | يجب أن تكون جميع منتجات الشركاء في الباقة من نفس العلامة التجارية. |
+| admin.apiErrors.BUNDLE_PRICE_INVALID | Bundle price must be greater than 0. | يجب أن يكون سعر الباقة أكبر من 0. |
+| admin.apiErrors.BUNDLE_PRICE_NOT_DISCOUNTED | Bundle price must be strictly lower than the regular total. | يجب أن يكون سعر الباقة أقل من السعر الإجمالي المعتاد. |
+| admin.apiErrors.PASSWORD_RATE_LIMIT | Too many incorrect password attempts. Please try again later. | محاولات كلمة مرور خاطئة كثيرة. يرجى المحاولة لاحقًا. |
+| admin.apiErrors.USER_NOT_FOUND | User not found | المستخدم غير موجود |
+| admin.apiErrors.USER_EMAIL_EXISTS | An admin with this email already exists | يوجد حساب إداري بهذا البريد الإلكتروني بالفعل |
+| admin.apiErrors.CURRENT_PASSWORD_INCORRECT | Current password is incorrect | كلمة المرور الحالية غير صحيحة |
+| admin.apiErrors.PROFILE_UPDATE_FAILED | Failed to update profile | تعذر تحديث الملف الشخصي |
+| admin.apiErrors.SETTINGS_FETCH_FAILED | Failed to fetch settings | تعذر تحميل الإعدادات |
+| admin.apiErrors.SETTINGS_UPDATE_FAILED | Failed to update settings | تعذر تحديث الإعدادات |
+| admin.apiErrors.SHIPPING_FETCH_FAILED | Failed to load shipping rates | تعذر تحميل أسعار الشحن |
+| admin.apiErrors.SHIPPING_SAVE_FAILED | Failed to save shipping rates | تعذر حفظ أسعار الشحن |
+| admin.apiErrors.SHIPPING_DUPLICATE_GOV | Duplicate governorate in shipping list. | توجد محافظة مكررة في قائمة الشحن. |
+| admin.apiErrors.STATS_FAILED | Failed to fetch stats | تعذر تحميل الإحصائيات |
+| admin.apiErrors.UPLOAD_NOT_CONFIGURED | Image storage is not configured. | خدمة تخزين الصور غير مُعدة. |
+| admin.apiErrors.UPLOAD_REQUIRED | Image file is required | ملف الصورة مطلوب |
+| admin.apiErrors.UPLOAD_UNSUPPORTED_TYPE | Unsupported image type | نوع الصورة غير مدعوم |
+| admin.apiErrors.UPLOAD_TOO_LARGE | Image exceeds the maximum allowed size | حجم الصورة يتجاوز الحد الأقصى المسموح به |
+| admin.apiErrors.UPLOAD_EMPTY | Uploaded file is empty | الملف المرفوع فارغ |
+| admin.apiErrors.UPLOAD_FAILED | Failed to upload image | تعذر رفع الصورة |
+| admin.apiErrors.USER_CREATE_FAILED | Failed to create admin user | تعذر إنشاء حساب المشرف |
+| admin.apiErrors.USER_UPDATE_FAILED | Failed to update admin user | تعذر تحديث حساب المشرف |
+| admin.apiErrors.CANNOT_DISABLE_SELF | You cannot disable your own account. | لا يمكنك تعطيل حسابك الخاص. |
+| admin.apiErrors.CANNOT_DEMOTE_LAST_OWNER | Cannot disable or demote the last active OWNER. | لا يمكن تعطيل أو تخفيض صلاحية آخر مالك نشط. |
+
 ### emails
 
 | Key | English source | Arabic for review |

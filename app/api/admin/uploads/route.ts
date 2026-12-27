@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { BRAND_SLUG } from "@/lib/brand";
 import { requireAdmin } from "@/lib/admin-auth";
 import { cloudinary, isCloudinaryConfigured } from "@/lib/cloudinary";
-import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/upload-limits";
+import { MAX_UPLOAD_BYTES } from "@/lib/upload-limits";
 
 // SVG is intentionally not allowed: it can carry scripts.
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
 
   if (!isCloudinaryConfigured) {
     return NextResponse.json(
-      { error: "Image storage is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET." },
+      { error: "UPLOAD_NOT_CONFIGURED" },
       { status: 500 }
     );
   }
@@ -24,16 +24,16 @@ export async function POST(request: NextRequest) {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "Image file is required" }, { status: 400 });
+      return NextResponse.json({ error: "UPLOAD_REQUIRED" }, { status: 400 });
     }
 
     if (!ALLOWED_TYPES.has(file.type)) {
-      return NextResponse.json({ error: "Unsupported image type" }, { status: 400 });
+      return NextResponse.json({ error: "UPLOAD_UNSUPPORTED_TYPE" }, { status: 400 });
     }
 
     if (file.size > MAX_UPLOAD_BYTES) {
       return NextResponse.json(
-        { error: `Image must be ${MAX_UPLOAD_LABEL} or smaller` },
+        { error: "UPLOAD_TOO_LARGE" },
         { status: 413 }
       );
     }
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(bytes);
 
     if (buffer.length === 0) {
-      return NextResponse.json({ error: "Uploaded file is empty" }, { status: 400 });
+      return NextResponse.json({ error: "UPLOAD_EMPTY" }, { status: 400 });
     }
 
     const dataUri = `data:${file.type};base64,${buffer.toString("base64")}`;
@@ -65,6 +65,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("[Uploads] Cloudinary upload failed:", error);
-    return NextResponse.json({ error: "Failed to upload image" }, { status: 500 });
+    return NextResponse.json({ error: "UPLOAD_FAILED" }, { status: 500 });
   }
 }

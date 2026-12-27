@@ -21,7 +21,7 @@ export async function GET() {
     return NextResponse.json(brands);
   } catch (error) {
     console.error("Failed to fetch brands:", error);
-    return NextResponse.json({ error: "Failed to fetch brands" }, { status: 500 });
+    return NextResponse.json({ error: "BRANDS_FETCH_FAILED" }, { status: 500 });
   }
 }
 
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     const parsed = brandSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid brand data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -50,9 +50,8 @@ export async function POST(request: NextRequest) {
     });
 
     if (existing) {
-      const field = existing.name.toLowerCase() === data.name.toLowerCase() ? "name" : "slug";
       return NextResponse.json(
-        { error: `Brand ${field} already exists` },
+        { error: "BRAND_EXISTS" },
         { status: 409 }
       );
     }
@@ -88,7 +87,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(brand, { status: 201 });
   } catch (error) {
     console.error("Failed to create brand:", error);
-    return NextResponse.json({ error: "Failed to create brand" }, { status: 500 });
+    return NextResponse.json({ error: "BRAND_CREATE_FAILED" }, { status: 500 });
   }
 }
 

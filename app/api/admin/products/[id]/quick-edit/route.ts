@@ -25,7 +25,7 @@ export async function PATCH(
     const parsed = quickEditSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid data", details: parsed.error.flatten() },
+        { error: "INVALID_DATA", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -37,7 +37,7 @@ export async function PATCH(
     });
 
     if (!variant) {
-      return NextResponse.json({ error: "Variant not found" }, { status: 404 });
+      return NextResponse.json({ error: "VARIANT_NOT_FOUND" }, { status: 404 });
     }
 
     await prisma.$transaction(async (tx) => {
@@ -81,7 +81,7 @@ export async function PATCH(
     return NextResponse.json({ success: true, price, stock });
   } catch (error) {
     console.error("Quick edit failed:", error);
-    return NextResponse.json({ error: "Failed to update variant" }, { status: 500 });
+    return NextResponse.json({ error: "VARIANT_UPDATE_FAILED" }, { status: 500 });
   }
 }
 
