@@ -1,11 +1,10 @@
 ﻿type,id,English text,Arabic text
 category:name,cmwgzl4pl000657hursct9sx4,Hear care,
 brand:name,cmwgzggkj000457hur6xln7ud,abraq,
-brand:description,cmwgzggkj000457hur6xln7ud,مسك الرمان الخاص من ابراق,
+brand:description,cmwgzggkj000457hur6xln7ud,English missing,مسك الرمان الخاص من ابراق
 brand:name,cmwgziuf7000557huh95l1842,Assaf,
-brand:description,cmwgziuf7000557huh95l1842,ااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااا,
-brand:name,potion-brand-singleton,POTION,
-product:name,cmwh2ft6n000bbt6g8kh00bsg, Vanilla Glow Body Lotion,
+brand:description,cmwgziuf7000557huh95l1842,English missing,ااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااا
+product:name,cmwh2ft6n000bbt6g8kh00bsg,Vanilla Glow Body Lotion,
 product:description,cmwh2ft6n000bbt6g8kh00bsg,"A beautifully scented body lotion with a warm
 vanilla-inspired fragrance. An elegant addition
 to your daily body care routine.",
@@ -16,10 +15,9 @@ product:name,cmwh27w1z0005bt6grggjx7li,9PM Eau de Parfum,
 product:description,cmwh27w1z0005bt6grggjx7li,"A bold and captivating evening fragrance combining
 sweet fruits, aromatic spices and warm vanilla.
 A distinctive scent for memorable occasions.",
-product:notes,cmwh27w1z0005bt6grggjx7li,"{""top"":[""Apple"",""Cinnamon"",""Wild Lavender"",""Bergamot""],""heart"":[""Orange Blossom"",""Lily of the Valley""],""base"":[""Vanilla"",""Tonka Bean"",""Amber"",""Patchouli""]}",
 product:fragranceFamily,cmwh27w1z0005bt6grggjx7li,xsaax,
 product:topNotes,cmwh27w1z0005bt6grggjx7li,"Apple, Cinnamon, Wild Lavender, Bergamot",
-product:heartNotes,cmwh27w1z0005bt6grggjx7li," Orange Blossom, Lily of the Valley",
+product:heartNotes,cmwh27w1z0005bt6grggjx7li,"Orange Blossom, Lily of the Valley",
 product:baseNotes,cmwh27w1z0005bt6grggjx7li,"Vanilla, Tonka Bean, Amber, Patchouli",
 product:name,cmwlduza70001rwtn3d1fnrmw,body set,
 product:description,cmwlduza70001rwtn3d1fnrmw,"f4fwefwqe efw ef efd sffsd jsdfn dfnfnf  dfnlafm safkansf a f asfnknkfdanfisd va.nsd v sdnvs dljv lksdds
@@ -29,31 +27,26 @@ dsmvlksdml",
 product:name,cmwh24mfo0001bt6gkz75uclm,Noir Eau de Parfum,
 product:description,cmwh24mfo0001bt6gkz75uclm,"A bold and sophisticated fragrance combining fresh spices
 with rich woods and warm amber. Created for those who
-appreciate depth, elegance and a lasting impression.
-",
-product:notes,cmwh24mfo0001bt6gkz75uclm,"{""top"":[""Bergamot"",""Black Pepper"",""Cardamom""],""heart"":[""Cedarwood"",""Iris"",""Leather""],""base"":[""Amber"",""Musk"",""Patchouli""]}",
+appreciate depth, elegance and a lasting impression.",
 product:fragranceFamily,cmwh24mfo0001bt6gkz75uclm,sdds,
-product:topNotes,cmwh24mfo0001bt6gkz75uclm," Bergamot, Black Pepper, Cardamom",
+product:topNotes,cmwh24mfo0001bt6gkz75uclm,"Bergamot, Black Pepper, Cardamom",
 product:heartNotes,cmwh24mfo0001bt6gkz75uclm,"Cedarwood, Iris, Leather",
 product:baseNotes,cmwh24mfo0001bt6gkz75uclm,"Amber, Musk, Patchouli",
 product:name,cmwh2a8cd0008bt6g7624ri1j,Turathi Blue Eau de Parfum,
 product:description,cmwh2a8cd0008bt6g7624ri1j,"A fresh and charismatic fragrance with a modern
 woody and spicy character. Perfect for daily wear
 and sophisticated occasions.",
-product:notes,cmwh2a8cd0008bt6g7624ri1j,"{""top"":[""Bergamot"",""Mandarin""],""heart"":[""Fresh Aromatic Accord"",""Spices""],""base"":[""Woody Accord"",""Amber"",""Musk""]}",
 product:fragranceFamily,cmwh2a8cd0008bt6g7624ri1j,sacsa,
 product:topNotes,cmwh2a8cd0008bt6g7624ri1j,"Bergamot, Mandarin",
 product:heartNotes,cmwh2a8cd0008bt6g7624ri1j,"Fresh Aromatic Accord, Spices",
 product:baseNotes,cmwh2a8cd0008bt6g7624ri1j,"Woody Accord, Amber, Musk",
-product:name,cmwezqvmi0001alrr302aqcy2,بخور,
-product:description,cmwezqvmi0001alrr302aqcy2,اىمهعخلاىمهعلاخهلاىهخكىه,
-product:notes,cmwezqvmi0001alrr302aqcy2,"{""top"":[],""heart"":[""ىتمتىهخىهخىكىخهتىخك""],""base"":[""اتلاعهلاعهتلاعهتلاهخعلاىهىهخ""]}",
+product:name,cmwezqvmi0001alrr302aqcy2,English missing,بخور
+product:description,cmwezqvmi0001alrr302aqcy2,English missing,اىمهعخلاىمهعلاخهلاىهخكىه
 product:fragranceFamily,cmwezqvmi0001alrr302aqcy2,woody,
-product:heartNotes,cmwezqvmi0001alrr302aqcy2,ىتمتىهخىهخىكىخهتىخك,
-product:baseNotes,cmwezqvmi0001alrr302aqcy2,اتلاعهلاعهتلاعهتلاهخعلاىهىهخ,
-product:name,cmwh2nlln000fbt6gvmbabsao,مجموعة الشعر ,
-product:description,cmwh2nlln000fbt6gvmbabsao,مجموعة الشعر المتكامله لافضل عنايه للشعر ,
-setting:storeName,singleton,POTION,
+product:heartNotes,cmwezqvmi0001alrr302aqcy2,English missing,ىتمتىهخىهخىكىخهتىخك
+product:baseNotes,cmwezqvmi0001alrr302aqcy2,English missing,اتلاعهلاعهتلاعهتلاهخعلاىهىهخ
+product:name,cmwh2nlln000fbt6gvmbabsao,English missing,مجموعة الشعر
+product:description,cmwh2nlln000fbt6gvmbabsao,English missing,مجموعة الشعر المتكامله لافضل عنايه للشعر
 setting:heroTitle,singleton,Welcome to POTION,
 setting:heroPrimaryCtaText,singleton,Shop Products,
 setting:heroSecondaryCtaText,singleton,View Bundles,
