@@ -634,11 +634,16 @@ export function BrandsClient({ initialBrands }: BrandsClientProps) {
 
                     <TableCell>
                       <div>
-                        <div className="font-medium text-ink flex items-center gap-2">
+                        <div className="font-medium text-ink flex items-center gap-2 flex-wrap">
                           {b.name}
                           {b.isOwn && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-primary/15 text-primary text-badge">
                               <ShieldCheck className="h-3 w-3" /> Own Line
+                            </span>
+                          )}
+                          {(!b.nameAr?.trim() || !b.descriptionAr?.trim()) && (
+                            <span className="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700 text-caption">
+                              Missing AR
                             </span>
                           )}
                         </div>
