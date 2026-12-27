@@ -21,7 +21,6 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { parseBundleSnapshot } from "@/lib/bundle";
 import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
 
 interface ReceiptItem {
   id: string;
@@ -58,7 +57,7 @@ export default function OrderSuccessClient({ whatsapp }: { whatsapp?: string }) 
   const locale = useLocale();
   const ar = locale === "ar";
   const tSuccess = useTranslations("store.orderSuccess");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order") || "";
   const token = searchParams.get("t") || "";

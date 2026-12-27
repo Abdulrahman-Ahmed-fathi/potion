@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -57,7 +56,7 @@ interface SearchBrandResult {
 export function Navbar({ settings, brands = [], categories = [] }: NavbarProps) {
   const locale = useLocale();
   const tNav = useTranslations("store.nav");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const displayStoreName = localized(settings, "storeName", locale) || settings.storeName;
   const router = useRouter();
   const pathname = usePathname();

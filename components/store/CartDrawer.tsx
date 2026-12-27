@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
 import { Link } from "@/i18n/routing";
 import { SafeImage } from "@/components/store/SafeImage";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,7 +20,7 @@ interface CartDrawerProps {
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const locale = useLocale();
   const tCart = useTranslations("store.cart");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
   const [expandedBundles, setExpandedBundles] = useState<Record<string, boolean>>({});
 

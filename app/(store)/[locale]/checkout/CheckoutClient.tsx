@@ -20,7 +20,6 @@ import { useCartStore } from "@/lib/cart";
 import { syncCartWithServer, notifyCartSync } from "@/lib/cart-sync";
 import { useLocale, useTranslations } from "next-intl";
 import { getGovernorateLabel, localized } from "@/lib/i18n-content";
-import { storeCopy, localizedStoreError } from "@/lib/store-copy";
 import { checkoutSchema, EGYPTIAN_GOVERNORATES, type CheckoutFormData } from "@/lib/validations";
 import { formatPrice } from "@/lib/utils";
 import { formatDeliveryRange, type PublicShippingRate } from "@/lib/shipping-types";
@@ -71,7 +70,8 @@ export default function CheckoutPage() {
   const locale = useLocale();
   const tCart = useTranslations("store.cart");
   const tCheckout = useTranslations("store.checkout");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
+  const tErr = useTranslations("store.validationErrors");
   const router = useRouter();
   const { items, getSubtotal, clearCart } = useCartStore();
   const hydrated = useHydrated();
@@ -223,9 +223,9 @@ export default function CheckoutPage() {
 
       if (res.status === 409 && result.code === "SHIPPING_FEE_CHANGED") {
         await loadRates();
-        const msg = result.error || "The delivery fee changed. Please review the updated total.";
+        const msg = tErr("shippingFeeChanged");
         setErrorMessage(msg);
-        toast.error(localizedStoreError(locale, msg));
+        toast.error(msg);
         setLoading(false);
         return;
       }
@@ -235,9 +235,9 @@ export default function CheckoutPage() {
         if (sync.messages.length > 0 || sync.failed) {
           notifyCartSync(sync);
         } else {
-          const msg = result.error || "Some items in your cart changed. Please review and try again.";
+          const msg = tErr("itemsUnavailable");
           setErrorMessage(msg);
-          toast.error(localizedStoreError(locale, msg));
+          toast.error(msg);
         }
         setLoading(false);
         return;
@@ -245,17 +245,17 @@ export default function CheckoutPage() {
 
       if (res.status === 503) {
         // Safe retry with same idempotency key
-        const msg = result.error || "The server is temporarily busy. Your information is safe — please click 'Place Order' again.";
+        const msg = tErr("serverBusy");
         setErrorMessage(msg);
-        toast.error(localizedStoreError(locale, msg));
+        toast.error(msg);
         setLoading(false);
         return;
       }
 
       if (!res.ok) {
-        const msg = result.error || "Failed to place order. Please check your information.";
+        const msg = tErr("failedPlaceOrder");
         setErrorMessage(msg);
-        toast.error(localizedStoreError(locale, msg));
+        toast.error(msg);
         setLoading(false);
         return;
       }
@@ -285,9 +285,9 @@ export default function CheckoutPage() {
       const tokenParam = receiptToken ? `&t=${encodeURIComponent(receiptToken)}` : "";
       router.push(`/order-success?order=${encodeURIComponent(result.orderNumber)}${tokenParam}`);
     } catch {
-      const msg = "A network error occurred. Please try again.";
+      const msg = tErr("networkError");
       setErrorMessage(msg);
-      toast.error(localizedStoreError(locale, msg));
+      toast.error(msg);
       setLoading(false);
     }
   };
@@ -583,7 +583,7 @@ export default function CheckoutPage() {
             {errorMessage && (
               <div className="rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
                   <p className="font-semibold">{t("unableOrder")}</p>
-                  <p className="mt-0.5">{localizedStoreError(locale, errorMessage)}</p>
+                  <p className="mt-0.5">{errorMessage}</p>
               </div>
             )}
           </div>

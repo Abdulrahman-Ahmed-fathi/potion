@@ -70,7 +70,8 @@ test("checkout keeps phone and email LTR while localizing governorates and order
   assert.match(checkout, /locale: locale === "ar" \? "ar" : "en"/);
   assert.match(checkout, /dir="ltr"/);
   assert.match(checkout, /getGovernorateLabel\(gov, locale\)/);
-  assert.match(checkout, /localizedStoreError\(locale,/);
+  assert.match(checkout, /useTranslations\("store\.copy"\)/);
+  assert.match(checkout, /useTranslations\("store\.validationErrors"\)/);
 });
 
 test("homepage hero fallbacks remain Arabic when Arabic settings are empty", () => {

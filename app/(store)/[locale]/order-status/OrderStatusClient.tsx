@@ -16,8 +16,6 @@ import { parseBundleSnapshot } from "@/lib/bundle";
 import type { OrderStatus } from "@/lib/validations";
 import { useLocale, useTranslations } from "next-intl";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
-import { localizedStoreError } from "@/lib/store-copy";
 
 interface OrderLookupResult {
   orderNumber: string;
@@ -42,7 +40,8 @@ export default function OrderStatusClient() {
   const locale = useLocale();
   const ar = locale === "ar";
   const tStatus = useTranslations("store.orderStatus");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
+  const tErr = useTranslations("store.validationErrors");
   const searchParams = useSearchParams();
   const prefilled = searchParams.get("order") || "";
   const token = searchParams.get("t") || "";
@@ -63,9 +62,9 @@ export default function OrderStatusClient() {
       const res = await fetch(endpoint);
       const data = await res.json();
       if (!res.ok) {
-        const msg = data.error || "We could not find that order.";
-        setErrorMsg(localizedStoreError(locale, msg));
-        toast.error(localizedStoreError(locale, msg));
+        const msg = res.status === 429 ? tErr("tooManyRequests") : tErr("orderNotFound");
+        setErrorMsg(msg);
+        toast.error(msg);
         return;
       }
       setOrder({
@@ -80,13 +79,13 @@ export default function OrderStatusClient() {
         items: data.items || [],
       });
     } catch {
-      const msg = "Something went wrong. Please try again.";
-      setErrorMsg(localizedStoreError(locale, msg));
-      toast.error(localizedStoreError(locale, msg));
+      const msg = tErr("somethingWentWrong");
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
-  }, [locale]);
+  }, [tErr]);
 
   // Auto-lookup when arriving with ?order=... in the URL (e.g. from the confirmation email)
   useEffect(() => {

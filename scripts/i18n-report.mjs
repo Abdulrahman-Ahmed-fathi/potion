@@ -149,8 +149,54 @@ export function findHardcodedAttributes(rootDir = ROOT) {
   return hits;
 }
 
+function walkSourceFiles(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkSourceFiles(full));
+    else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) out.push(full);
+  }
+  return out;
+}
+
+export function scanBilingualDictionariesInSource(source, rel = "sample.ts") {
+  const hits = [];
+  const tupleRe = /\[\s*(["'`])([^"'`\n]*[A-Za-z]{2,}[^"'`\n]*)\1\s*,\s*(["'`])([^"'`\n]*[\u0600-\u06FF][^"'`\n]*)\3\s*\]/g;
+  const tupleRevRe = /\[\s*(["'`])([^"'`\n]*[\u0600-\u06FF][^"'`\n]*)\1\s*,\s*(["'`])([^"'`\n]*[A-Za-z]{2,}[^"'`\n]*)\3\s*\]/g;
+  const objPairRe = /\{\s*(?:en|english)\s*:\s*(["'`])([^"'`\n]+)\1\s*,\s*(?:ar|arabic)\s*:\s*(["'`])([^"'`\n]*[\u0600-\u06FF][^"'`\n]*)\3\s*\}/gi;
+  const objPairRevRe = /\{\s*(?:ar|arabic)\s*:\s*(["'`])([^"'`\n]*[\u0600-\u06FF][^"'`\n]*)\1\s*,\s*(?:en|english)\s*:\s*(["'`])([^"'`\n]+)\3\s*\}/gi;
+
+  const lines = source.split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("//") || trimmed.startsWith("*")) return;
+    for (const re of [tupleRe, tupleRevRe, objPairRe, objPairRevRe]) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(line)) !== null) {
+        hits.push({ file: rel, line: idx + 1, text: m[0].slice(0, 80) });
+      }
+    }
+  });
+  return hits;
+}
+
+export function findBilingualDictionaries(rootDir = ROOT) {
+  const hits = [];
+  for (const dir of [path.join(rootDir, "app"), path.join(rootDir, "components"), path.join(rootDir, "lib")]) {
+    for (const file of walkSourceFiles(dir)) {
+      const rel = path.relative(rootDir, file).replace(/\\/g, "/");
+      const content = fs.readFileSync(file, "utf8");
+      hits.push(...scanBilingualDictionariesInSource(content, rel));
+    }
+  }
+  return hits;
+}
+
 const inlineTernaries = findInlineLocaleTernaries(ROOT);
 const hardcodedAttributes = findHardcodedAttributes(ROOT);
+const bilingualDictionaries = findBilingualDictionaries(ROOT);
 
 console.log("=== i18n Report ===");
 console.log(`Total keys: en=${enMap.size}, ar=${arMap.size}`);
@@ -161,6 +207,10 @@ console.log(`Hard-coded Latin JSX strings in app/ & components/: ${hardcodedStri
 console.log(`Hard-coded Latin JSX strings in storefront: ${hardcodedStorefrontStrings.length}`);
 console.log(`Inline locale text ternaries in app/ & components/: ${inlineTernaries.length}`);
 console.log(`Hard-coded English attributes in app/ & components/: ${hardcodedAttributes.length}`);
+console.log(`Bilingual EN/AR dictionaries outside messages/: ${bilingualDictionaries.length}`);
+for (const item of bilingualDictionaries) {
+  console.log(`  ${item.file}:${item.line}: ${item.text}`);
+}
 for (const item of hardcodedAttributes) {
   console.log(`  ${item.file}:${item.line} [${item.attr}]: ${item.text}`);
 }

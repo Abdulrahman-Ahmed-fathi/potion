@@ -8,7 +8,6 @@ import { Crown, Sparkles, ShoppingBag } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCartStore } from "@/lib/cart";
 import { localized } from "@/lib/i18n-content";
-import { storeCopy } from "@/lib/store-copy";
 import { formatPrice, parseFragranceNotes } from "@/lib/utils";
 import {
   getDefaultVariant,
@@ -32,7 +31,7 @@ interface ProductCardProps {
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const locale = useLocale();
   const tCard = useTranslations("store.productCard");
-  const t = (key: Parameters<typeof storeCopy>[1]) => storeCopy(locale, key);
+  const t = useTranslations("store.copy");
   const addItem = useCartStore((s) => s.addItem);
   const displayName = localized(product, "name", locale);
   const displayAlt = localized(product, "imageAlt", locale) || displayName;
