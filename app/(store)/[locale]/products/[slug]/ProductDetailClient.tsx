@@ -267,7 +267,7 @@ export function ProductDetailClient({
                 </span>
               )}
               {product.isBestSeller && (
-                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-primary shadow-sm">
+                <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white shadow-sm">
                   {tDetail("bestseller")}
                 </span>
               )}

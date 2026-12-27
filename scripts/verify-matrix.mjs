@@ -56,6 +56,7 @@ async function loginAdmin(page, email, password) {
     page.click('button[type="submit"]'),
   ]);
   await page.waitForLoadState("domcontentloaded");
+  await page.waitForTimeout(250);
 }
 
 async function auditPage(page, axeSource, { label, expectedLocale, expectedDir }) {
