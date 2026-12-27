@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter, LOCALE_COOKIE_NAME, type AppLocale } from "@/i18n/routing";
 import { Globe } from "lucide-react";
+
+const SCROLL_RESTORE_KEY = "potion:locale-switch-scroll";
 
 interface LanguageSwitcherProps {
   variant?: "header" | "footer" | "mobile";
@@ -16,10 +19,32 @@ export function LanguageSwitcher({ variant = "header" }: LanguageSwitcherProps) 
   const nextLocale: AppLocale = locale === "ar" ? "en" : "ar";
   const label = nextLocale === "ar" ? "العربية" : "English";
 
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(SCROLL_RESTORE_KEY);
+      if (saved !== null) {
+        sessionStorage.removeItem(SCROLL_RESTORE_KEY);
+        const y = Number(saved);
+        if (Number.isFinite(y) && y > 0) {
+          requestAnimationFrame(() => window.scrollTo(0, y));
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [locale]);
+
   function handleSwitch(target: AppLocale) {
     if (target === locale) return;
+    try {
+      sessionStorage.setItem(SCROLL_RESTORE_KEY, String(window.scrollY));
+    } catch {
+      /* ignore */
+    }
     document.cookie = `${LOCALE_COOKIE_NAME}=${target}; path=/; max-age=31536000; SameSite=Lax`;
-    router.replace(pathname, { locale: target });
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const href = search ? `${pathname}${search}` : pathname;
+    router.replace(href, { locale: target, scroll: false });
   }
 
   if (variant === "footer") {

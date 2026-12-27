@@ -127,7 +127,9 @@ export function ProfileClient({ initialUser, uiLocale }: ProfileClientProps) {
           </div>
           <div>
             <p className="text-xs text-muted">{t("admin.profile.role")}</p>
-            <p className="font-medium text-ink">{initialUser.role}</p>
+            <p className="font-medium text-ink">
+              {initialUser.role === "OWNER" ? t("admin.users.owner") : t("admin.users.staff")}
+            </p>
           </div>
           <div>
             <p className="text-xs text-muted">{t("admin.profile.lastLogin")}</p>
